@@ -57,10 +57,10 @@ export default function RegisterPage() {
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div style={{
             width: 80, height: 80, borderRadius: 28,
-            background: 'linear-gradient(135deg, #FDBCB4, #22C55E)',
+            background: '#eff6ff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px',
-            boxShadow: '0 12px 32px rgba(253, 188, 180, 0.5)',
+            boxShadow: '0 12px 32px rgba(37, 99, 235, 0.5)',
           }}>
             <BookOpen size={36} color="white" />
           </div>
@@ -78,12 +78,12 @@ export default function RegisterPage() {
             <React.Fragment key={s}>
               <div style={{
                 width: 32, height: 32, borderRadius: '50%',
-                background: step >= s ? '#22C55E' : '#e2e8f0',
+                background: step >= s ? '#2563EB' : '#e2e8f0',
                 color: step >= s ? 'white' : '#718096',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontWeight: 900, fontSize: '0.9rem',
               }}>{s}</div>
-              {i < 1 && <div style={{ flex: 1, height: 2, background: step > s ? '#22C55E' : '#e2e8f0', margin: '0 8px' }} />}
+              {i < 1 && <div style={{ flex: 1, height: 2, background: step > s ? '#2563EB' : '#e2e8f0', margin: '0 8px' }} />}
             </React.Fragment>
           ))}
         </div>
@@ -96,7 +96,7 @@ export default function RegisterPage() {
                   {field.label}
                 </label>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#ADD8E6' }}>
+                  <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#DBEAFE' }}>
                     {field.icon}
                   </span>
                   <input
@@ -122,22 +122,26 @@ export default function RegisterPage() {
         )}
 
         {step === 2 && (
-          <div>
-            {AGE_GROUPS.map(ag => (
-              <div
-                key={ag.value}
-                onClick={() => setForm(f => ({ ...f, ageGroup: ag.value }))}
-                style={{
-                  padding: '16px 20px', borderRadius: 16, marginBottom: 12, cursor: 'pointer',
-                  border: `2px solid ${form.ageGroup === ag.value ? '#22C55E' : 'rgba(0,0,0,0.08)'}`,
-                  background: form.ageGroup === ag.value ? 'rgba(34,197,94,0.06)' : 'rgba(0,0,0,0.02)',
-                  transition: 'all 0.2s',
-                }}
-              >
-                <div style={{ fontWeight: 800, color: '#1a202c', fontSize: '1rem' }}>{ag.label}</div>
-                <div style={{ fontSize: '0.82rem', color: '#718096', fontWeight: 600, marginTop: 4 }}>{ag.desc}</div>
-              </div>
-            ))}
+          <>
+            <div role="radiogroup" aria-label="Chọn nhóm tuổi của bạn">
+              {AGE_GROUPS.map(ag => {
+                const selected = form.ageGroup === ag.value;
+                return (
+                  <button
+                    key={ag.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setForm(f => ({ ...f, ageGroup: ag.value }))}
+                    className="select-option"
+                    style={{ marginBottom: 12 }}
+                  >
+                    <span style={{ fontWeight: 800, color: '#1a202c', fontSize: '1rem', display: 'block' }}>{ag.label}</span>
+                    <span style={{ fontSize: '0.82rem', color: '#718096', fontWeight: 600, marginTop: 4, display: 'block' }}>{ag.desc}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
               <button
@@ -156,12 +160,12 @@ export default function RegisterPage() {
                 {loading ? '⏳ Đang đăng ký...' : '🎉 Đăng ký miễn phí'}
               </button>
             </div>
-          </div>
+          </>
         )}
 
         <div style={{ textAlign: 'center', marginTop: 24, color: '#718096', fontWeight: 600 }}>
           Đã có tài khoản?{' '}
-          <Link to="/login" style={{ color: '#22C55E', fontWeight: 800, textDecoration: 'none' }}>
+          <Link to="/login" style={{ color: '#2563EB', fontWeight: 800, textDecoration: 'none' }}>
             Đăng nhập
           </Link>
         </div>

@@ -2,10 +2,10 @@ import React from 'react';
 import { CheckCircle, XCircle, Sparkles, RotateCcw, Home, ChevronDown } from 'lucide-react';
 
 const SKILL_COLORS = {
-  READING: '#8B5CF6',
+  READING: '#3b82f6',
   LISTENING: '#3B82F6',
-  WRITING: '#F59E0B',
-  SPEAKING: '#22C55E',
+  WRITING: '#2563eb',
+  SPEAKING: '#2563EB',
 };
 
 const SKILL_LABELS = {
@@ -16,7 +16,7 @@ const SKILL_LABELS = {
 };
 
 function ScoreCircle({ score }) {
-  const color = score >= 8 ? '#22C55E' : score >= 5 ? '#f59e0b' : '#ef4444';
+  const color = score >= 8 ? '#2563EB' : score >= 5 ? '#2563eb' : '#dc2626';
   const emoji = score >= 8 ? '🎉' : score >= 5 ? '👍' : '💪';
 
   return (
@@ -62,18 +62,18 @@ function QuestionResultCard({ qr, idx, skill }) {
     <div className="clay-card" style={{
       padding: 20,
       borderLeft: `4px solid ${
-        isCorrect ? '#22C55E' : isAIGraded
-          ? (qr.aiScore >= 7 ? '#22C55E' : qr.aiScore >= 5 ? '#f59e0b' : '#ef4444')
-          : '#8b5cf6'
+        isCorrect ? '#2563EB' : isAIGraded
+          ? (qr.aiScore >= 7 ? '#2563EB' : qr.aiScore >= 5 ? '#2563eb' : '#dc2626')
+          : '#3b82f6'
       }`,
     }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
         {isCorrect ? (
-          <CheckCircle size={20} color="#22C55E" style={{ flexShrink: 0, marginTop: 2 }} />
+          <CheckCircle size={20} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} />
         ) : isAIGraded ? (
-          <Sparkles size={20} color={score >= 7 ? '#22C55E' : score >= 5 ? '#f59e0b' : '#ef4444'} style={{ flexShrink: 0, marginTop: 2 }} />
+          <Sparkles size={20} color={score >= 7 ? '#2563EB' : score >= 5 ? '#2563eb' : '#dc2626'} style={{ flexShrink: 0, marginTop: 2 }} />
         ) : (
-          <XCircle size={20} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
+          <XCircle size={20} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />
         )}
 
         <div style={{ flex: 1 }}>
@@ -88,14 +88,14 @@ function QuestionResultCard({ qr, idx, skill }) {
             <>
               <div style={{ fontSize: '0.85rem', color: '#718096', marginBottom: 4 }}>
                 <span style={{ fontWeight: 600 }}>Đáp án của bạn: </span>
-                <span style={{ color: isCorrect ? '#22C55E' : '#ef4444', fontWeight: 600 }}>
+                <span style={{ color: isCorrect ? '#2563EB' : '#dc2626', fontWeight: 600 }}>
                   {qr.userAnswer || '(trống)'}
                 </span>
               </div>
               {qr.correct === false && qr.correctAnswer && (
                 <div style={{ fontSize: '0.85rem', color: '#718096', marginBottom: 4 }}>
                   <span style={{ fontWeight: 600 }}>Đáp án đúng: </span>
-                  <span style={{ color: '#22C55E', fontWeight: 600 }}>{qr.correctAnswer}</span>
+                  <span style={{ color: '#2563EB', fontWeight: 600 }}>{qr.correctAnswer}</span>
                 </div>
               )}
             </>
@@ -116,12 +116,12 @@ function QuestionResultCard({ qr, idx, skill }) {
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   padding: '4px 12px', borderRadius: 20,
-                  background: qr.aiScore >= 7 ? '#22C55E11' : qr.aiScore >= 5 ? '#f59e0b11' : '#ef444411',
+                  background: qr.aiScore >= 7 ? '#2563EB11' : qr.aiScore >= 5 ? '#2563eb11' : '#dc262611',
                   marginBottom: 6,
                 }}>
                   <span style={{
                     fontWeight: 900, fontSize: '0.85rem',
-                    color: qr.aiScore >= 7 ? '#22C55E' : qr.aiScore >= 5 ? '#f59e0b' : '#ef4444',
+                    color: qr.aiScore >= 7 ? '#2563EB' : qr.aiScore >= 5 ? '#2563eb' : '#dc2626',
                   }}>
                     {qr.aiScore.toFixed(1)}/10
                   </span>
@@ -157,7 +157,7 @@ function QuestionResultCard({ qr, idx, skill }) {
           {/* Pronunciation tips */}
           {qr.pronunciationTips?.length > 0 && (
             <div style={{ marginTop: 8 }}>
-              <div style={{ fontWeight: 700, color: '#8b5cf6', fontSize: '0.8rem', marginBottom: 4 }}>
+              <div style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.8rem', marginBottom: 4 }}>
                 Mẹo phát âm
               </div>
               {qr.pronunciationTips.map((tip, i) => (
@@ -172,7 +172,7 @@ function QuestionResultCard({ qr, idx, skill }) {
           {qr.explanation && (
             <div style={{
               marginTop: 8, padding: '8px 12px', borderRadius: 8,
-              background: '#8b5cf611', fontSize: '0.82rem', color: '#6b21a8',
+              background: '#3b82f611', fontSize: '0.82rem', color: '#6b21a8',
             }}>
               💡 {qr.explanation}
             </div>
@@ -185,8 +185,8 @@ function QuestionResultCard({ qr, idx, skill }) {
 
 export default function ResultDisplay({ result, skill, topic, level, onBack, onRetry }) {
   const score = result?.score || 0;
-  const color = score >= 8 ? '#22C55E' : score >= 5 ? '#f59e0b' : '#ef4444';
-  const skillColor = SKILL_COLORS[skill] || '#8b5cf6';
+  const color = score >= 8 ? '#2563EB' : score >= 5 ? '#2563eb' : '#dc2626';
+  const skillColor = SKILL_COLORS[skill] || '#3b82f6';
   const correctCount = result?.correctCount ?? 0;
   const totalCount = result?.totalCount ?? result?.questionResults?.length ?? 0;
   const xpEarned = result?.xpEarned ?? 0;
@@ -260,10 +260,10 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
       {result?.details?.length > 0 && (
         <div className="clay-card" style={{
           padding: 20, marginBottom: 24,
-          background: 'linear-gradient(135deg, #8b5cf611, #8b5cf605)',
-          border: '2px solid #8b5cf633',
+          background: '#2563eb',
+          border: '2px solid #3b82f633',
         }}>
-          <h3 style={{ fontWeight: 800, color: '#8b5cf6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <h3 style={{ fontWeight: 800, color: '#3b82f6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
             🤖 Đánh giá chi tiết từ AI
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -279,7 +279,7 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
                   <span style={{ color: '#718096', fontSize: '0.82rem' }}>{d.feedback}</span>
                   <span style={{
                     fontWeight: 900, fontSize: '0.88rem',
-                    color: (d.score || 0) >= 7 ? '#22C55E' : (d.score || 0) >= 5 ? '#f59e0b' : '#ef4444',
+                    color: (d.score || 0) >= 7 ? '#2563EB' : (d.score || 0) >= 5 ? '#2563eb' : '#dc2626',
                   }}>
                     {d.score}/10
                   </span>
@@ -308,8 +308,8 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
       {result?.overallFeedback && (
         <div className="clay-card" style={{
           marginTop: 24, padding: 20, textAlign: 'center',
-          background: 'linear-gradient(135deg, #22C55E08, #22C55E03)',
-          border: '2px solid #22C55E22',
+          background: '#2563eb',
+          border: '2px solid #2563EB22',
         }}>
           <p style={{ color: '#166534', fontWeight: 600, fontSize: '0.9rem' }}>
             {result.overallFeedback}

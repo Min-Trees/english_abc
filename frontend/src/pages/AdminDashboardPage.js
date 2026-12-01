@@ -7,8 +7,8 @@ import {
   TrendingUp, Award, Target, TestTube, Trophy, BarChart, Plus, Eye, EyeOff, Save, CheckCircle, XCircle
 } from 'lucide-react';
 
-const ROLE_COLORS = { ADMIN: '#ef4444', TEACHER: '#3b82f6', STUDENT: '#22C55E' };
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3b82f6', B1: '#f59e0b', B2: '#8b5cf6', C1: '#ef4444', C2: '#6366f1' };
+const ROLE_COLORS = { ADMIN: '#dc2626', TEACHER: '#3b82f6', STUDENT: '#2563EB' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 const TEST_TYPES = [
   'VOCAB_QUIZ', 'GRAMMAR', 'LISTENING', 'READING', 'WRITING', 'SPEAKING',
@@ -222,7 +222,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
   if (!user || user.role !== 'ADMIN') {
     return (
       <div style={{ maxWidth: 600, margin: '80px auto', padding: '32px 24px', textAlign: 'center' }}>
-        <Shield size={48} color="#ef4444" style={{ marginBottom: 16 }} />
+        <Shield size={48} color="#dc2626" style={{ marginBottom: 16 }} />
         <h2 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Truy cập bị từ chối</h2>
         <p style={{ color: '#718096', fontWeight: 600, marginBottom: 20 }}>Chỉ Quản trị viên mới có quyền truy cập trang này.</p>
         <a href="/teacher" style={{ padding: '12px 24px', background: '#3b82f6', color: 'white', borderRadius: 10, textDecoration: 'none', fontWeight: 700, display: 'inline-block' }}>
@@ -235,13 +235,13 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-        <div style={{ width: 52, height: 52, borderRadius: 14, background: 'linear-gradient(135deg, #ef4444, #dc2626)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ width: 52, height: 52, borderRadius: 14, background: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Shield size={26} color="white" />
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', margin: 0 }}>Admin Dashboard</h1>
-            <span style={{ padding: '3px 10px', borderRadius: 20, background: '#ef444422', color: '#ef4444', fontSize: '0.72rem', fontWeight: 800 }}>QUẢN TRỊ</span>
+            <span style={{ padding: '3px 10px', borderRadius: 20, background: '#dc262622', color: '#dc2626', fontSize: '0.72rem', fontWeight: 800 }}>QUẢN TRỊ</span>
           </div>
           <p style={{ color: '#718096', fontWeight: 600, margin: 0 }}>Quản lý toàn bộ hệ thống ABC English</p>
         </div>
@@ -254,7 +254,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
             className="clay-btn"
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
-              background: tab === t.id ? 'linear-gradient(135deg, #ef4444, #dc2626)' : undefined,
+              background: tab === t.id ? '#2563eb' : undefined,
               color: tab === t.id ? 'white' : undefined,
             }}>
             {t.icon} {t.label}
@@ -272,13 +272,13 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 16, marginBottom: 28 }}>
                 {[
                   { icon: <Users size={24} />, label: 'Tổng Users', value: stats.totalUsers, color: '#3b82f6' },
-                  { icon: <BookOpen size={24} />, label: 'Khóa học', value: stats.totalCourses, color: '#22C55E' },
-                  { icon: <Target size={24} />, label: 'Bài tập hoàn thành', value: stats.totalExercises, color: '#f59e0b' },
-                  { icon: <Award size={24} />, label: 'Từ vựng', value: stats.totalVocabulary || 0, color: '#8b5cf6' },
-                  { icon: <TrendingUp size={24} />, label: 'Điểm TB', value: `${stats.platformAverageScore || 0}/10`, color: '#FDBCB4' },
-                  { icon: <Users size={24} />, label: 'Users mới (tuần)', value: stats.newUsersThisWeek, color: '#22C55E' },
+                  { icon: <BookOpen size={24} />, label: 'Khóa học', value: stats.totalCourses, color: '#2563EB' },
+                  { icon: <Target size={24} />, label: 'Bài tập hoàn thành', value: stats.totalExercises, color: '#2563eb' },
+                  { icon: <Award size={24} />, label: 'Từ vựng', value: stats.totalVocabulary || 0, color: '#3b82f6' },
+                  { icon: <TrendingUp size={24} />, label: 'Điểm TB', value: `${stats.platformAverageScore || 0}/10`, color: '#DBEAFE' },
+                  { icon: <Users size={24} />, label: 'Users mới (tuần)', value: stats.newUsersThisWeek, color: '#2563EB' },
                   { icon: <BarChart size={24} />, label: 'Users mới (tháng)', value: stats.newUsersThisMonth, color: '#3b82f6' },
-                  { icon: <BarChart2 size={24} />, label: 'Tỷ lệ hoàn thành', value: `${stats.completionRate || 0}%`, color: '#8b5cf6' },
+                  { icon: <BarChart2 size={24} />, label: 'Tỷ lệ hoàn thành', value: `${stats.completionRate || 0}%`, color: '#3b82f6' },
                 ].map((s, i) => (
                   <div key={i} className="clay-card" style={{ padding: 20, textAlign: 'center' }}>
                     <div style={{ color: s.color, marginBottom: 8 }}>{s.icon}</div>
@@ -293,7 +293,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                   <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}>Users theo Role</h3>
                   {Object.entries(stats.usersByRole || {}).map(([role, count]) => (
                     <div key={role} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                      <span style={{ padding: '3px 10px', borderRadius: 8, background: (ROLE_COLORS[role] || '#22C55E') + '22', color: ROLE_COLORS[role] || '#22C55E', fontWeight: 800, fontSize: '0.75rem' }}>{role}</span>
+                      <span style={{ padding: '3px 10px', borderRadius: 8, background: (ROLE_COLORS[role] || '#2563EB') + '22', color: ROLE_COLORS[role] || '#2563EB', fontWeight: 800, fontSize: '0.75rem' }}>{role}</span>
                       <span style={{ fontWeight: 900, color: '#1a202c' }}>{count}</span>
                     </div>
                   ))}
@@ -302,9 +302,9 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                   <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}>Users theo Level</h3>
                   {Object.entries(stats.usersByLevel || {}).map(([level, count]) => (
                     <div key={level} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                      <span style={{ padding: '3px 10px', borderRadius: 8, background: (LEVEL_COLORS[level] || '#22C55E') + '22', color: LEVEL_COLORS[level] || '#22C55E', fontWeight: 800, fontSize: '0.75rem' }}>{level}</span>
+                      <span style={{ padding: '3px 10px', borderRadius: 8, background: (LEVEL_COLORS[level] || '#2563EB') + '22', color: LEVEL_COLORS[level] || '#2563EB', fontWeight: 800, fontSize: '0.75rem' }}>{level}</span>
                       <div style={{ flex: 1, margin: '0 12px', height: 6, background: '#e2e8f0', borderRadius: 3 }}>
-                        <div style={{ height: '100%', borderRadius: 3, background: LEVEL_COLORS[level] || '#22C55E', width: `${(count / (stats.totalUsers || 1)) * 100}%` }} />
+                        <div style={{ height: '100%', borderRadius: 3, background: LEVEL_COLORS[level] || '#2563EB', width: `${(count / (stats.totalUsers || 1)) * 100}%` }} />
                       </div>
                       <span style={{ fontWeight: 900, color: '#1a202c', minWidth: 24, textAlign: 'right' }}>{count}</span>
                     </div>
@@ -377,15 +377,15 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                                 <option value="TEACHER">TEACHER</option>
                                 <option value="ADMIN">ADMIN</option>
                               </select>
-                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem', background: '#22C55E', color: 'white', border: 'none' }} onClick={() => handleRoleUpdate(u.id)}>✓</button>
+                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem', background: '#2563EB', color: 'white', border: 'none' }} onClick={() => handleRoleUpdate(u.id)}>✓</button>
                               <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem' }} onClick={() => setEditUser(null)}>✗</button>
                             </div>
                           ) : (
-                            <span style={{ padding: '3px 10px', borderRadius: 8, background: (ROLE_COLORS[u.role] || '#22C55E') + '22', color: ROLE_COLORS[u.role] || '#22C55E', fontWeight: 800, fontSize: '0.75rem' }}>{u.role || '—'}</span>
+                            <span style={{ padding: '3px 10px', borderRadius: 8, background: (ROLE_COLORS[u.role] || '#2563EB') + '22', color: ROLE_COLORS[u.role] || '#2563EB', fontWeight: 800, fontSize: '0.75rem' }}>{u.role || '—'}</span>
                           )}
                         </td>
                         <td style={{ padding: '12px 16px', fontWeight: 700, color: '#4a5568', fontSize: '0.85rem' }}>{u.totalExercises || 0}</td>
-                        <td style={{ padding: '12px 16px', fontWeight: 800, color: '#22C55E', fontSize: '0.85rem' }}>{u.totalPoints || 0}</td>
+                        <td style={{ padding: '12px 16px', fontWeight: 800, color: '#2563EB', fontSize: '0.85rem' }}>{u.totalPoints || 0}</td>
                         <td style={{ padding: '12px 16px' }}>
                           <div style={{ display: 'flex', gap: 8 }}>
                             <button onClick={() => { setEditUser(u.id); setNewRole(u.role || ''); }}
@@ -393,7 +393,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                               <Edit3 size={14} />
                             </button>
                             <button onClick={() => handleDelete(u.id, u.username)}
-                              style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: '#ef4444' }} title="Xóa user">
+                              style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: '#dc2626' }} title="Xóa user">
                               <Trash2 size={14} />
                             </button>
                           </div>
@@ -467,7 +467,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                       <td style={{ padding: '12px 16px', fontWeight: 700, color: '#718096', fontSize: '0.85rem' }}>{t.id}</td>
                       <td style={{ padding: '12px 16px', fontWeight: 800, color: '#1a202c', fontSize: '0.85rem' }}>{t.title}</td>
                       <td style={{ padding: '12px 16px' }}>
-                        <span style={{ padding: '3px 10px', borderRadius: 8, background: '#8b5cf622', color: '#8b5cf6', fontWeight: 800, fontSize: '0.75rem' }}>
+                        <span style={{ padding: '3px 10px', borderRadius: 8, background: '#3b82f622', color: '#3b82f6', fontWeight: 800, fontSize: '0.75rem' }}>
                           {t.type?.replace(/_/g, ' ')}
                         </span>
                       </td>
@@ -476,9 +476,9 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                       </td>
                       <td style={{ padding: '12px 16px', fontWeight: 700, color: '#4a5568', fontSize: '0.85rem' }}>{t.duration} phút</td>
                       <td style={{ padding: '12px 16px', fontWeight: 700, color: '#4a5568', fontSize: '0.85rem' }}>{t.totalQuestions}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#22C55E', fontSize: '0.85rem' }}>{t.passingScore}/{t.maxScore}</td>
+                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#2563EB', fontSize: '0.85rem' }}>{t.passingScore}/{t.maxScore}</td>
                       <td style={{ padding: '12px 16px' }}>
-                        <span style={{ padding: '3px 10px', borderRadius: 8, background: t.active ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)', color: t.active ? '#16a34a' : '#dc2626', fontWeight: 800, fontSize: '0.75rem' }}>
+                        <span style={{ padding: '3px 10px', borderRadius: 8, background: t.active ? 'rgba(37, 99, 235,0.1)' : 'rgba(239,68,68,0.1)', color: t.active ? '#1d4ed8' : '#dc2626', fontWeight: 800, fontSize: '0.75rem' }}>
                           {t.active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
@@ -489,11 +489,11 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                             <Edit3 size={14} />
                           </button>
                           <button onClick={() => handleToggleTest(t.id, t.active)}
-                            style={{ background: t.active ? 'rgba(245,158,11,0.1)' : 'rgba(34,197,94,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: t.active ? '#f59e0b' : '#22C55E' }} title={t.active ? 'Vô hiệu hóa' : 'Kích hoạt'}>
+                            style={{ background: t.active ? 'rgba(245,158,11,0.1)' : 'rgba(37, 99, 235,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: t.active ? '#2563eb' : '#2563EB' }} title={t.active ? 'Vô hiệu hóa' : 'Kích hoạt'}>
                             {t.active ? <EyeOff size={14} /> : <Eye size={14} />}
                           </button>
                           <button onClick={() => handleDeleteTest(t.id, t.title)}
-                            style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: '#ef4444' }} title="Xóa">
+                            style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', color: '#dc2626' }} title="Xóa">
                             <Trash2 size={14} />
                           </button>
                         </div>
@@ -542,7 +542,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                           <span style={{
                             fontWeight: 900, fontSize: '1rem',
-                            color: entry.rank === 1 ? '#FFD700' : entry.rank === 2 ? '#C0C0C0' : entry.rank === 3 ? '#CD7F32' : '#718096',
+                            color: entry.rank === 1 ? '#2563eb' : entry.rank === 2 ? '#93c5fd' : entry.rank === 3 ? '#1d4ed8' : '#718096',
                           }}>
                             {entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : entry.rank}
                           </span>
@@ -555,17 +555,17 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                           <span style={{ padding: '3px 10px', borderRadius: 8, background: (LEVEL_COLORS[entry.level] || '#718096') + '22', color: LEVEL_COLORS[entry.level] || '#718096', fontWeight: 800, fontSize: '0.75rem' }}>{entry.level || '—'}</span>
                         </td>
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
-                          <span style={{ fontWeight: 900, color: '#f59e0b', fontSize: '0.9rem' }}>{entry.totalPoints} XP</span>
+                          <span style={{ fontWeight: 900, color: '#2563eb', fontSize: '0.9rem' }}>{entry.totalPoints} XP</span>
                         </td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, color: '#4a5568', fontSize: '0.85rem' }}>{entry.quizCount}</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, color: '#4a5568', fontSize: '0.85rem' }}>{entry.testCount}</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
-                          <span style={{ fontWeight: 800, fontSize: '0.85rem', color: entry.avgScore >= 8 ? '#22C55E' : entry.avgScore >= 6 ? '#f59e0b' : '#ef4444' }}>
+                          <span style={{ fontWeight: 800, fontSize: '0.85rem', color: entry.avgScore >= 8 ? '#2563EB' : entry.avgScore >= 6 ? '#2563eb' : '#dc2626' }}>
                             {entry.avgScore}/10
                           </span>
                         </td>
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
-                          <span style={{ fontWeight: 800, color: '#8b5cf6', fontSize: '0.85rem' }}>{entry.badgeCount}</span>
+                          <span style={{ fontWeight: 800, color: '#3b82f6', fontSize: '0.85rem' }}>{entry.badgeCount}</span>
                         </td>
                       </tr>
                     );
@@ -642,7 +642,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                   <div style={{ fontWeight: 800, color: '#1a202c' }}>Câu {idx + 1}</div>
                   {testForm.questions.length > 1 && (
-                    <button onClick={() => removeQuestion(idx)} style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', color: '#ef4444', fontSize: '0.75rem' }}>Xóa</button>
+                    <button onClick={() => removeQuestion(idx)} style={{ background: 'rgba(239,68,68,0.1)', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', color: '#dc2626', fontSize: '0.75rem' }}>Xóa</button>
                   )}
                 </div>
                 <textarea className="clay-input" rows={2} placeholder="Nội dung câu hỏi..."
@@ -756,7 +756,7 @@ function ModerationPanel() {
             <button key={t.id} onClick={() => setActiveTab(t.id)}
               className="clay-btn"
               style={{
-                background: activeTab === t.id ? 'linear-gradient(135deg, #3b82f6, #2563eb)' : 'white',
+                background: activeTab === t.id ? '#2563eb' : 'white',
                 color: activeTab === t.id ? 'white' : '#718096',
               }}>
               {t.label}
@@ -787,11 +787,11 @@ function ModerationPanel() {
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button onClick={() => approveLesson(lesson.id)}
                     className="clay-btn"
-                    style={{ background: '#22C55E22', color: '#22C55E', border: '2px solid #22C55E33', padding: '8px 16px' }}>
+                    style={{ background: '#2563EB22', color: '#2563EB', border: '2px solid #2563EB33', padding: '8px 16px' }}>
                     <CheckCircle size={15} /> Duyệt
                   </button>
                   <button className="clay-btn"
-                    style={{ background: '#ef444422', color: '#ef4444', border: '2px solid #ef444433', padding: '8px 16px' }}>
+                    style={{ background: '#dc262622', color: '#dc2626', border: '2px solid #dc262633', padding: '8px 16px' }}>
                     <XCircle size={15} /> Từ chối
                   </button>
                 </div>
@@ -821,11 +821,11 @@ function ModerationPanel() {
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button onClick={() => approveExercise(ex.id)}
                     className="clay-btn"
-                    style={{ background: '#22C55E22', color: '#22C55E', border: '2px solid #22C55E33', padding: '8px 16px' }}>
+                    style={{ background: '#2563EB22', color: '#2563EB', border: '2px solid #2563EB33', padding: '8px 16px' }}>
                     <CheckCircle size={15} /> Duyệt
                   </button>
                   <button className="clay-btn"
-                    style={{ background: '#ef444422', color: '#ef4444', border: '2px solid #ef444433', padding: '8px 16px' }}>
+                    style={{ background: '#dc262622', color: '#dc2626', border: '2px solid #dc262633', padding: '8px 16px' }}>
                     <XCircle size={15} /> Từ chối
                   </button>
                 </div>

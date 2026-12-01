@@ -49,14 +49,14 @@ export default function EssayComponent({ question, value, onChange, showResult, 
         {result.aiScore != null && (
           <div style={{
             padding: 16, borderRadius: 12,
-            background: result.aiScore >= 7 ? '#22C55E11' : result.aiScore >= 5 ? '#f59e0b11' : '#ef444411',
-            border: `2px solid ${result.aiScore >= 7 ? '#22C55E33' : result.aiScore >= 5 ? '#f59e0b33' : '#ef444433'}`,
+            background: result.aiScore >= 7 ? '#2563EB11' : result.aiScore >= 5 ? '#2563eb11' : '#dc262611',
+            border: `2px solid ${result.aiScore >= 7 ? '#2563EB33' : result.aiScore >= 5 ? '#2563eb33' : '#dc262633'}`,
             marginBottom: 12,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.5rem', fontWeight: 900,
-                color: result.aiScore >= 7 ? '#22C55E' : result.aiScore >= 5 ? '#f59e0b' : '#ef4444',
+                color: result.aiScore >= 7 ? '#2563EB' : result.aiScore >= 5 ? '#2563eb' : '#dc2626',
               }}>
                 {result.aiScore.toFixed(1)}/10
               </span>
@@ -82,9 +82,9 @@ export default function EssayComponent({ question, value, onChange, showResult, 
 
         {result.explanation && (
           <div style={{
-            padding: 12, borderRadius: 10, background: '#8b5cf611', border: '1px solid #8b5cf633',
+            padding: 12, borderRadius: 10, background: '#3b82f611', border: '1px solid #3b82f633',
           }}>
-            <span style={{ fontWeight: 700, color: '#8b5cf6', fontSize: '0.82rem' }}>Gợi ý: </span>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>Gợi ý: </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}
@@ -103,7 +103,7 @@ export default function EssayComponent({ question, value, onChange, showResult, 
           style={{
             width: '100%', minHeight: 160, padding: '14px 16px',
             fontSize: '0.95rem', borderRadius: 12,
-            border: `2px solid ${isShort ? '#ef444433' : '#e2e8f0'}`,
+            border: `2px solid ${isShort ? '#dc262633' : '#e2e8f0'}`,
             resize: 'vertical', fontFamily: 'inherit', outline: 'none',
             lineHeight: 1.7, transition: 'border-color 0.2s',
             background: '#fff',
@@ -114,7 +114,7 @@ export default function EssayComponent({ question, value, onChange, showResult, 
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
         <span style={{
-          fontSize: '0.8rem', color: isShort ? '#ef4444' : '#718096',
+          fontSize: '0.8rem', color: isShort ? '#dc2626' : '#718096',
           fontWeight: isShort ? 600 : 500,
         }}>
           {isShort ? `${wordCount}/${minWords} từ (tối thiểu)` : `${wordCount} từ ✓`}

@@ -25,8 +25,8 @@ const S = {
   qrQuestion: { fontSize: '0.9rem', color: '#475569', marginBottom: 4 },
   qrAnswers: { fontSize: '0.85rem', color: '#64748b' },
   navBtns: { display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' },
-  btnPrimary: { padding: '12px 32px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem' },
-  btnSuccess: { background: 'linear-gradient(135deg, #10b981, #059669)' },
+  btnPrimary: { padding: '12px 32px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem' },
+  btnSuccess: { background: '#2563eb' },
   btnSecondary: { padding: '12px 32px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '1rem' },
   badge: { display: 'inline-block', padding: '4px 12px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700, marginBottom: 8 },
   badgePass: { background: '#f0fdf4', color: '#15803d' },
@@ -36,9 +36,9 @@ const S = {
 
 function getScoreBg(score) {
   if (score === null || score === undefined) return '#64748b';
-  if (score >= 8) return 'linear-gradient(135deg, #10b981, #059669)';
-  if (score >= 6) return 'linear-gradient(135deg, #f59e0b, #d97706)';
-  return 'linear-gradient(135deg, #ef4444, #dc2626)';
+  if (score >= 8) return '#2563eb';
+  if (score >= 6) return '#2563eb';
+  return '#2563eb';
 }
 
 function getEncouragement(score) {

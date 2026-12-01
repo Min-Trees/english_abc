@@ -12,29 +12,32 @@ const SKILL_ICONS = {
 };
 
 const SKILL_COLORS = {
-  READING: { bg: '#8b5cf622', color: '#8b5cf6', border: '#8b5cf633' },
+  READING: { bg: '#3b82f622', color: '#3b82f6', border: '#3b82f633' },
   LISTENING: { bg: '#3b82f622', color: '#3b82F6', border: '#3b82f633' },
-  WRITING: { bg: '#f59e0b22', color: '#f59e0b', border: '#f59e0b33' },
-  SPEAKING: { bg: '#22c55e22', color: '#22C55E', border: '#22c55e33' },
+  WRITING: { bg: '#2563eb22', color: '#2563eb', border: '#2563eb33' },
+  SPEAKING: { bg: '#2563EB22', color: '#2563EB', border: '#2563EB33' },
 };
 
 const LEVEL_COLORS = {
-  A1: { bg: '#22C55E22', color: '#22C55E' },
+  A1: { bg: '#2563EB22', color: '#2563EB' },
   A2: { bg: '#3B82F622', color: '#3B82F6' },
-  B1: { bg: '#8B5CF622', color: '#8B5CF6' },
-  B2: { bg: '#F59E0B22', color: '#F59E0B' },
-  C1: { bg: '#EF444422', color: '#EF4444' },
+  B1: { bg: '#3b82f622', color: '#3b82f6' },
+  B2: { bg: '#2563eb22', color: '#2563eb' },
+  C1: { bg: '#dc262622', color: '#dc2626' },
 };
 
 const STEP_LABELS = ['Chọn kỹ năng', 'Chọn chủ đề', 'Chọn cấp độ', 'Bắt đầu'];
 
 function SkillCard({ skill, selected, onClick }) {
-  const colors = SKILL_COLORS[skill.id] || { bg: '#8b5cf622', color: '#8b5cf6', border: '#8b5cf633' };
+  const colors = SKILL_COLORS[skill.id] || { bg: '#3b82f622', color: '#3b82f6', border: '#3b82f633' };
   const isSelected = selected?.id === skill.id;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isSelected}
+      aria-label={`Chọn kỹ năng ${skill.label}`}
       className="clay-card"
       style={{
         padding: 24,
@@ -45,6 +48,9 @@ function SkillCard({ skill, selected, onClick }) {
         transform: isSelected ? 'scale(1.03)' : 'scale(1)',
         position: 'relative',
         overflow: 'hidden',
+        textAlign: 'left',
+        width: '100%',
+        fontFamily: 'inherit',
       }}
     >
       {isSelected && (
@@ -70,7 +76,7 @@ function SkillCard({ skill, selected, onClick }) {
       <p style={{ fontSize: '0.82rem', color: '#718096', lineHeight: 1.5 }}>
         {skill.description}
       </p>
-    </div>
+    </button>
   );
 }
 
@@ -78,27 +84,33 @@ function TopicCard({ topic, selected, onClick }) {
   const isSelected = selected?.id === topic.id;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isSelected}
+      aria-label={`Chọn chủ đề ${topic.label}`}
       style={{
         padding: '12px 18px',
         borderRadius: 12,
         cursor: 'pointer',
-        border: isSelected ? '2px solid #8b5cf6' : '2px solid #e2e8f0',
-        background: isSelected ? '#8b5cf611' : '#fff',
+        border: isSelected ? '2px solid #3b82f6' : '2px solid #e2e8f0',
+        background: isSelected ? '#3b82f611' : '#fff',
         display: 'flex',
         alignItems: 'center',
         gap: 10,
         transition: 'all 0.2s',
         fontWeight: isSelected ? 700 : 600,
-        color: isSelected ? '#8b5cf6' : '#4a5568',
+        color: isSelected ? '#3b82f6' : '#4a5568',
         fontSize: '0.9rem',
+        fontFamily: 'inherit',
+        width: '100%',
+        textAlign: 'left',
       }}
     >
-      <span style={{ fontSize: '1.2rem' }}>{topic.icon}</span>
+      <span style={{ fontSize: '1.2rem' }} aria-hidden="true">{topic.icon}</span>
       {topic.label}
       {isSelected && <CheckCircle size={14} style={{ marginLeft: 'auto' }} />}
-    </div>
+    </button>
   );
 }
 
@@ -107,8 +119,11 @@ function LevelCard({ level, selected, onClick }) {
   const isSelected = selected?.id === level.id;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isSelected}
+      aria-label={`Chọn cấp độ ${level.id}`}
       style={{
         padding: 16,
         borderRadius: 14,
@@ -117,6 +132,8 @@ function LevelCard({ level, selected, onClick }) {
         background: isSelected ? colors.bg : '#fff',
         transition: 'all 0.2s',
         textAlign: 'center',
+        fontFamily: 'inherit',
+        width: '100%',
       }}
     >
       <div style={{
@@ -127,7 +144,7 @@ function LevelCard({ level, selected, onClick }) {
       <div style={{ fontSize: '0.75rem', color: '#718096', fontWeight: 500 }}>
         {level.description}
       </div>
-    </div>
+    </button>
   );
 }
 
@@ -142,18 +159,18 @@ function StepProgress({ currentStep }) {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
               <div style={{
                 width: 36, height: 36, borderRadius: '50%',
-                background: isDone ? '#22C55E' : isActive ? '#8b5cf6' : '#e2e8f0',
+                background: isDone ? '#2563EB' : isActive ? '#3b82f6' : '#e2e8f0',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: isDone || isActive ? 'white' : '#a0aec0',
                 fontWeight: 800, fontSize: '0.82rem',
                 transition: 'all 0.3s',
-                boxShadow: isActive ? '0 0 0 4px #8b5cf622' : 'none',
+                boxShadow: isActive ? '0 0 0 4px #3b82f622' : 'none',
               }}>
                 {isDone ? <CheckCircle size={18} /> : idx + 1}
               </div>
               <span style={{
                 fontSize: '0.72rem', fontWeight: 600,
-                color: isActive ? '#8b5cf6' : isDone ? '#22C55E' : '#a0aec0',
+                color: isActive ? '#3b82f6' : isDone ? '#2563EB' : '#a0aec0',
                 maxWidth: 80, textAlign: 'center',
               }}>
                 {label}
@@ -162,7 +179,7 @@ function StepProgress({ currentStep }) {
             {idx < STEP_LABELS.length - 1 && (
               <div style={{
                 width: 40, height: 2, marginBottom: 22,
-                background: isDone ? '#22C55E' : '#e2e8f0',
+                background: isDone ? '#2563EB' : '#e2e8f0',
                 transition: 'background 0.3s',
               }} />
             )}
@@ -364,7 +381,7 @@ export default function SkillSelectionPage() {
         <div style={{ textAlign: 'center' }}>
           <div style={{
             width: 48, height: 48, borderRadius: '50%', border: '4px solid #e2e8f0',
-            borderTopColor: '#8b5cf6', animation: 'spin 0.8s linear infinite',
+            borderTopColor: '#3b82f6', animation: 'spin 0.8s linear infinite',
             margin: '0 auto 16px',
           }} />
           <p style={{ color: '#718096', fontWeight: 600 }}>Đang tải...</p>
@@ -379,11 +396,11 @@ export default function SkillSelectionPage() {
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 8 }}>
-          <Sparkles size={22} color="#8b5cf6" />
+          <Sparkles size={22} color="#3b82f6" />
           <h1 style={{ fontWeight: 900, fontSize: '1.6rem', color: '#1a202c' }}>
             Luyện tập AI
           </h1>
-          <Sparkles size={22} color="#8b5cf6" />
+          <Sparkles size={22} color="#3b82f6" />
         </div>
         <p style={{ color: '#718096', fontSize: '0.9rem', fontWeight: 500 }}>
           Chọn kỹ năng, chủ đề và cấp độ phù hợp với bạn
@@ -397,14 +414,14 @@ export default function SkillSelectionPage() {
       {error && (
         <div style={{
           padding: '12px 16px', borderRadius: 12, marginBottom: 20,
-          background: '#fef2f2', border: '2px solid #ef4444',
-          color: '#ef4444', fontWeight: 600, fontSize: '0.88rem',
+          background: '#fef2f2', border: '2px solid #dc2626',
+          color: '#dc2626', fontWeight: 600, fontSize: '0.88rem',
           textAlign: 'center',
         }}>
           ⚠️ {error}
           <button
             onClick={() => setError(null)}
-            style={{ marginLeft: 12, background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', fontWeight: 700 }}
+            style={{ marginLeft: 12, background: 'none', border: 'none', cursor: 'pointer', color: '#dc2626', fontWeight: 700 }}
           >
             ✕
           </button>
@@ -450,7 +467,7 @@ export default function SkillSelectionPage() {
             <div style={{ textAlign: 'center', padding: 40 }}>
               <div style={{
                 width: 36, height: 36, borderRadius: '50%', border: '3px solid #e2e8f0',
-                borderTopColor: '#8b5cf6', animation: 'spin 0.8s linear infinite',
+                borderTopColor: '#3b82f6', animation: 'spin 0.8s linear infinite',
                 margin: '0 auto',
               }} />
             </div>
@@ -521,7 +538,7 @@ export default function SkillSelectionPage() {
             </span>
             <span style={{
               padding: '6px 14px', borderRadius: 20, fontSize: '0.82rem', fontWeight: 700,
-              background: '#f59e0b22', color: '#f59e0b',
+              background: '#2563eb22', color: '#2563eb',
             }}>
               {selectedTopic?.label}
             </span>

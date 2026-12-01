@@ -3,10 +3,11 @@ import { analyticsAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { BarChart2, TrendingUp, Target, Zap, AlertTriangle, CheckCircle } from 'lucide-react';
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { PageHeader, StatCard, SkillBar, LoadingState, EmptyState } from '../components/ui';
 
 const SKILL_COLORS = {
-  WRITING: '#FDBCB4', SPEAKING: '#f59e0b',
-  READING: '#8b5cf6', LISTENING: '#06b6d4',
+  WRITING: '#DBEAFE', SPEAKING: '#2563eb',
+  READING: '#3b82f6', LISTENING: '#06b6d4',
 };
 
 export default function LearningAnalyticsPage() {
@@ -23,25 +24,20 @@ export default function LearningAnalyticsPage() {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 400 }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>📊</div>
-          <div style={{ fontWeight: 700, color: '#718096' }}>Đang tải dữ liệu...</div>
-        </div>
+      <div className="page-wrap">
+        <LoadingState icon="📊" title="Đang tải dữ liệu..." subtitle="Phân tích tiến độ và điểm mạnh/yếu của bạn" />
       </div>
     );
   }
 
   if (!data || data.totalExercises === 0) {
     return (
-      <div style={{ maxWidth: 700, margin: '60px auto', padding: '0 24px', textAlign: 'center' }}>
-        <div className="clay-card" style={{ padding: 48 }}>
-          <div style={{ fontSize: '4rem', marginBottom: 16 }}>📈</div>
-          <h2 style={{ fontWeight: 900, color: '#1a202c', marginBottom: 12 }}>Chưa có dữ liệu</h2>
-          <p style={{ color: '#718096', fontWeight: 600, lineHeight: 1.7 }}>
-            Hãy hoàn thành ít nhất một bài tập để hệ thống phân tích quá trình học tập của bạn!
-          </p>
-        </div>
+      <div className="page-wrap" style={{ maxWidth: 700 }}>
+        <EmptyState
+          icon="📈"
+          title="Chưa có dữ liệu"
+          subtitle="Hãy hoàn thành ít nhất một bài tập để hệ thống phân tích quá trình học tập của bạn!"
+        />
       </div>
     );
   }
@@ -53,39 +49,38 @@ export default function LearningAnalyticsPage() {
   }));
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
-      <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', marginBottom: 8 }}>📊 Thống Kê Học Tập</h1>
-      <p style={{ color: '#718096', fontWeight: 600, marginBottom: 28 }}>Phân tích tiến độ và điểm mạnh/yếu của bạn</p>
+    <div className="page-wrap">
+      <PageHeader
+        icon="📊"
+        title="Thống Kê Học Tập"
+        subtitle="Phân tích tiến độ và điểm mạnh/yếu của bạn"
+      />
 
       {/* Summary cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 28 }}>
+      <div className="grid-auto" style={{ marginBottom: 28 }}>
         {[
-          { icon: '📝', label: 'Bài đã làm', value: data.totalExercises, color: '#22C55E' },
-          { icon: '⭐', label: 'Điểm TB', value: `${data.overallAverage}/10`, color: '#f59e0b' },
+          { icon: '📝', label: 'Bài đã làm', value: data.totalExercises, color: '#2563EB' },
+          { icon: '⭐', label: 'Điểm TB', value: `${data.overallAverage}/10`, color: '#2563eb' },
           { icon: '📅', label: 'Ngày học', value: data.activeDays, color: '#3b82f6' },
-          { icon: '🏆', label: 'Tổng điểm', value: user?.totalPoints || 0, color: '#FDBCB4' },
-          { icon: '📚', label: 'Level hiện tại', value: data.currentLevel, color: '#8b5cf6' },
+          { icon: '🏆', label: 'Tổng điểm', value: user?.totalPoints || 0, color: '#DBEAFE' },
+          { icon: '📚', label: 'Level hiện tại', value: data.currentLevel, color: '#3b82f6' },
         ].map((stat, i) => (
-          <div key={i} className="clay-card" style={{ padding: 20, textAlign: 'center' }}>
-            <div style={{ fontSize: '1.8rem', marginBottom: 8 }}>{stat.icon}</div>
-            <div style={{ fontWeight: 900, fontSize: '1.4rem', color: stat.color, marginBottom: 4 }}>{stat.value}</div>
-            <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 700 }}>{stat.label}</div>
-          </div>
+          <StatCard key={i} icon={stat.icon} label={stat.label} value={stat.value} color={stat.color} />
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
+      <div className="grid-2" style={{ marginBottom: 24 }}>
         {/* Radar chart */}
         <div className="clay-card" style={{ padding: 24 }}>
           <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Target size={18} color="#22C55E" /> Kỹ năng tổng quan
+            <Target size={18} color="#2563EB" /> Kỹ năng tổng quan
           </h3>
           {radarData.length > 0 ? (
             <ResponsiveContainer width="100%" height={220}>
               <RadarChart data={radarData}>
                 <PolarGrid />
                 <PolarAngleAxis dataKey="skill" tick={{ fontSize: 12, fontWeight: 700 }} />
-                <Radar name="Score" dataKey="score" stroke="#22C55E" fill="#22C55E" fillOpacity={0.2} />
+                <Radar name="Score" dataKey="score" stroke="#2563EB" fill="#2563EB" fillOpacity={0.2} />
               </RadarChart>
             </ResponsiveContainer>
           ) : (
@@ -105,7 +100,7 @@ export default function LearningAnalyticsPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis domain={[0, 10]} tick={{ fontSize: 11 }} />
                 <Tooltip formatter={(v) => [`${v}/10`, 'Điểm']} />
-                <Line type="monotone" dataKey="score" stroke="#22C55E" strokeWidth={2} dot={{ fill: '#22C55E', r: 4 }} />
+                <Line type="monotone" dataKey="score" stroke="#2563EB" strokeWidth={2} dot={{ fill: '#2563EB', r: 4 }} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -117,36 +112,20 @@ export default function LearningAnalyticsPage() {
       {/* Skill averages */}
       <div className="clay-card" style={{ padding: 24, marginBottom: 24 }}>
         <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <BarChart2 size={18} color="#8b5cf6" /> Điểm trung bình theo kỹ năng
+          <BarChart2 size={18} color="#3b82f6" /> Điểm trung bình theo kỹ năng
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+        <div className="grid-auto">
           {Object.entries(data.skillAverages || {}).map(([skill, score]) => (
-            <div key={skill} style={{ padding: '14px 16px', borderRadius: 14, background: 'rgba(0,0,0,0.02)', border: '2px solid rgba(0,0,0,0.05)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span style={{ fontWeight: 800, color: '#1a202c', fontSize: '0.9rem' }}>{skill}</span>
-                <span style={{
-                  fontWeight: 900, fontSize: '1.1rem',
-                  color: score >= 7.5 ? '#22C55E' : score >= 5 ? '#f59e0b' : score > 0 ? '#ef4444' : '#a0aec0',
-                }}>{score > 0 ? `${score}/10` : 'N/A'}</span>
-              </div>
-              <div style={{ height: 6, background: '#e2e8f0', borderRadius: 3 }}>
-                <div style={{
-                  height: '100%', borderRadius: 3,
-                  background: SKILL_COLORS[skill] || '#22C55E',
-                  width: `${(score / 10) * 100}%`,
-                  transition: 'width 0.5s',
-                }} />
-              </div>
-            </div>
+            <SkillBar key={skill} label={skill} score={score} max={10} color={SKILL_COLORS[skill]} />
           ))}
         </div>
       </div>
 
       {/* Weak/Strong + Recommendations */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div className="grid-2">
         <div className="clay-card" style={{ padding: 24 }}>
           <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <AlertTriangle size={18} color="#ef4444" /> Điểm cần cải thiện
+            <AlertTriangle size={18} color="#dc2626" /> Điểm cần cải thiện
           </h3>
           {data.weakSkills?.length > 0 ? (
             data.weakSkills.map((s, i) => (
@@ -156,7 +135,7 @@ export default function LearningAnalyticsPage() {
               </div>
             ))
           ) : (
-            <div style={{ color: '#22C55E', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ color: '#2563EB', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <CheckCircle size={18} /> Không có điểm yếu rõ ràng
             </div>
           )}
@@ -164,11 +143,11 @@ export default function LearningAnalyticsPage() {
 
         <div className="clay-card" style={{ padding: 24 }}>
           <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Zap size={18} color="#22C55E" /> Gợi ý từ AI
+            <Zap size={18} color="#2563EB" /> Gợi ý từ AI
           </h3>
           {data.recommendations?.map((rec, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '10px 14px', borderRadius: 12, background: 'rgba(34,197,94,0.06)', border: '2px solid rgba(34,197,94,0.12)', marginBottom: 8 }}>
-              <span style={{ color: '#22C55E', fontWeight: 900, flexShrink: 0 }}>→</span>
+            <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '10px 14px', borderRadius: 12, background: 'rgba(37, 99, 235,0.06)', border: '2px solid rgba(37, 99, 235,0.12)', marginBottom: 8 }}>
+              <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}>→</span>
               <span style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>{rec}</span>
             </div>
           ))}

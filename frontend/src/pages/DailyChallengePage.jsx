@@ -63,7 +63,7 @@ const STYLES = {
   progressBar: (percent, color) => ({
     width: `${percent}%`,
     height: '100%',
-    background: `linear-gradient(90deg, ${color}, ${color}cc)`,
+    background: `#2563eb`,
     borderRadius: 'inherit',
     transition: 'width 0.6s ease',
   }),
@@ -76,7 +76,7 @@ const STYLES = {
     cursor: disabled ? 'not-allowed' : 'pointer',
     opacity: disabled ? 0.6 : 1,
     transition: 'all 0.2s',
-    background: primary ? `linear-gradient(135deg, ${color}, ${color}dd)` : 'transparent',
+    background: primary ? `#2563eb` : 'transparent',
     color: primary ? 'white' : '#64748b',
     border: primary ? 'none' : '2px solid #e2e8f0',
     boxShadow: primary ? `0 4px 16px ${color}40` : 'none',
@@ -89,7 +89,7 @@ const STYLES = {
     borderRadius: 100,
     fontWeight: 800,
     fontSize: '1rem',
-    background: 'linear-gradient(135deg, #FF6B35, #FF8C42)',
+    background: '#2563eb',
     color: 'white',
     boxShadow: '0 4px 16px #FF6B3530',
   },
@@ -114,13 +114,13 @@ const STYLES = {
     fontSize: '0.95rem',
     cursor: disabled ? 'default' : 'pointer',
     transition: 'all 0.2s',
-    background: correct ? '#22c55e18' : wrong ? '#ef444418' : selected ? '#3b82f618' : 'white',
-    border: `2px solid ${correct ? '#22c55e' : wrong ? '#ef4444' : selected ? '#3b82f6' : '#e2e8f0'}`,
-    color: correct ? '#16a34a' : wrong ? '#dc2626' : selected ? '#2563eb' : '#334155',
+    background: correct ? '#2563EB18' : wrong ? '#dc262618' : selected ? '#3b82f618' : 'white',
+    border: `2px solid ${correct ? '#2563EB' : wrong ? '#dc2626' : selected ? '#3b82f6' : '#e2e8f0'}`,
+    color: correct ? '#1d4ed8' : wrong ? '#dc2626' : selected ? '#2563eb' : '#334155',
     opacity: disabled && !correct && !wrong && !selected ? 0.7 : 1,
   }),
   rewardCard: {
-    background: 'linear-gradient(135deg, #FF6B35, #FF8C42)',
+    background: '#2563eb',
     borderRadius: 20,
     padding: 24,
     color: 'white',
@@ -130,9 +130,9 @@ const STYLES = {
 };
 
 const COLORS = {
-  reading: { main: '#8b5cf6', light: '#a78bfa', bg: '#f5f3ff' },
+  reading: { main: '#3b82f6', light: '#a78bfa', bg: '#f5f3ff' },
   listening: { main: '#06b6d4', light: '#22d3ee', bg: '#ecfeff' },
-  vocabulary: { main: '#f59e0b', light: '#fbbf24', bg: '#fffbeb' },
+  vocabulary: { main: '#2563eb', light: '#fbbf24', bg: '#fffbeb' },
   writing: { main: '#ec4899', light: '#f472b6', bg: '#fdf2f8' },
   default: { main: '#3b82f6', light: '#60a5fa', bg: '#eff6ff' },
 };
@@ -366,14 +366,14 @@ export default function DailyChallengePage() {
           </div>
 
           {/* XP Reward */}
-          <div style={STYLES.badge('#f59e0b')}>
+          <div style={STYLES.badge('#2563eb')}>
             ⭐ +{challenge.xpReward || 50} XP
           </div>
 
           {/* Difficulty */}
           <div style={STYLES.badge(
-            challenge.difficulty === 'HARD' ? '#ef4444' :
-            challenge.difficulty === 'MEDIUM' ? '#f59e0b' : '#22c55e'
+            challenge.difficulty === 'HARD' ? '#dc2626' :
+            challenge.difficulty === 'MEDIUM' ? '#2563eb' : '#2563EB'
           )}>
             {challenge.difficulty || 'MEDIUM'}
           </div>
@@ -429,7 +429,7 @@ export default function DailyChallengePage() {
             >
               <span style={{ fontSize: '1.1rem' }}>{getSectionIcon(sectionKey)}</span>
               <span>{section.title}</span>
-              {isDone && <span style={{ color: '#22c55e', fontWeight: 900 }}>✓</span>}
+              {isDone && <span style={{ color: '#2563EB', fontWeight: 900 }}>✓</span>}
             </button>
           );
         })}
@@ -437,7 +437,7 @@ export default function DailyChallengePage() {
 
       {/* Already Completed State */}
       {challenge.alreadyCompleted && (
-        <div style={{ ...STYLES.card, textAlign: 'center', background: 'linear-gradient(135deg, #f0fdf4, #dcfce7)', border: '2px solid #22c55e30' }}>
+        <div style={{ ...STYLES.card, textAlign: 'center', background: '#2563eb', border: '2px solid #2563EB30' }}>
           <div style={{ fontSize: '3rem', marginBottom: 12 }}>🎉</div>
           <h3 style={{ color: '#166534', marginBottom: 8 }}>Bạn đã hoàn thành thử thách hôm nay!</h3>
           <p style={{ color: '#15803d', marginBottom: 16 }}>
@@ -468,7 +468,7 @@ export default function DailyChallengePage() {
 
       {/* Submit Button (show when all sections done) */}
       {!challenge.alreadyCompleted && isAllDone && (
-        <div style={{ ...STYLES.card, textAlign: 'center', background: 'linear-gradient(135deg, #f5f3ff, #ede9fe)', border: '2px solid #8b5cf640' }}>
+        <div style={{ ...STYLES.card, textAlign: 'center', background: '#2563eb', border: '2px solid #3b82f640' }}>
           <h3 style={{ color: '#6d28d9', marginBottom: 8 }}>Bạn đã hoàn thành tất cả các phần!</h3>
           <p style={{ color: '#7c3aed', marginBottom: 16, fontSize: '0.9rem' }}>
             Nhấn nút bên dưới để nộp bài và nhận kết quả
@@ -477,7 +477,7 @@ export default function DailyChallengePage() {
             onClick={handleSubmit}
             disabled={submitting}
             style={{
-              ...STYLES.btn(true, submitting, '#8b5cf6'),
+              ...STYLES.btn(true, submitting, '#3b82f6'),
               fontSize: '1.1rem',
               padding: '16px 48px',
             }}
@@ -512,7 +512,7 @@ export default function DailyChallengePage() {
                     fontSize: '0.75rem',
                     fontWeight: 800,
                     marginBottom: 4,
-                    background: isFuture ? '#f1f5f9' : isCompleted ? '#22c55e' : isToday ? '#3b82f6' : '#f8fafc',
+                    background: isFuture ? '#f1f5f9' : isCompleted ? '#2563EB' : isToday ? '#3b82f6' : '#f8fafc',
                     color: isFuture ? '#94a3b8' : isCompleted || isToday ? 'white' : '#64748b',
                     border: isToday ? '3px solid #3b82f6' : 'none',
                     boxShadow: isToday ? '0 0 0 3px #3b82f620' : 'none',
@@ -759,27 +759,27 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
                   cursor: 'pointer',
                   fontWeight: 700,
                   fontSize: '0.95rem',
-                  background: recording ? '#ef4444' : '#22c55e',
+                  background: recording ? '#dc2626' : '#2563EB',
                   color: 'white',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 8,
-                  boxShadow: recording ? '0 4px 16px #ef444440' : '0 4px 16px #22c55e40',
+                  boxShadow: recording ? '0 4px 16px #dc262640' : '0 4px 16px #2563EB40',
                 }}
               >
                 {recording ? '⏹️ Dừng' : '🎤 Bắt đầu nói'}
               </button>
               {recording && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444', animation: 'pulse 1s infinite' }} />
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#ef4444' }}>Đang ghi âm...</span>
+                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#dc2626', animation: 'pulse 1s infinite' }} />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#dc2626' }}>Đang ghi âm...</span>
                 </div>
               )}
             </div>
 
             {(transcribed || recording) && (
-              <div style={{ ...STYLES.questionBox, background: '#f0fdf4', border: '1px solid #22c55e30' }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#16a34a', marginBottom: 8 }}>
+              <div style={{ ...STYLES.questionBox, background: '#f0fdf4', border: '1px solid #2563EB30' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1d4ed8', marginBottom: 8 }}>
                   📝 Văn bản được nhận diện:
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#166534', margin: 0, lineHeight: 1.7 }}>
@@ -948,10 +948,10 @@ function ResultPage({ result, challenge, onBack }) {
   const newBadges = result.newBadges || [];
 
   const getScoreColor = (score) => {
-    if (score >= 8) return '#22c55e';
-    if (score >= 6) return '#f59e0b';
+    if (score >= 8) return '#2563EB';
+    if (score >= 6) return '#2563eb';
     if (score >= 4) return '#f97316';
-    return '#ef4444';
+    return '#dc2626';
   };
 
   const getScoreEmoji = (score) => {
@@ -968,8 +968,8 @@ function ResultPage({ result, challenge, onBack }) {
       <div style={{
         ...STYLES.rewardCard,
         background: passed
-          ? 'linear-gradient(135deg, #22c55e, #16a34a)'
-          : 'linear-gradient(135deg, #f59e0b, #d97706)',
+          ? '#2563eb'
+          : '#2563eb',
         marginBottom: 24,
       }}>
         <div style={{ fontSize: '4rem', marginBottom: 12 }}>{getScoreEmoji(totalScore)}</div>
@@ -994,7 +994,7 @@ function ResultPage({ result, challenge, onBack }) {
 
       {/* New Badges */}
       {newBadges.length > 0 && (
-        <div style={{ ...STYLES.card, background: 'linear-gradient(135deg, #f5f3ff, #ede9fe)', border: '2px solid #8b5cf630', marginBottom: 20 }}>
+        <div style={{ ...STYLES.card, background: '#2563eb', border: '2px solid #3b82f630', marginBottom: 20 }}>
           <h3 style={{ fontWeight: 800, color: '#6d28d9', marginBottom: 12, fontSize: '1rem' }}>
             🏅 Huy hiệu mới!
           </h3>
@@ -1005,7 +1005,7 @@ function ResultPage({ result, challenge, onBack }) {
                 borderRadius: 14,
                 background: 'white',
                 border: '2px solid',
-                borderColor: badge.rarity === 'LEGENDARY' ? '#fbbf24' : badge.rarity === 'EPIC' ? '#a855f7' : badge.rarity === 'RARE' ? '#3b82f6' : '#22c55e',
+                borderColor: badge.rarity === 'LEGENDARY' ? '#fbbf24' : badge.rarity === 'EPIC' ? '#a855f7' : badge.rarity === 'RARE' ? '#3b82f6' : '#2563EB',
                 textAlign: 'center',
                 boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
               }}>
@@ -1067,7 +1067,7 @@ function ResultPage({ result, challenge, onBack }) {
                     gap: 8,
                     padding: '4px 0',
                     fontSize: '0.85rem',
-                    color: d.correct ? '#22c55e' : '#ef4444',
+                    color: d.correct ? '#2563EB' : '#dc2626',
                   }}>
                     <span>{d.correct ? '✓' : '✗'}</span>
                     <span style={{ fontWeight: 600 }}>{d.userAnswer}</span>
@@ -1105,7 +1105,7 @@ function ResultPage({ result, challenge, onBack }) {
           </div>
           {breakdown.writing.strengths?.length > 0 && (
             <div style={{ marginTop: 16 }}>
-              <div style={{ fontWeight: 700, color: '#22c55e', marginBottom: 8 }}>✅ Điểm mạnh:</div>
+              <div style={{ fontWeight: 700, color: '#2563EB', marginBottom: 8 }}>✅ Điểm mạnh:</div>
               {breakdown.writing.strengths.map((s, idx) => (
                 <div key={idx} style={{ fontSize: '0.9rem', color: '#166534', paddingLeft: 16, marginBottom: 4 }}>
                   • {s}
@@ -1115,7 +1115,7 @@ function ResultPage({ result, challenge, onBack }) {
           )}
           {breakdown.writing.areasForImprovement?.length > 0 && (
             <div style={{ marginTop: 16 }}>
-              <div style={{ fontWeight: 700, color: '#f59e0b', marginBottom: 8 }}>📝 Cần cải thiện:</div>
+              <div style={{ fontWeight: 700, color: '#2563eb', marginBottom: 8 }}>📝 Cần cải thiện:</div>
               {breakdown.writing.areasForImprovement.map((a, idx) => (
                 <div key={idx} style={{ fontSize: '0.9rem', color: '#92400e', paddingLeft: 16, marginBottom: 4 }}>
                   • {a}

@@ -48,14 +48,14 @@ export default function WritingComponent({ question, value, onChange, showResult
         {result.aiScore != null && (
           <div style={{
             padding: 16, borderRadius: 12,
-            background: result.aiScore >= 7 ? '#22C55E11' : result.aiScore >= 5 ? '#f59e0b11' : '#ef444411',
-            border: `2px solid ${result.aiScore >= 7 ? '#22C55E33' : result.aiScore >= 5 ? '#f59e0b33' : '#ef444433'}`,
+            background: result.aiScore >= 7 ? '#2563EB11' : result.aiScore >= 5 ? '#2563eb11' : '#dc262611',
+            border: `2px solid ${result.aiScore >= 7 ? '#2563EB33' : result.aiScore >= 5 ? '#2563eb33' : '#dc262633'}`,
             marginBottom: 12,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.5rem', fontWeight: 900,
-                color: result.aiScore >= 7 ? '#22C55E' : result.aiScore >= 5 ? '#f59e0b' : '#ef4444',
+                color: result.aiScore >= 7 ? '#2563EB' : result.aiScore >= 5 ? '#2563eb' : '#dc2626',
               }}>
                 {result.aiScore.toFixed(1)}/10
               </span>
@@ -81,7 +81,7 @@ export default function WritingComponent({ question, value, onChange, showResult
                     </div>
                     <span style={{
                       fontWeight: 800, fontSize: '0.88rem',
-                      color: d.score >= 7 ? '#22C55E' : d.score >= 5 ? '#f59e0b' : '#ef4444',
+                      color: d.score >= 7 ? '#2563EB' : d.score >= 5 ? '#2563eb' : '#dc2626',
                     }}>
                       {d.score}/10
                     </span>
@@ -93,7 +93,7 @@ export default function WritingComponent({ question, value, onChange, showResult
               <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 {result.strengths && result.strengths.length > 0 && (
                   <div>
-                    <div style={{ fontWeight: 700, color: '#22C55E', fontSize: '0.82rem', marginBottom: 4 }}>Điểm mạnh</div>
+                    <div style={{ fontWeight: 700, color: '#2563EB', fontSize: '0.82rem', marginBottom: 4 }}>Điểm mạnh</div>
                     {result.strengths.map((s, i) => (
                       <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}>✓ {s}</div>
                     ))}
@@ -101,7 +101,7 @@ export default function WritingComponent({ question, value, onChange, showResult
                 )}
                 {(result.areasForImprovement || result.suggestions) && (
                   <div>
-                    <div style={{ fontWeight: 700, color: '#f59e0b', fontSize: '0.82rem', marginBottom: 4 }}>Cần cải thiện</div>
+                    <div style={{ fontWeight: 700, color: '#2563eb', fontSize: '0.82rem', marginBottom: 4 }}>Cần cải thiện</div>
                     {(result.areasForImprovement || result.suggestions || []).map((a, i) => (
                       <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}>→ {a}</div>
                     ))}
@@ -113,8 +113,8 @@ export default function WritingComponent({ question, value, onChange, showResult
         )}
 
         {result.explanation && (
-          <div style={{ padding: 12, borderRadius: 10, background: '#8b5cf611', border: '1px solid #8b5cf633' }}>
-            <span style={{ fontWeight: 700, color: '#8b5cf6', fontSize: '0.82rem' }}>Gợi ý: </span>
+          <div style={{ padding: 12, borderRadius: 10, background: '#3b82f611', border: '1px solid #3b82f633' }}>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>Gợi ý: </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}
@@ -139,7 +139,7 @@ export default function WritingComponent({ question, value, onChange, showResult
         style={{
           width: '100%', minHeight: 220, padding: '14px 16px',
           fontSize: '0.95rem', borderRadius: '0 0 12px 12px',
-          border: `2px solid ${isShort ? '#ef444433' : '#e2e8f0'}`,
+          border: `2px solid ${isShort ? '#dc262633' : '#e2e8f0'}`,
           borderTop: 'none',
           resize: 'vertical', fontFamily: 'inherit', outline: 'none',
           lineHeight: 1.8, transition: 'border-color 0.2s',
@@ -151,7 +151,7 @@ export default function WritingComponent({ question, value, onChange, showResult
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
         <div style={{ display: 'flex', gap: 12 }}>
           <span style={{
-            fontSize: '0.82rem', color: isShort ? '#ef4444' : '#22C55E',
+            fontSize: '0.82rem', color: isShort ? '#dc2626' : '#2563EB',
             fontWeight: 600,
           }}>
             {wordCount} / {minWords} từ {isShort ? '(chưa đủ)' : '✓'}

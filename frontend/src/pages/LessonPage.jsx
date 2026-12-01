@@ -48,7 +48,7 @@ function StepBar({ steps, currentStep, completedSteps, onStep }) {
               onClick={() => canClick && onStep(i)}
               style={{
                 padding: '8px 18px', borderRadius: 30, border: 'none',
-                background: isActive ? 'linear-gradient(135deg, #667eea, #764ba2)' : isDone ? '#22c55e' : '#f1f5f9',
+                background: isActive ? '#2563eb' : isDone ? '#2563EB' : '#f1f5f9',
                 color: isActive || isDone ? 'white' : '#94a3b8',
                 fontWeight: 700, fontSize: '0.85rem', cursor: canClick ? 'pointer' : 'not-allowed',
                 display: 'flex', alignItems: 'center', gap: 6,
@@ -63,7 +63,7 @@ function StepBar({ steps, currentStep, completedSteps, onStep }) {
             {i < steps.length - 1 && (
               <div style={{
                 width: 32, height: 2,
-                background: isDone ? '#22c55e' : '#e2e8f0',
+                background: isDone ? '#2563EB' : '#e2e8f0',
                 margin: '0 4px',
               }} />
             )}
@@ -255,7 +255,7 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
       {/* Header */}
       <div style={{
         padding: '16px 20px', borderRadius: 16, marginBottom: 16,
-        background: 'linear-gradient(135deg, #667eea20, #764ba220)',
+        background: '#2563eb',
         border: '1px solid #667eea30', display: 'flex', alignItems: 'center', gap: 10
       }}>
         <span style={{ fontSize: '1.5rem' }}>📖</span>
@@ -291,7 +291,7 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
       {grammarList.length > 0 && (
         <div style={{ background: 'white', borderRadius: 16, padding: 20, marginBottom: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
           <h3 style={{ margin: '0 0 12px', fontSize: '1rem', fontWeight: 800, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <BrainCircuit size={18} color="#8b5cf6" /> Ngữ pháp ({grammarList.length})
+            <BrainCircuit size={18} color="#3b82f6" /> Ngữ pháp ({grammarList.length})
           </h3>
           {(showAllGrammar ? grammarList : grammarList.slice(0, 3)).map((g, i) => {
             const title = typeof g === 'object' ? (g.title || g.rule || g.heading || '') : g;
@@ -359,12 +359,12 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
       {keyPoints.length > 0 && (
         <div style={{ background: 'white', borderRadius: 16, padding: 20, marginBottom: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
           <h3 style={{ margin: '0 0 12px', fontSize: '1rem', fontWeight: 800, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Lightbulb size={18} color="#f59e0b" /> Điểm quan trọng
+            <Lightbulb size={18} color="#2563eb" /> Điểm quan trọng
           </h3>
           {(showAllPoints ? keyPoints : keyPoints.slice(0, 5)).map((k, i) => (
             <div key={i} style={{ display: 'flex', gap: 12, marginBottom: 10, alignItems: 'flex-start' }}>
               <div style={{
-                width: 28, height: 28, borderRadius: '50%', background: '#f59e0b',
+                width: 28, height: 28, borderRadius: '50%', background: '#2563eb',
                 color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontWeight: 800, fontSize: '0.8rem', flexShrink: 0
               }}>{i + 1}</div>
@@ -387,7 +387,7 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
       <div style={{ textAlign: 'center', marginTop: 24 }}>
         <button onClick={onComplete} style={{
           padding: '14px 40px', borderRadius: 30, border: 'none',
-          background: 'linear-gradient(135deg, #667eea, #764ba2)',
+          background: '#2563eb',
           color: 'white', fontWeight: 800, fontSize: '1rem', cursor: 'pointer',
           boxShadow: '0 8px 24px rgba(102,126,234,0.4)',
           display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -420,7 +420,7 @@ function MultipleChoiceQuestion({ question, selectedAnswer, onSelect, showResult
           const isCorrect = showResult && question.correctAnswer === optText;
           const isWrong = showResult && isSelected && question.correctAnswer !== optText;
           const bg = isCorrect ? '#dcfce7' : isWrong ? '#fee2e2' : isSelected ? '#eff6ff' : 'white';
-          const border = isCorrect ? '#22c55e' : isWrong ? '#ef4444' : isSelected ? '#667eea' : '#e2e8f0';
+          const border = isCorrect ? '#2563EB' : isWrong ? '#dc2626' : isSelected ? '#667eea' : '#e2e8f0';
           return (
             <button key={i} onClick={() => !showResult && onSelect(optText)}
               style={{
@@ -462,7 +462,7 @@ function FillBlankQuestion({ question, value, onChange, showResult }) {
         placeholder="Nhập câu trả lời..."
         style={{
           width: '100%', padding: '12px 16px', borderRadius: 12,
-          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#22c55e' : '#ef4444') : '#e2e8f0'}`,
+          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#2563EB' : '#dc2626') : '#e2e8f0'}`,
           fontSize: '1rem', outline: 'none', boxSizing: 'border-box',
           background: showResult ? (value === question.correctAnswer ? '#dcfce7' : '#fee2e2') : 'white',
           color: showResult ? (value === question.correctAnswer ? '#15803d' : '#dc2626') : '#1a202c',
@@ -472,7 +472,7 @@ function FillBlankQuestion({ question, value, onChange, showResult }) {
       {showResult && (
         <div style={{
           background: value === question.correctAnswer ? '#dcfce7' : '#fee2e2',
-          border: `1px solid ${value === question.correctAnswer ? '#22c55e' : '#ef4444'}`,
+          border: `1px solid ${value === question.correctAnswer ? '#2563EB' : '#dc2626'}`,
           borderRadius: 12, padding: '10px 14px', color: value === question.correctAnswer ? '#15803d' : '#dc2626',
           fontSize: '0.9rem'
         }}>
@@ -512,7 +512,7 @@ function WritingQuestion({ question, value, onChange, showResult, onGrade, gradi
         <button onClick={onGrade} disabled={grading || !value}
           style={{
             padding: '10px 24px', borderRadius: 10, border: 'none',
-            background: grading ? '#94a3b8' : '#8b5cf6',
+            background: grading ? '#94a3b8' : '#3b82f6',
             color: 'white', fontWeight: 700, cursor: grading ? 'not-allowed' : 'pointer',
             fontSize: '0.9rem',
           }}>
@@ -610,7 +610,7 @@ function ListeningQuestion({ question, value, onChange, showResult }) {
         placeholder="Nhập câu trả lời..."
         style={{
           width: '100%', padding: '12px 16px', borderRadius: 12,
-          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#22c55e' : '#ef4444') : '#e2e8f0'}`,
+          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#2563EB' : '#dc2626') : '#e2e8f0'}`,
           fontSize: '1rem', outline: 'none', boxSizing: 'border-box'
         }}
       />
@@ -641,7 +641,7 @@ function ReadingQuestion({ question, value, onChange, showResult }) {
         placeholder="Nhập câu trả lời..."
         style={{
           width: '100%', padding: '12px 16px', borderRadius: 12,
-          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#22c55e' : '#ef4444') : '#e2e8f0'}`,
+          border: `2px solid ${showResult ? (value === question.correctAnswer ? '#2563EB' : '#dc2626') : '#e2e8f0'}`,
           fontSize: '1rem', outline: 'none', boxSizing: 'border-box', marginBottom: 12
         }}
       />
@@ -671,7 +671,7 @@ function SpeakingQuestion({ question, value, onChange, showResult }) {
         <div style={{ color: '#9d174d', fontSize: '0.9rem', marginBottom: 12 }}>{question.content || 'Hãy đọc to câu sau'}</div>
         <button onClick={startRecording} style={{
           padding: '10px 24px', borderRadius: 30, border: 'none',
-          background: recording ? '#ef4444' : '#ec4899',
+          background: recording ? '#dc2626' : '#ec4899',
           color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
           display: 'inline-flex', alignItems: 'center', gap: 8,
         }}>
@@ -817,7 +817,7 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
                   onClick={() => { setCurrentIdx(i === 0 ? currentIdx : currentIdx); }}
                   style={{
                     width: 36, height: 36, borderRadius: 8, border: '2px solid',
-                    borderColor: i === 0 ? '#667eea' : answers[q.id] ? '#22c55e' : '#e2e8f0',
+                    borderColor: i === 0 ? '#667eea' : answers[q.id] ? '#2563EB' : '#e2e8f0',
                     background: i === 0 ? '#eff6ff' : answers[q.id] ? '#dcfce7' : 'white',
                     color: i === 0 ? '#667eea' : answers[q.id] ? '#15803d' : '#64748b',
                     fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem',
@@ -926,7 +926,7 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
         ) : (
           <button onClick={onNext} style={{
             padding: '10px 24px', borderRadius: 10, border: 'none',
-            background: 'linear-gradient(135deg, #667eea, #764ba2)',
+            background: '#2563eb',
             color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
           }}>
             Tiếp tục Test →
@@ -997,7 +997,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
         <p style={{ color: '#64748b', fontWeight: 600 }}>Chưa có mini test cho bài học này.</p>
         <button onClick={onNext} style={{
           padding: '12px 32px', borderRadius: 10, border: 'none',
-          background: 'linear-gradient(135deg, #667eea, #764ba2)',
+          background: '#2563eb',
           color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', marginTop: 12
         }}>Xem kết quả →</button>
       </div>
@@ -1010,7 +1010,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
     return (
       <div style={{ textAlign: 'center', padding: '20px 0' }}>
         <div style={{
-          background: result.passed ? 'linear-gradient(135deg, #11998e, #38ef7d)' : 'linear-gradient(135deg, #f093fb, #f5576c)',
+          background: result.passed ? '#2563eb' : '#2563eb',
           borderRadius: 24, color: 'white', padding: 40, maxWidth: 600, margin: '0 auto 20px',
         }}>
           <div style={{ fontSize: '4rem', marginBottom: 12 }}>{result.passed ? '🎉' : '💪'}</div>
@@ -1075,7 +1075,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           {result.passed && (
             <button onClick={onNext} style={{
               padding: '10px 24px', borderRadius: 10, border: 'none',
-              background: 'linear-gradient(135deg, #667eea, #764ba2)',
+              background: '#2563eb',
               color: 'white', fontWeight: 700, cursor: 'pointer',
             }}>
               Xem kết quả → 🎯
@@ -1117,7 +1117,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           <div key={i} onClick={() => setCurrentQ(i)}
             style={{
               width: 32, height: 32, borderRadius: 8, cursor: 'pointer',
-              background: i === currentQ ? '#667eea' : answers[questions[i]?.id] ? '#22c55e' : '#f1f5f9',
+              background: i === currentQ ? '#667eea' : answers[questions[i]?.id] ? '#2563EB' : '#f1f5f9',
               color: i === currentQ ? 'white' : answers[questions[i]?.id] ? 'white' : '#64748b',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontWeight: 700, fontSize: '0.75rem', border: 'none',
@@ -1185,7 +1185,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           </button>
         ) : (
           <button onClick={handleSubmit} disabled={submitting}
-            style={{ padding: '8px 24px', borderRadius: 8, border: 'none', background: '#22c55e', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
+            style={{ padding: '8px 24px', borderRadius: 8, border: 'none', background: '#2563EB', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
             {submitting ? 'Đang nộp...' : '✓ Nộp bài'}
           </button>
         )}
@@ -1202,7 +1202,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
 
   const sections = [
     { label: 'Nội dung', done: progress?.contentViewed, icon: '📖', color: '#667eea' },
-    { label: 'Bài tập', done: progress?.exercisesCompleted, icon: '✏️', color: '#8b5cf6' },
+    { label: 'Bài tập', done: progress?.exercisesCompleted, icon: '✏️', color: '#3b82f6' },
     { label: 'Mini Test', done: progress?.testCompleted, icon: '🧪', color: '#06b6d4' },
   ];
 
@@ -1213,7 +1213,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
   return (
     <div style={{ textAlign: 'center', padding: '20px 0' }}>
       <div style={{
-        background: completed ? 'linear-gradient(135deg, #11998e, #38ef7d)' : 'linear-gradient(135deg, #f093fb, #f5576c)',
+        background: completed ? '#2563eb' : '#2563eb',
         borderRadius: 24, color: 'white', padding: 40, maxWidth: 600, margin: '0 auto 20px',
       }}>
         <div style={{ fontSize: '4rem', marginBottom: 16 }}>{completed ? '🎉' : '💪'}</div>
@@ -1257,14 +1257,14 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
         maxWidth: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.08)', textAlign: 'left'
       }}>
         <h3 style={{ margin: '0 0 12px', fontWeight: 800, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <BrainCircuit size={20} color="#8b5cf6" /> AI Learning Insights
+          <BrainCircuit size={20} color="#3b82f6" /> AI Learning Insights
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           {[
-            { label: 'Điểm mạnh', value: 'Đã hoàn thành nội dung bài học', color: '#22c55e' },
-            { label: 'Cần cải thiện', value: 'Làm thêm bài tập để cải thiện', color: '#f59e0b' },
+            { label: 'Điểm mạnh', value: 'Đã hoàn thành nội dung bài học', color: '#2563EB' },
+            { label: 'Cần cải thiện', value: 'Làm thêm bài tập để cải thiện', color: '#2563eb' },
             { label: 'Gợi ý', value: 'Học từ vựng mỗi ngày 15 phút', color: '#3b82f6' },
-            { label: 'Bài tiếp', value: 'Hoàn thành 3 bài để nhận badge', color: '#8b5cf6' },
+            { label: 'Bài tiếp', value: 'Hoàn thành 3 bài để nhận badge', color: '#3b82f6' },
           ].map((item, i) => (
             <div key={i} style={{
               background: `${item.color}10`, border: `1px solid ${item.color}30`,
@@ -1304,7 +1304,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
           <button onClick={() => { window.location.href = `/lesson/${lesson.navigation.nextId}`; }}
             style={{
               padding: '10px 24px', borderRadius: 10, border: 'none',
-              background: 'linear-gradient(135deg, #667eea, #764ba2)',
+              background: '#2563eb',
               color: 'white', fontWeight: 700, cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 6
             }}>
@@ -1454,7 +1454,7 @@ export default function LessonPage() {
             {lesson.title}
           </h1>
           {progress?.lessonCompleted && (
-            <span style={{ fontSize: '0.75rem', color: '#22c55e', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.75rem', color: '#2563EB', fontWeight: 700 }}>
               ✓ Hoàn thành
             </span>
           )}

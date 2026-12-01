@@ -13,10 +13,10 @@ import WritingEditor from '../components/exercises/WritingEditor';
 import SpeakingRecorder from '../components/exercises/SpeakingRecorder';
 
 const SKILL_COLORS = {
-  GRAMMAR: '#22C55E', VOCABULARY: '#3b82f6',
-  WRITING: '#a855f7', SPEAKING: '#f59e0b',
-  READING: '#8b5cf6', LISTENING: '#06b6d4',
-  MIXED: '#6366f1', DAILY_CHALLENGE: '#ef4444',
+  GRAMMAR: '#2563EB', VOCABULARY: '#3b82f6',
+  WRITING: '#a855f7', SPEAKING: '#2563eb',
+  READING: '#3b82f6', LISTENING: '#06b6d4',
+  MIXED: '#6366f1', DAILY_CHALLENGE: '#dc2626',
   INFO: '#718096',
 };
 
@@ -31,7 +31,7 @@ const SECTION_ICONS = {
   MIXED: <List size={16} />,
 };
 
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3b82f6', B1: '#f59e0b', B2: '#8b5cf6', C1: '#ef4444', C2: '#6366f1' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 export default function CompleteTestPage() {
   const { testId } = useParams();
@@ -329,14 +329,14 @@ export default function CompleteTestPage() {
         <div className="clay-card" style={{
           padding: '16px 24px', marginBottom: 20, display: 'flex',
           justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12,
-          border: session?.timed && totalTimeLeft < 300 ? '2px solid #ef4444' : '2px solid transparent',
+          border: session?.timed && totalTimeLeft < 300 ? '2px solid #dc2626' : '2px solid transparent',
         }}>
           <div>
             <h2 style={{ fontWeight: 900, fontSize: '1.2rem', color: '#1a202c', margin: 0 }}>
               {testRef.current?.title}
             </h2>
             {hasSections && currentSection && (
-              <p style={{ color: '#8b5cf6', fontWeight: 700, fontSize: '0.85rem', margin: '4px 0 0' }}>
+              <p style={{ color: '#3b82f6', fontWeight: 700, fontSize: '0.85rem', margin: '4px 0 0' }}>
                 {SECTION_ICONS[currentSection.type]} {currentSection.title}
               </p>
             )}
@@ -377,7 +377,7 @@ export default function CompleteTestPage() {
                         borderRadius: 10,
                         border: 'none',
                         background: idx === currentSectionIndex
-                          ? `linear-gradient(135deg, ${SKILL_COLORS[section.type] || '#8b5cf6'}, ${SKILL_COLORS[section.type] || '#8b5cf6'}99)`
+                          ? `#2563eb`
                           : 'rgba(0,0,0,0.05)',
                         color: idx === currentSectionIndex ? 'white' : '#4a5568',
                         fontWeight: 700,
@@ -404,7 +404,7 @@ export default function CompleteTestPage() {
                 border: '1px solid rgba(139,92,246,0.15)',
                 fontSize: '0.85rem', color: '#4a5568',
               }}>
-                <strong style={{ color: '#8b5cf6' }}>Hướng dẫn:</strong> {currentSection.instructions}
+                <strong style={{ color: '#3b82f6' }}>Hướng dẫn:</strong> {currentSection.instructions}
               </div>
             )}
 
@@ -417,13 +417,13 @@ export default function CompleteTestPage() {
                 return (
                   <div key={idx} style={{
                     marginBottom: 28, padding: '20px 24px', borderRadius: 16,
-                    background: answered ? 'rgba(34,197,94,0.04)' : 'rgba(0,0,0,0.02)',
-                    border: '2px solid ' + (answered ? 'rgba(34,197,94,0.15)' : 'rgba(0,0,0,0.05)'),
+                    background: answered ? 'rgba(37, 99, 235,0.04)' : 'rgba(0,0,0,0.02)',
+                    border: '2px solid ' + (answered ? 'rgba(37, 99, 235,0.15)' : 'rgba(0,0,0,0.05)'),
                   }}>
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 14 }}>
                       <span style={{
                         minWidth: 28, height: 28, borderRadius: 8,
-                        background: answered ? '#22C55E' : 'rgba(0,0,0,0.08)',
+                        background: answered ? '#2563EB' : 'rgba(0,0,0,0.08)',
                         color: 'white', fontWeight: 900, fontSize: '0.8rem',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                       }}>{idx + 1}</span>
@@ -443,7 +443,7 @@ export default function CompleteTestPage() {
                               style={{
                                 padding: '10px 14px', borderRadius: 10, textAlign: 'left',
                                 fontWeight: 600, fontSize: '0.85rem',
-                                background: isSelected ? `linear-gradient(135deg, ${SKILL_COLORS[currentSection?.type] || '#3b82f6'}99, ${SKILL_COLORS[currentSection?.type] || '#3b82f6'})` : 'rgba(255,255,255,0.8)',
+                                background: isSelected ? `#2563eb` : 'rgba(255,255,255,0.8)',
                                 color: isSelected ? 'white' : '#4a5568',
                                 border: '2px solid ' + (isSelected ? (SKILL_COLORS[currentSection?.type] || '#3b82f6') : 'rgba(0,0,0,0.08)'),
                                 cursor: 'pointer', transition: 'all 0.2s',
@@ -544,13 +544,13 @@ export default function CompleteTestPage() {
           }}>
             <div className="clay-card" style={{ padding: 32, maxWidth: 420, width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                <AlertCircle size={28} color="#f59e0b" />
+                <AlertCircle size={28} color="#2563eb" />
                 <h3 style={{ fontWeight: 900, color: '#1a202c', margin: 0 }}>Xác nhận nộp bài</h3>
               </div>
               <p style={{ color: '#4a5568', fontWeight: 600, marginBottom: 8, lineHeight: 1.7 }}>
                 Bạn đã trả lời <strong>{answeredCount}/{questions.length}</strong> câu.
                 {questions.length - answeredCount > 0 && (
-                  <span style={{ color: '#ef4444' }}> Còn <strong>{questions.length - answeredCount}</strong> câu chưa trả lời.</span>
+                  <span style={{ color: '#dc2626' }}> Còn <strong>{questions.length - answeredCount}</strong> câu chưa trả lời.</span>
                 )}
               </p>
               <p style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', marginBottom: 24 }}>
@@ -575,7 +575,7 @@ export default function CompleteTestPage() {
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', marginBottom: 8 }}>
-          <BookOpen size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#8b5cf6' }} />
+          <BookOpen size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#3b82f6' }} />
           Bài Kiểm Tra
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
@@ -584,8 +584,8 @@ export default function CompleteTestPage() {
       </div>
 
       {inProgressSessions.length > 0 && (
-        <div className="clay-card" style={{ padding: 20, marginBottom: 24, border: '2px solid #f59e0b33' }}>
-          <h3 style={{ fontWeight: 800, color: '#f59e0b', marginBottom: 12, fontSize: '1rem' }}>
+        <div className="clay-card" style={{ padding: 20, marginBottom: 24, border: '2px solid #2563eb33' }}>
+          <h3 style={{ fontWeight: 800, color: '#2563eb', marginBottom: 12, fontSize: '1rem' }}>
             <Clock size={18} style={{ marginRight: 6, verticalAlign: 'middle' }} />
             Bài đang làm dở
           </h3>
@@ -650,8 +650,8 @@ export default function CompleteTestPage() {
               <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
                 <span style={{
                   padding: '3px 10px', borderRadius: 8,
-                  background: (SKILL_COLORS[t.type] || '#8b5cf6') + '22',
-                  color: SKILL_COLORS[t.type] || '#8b5cf6',
+                  background: (SKILL_COLORS[t.type] || '#3b82f6') + '22',
+                  color: SKILL_COLORS[t.type] || '#3b82f6',
                   fontWeight: 800, fontSize: '0.75rem',
                 }}>
                   {(t.type || '').replace(/_/g, ' ')}
@@ -665,7 +665,7 @@ export default function CompleteTestPage() {
                 {t.timed && (
                   <span style={{
                     padding: '3px 10px', borderRadius: 8,
-                    background: 'rgba(239,68,68,0.1)', color: '#ef4444',
+                    background: 'rgba(239,68,68,0.1)', color: '#dc2626',
                     fontWeight: 800, fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 4,
                   }}>
                     <Clock size={12} /> {t.duration} phút
@@ -674,7 +674,7 @@ export default function CompleteTestPage() {
                 {t.completed && (
                   <span style={{
                     padding: '3px 10px', borderRadius: 8,
-                    background: 'rgba(34,197,94,0.15)', color: '#16a34a',
+                    background: 'rgba(37, 99, 235,0.15)', color: '#1d4ed8',
                     fontWeight: 800, fontSize: '0.75rem',
                   }}>
                     Hoàn thành: {t.userScore}/10

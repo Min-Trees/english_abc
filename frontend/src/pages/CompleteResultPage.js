@@ -17,9 +17,9 @@ function loadStoredResult(resultId) {
 }
 
 const SKILL_COLORS = {
-  GRAMMAR: '#22C55E', VOCABULARY: '#3b82f6',
-  WRITING: '#a855f7', SPEAKING: '#f59e0b',
-  READING: '#8b5cf6', LISTENING: '#06b6d4',
+  GRAMMAR: '#2563EB', VOCABULARY: '#3b82f6',
+  WRITING: '#a855f7', SPEAKING: '#2563eb',
+  READING: '#3b82f6', LISTENING: '#06b6d4',
   MIXED: '#6366f1',
 };
 
@@ -119,7 +119,7 @@ export default function CompleteResultPage() {
     return m + 'p ' + s + 's';
   };
 
-  const scoreColor = result.score >= 8 ? '#22C55E' : result.score >= 6 ? '#f59e0b' : '#ef4444';
+  const scoreColor = result.score >= 8 ? '#2563EB' : result.score >= 6 ? '#2563eb' : '#dc2626';
   const questionResults = result.questionResults || [];
 
   const correctCount = questionResults.filter(q => q.isCorrect).length;
@@ -127,8 +127,8 @@ export default function CompleteResultPage() {
   const unanswered = questionResults.filter(q => !q.userAnswer || q.userAnswer === '').length;
 
   const pieData = [
-    { name: 'Đúng', value: correctCount, color: '#22C55E' },
-    { name: 'Sai', value: wrongCount, color: '#ef4444' },
+    { name: 'Đúng', value: correctCount, color: '#2563EB' },
+    { name: 'Sai', value: wrongCount, color: '#dc2626' },
     { name: 'Bỏ trống', value: unanswered, color: '#a0aec0' },
   ].filter(d => d.value > 0);
 
@@ -152,11 +152,11 @@ export default function CompleteResultPage() {
 
   const getScoreGrade = (score, max) => {
     const pct = (score / max) * 100;
-    if (pct >= 90) return { grade: 'A', color: '#22C55E', text: 'Xuất sắc' };
+    if (pct >= 90) return { grade: 'A', color: '#2563EB', text: 'Xuất sắc' };
     if (pct >= 80) return { grade: 'B', color: '#3b82f6', text: 'Tốt' };
-    if (pct >= 70) return { grade: 'C', color: '#f59e0b', text: 'Khá' };
+    if (pct >= 70) return { grade: 'C', color: '#2563eb', text: 'Khá' };
     if (pct >= 60) return { grade: 'D', color: '#f97316', text: 'Trung bình' };
-    return { grade: 'F', color: '#ef4444', text: 'Cần cải thiện' };
+    return { grade: 'F', color: '#dc2626', text: 'Cần cải thiện' };
   };
 
   const grade = getScoreGrade(result.score, result.maxScore || 10);
@@ -169,13 +169,13 @@ export default function CompleteResultPage() {
 
       <div className="clay-card" style={{
         padding: 32, marginBottom: 24, textAlign: 'center',
-        background: 'linear-gradient(135deg, ' + scoreColor + '11, ' + scoreColor + '22)',
+        background: '#2563eb',
         border: '2px solid ' + scoreColor + '33',
       }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
           <div style={{
             width: 140, height: 140, borderRadius: 36,
-            background: 'linear-gradient(135deg, ' + scoreColor + ', ' + scoreColor + 'aa)',
+            background: '#2563eb',
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 8px 32px ' + scoreColor + '44',
           }}>
@@ -192,8 +192,8 @@ export default function CompleteResultPage() {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '6px 14px', borderRadius: 20,
-            background: result.passed ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-            color: result.passed ? '#16a34a' : '#dc2626',
+            background: result.passed ? 'rgba(37, 99, 235,0.1)' : 'rgba(239,68,68,0.1)',
+            color: result.passed ? '#1d4ed8' : '#dc2626',
             fontWeight: 800, fontSize: '0.9rem',
           }}>
             {result.passed ? <CheckCircle size={18} /> : <XCircle size={18} />}
@@ -203,7 +203,7 @@ export default function CompleteResultPage() {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '6px 14px', borderRadius: 20,
-            background: 'rgba(139,92,246,0.1)', color: '#8b5cf6',
+            background: 'rgba(139,92,246,0.1)', color: '#3b82f6',
             fontWeight: 800, fontSize: '0.9rem',
           }}>
             <span style={{ fontSize: '1.3rem', fontWeight: 900 }}>{grade.grade}</span>
@@ -220,12 +220,12 @@ export default function CompleteResultPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 12, maxWidth: 600, margin: '0 auto' }}>
           {[
-            { icon: <CheckCircle size={16} />, label: 'Đúng', value: correctCount + '/' + result.totalQuestions, color: '#22C55E' },
-            { icon: <XCircle size={16} />, label: 'Sai', value: wrongCount, color: '#ef4444' },
+            { icon: <CheckCircle size={16} />, label: 'Đúng', value: correctCount + '/' + result.totalQuestions, color: '#2563EB' },
+            { icon: <XCircle size={16} />, label: 'Sai', value: wrongCount, color: '#dc2626' },
             { icon: <AlertTriangle size={16} />, label: 'Bỏ trống', value: unanswered, color: '#a0aec0' },
             { icon: <Clock size={16} />, label: 'Thời gian', value: formatTime(result.timeSpentSeconds), color: '#3b82f6' },
-            { icon: <Award size={16} />, label: 'Phần trăm', value: (result.percentage || 0) + '%', color: '#8b5cf6' },
-            { icon: <Zap size={16} />, label: 'XP', value: '+' + (result.xpEarned || 0), color: '#f59e0b' },
+            { icon: <Award size={16} />, label: 'Phần trăm', value: (result.percentage || 0) + '%', color: '#3b82f6' },
+            { icon: <Zap size={16} />, label: 'XP', value: '+' + (result.xpEarned || 0), color: '#2563eb' },
           ].map((s, i) => (
             <div key={i} className="clay-card" style={{ padding: 12, textAlign: 'center' }}>
               <div style={{ color: s.color, marginBottom: 4 }}>{s.icon}</div>
@@ -246,7 +246,7 @@ export default function CompleteResultPage() {
           <button key={t.id} onClick={() => setActiveTab(t.id)}
             className="clay-btn"
             style={{
-              background: activeTab === t.id ? 'linear-gradient(135deg, #8b5cf6, #6366f1)' : 'white',
+              background: activeTab === t.id ? '#2563eb' : 'white',
               color: activeTab === t.id ? 'white' : '#4a5568',
               display: 'flex', alignItems: 'center', gap: 6,
             }}>
@@ -291,13 +291,13 @@ export default function CompleteResultPage() {
             return (
               <div key={idx} className="clay-card" style={{
                 padding: 24, marginBottom: 16,
-                border: '2px solid ' + (qr.isCorrect ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'),
-                background: qr.isCorrect ? 'rgba(34,197,94,0.03)' : 'rgba(239,68,68,0.03)',
+                border: '2px solid ' + (qr.isCorrect ? 'rgba(37, 99, 235,0.2)' : 'rgba(239,68,68,0.2)'),
+                background: qr.isCorrect ? 'rgba(37, 99, 235,0.03)' : 'rgba(239,68,68,0.03)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
                   <div style={{
                     width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                    background: qr.isCorrect ? '#22C55E' : '#ef4444',
+                    background: qr.isCorrect ? '#2563EB' : '#dc2626',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     {qr.isCorrect ? <CheckCircle size={20} color="white" /> : <XCircle size={20} color="white" />}
@@ -325,7 +325,7 @@ export default function CompleteResultPage() {
                         fontSize: '0.85rem', color: '#4a5568', lineHeight: 1.6,
                         border: '1px solid rgba(0,0,0,0.06)',
                       }}>
-                        <strong style={{ color: '#8b5cf6' }}>Bài viết:</strong> {qr.userAnswer || '—'}
+                        <strong style={{ color: '#3b82f6' }}>Bài viết:</strong> {qr.userAnswer || '—'}
                       </div>
                     )}
                     {hasSpeaking && (
@@ -334,19 +334,19 @@ export default function CompleteResultPage() {
                         display: 'flex', alignItems: 'center', gap: 8,
                         border: '1px solid rgba(245,158,11,0.15)',
                       }}>
-                        <Mic size={16} color="#f59e0b" />
+                        <Mic size={16} color="#2563eb" />
                         <span style={{ color: '#4a5568', fontSize: '0.85rem' }}>
                           {qr.userAnswer ? 'Đã ghi âm' : 'Không có bản ghi'}
                         </span>
                       </div>
                     )}
                     {!hasWriting && !hasSpeaking && (
-                      <div style={{ fontSize: '0.85rem', color: qr.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.85rem', color: qr.isCorrect ? '#1d4ed8' : '#dc2626', fontWeight: 700 }}>
                         Đáp án của bạn: {qr.userAnswer ? String.fromCharCode(65 + parseInt(qr.userAnswer)) : '—'}
                       </div>
                     )}
                     {!qr.isCorrect && qr.correctAnswer !== undefined && (
-                      <div style={{ fontSize: '0.85rem', color: '#16a34a', fontWeight: 700, marginTop: 4 }}>
+                      <div style={{ fontSize: '0.85rem', color: '#1d4ed8', fontWeight: 700, marginTop: 4 }}>
                         Đáp án đúng: {String.fromCharCode(65 + parseInt(qr.correctAnswer))}
                       </div>
                     )}
@@ -401,7 +401,7 @@ export default function CompleteResultPage() {
                     <Tooltip formatter={(v) => v + '%'} />
                     <Bar dataKey="rate" name="Tỷ lệ đúng" radius={[0, 4, 4, 0]}>
                       {sectionChartData.map((entry, index) => (
-                        <Cell key={index} fill={SKILL_COLORS[entry.fullName] || '#8b5cf6'} />
+                        <Cell key={index} fill={SKILL_COLORS[entry.fullName] || '#3b82f6'} />
                       ))}
                     </Bar>
                   </BarChart>
@@ -428,7 +428,7 @@ export default function CompleteResultPage() {
       {activeTab === 'ai-feedback' && (
         <div>
           <div className="clay-card" style={{ padding: 20, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
-            <MessageSquare size={20} color="#8b5cf6" />
+            <MessageSquare size={20} color="#3b82f6" />
             <div>
               <div style={{ fontWeight: 800, color: '#1a202c' }}>Phản hồi từ AI</div>
               <div style={{ fontSize: '0.8rem', color: '#718096' }}>AI phân tích chi tiết bài làm của bạn</div>
@@ -438,8 +438,8 @@ export default function CompleteResultPage() {
           {gradingLoading && (
             <div className="clay-card" style={{ padding: 40, textAlign: 'center' }}>
               <div style={{
-                width: 32, height: 32, border: '3px solid #8b5cf633',
-                borderTopColor: '#8b5cf6', borderRadius: '50%',
+                width: 32, height: 32, border: '3px solid #3b82f633',
+                borderTopColor: '#3b82f6', borderRadius: '50%',
                 animation: 'spin 1s linear infinite', margin: '0 auto 12px',
               }} />
               <div style={{ color: '#718096', fontWeight: 600 }}>AI đang phân tích bài làm của bạn...</div>
@@ -448,7 +448,7 @@ export default function CompleteResultPage() {
 
           {!gradingLoading && aiGrading && aiGrading.length === 0 && (
             <div className="clay-card" style={{ padding: 40, textAlign: 'center' }}>
-              <Star size={32} color="#f59e0b" style={{ marginBottom: 12 }} />
+              <Star size={32} color="#2563eb" style={{ marginBottom: 12 }} />
               <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Không có bài viết hoặc bài nói để phân tích</div>
               <div style={{ color: '#718096', fontSize: '0.85rem' }}>Phần Writing và Speaking sẽ có phản hồi chi tiết từ AI</div>
             </div>
@@ -457,8 +457,8 @@ export default function CompleteResultPage() {
           {!gradingLoading && aiGrading && aiGrading.map((g, i) => (
             <div key={i} className="clay-card" style={{
               padding: 24, marginBottom: 16,
-              background: g.score >= 7 ? 'rgba(34,197,94,0.03)' : 'rgba(245,158,11,0.03)',
-              border: `1px solid ${g.score >= 7 ? 'rgba(34,197,94,0.2)' : 'rgba(245,158,11,0.2)'}`,
+              background: g.score >= 7 ? 'rgba(37, 99, 235,0.03)' : 'rgba(245,158,11,0.03)',
+              border: `1px solid ${g.score >= 7 ? 'rgba(37, 99, 235,0.2)' : 'rgba(245,158,11,0.2)'}`,
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <span style={{ fontWeight: 800, color: '#1a202c' }}>
@@ -466,7 +466,7 @@ export default function CompleteResultPage() {
                 </span>
                 <span style={{
                   fontWeight: 900, fontSize: '1.3rem',
-                  color: g.score >= 7 ? '#22C55E' : '#f59e0b',
+                  color: g.score >= 7 ? '#2563EB' : '#2563eb',
                 }}>
                   {g.score}/{g.maxScore}
                 </span>
@@ -496,7 +496,7 @@ export default function CompleteResultPage() {
 
               {g.corrections && g.corrections.length > 0 && (
                 <div style={{ marginBottom: 10 }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#ef4444', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#dc2626', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
                     <AlertTriangle size={12} /> Sửa lỗi
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 20, fontSize: '0.85rem', color: '#4a5568' }}>
@@ -507,7 +507,7 @@ export default function CompleteResultPage() {
 
               {g.suggestions && g.suggestions.length > 0 && (
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#22C55E', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#2563EB', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
                     <ThumbsUp size={12} /> Gợi ý
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 20, fontSize: '0.85rem', color: '#4a5568' }}>

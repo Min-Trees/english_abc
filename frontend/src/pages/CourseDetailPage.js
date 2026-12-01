@@ -85,7 +85,7 @@ export default function CourseDetailPage() {
   const inProgressCount = lessons.filter(l => l.inProgress && !l.completed).length;
 
   const getLevelColor = (level) => {
-    const colors = { A1: '#22c55e', A2: '#84cc16', B1: '#eab308', B2: '#f97316', C1: '#ef4444', C2: '#dc2626' };
+    const colors = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
     return colors[level] || 'var(--primary)';
   };
 
@@ -97,7 +97,7 @@ export default function CourseDetailPage() {
 
   const getStatusBadge = (lesson) => {
     if (lesson.completed) return (
-      <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700, background: '#22c55e', color: 'white' }}>
+      <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700, background: '#2563EB', color: 'white' }}>
         ✓ Hoàn thành
       </span>
     );
@@ -174,7 +174,7 @@ export default function CourseDetailPage() {
                 <Users size={15} /> {course.enrolledCount || 0} học viên
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Star size={15} color="#f59e0b" /> {course.rating?.toFixed(1) || 'N/A'}
+                <Star size={15} color="#2563eb" /> {course.rating?.toFixed(1) || 'N/A'}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontWeight: 700, color: getLevelColor(course.level) }}>
                 <GraduationCap size={15} /> {course.level}
@@ -188,13 +188,13 @@ export default function CourseDetailPage() {
             <div style={{ textAlign: 'center' }}>
               <div style={{
                 width: 90, height: 90, borderRadius: '50%',
-                background: `conic-gradient(#22c55e ${progressPercent * 3.6}deg, #e2e8f0 0deg)`,
+                background: `conic-gradient(#2563EB ${progressPercent * 3.6}deg, #e2e8f0 0deg)`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px'
               }}>
                 <div style={{
                   width: 72, height: 72, borderRadius: '50%', background: 'white',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontWeight: 900, fontSize: '1.2rem', color: '#22c55e'
+                  fontWeight: 900, fontSize: '1.2rem', color: '#2563EB'
                 }}>
                   {progressPercent}%
                 </div>
@@ -232,7 +232,7 @@ export default function CourseDetailPage() {
           <div style={{ background: '#f1f5f9', borderRadius: 8, height: 8, overflow: 'hidden' }}>
             <div style={{
               width: `${progressPercent}%`, height: '100%',
-              background: 'linear-gradient(90deg, #22c55e, #16a34a)',
+              background: '#2563eb',
               borderRadius: 8, transition: 'width 0.5s ease'
             }} />
           </div>
@@ -242,10 +242,10 @@ export default function CourseDetailPage() {
         {progress && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginTop: 20 }}>
             {[
-              { icon: <Award size={18} />, label: 'Bài hoàn thành', value: `${progress.completedLessons}/${progress.totalLessons}`, color: '#22c55e' },
+              { icon: <Award size={18} />, label: 'Bài hoàn thành', value: `${progress.completedLessons}/${progress.totalLessons}`, color: '#2563EB' },
               { icon: <Clock size={18} />, label: 'Thời gian học', value: `${Math.round(progress.totalTimeSpent / 60)} phút`, color: '#3b82f6' },
-              { icon: <Target size={18} />, label: 'Điểm TB', value: `${progress.averageScore.toFixed(0)}%`, color: '#f59e0b' },
-              { icon: <BarChart2 size={18} />, label: 'Trạng thái', value: course.enrolled ? '✓ Đã đăng ký' : '○ Chưa đăng ký', color: course.enrolled ? '#22c55e' : '#94a3b8' },
+              { icon: <Target size={18} />, label: 'Điểm TB', value: `${progress.averageScore.toFixed(0)}%`, color: '#2563eb' },
+              { icon: <BarChart2 size={18} />, label: 'Trạng thái', value: course.enrolled ? '✓ Đã đăng ký' : '○ Chưa đăng ký', color: course.enrolled ? '#2563EB' : '#94a3b8' },
             ].map((stat, i) => (
               <div key={i} style={{
                 background: `${stat.color}10`, border: `1px solid ${stat.color}30`,
@@ -270,11 +270,11 @@ export default function CourseDetailPage() {
         </h2>
         <div style={{ display: 'flex', gap: 8 }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#2563EB' }} />
             Hoàn thành: {completedCount}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#2563eb' }} />
             Đang học: {inProgressCount}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -304,7 +304,7 @@ export default function CourseDetailPage() {
                   padding: '16px 20px',
                   cursor: isLocked ? 'not-allowed' : 'pointer',
                   opacity: isLocked ? 0.65 : 1,
-                  border: isInProgress ? '2px solid #f59e0b40' : '2px solid transparent',
+                  border: isInProgress ? '2px solid #2563eb40' : '2px solid transparent',
                   transition: 'all 0.2s',
                   position: 'relative',
                   overflow: 'hidden',
@@ -313,7 +313,7 @@ export default function CourseDetailPage() {
                 {/* Left accent bar */}
                 <div style={{
                   position: 'absolute', left: 0, top: 0, bottom: 0, width: 4,
-                  background: isCompleted ? '#22c55e' : isInProgress ? '#f59e0b' : isLocked ? '#e2e8f0' : 'var(--primary)',
+                  background: isCompleted ? '#2563EB' : isInProgress ? '#2563eb' : isLocked ? '#e2e8f0' : 'var(--primary)',
                   borderRadius: '4px 0 0 4px'
                 }} />
 
@@ -321,7 +321,7 @@ export default function CourseDetailPage() {
                   {/* Number */}
                   <div style={{
                     width: 40, height: 40, borderRadius: 12,
-                    background: isCompleted ? '#22c55e' : isInProgress ? '#fef3c7' : isLocked ? '#f1f5f9' : 'var(--primary)',
+                    background: isCompleted ? '#2563EB' : isInProgress ? '#fef3c7' : isLocked ? '#f1f5f9' : 'var(--primary)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     color: isCompleted ? 'white' : isInProgress ? '#92400e' : isLocked ? '#94a3b8' : 'white',
                     fontWeight: 900, fontSize: '1rem', flexShrink: 0
@@ -346,7 +346,7 @@ export default function CourseDetailPage() {
                       )}
                       {lesson.score > 0 && (
                         <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <Star size={13} color="#f59e0b" /> {lesson.score}%
+                          <Star size={13} color="#2563eb" /> {lesson.score}%
                         </span>
                       )}
                       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -361,9 +361,9 @@ export default function CourseDetailPage() {
                     {isLocked ? (
                       <Lock size={20} color="#94a3b8" />
                     ) : isCompleted ? (
-                      <CheckCircle size={20} color="#22c55e" />
+                      <CheckCircle size={20} color="#2563EB" />
                     ) : isInProgress ? (
-                      <PlayCircle size={20} color="#f59e0b" />
+                      <PlayCircle size={20} color="#2563eb" />
                     ) : (
                       <ChevronRight size={20} color="#94a3b8" />
                     )}

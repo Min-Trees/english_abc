@@ -259,7 +259,7 @@ export default function ForumPage() {
 
   const ReputationBadge = ({ rep }) => {
     if (!rep && rep !== 0) return null;
-    const color = rep >= 100 ? '#f59e0b' : rep >= 50 ? '#8b5cf6' : rep >= 20 ? '#22C55E' : '#718096';
+    const color = rep >= 100 ? '#2563eb' : rep >= 50 ? '#3b82f6' : rep >= 20 ? '#2563EB' : '#718096';
     return (
       <span style={{
         display: 'inline-flex', alignItems: 'center', gap: 3,
@@ -276,17 +276,17 @@ export default function ForumPage() {
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, minWidth: 36 }}>
       <button onClick={onUpvote} style={{
         background: 'none', border: 'none', cursor: 'pointer', padding: 4,
-        color: upvoted ? '#f59e0b' : '#cbd5e0', transition: 'color 0.2s',
+        color: upvoted ? '#2563eb' : '#cbd5e0', transition: 'color 0.2s',
       }}>
         <ArrowUp size={20} strokeWidth={2.5} />
       </button>
       <span style={{
         fontWeight: 900, fontSize: '0.88rem',
-        color: upvoted ? '#f59e0b' : downvoted ? '#ef4444' : '#4a5568',
+        color: upvoted ? '#2563eb' : downvoted ? '#dc2626' : '#4a5568',
       }}>{count || 0}</span>
       <button onClick={onDownvote} style={{
         background: 'none', border: 'none', cursor: 'pointer', padding: 4,
-        color: downvoted ? '#ef4444' : '#cbd5e0', transition: 'color 0.2s',
+        color: downvoted ? '#dc2626' : '#cbd5e0', transition: 'color 0.2s',
       }}>
         <ArrowDown size={20} strokeWidth={2.5} />
       </button>
@@ -310,7 +310,7 @@ export default function ForumPage() {
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
             {post.solved && (
               <span style={{
-                background: '#22C55E22', color: '#22C55E', padding: '2px 7px',
+                background: '#2563EB22', color: '#2563EB', padding: '2px 7px',
                 borderRadius: 6, fontSize: '0.7rem', fontWeight: 800, whiteSpace: 'nowrap',
               }}>
                 <CheckCircle size={10} style={{ marginRight: 3 }} />Đã giải
@@ -421,7 +421,7 @@ export default function ForumPage() {
               <button key={tab.id} onClick={() => { setActiveTab(tab.id); setPage(0); }}
                 className="clay-btn"
                 style={{
-                  background: activeTab === tab.id ? 'linear-gradient(135deg, #4f46e5, #6366f1)' : 'white',
+                  background: activeTab === tab.id ? '#2563eb' : 'white',
                   color: activeTab === tab.id ? 'white' : '#718096',
                 }}>
                 {tab.id === 'newest' ? '🕐' : '🔥'} {tab.label}
@@ -454,7 +454,7 @@ export default function ForumPage() {
               ))}
               {activeTag && (
                 <button onClick={() => setActiveTag(null)}
-                  style={{ padding: '3px 8px', borderRadius: 20, fontSize: '0.72rem', background: '#fee2e2', color: '#ef4444', fontWeight: 700, border: 'none', cursor: 'pointer' }}>
+                  style={{ padding: '3px 8px', borderRadius: 20, fontSize: '0.72rem', background: '#fee2e2', color: '#dc2626', fontWeight: 700, border: 'none', cursor: 'pointer' }}>
                   <X size={10} /> Bỏ lọc
                 </button>
               )}
@@ -490,7 +490,7 @@ export default function ForumPage() {
                 onClick={() => checkGrammar(content, 'post')}
                 disabled={aiCheckingGrammar}
                 className="clay-btn"
-                style={{ fontSize: '0.8rem', padding: '5px 12px', background: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0' }}>
+                style={{ fontSize: '0.8rem', padding: '5px 12px', background: '#f0fdf4', color: '#1d4ed8', border: '1px solid #bbf7d0' }}>
                 {aiCheckingGrammar ? <><Loader size={12} className="spin" /> Đang kiểm tra...</> : <><Wand2 size={12} /> Kiểm tra ngữ pháp AI</>}
               </button>
               {grammarResult && grammarResult.type === 'post' && (
@@ -543,7 +543,7 @@ export default function ForumPage() {
           <div className="clay-card" style={{ padding: 26, marginBottom: 18 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
               {selectedPost.solved && (
-                <span style={{ background: '#22C55E22', color: '#22C55E', padding: '3px 10px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 800 }}>
+                <span style={{ background: '#2563EB22', color: '#2563EB', padding: '3px 10px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 800 }}>
                   <CheckCircle size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />Đã giải quyết
                 </span>
               )}
@@ -598,8 +598,8 @@ export default function ForumPage() {
             {comments.map(comment => (
               <div key={comment.id} className="clay-card" style={{
                 padding: 14,
-                borderLeft: comment.accepted ? '4px solid #22C55E' : '4px solid transparent',
-                background: comment.accepted ? 'rgba(34,197,94,0.04)' : 'white',
+                borderLeft: comment.accepted ? '4px solid #2563EB' : '4px solid transparent',
+                background: comment.accepted ? 'rgba(37, 99, 235,0.04)' : 'white',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -611,7 +611,7 @@ export default function ForumPage() {
                     <ReputationBadge rep={comment.authorReputation} />
                     <span style={{ fontSize: '0.73rem', color: '#a0aec0' }}>{formatDate(comment.createdAt)}</span>
                     {comment.accepted && (
-                      <span style={{ background: '#22C55E22', color: '#22C55E', padding: '2px 7px', borderRadius: 6, fontSize: '0.7rem', fontWeight: 800 }}>
+                      <span style={{ background: '#2563EB22', color: '#2563EB', padding: '2px 7px', borderRadius: 6, fontSize: '0.7rem', fontWeight: 800 }}>
                         ✓ Đáp án được chấp nhận
                       </span>
                     )}
@@ -620,19 +620,19 @@ export default function ForumPage() {
                     {user?.userId === selectedPost.userId && !selectedPost.acceptedCommentId && (
                       <button onClick={() => acceptAnswer(selectedPost.id, comment.id)}
                         className="clay-btn"
-                        style={{ fontSize: '0.73rem', padding: '3px 8px', background: '#22C55E22', color: '#22C55E' }}>
+                        style={{ fontSize: '0.73rem', padding: '3px 8px', background: '#2563EB22', color: '#2563EB' }}>
                         <CheckCircle size={11} /> Chấp nhận
                       </button>
                     )}
                     <button onClick={() => voteComment(comment.id, 'up')}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: comment.userUpvoted ? '#f59e0b' : '#cbd5e0' }}>
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: comment.userUpvoted ? '#2563eb' : '#cbd5e0' }}>
                       <ArrowUp size={16} />
                     </button>
-                    <span style={{ fontWeight: 800, fontSize: '0.8rem', color: comment.userUpvoted ? '#f59e0b' : '#4a5568' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.8rem', color: comment.userUpvoted ? '#2563eb' : '#4a5568' }}>
                       {comment.upvoteCount || 0}
                     </span>
                     <button onClick={() => voteComment(comment.id, 'down')}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: comment.userDownvoted ? '#ef4444' : '#cbd5e0' }}>
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: comment.userDownvoted ? '#dc2626' : '#cbd5e0' }}>
                       <ArrowDown size={16} />
                     </button>
                   </div>
@@ -683,7 +683,7 @@ export default function ForumPage() {
                   <button onClick={() => checkGrammar(newComment, 'comment')}
                     disabled={aiCheckingGrammar}
                     className="clay-btn"
-                    style={{ background: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0', fontSize: '0.82rem' }}>
+                    style={{ background: '#f0fdf4', color: '#1d4ed8', border: '1px solid #bbf7d0', fontSize: '0.82rem' }}>
                     {aiCheckingGrammar ? <Loader size={12} className="spin" /> : <Wand2 size={12} />} Kiểm tra ngữ pháp
                   </button>
                 )}
@@ -706,7 +706,7 @@ export default function ForumPage() {
 
 function GrammarResultPanel({ result, onClose }) {
   const score = result.score;
-  const color = score >= 8 ? '#22C55E' : score >= 6 ? '#f59e0b' : '#ef4444';
+  const color = score >= 8 ? '#2563EB' : score >= 6 ? '#2563eb' : '#dc2626';
   return (
     <div style={{ marginTop: 10, padding: 12, background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
@@ -730,7 +730,7 @@ function GrammarResultPanel({ result, onClose }) {
           {result.details.map((d, i) => (
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
               <span style={{ color: '#718096', fontWeight: 600 }}>{d.criterion}:</span>
-              <span style={{ color: d.score >= 7 ? '#22C55E' : d.score >= 5 ? '#f59e0b' : '#ef4444', fontWeight: 700 }}>
+              <span style={{ color: d.score >= 7 ? '#2563EB' : d.score >= 5 ? '#2563eb' : '#dc2626', fontWeight: 700 }}>
                 {d.score}/10 — {d.comment}
               </span>
             </div>
@@ -743,7 +743,7 @@ function GrammarResultPanel({ result, onClose }) {
 
 function AIResultPanel({ result }) {
   const score = result.score;
-  const color = score >= 8 ? '#22C55E' : score >= 6 ? '#f59e0b' : '#ef4444';
+  const color = score >= 8 ? '#2563EB' : score >= 6 ? '#2563eb' : '#dc2626';
   return (
     <div style={{ marginTop: 8, padding: 10, background: '#fef3c7', borderRadius: 8, border: '1px solid #fde68a' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>

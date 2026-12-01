@@ -45,7 +45,7 @@ export default function ListeningPage() {
           <button key={m.id} onClick={() => setMode(m.id)}
             className="clay-btn"
             style={{
-              background: mode === m.id ? 'linear-gradient(135deg, #22C55E, #16a34a)' : 'white',
+              background: mode === m.id ? '#2563eb' : 'white',
               color: mode === m.id ? 'white' : '#4a5568',
             }}>
             {m.label}
@@ -61,7 +61,7 @@ export default function ListeningPage() {
 
         {/* Simulated waveform */}
         <div style={{
-          height: 60, borderRadius: 12, background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(34,197,94,0.1))',
+          height: 60, borderRadius: 12, background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37, 99, 235,0.1))',
           border: '2px solid rgba(59,130,246,0.2)', marginBottom: 20,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           overflow: 'hidden', position: 'relative',
@@ -97,9 +97,9 @@ export default function ListeningPage() {
           <button onClick={togglePlay}
             className="clay-btn"
             style={{
-              background: playing ? '#F59E0B22' : '#22C55E22',
-              border: `2px solid ${playing ? '#F59E0B44' : '#22C55E44'}`,
-              color: playing ? '#F59E0B' : '#22C55E',
+              background: playing ? '#2563eb22' : '#2563EB22',
+              border: `2px solid ${playing ? '#2563eb44' : '#2563EB44'}`,
+              color: playing ? '#2563eb' : '#2563EB',
               padding: '12px 20px',
             }}>
             {playing ? <><Pause size={18} /> Dừng</> : <><Play size={18} /> Phát</>}
@@ -109,7 +109,7 @@ export default function ListeningPage() {
             <Volume2 size={18} color="#718096" />
             <input type="range" min="0" max="1" step="0.05" value={volume}
               onChange={handleVolume}
-              style={{ flex: 1, accentColor: '#22C55E' }} />
+              style={{ flex: 1, accentColor: '#2563EB' }} />
           </div>
 
           <button onClick={() => setSubtitles(!subtitles)}
@@ -155,8 +155,8 @@ export default function ListeningPage() {
           </div>
 
           {showAnswer && (
-            <div style={{ marginTop: 20, padding: 16, borderRadius: 12, background: 'rgba(34,197,94,0.06)', border: '2px solid rgba(34,197,94,0.15)' }}>
-              <h4 style={{ fontWeight: 800, color: '#22C55E', marginBottom: 12 }}>✓ Đáp án:</h4>
+            <div style={{ marginTop: 20, padding: 16, borderRadius: 12, background: 'rgba(37, 99, 235,0.06)', border: '2px solid rgba(37, 99, 235,0.15)' }}>
+              <h4 style={{ fontWeight: 800, color: '#2563EB', marginBottom: 12 }}>✓ Đáp án:</h4>
               <div style={{ lineHeight: 2, fontFamily: 'monospace', color: '#4a5568', fontWeight: 600 }}>
                 Welcome to this English listening practice. Today we will talk about daily <strong>conversations</strong>. Listen carefully and try to understand the <strong>main</strong> ideas. Practice makes <strong>perfect</strong>.
               </div>

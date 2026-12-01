@@ -91,7 +91,7 @@ export default function NotificationBell() {
           <span style={{
             position: 'absolute', top: 4, right: 4,
             width: 18, height: 18, borderRadius: '50%',
-            background: '#EF4444', color: 'white',
+            background: '#dc2626', color: 'white',
             fontSize: '0.65rem', fontWeight: 900,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
@@ -118,7 +118,7 @@ export default function NotificationBell() {
             {unread > 0 && (
               <button onClick={markAllRead} style={{
                 background: 'none', border: 'none', cursor: 'pointer',
-                color: '#22C55E', fontSize: '0.85rem', fontWeight: 700,
+                color: '#2563EB', fontSize: '0.85rem', fontWeight: 700,
                 display: 'flex', alignItems: 'center', gap: 4,
               }}>
                 <CheckCheck size={14} /> Đọc hết
@@ -135,7 +135,7 @@ export default function NotificationBell() {
               <div key={n.id} onClick={() => !n.isRead && markRead(n.id)}
                 style={{
                   padding: '14px 20px', borderBottom: '1px solid rgba(0,0,0,0.04)',
-                  cursor: 'pointer', background: n.isRead ? 'transparent' : 'rgba(34,197,94,0.03)',
+                  cursor: 'pointer', background: n.isRead ? 'transparent' : 'rgba(37, 99, 235,0.03)',
                   transition: 'background 0.2s',
                 }}>
                 <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
@@ -152,7 +152,7 @@ export default function NotificationBell() {
                     </div>
                   </div>
                   {!n.isRead && (
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22C55E', flexShrink: 0, marginTop: 4 }} />
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2563EB', flexShrink: 0, marginTop: 4 }} />
                   )}
                 </div>
               </div>

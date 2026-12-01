@@ -27,10 +27,10 @@ export default function LoginPage() {
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div style={{
             width: 80, height: 80, borderRadius: 28,
-            background: 'linear-gradient(135deg, #FDBCB4, #22C55E)',
+            background: '#eff6ff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px',
-            boxShadow: '0 12px 32px rgba(253, 188, 180, 0.5)',
+            boxShadow: '0 12px 32px rgba(37, 99, 235, 0.5)',
           }}>
             <BookOpen size={36} color="white" />
           </div>
@@ -44,7 +44,7 @@ export default function LoginPage() {
               Tên đăng nhập
             </label>
             <div style={{ position: 'relative' }}>
-              <Mail size={18} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#ADD8E6' }} />
+              <Mail size={18} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#DBEAFE' }} />
               <input
                 className="clay-input"
                 style={{ paddingLeft: 48 }}
@@ -61,7 +61,7 @@ export default function LoginPage() {
               Mật khẩu
             </label>
             <div style={{ position: 'relative' }}>
-              <Lock size={18} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#ADD8E6' }} />
+              <Lock size={18} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#DBEAFE' }} />
               <input
                 className="clay-input"
                 style={{ paddingLeft: 48, paddingRight: 48 }}
@@ -93,7 +93,7 @@ export default function LoginPage() {
 
         <div style={{ textAlign: 'center', marginTop: 24, color: '#718096', fontWeight: 600 }}>
           Chưa có tài khoản?{' '}
-          <Link to="/register" style={{ color: '#22C55E', fontWeight: 800, textDecoration: 'none' }}>
+          <Link to="/register" style={{ color: '#2563EB', fontWeight: 800, textDecoration: 'none' }}>
             Đăng ký miễn phí
           </Link>
         </div>
@@ -135,7 +135,7 @@ export default function LoginPage() {
         {/* Demo credentials */}
         <div style={{
           marginTop: 24, padding: 16, borderRadius: 14,
-          background: 'rgba(173,216,230,0.15)', border: '2px solid rgba(173,216,230,0.3)',
+          background: 'rgba(219, 234, 254,0.15)', border: '2px solid rgba(219, 234, 254,0.3)',
           fontSize: '0.8rem', color: '#4a5568', fontWeight: 600, textAlign: 'center',
         }}>
           💡 Demo: username <strong>demo</strong> / password <strong>demo123</strong>

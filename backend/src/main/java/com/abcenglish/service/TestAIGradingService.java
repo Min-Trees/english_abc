@@ -32,7 +32,7 @@ public class TestAIGradingService {
     @Value("${groq.api.key:your_groq_api_key_here}")
     private String groqApiKey;
 
-    @Value("${groq.api.model:llama-3.1-8b-instant}")
+    @Value("${groq.api.model:qwen/qwen3.8-27b}")
     private String groqModel;
 
     public TestAIGradingService(WebClient.Builder webClientBuilder,
@@ -367,8 +367,11 @@ public class TestAIGradingService {
                 return "AI_ERROR: AI service not configured. Please set GROQ_API_KEY.";
             }
 
+            String modelToUse = (groqModel != null && !groqModel.isBlank() && !groqModel.contains("llama-3.1-8b-instant"))
+                    ? groqModel : "qwen/qwen3.8-27b";
+
             Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("model", groqModel);
+            requestBody.put("model", modelToUse);
             requestBody.put("messages", List.of(
                 Map.of("role", "user", "content", prompt)
             ));

@@ -52,7 +52,6 @@ public class AIGradingService {
     public AIGradingService(AIChatHistoryRepository chatHistoryRepository, WebClient.Builder webClientBuilder) {
         this.chatHistoryRepository = chatHistoryRepository;
         this.groqWebClient = webClientBuilder.baseUrl("https://api.groq.com")
-                .defaultHeader("Authorization", "Bearer " + groqApiKey)
                 .defaultHeader("Content-Type", "application/json")
                 .build();
     }
@@ -228,10 +227,20 @@ public class AIGradingService {
     private GradingResult parseGradingResponse(String response, double maxScore) {
         try {
             response = response.trim();
-            if (response.startsWith("```json")) response = response.substring(7);
-            if (response.startsWith("```")) response = response.substring(3);
-            if (response.endsWith("```")) response = response.substring(0, response.length() - 3);
-            response = response.trim();
+            if (response.contains("```json")) {
+                int start = response.indexOf("```json") + 7;
+                int end = response.indexOf("```", start);
+                response = end > start ? response.substring(start, end).trim() : response.substring(start).trim();
+            } else if (response.contains("```")) {
+                int start = response.indexOf("```") + 3;
+                int end = response.indexOf("```", start);
+                response = end > start ? response.substring(start, end).trim() : response.substring(start).trim();
+            }
+            int firstBrace = response.indexOf('{');
+            int lastBrace = response.lastIndexOf('}');
+            if (firstBrace >= 0 && lastBrace > firstBrace) {
+                response = response.substring(firstBrace, lastBrace + 1);
+            }
 
             com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
             Map<String, Object> parsed = mapper.readValue(response, Map.class);
@@ -286,16 +295,22 @@ public class AIGradingService {
                 return "AI_ERROR: AI service not configured. Please set GROQ_API_KEY.";
             }
 
+            String modelToUse = (groqModel != null && !groqModel.isBlank() && !groqModel.contains("llama-3.1-8b-instant"))
+                    ? groqModel : "qwen/qwen3.8-27b";
+
             Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("model", groqModel);
+            requestBody.put("model", modelToUse);
             requestBody.put("messages", List.of(
+                Map.of("role", "system", "content", "You are an expert English language assessment specialist. You must return ONLY raw valid JSON matching the requested schema. No code fences, no extra text."),
                 Map.of("role", "user", "content", prompt)
             ));
-            requestBody.put("temperature", 0.3);
-            requestBody.put("max_tokens", 1024);
+            requestBody.put("temperature", 0.2);
+            requestBody.put("max_tokens", 2048);
 
-            @SuppressWarnings("unchecked")
-            Map<String, Object> response = groqWebClient.post()
+            Map<String, Object> response = groqWebClient.mutate()
+                    .defaultHeader("Authorization", "Bearer " + effectiveKey)
+                    .build()
+                    .post()
                     .uri("/openai/v1/chat/completions")
                     .contentType(MediaType.APPLICATION_JSON)
                     .bodyValue(requestBody)
@@ -309,12 +324,9 @@ public class AIGradingService {
                     .block();
 
             if (response != null && response.containsKey("choices")) {
-                @SuppressWarnings("unchecked")
                 List<Map<String, Object>> choices = (List<Map<String, Object>>) response.get("choices");
                 if (!choices.isEmpty()) {
-                    @SuppressWarnings("unchecked")
                     Map<String, Object> choice = choices.get(0);
-                    @SuppressWarnings("unchecked")
                     Map<String, Object> message = (Map<String, Object>) choice.get("message");
                     return (String) message.get("content");
                 }

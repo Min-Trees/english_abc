@@ -24,9 +24,9 @@ const QuestionNavigator = ({
   };
 
   const getStatusColor = (status) => {
-    if (status.isCurrent) return { bg: '#8b5cf6', text: 'white', border: '#8b5cf6' };
-    if (status.hasAudio) return { bg: '#22C55E', text: 'white', border: '#22C55E' };
-    if (status.hasAnswer) return { bg: '#22C55E', text: 'white', border: '#22C55E33' };
+    if (status.isCurrent) return { bg: '#3b82f6', text: 'white', border: '#3b82f6' };
+    if (status.hasAudio) return { bg: '#2563EB', text: 'white', border: '#2563EB' };
+    if (status.hasAnswer) return { bg: '#2563EB', text: 'white', border: '#2563EB33' };
     return { bg: 'rgba(0,0,0,0.06)', text: '#718096', border: 'transparent' };
   };
 
@@ -58,8 +58,8 @@ const QuestionNavigator = ({
         <span style={{
           fontSize: '0.75rem',
           fontWeight: 700,
-          color: totalAnswered === totalQuestions ? '#22C55E' : '#718096',
-          background: totalAnswered === totalQuestions ? 'rgba(34,197,94,0.1)' : 'rgba(0,0,0,0.05)',
+          color: totalAnswered === totalQuestions ? '#2563EB' : '#718096',
+          background: totalAnswered === totalQuestions ? 'rgba(37, 99, 235,0.1)' : 'rgba(0,0,0,0.05)',
           padding: '2px 8px',
           borderRadius: 6,
         }}>
@@ -130,9 +130,9 @@ const QuestionNavigator = ({
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: isActive ? '#8b5cf6' : '#a0aec0',
+                    background: isActive ? '#3b82f6' : '#a0aec0',
                   }} />
-                  <span style={{ fontWeight: 700, color: isActive ? '#8b5cf6' : '#4a5568' }}>
+                  <span style={{ fontWeight: 700, color: isActive ? '#3b82f6' : '#4a5568' }}>
                     {section.title}
                   </span>
                 </div>
@@ -201,7 +201,7 @@ const QuestionNavigator = ({
             width: 12,
             height: 12,
             borderRadius: 4,
-            background: '#22C55E',
+            background: '#2563EB',
           }} />
           <span>Đã trả lời</span>
         </div>
@@ -211,7 +211,7 @@ const QuestionNavigator = ({
             height: 12,
             borderRadius: 4,
             background: 'rgba(139,92,246,0.2)',
-            border: '2px solid #8b5cf6',
+            border: '2px solid #3b82f6',
           }} />
           <span>Hiện tại</span>
         </div>
@@ -237,7 +237,7 @@ const QuestionNavigator = ({
           gap: 6,
           fontSize: '0.75rem',
           fontWeight: 700,
-          color: timeLeft < 300 ? '#ef4444' : '#718096',
+          color: timeLeft < 300 ? '#dc2626' : '#718096',
         }}>
           <Clock size={12} />
           <span>{Math.floor(timeLeft / 60)}p {timeLeft % 60}s còn lại</span>

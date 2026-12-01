@@ -8,15 +8,15 @@ import {
 } from 'lucide-react';
 
 const SKILL_COLORS = {
-  GRAMMAR: '#22C55E', VOCAB_QUIZ: '#3b82f6',
-  WRITING: '#a855f7', SPEAKING: '#f59e0b',
-  READING: '#8b5cf6', LISTENING: '#06b6d4',
-  MIXED: '#6366f1', DAILY_CHALLENGE: '#ef4444',
-  WEEKLY_TEST: '#8b5cf6', MIDTERM: '#f59e0b',
-  FINAL: '#ef4444', PLACEMENT: '#22C55E',
+  GRAMMAR: '#2563EB', VOCAB_QUIZ: '#3b82f6',
+  WRITING: '#a855f7', SPEAKING: '#2563eb',
+  READING: '#3b82f6', LISTENING: '#06b6d4',
+  MIXED: '#6366f1', DAILY_CHALLENGE: '#dc2626',
+  WEEKLY_TEST: '#3b82f6', MIDTERM: '#2563eb',
+  FINAL: '#dc2626', PLACEMENT: '#2563EB',
 };
 
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3b82f6', B1: '#f59e0b', B2: '#8b5cf6', C1: '#ef4444', C2: '#6366f1' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 export default function TestPage() {
   const { testId } = useParams();
@@ -158,8 +158,8 @@ export default function TestPage() {
 
   const answeredCount = Object.values(answersRef.current).filter(v => v !== '').length;
 
-  const timerColor = session && session.timed && timeLeft < 300 ? '#ef4444' : session && session.timed && timeLeft < 600 ? '#f59e0b' : '#22C55E';
-  const timerBg = session && session.timed && timeLeft < 300 ? 'rgba(239,68,68,0.1)' : session && session.timed && timeLeft < 600 ? 'rgba(245,158,11,0.1)' : 'rgba(34,197,94,0.1)';
+  const timerColor = session && session.timed && timeLeft < 300 ? '#dc2626' : session && session.timed && timeLeft < 600 ? '#2563eb' : '#2563EB';
+  const timerBg = session && session.timed && timeLeft < 300 ? 'rgba(239,68,68,0.1)' : session && session.timed && timeLeft < 600 ? 'rgba(245,158,11,0.1)' : 'rgba(37, 99, 235,0.1)';
 
   // Test detail view
   if (selected && session) {
@@ -202,13 +202,13 @@ export default function TestPage() {
             return (
               <div key={idx} style={{
                 marginBottom: 28, padding: '20px 24px', borderRadius: 16,
-                background: isAnswered ? 'rgba(34,197,94,0.04)' : 'rgba(0,0,0,0.02)',
-                border: '2px solid ' + (isAnswered ? 'rgba(34,197,94,0.15)' : 'rgba(0,0,0,0.05)'),
+                background: isAnswered ? 'rgba(37, 99, 235,0.04)' : 'rgba(0,0,0,0.02)',
+                border: '2px solid ' + (isAnswered ? 'rgba(37, 99, 235,0.15)' : 'rgba(0,0,0,0.05)'),
               }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 14 }}>
                   <span style={{
                     minWidth: 28, height: 28, borderRadius: 8,
-                    background: isAnswered ? '#22C55E' : 'rgba(0,0,0,0.08)',
+                    background: isAnswered ? '#2563EB' : 'rgba(0,0,0,0.08)',
                     color: 'white', fontWeight: 900, fontSize: '0.8rem',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                   }}>{idx + 1}</span>
@@ -226,7 +226,7 @@ export default function TestPage() {
                           style={{
                             padding: '10px 14px', borderRadius: 10, textAlign: 'left',
                             fontWeight: 600, fontSize: '0.85rem',
-                            background: isSelected ? 'linear-gradient(135deg, ' + skillColor + ', ' + skillColor + '99)' : 'rgba(255,255,255,0.8)',
+                            background: isSelected ? '#2563eb' : 'rgba(255,255,255,0.8)',
                             color: isSelected ? 'white' : '#4a5568',
                             border: '2px solid ' + (isSelected ? skillColor : 'rgba(0,0,0,0.08)'),
                             cursor: 'pointer', transition: 'all 0.2s',
@@ -256,7 +256,7 @@ export default function TestPage() {
                 onClick={() => window.scrollTo({ top: idx * 300 + 100, behavior: 'smooth' })}
                 style={{
                   width: 32, height: 32, borderRadius: 8,
-                  background: answersRef.current['q_' + idx] ? '#22C55E' : 'rgba(0,0,0,0.06)',
+                  background: answersRef.current['q_' + idx] ? '#2563EB' : 'rgba(0,0,0,0.06)',
                   color: answersRef.current['q_' + idx] ? 'white' : '#718096',
                   border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '0.75rem',
                   transition: 'all 0.2s',
@@ -278,13 +278,13 @@ export default function TestPage() {
           }}>
             <div className="clay-card" style={{ padding: 32, maxWidth: 420, width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                <AlertCircle size={28} color="#f59e0b" />
+                <AlertCircle size={28} color="#2563eb" />
                 <h3 style={{ fontWeight: 900, color: '#1a202c', margin: 0 }}>Xác nhận nộp bài</h3>
               </div>
               <p style={{ color: '#4a5568', fontWeight: 600, marginBottom: 8, lineHeight: 1.7 }}>
                 Bạn đã trả lời <strong>{answeredCount}/{questions.length}</strong> câu.
                 {questions.length - answeredCount > 0 && (
-                  <span style={{ color: '#ef4444' }}> Còn <strong>{questions.length - answeredCount}</strong> câu chưa trả lời.</span>
+                  <span style={{ color: '#dc2626' }}> Còn <strong>{questions.length - answeredCount}</strong> câu chưa trả lời.</span>
                 )}
               </p>
               <p style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', marginBottom: 24 }}>
@@ -310,7 +310,7 @@ export default function TestPage() {
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', marginBottom: 8 }}>
-          <BookOpen size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#8b5cf6' }} />
+          <BookOpen size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#3b82f6' }} />
           Bài Kiểm Tra
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
@@ -359,8 +359,8 @@ export default function TestPage() {
               <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
                 <span style={{
                   padding: '3px 10px', borderRadius: 8,
-                  background: (SKILL_COLORS[test.type] || '#8b5cf6') + '22',
-                  color: SKILL_COLORS[test.type] || '#8b5cf6',
+                  background: (SKILL_COLORS[test.type] || '#3b82f6') + '22',
+                  color: SKILL_COLORS[test.type] || '#3b82f6',
                   fontWeight: 800, fontSize: '0.75rem',
                 }}>
                   {(test.type || '').replace(/_/g, ' ')}
@@ -374,7 +374,7 @@ export default function TestPage() {
                 {test.timed && (
                   <span style={{
                     padding: '3px 10px', borderRadius: 8,
-                    background: 'rgba(239,68,68,0.1)', color: '#ef4444',
+                    background: 'rgba(239,68,68,0.1)', color: '#dc2626',
                     fontWeight: 800, fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 4,
                   }}>
                     <Clock size={12} /> {test.duration} phút
@@ -383,7 +383,7 @@ export default function TestPage() {
                 {test.completed && (
                   <span style={{
                     padding: '3px 10px', borderRadius: 8,
-                    background: 'rgba(34,197,94,0.15)', color: '#16a34a',
+                    background: 'rgba(37, 99, 235,0.15)', color: '#1d4ed8',
                     fontWeight: 800, fontSize: '0.75rem',
                   }}>
                     Hoàn thành: {test.userScore}/10

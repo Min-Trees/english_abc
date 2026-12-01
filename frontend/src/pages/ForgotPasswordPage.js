@@ -68,10 +68,10 @@ export default function ForgotPasswordPage() {
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div style={{
             width: 80, height: 80, borderRadius: 28,
-            background: 'linear-gradient(135deg, #FDBCB4, #22C55E)',
+            background: '#eff6ff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px',
-            boxShadow: '0 12px 32px rgba(253, 188, 180, 0.5)',
+            boxShadow: '0 12px 32px rgba(37, 99, 235, 0.5)',
           }}>
             <Mail size={36} color="white" />
           </div>

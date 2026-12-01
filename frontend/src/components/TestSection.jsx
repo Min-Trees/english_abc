@@ -14,22 +14,22 @@ const S = {
   timerBox: { display: 'flex', alignItems: 'center', gap: 8 },
   timer: { padding: '8px 16px', borderRadius: 10, fontSize: '1.1rem', fontFamily: 'monospace', fontWeight: 700 },
   timerNormal: { background: '#f8fafc', border: '2px solid #e2e8f0', color: '#334155' },
-  timerWarning: { background: '#fef2f2', border: '2px solid #ef4444', color: '#dc2626', animation: 'pulse 1s infinite' },
+  timerWarning: { background: '#fef2f2', border: '2px solid #dc2626', color: '#dc2626', animation: 'pulse 1s infinite' },
   timerCritical: { background: '#dc2626', border: '2px solid #dc2626', color: 'white', animation: 'pulse 0.5s infinite' },
   progress: { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#64748b' },
   progressBar: { width: 150, height: 6, borderRadius: 3, background: '#e2e8f0', overflow: 'hidden' },
-  progressFill: { height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, #3b82f6, #1d4ed8)' },
+  progressFill: { height: '100%', borderRadius: 3, background: '#2563eb' },
   questionCard: { background: 'white', borderRadius: 16, padding: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', marginBottom: 16 },
   questionNum: { fontSize: '0.8rem', fontWeight: 700, color: '#3b82f6', marginBottom: 8 },
   questionText: { fontSize: '1.1rem', fontWeight: 600, color: '#1a202c', lineHeight: 1.5, marginBottom: 16 },
   passage: { background: '#f8fafc', borderRadius: 10, padding: 16, fontSize: '0.95rem', color: '#475569', lineHeight: 1.7, marginBottom: 16, border: '1px solid #e2e8f0' },
   fillBlankInput: { width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #e2e8f0', fontSize: '1rem', outline: 'none', boxSizing: 'border-box' },
   navBtns: { display: 'flex', gap: 12, marginTop: 20, justifyContent: 'center', flexWrap: 'wrap' },
-  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
+  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
   btnSecondary: { padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.95rem' },
-  btnSubmit: { padding: '12px 32px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', boxShadow: '0 4px 12px #10b98140' },
-  btnWarning: { background: 'linear-gradient(135deg, #f59e0b, #d97706)', boxShadow: '0 4px 12px #f59e0b40' },
-  infoBox: { background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', borderRadius: 16, padding: 24, color: 'white', textAlign: 'center', marginBottom: 20 },
+  btnSubmit: { padding: '12px 32px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', boxShadow: '0 4px 12px #10b98140' },
+  btnWarning: { background: '#2563eb', boxShadow: '0 4px 12px #2563eb40' },
+  infoBox: { background: '#2563eb', borderRadius: 16, padding: 24, color: 'white', textAlign: 'center', marginBottom: 20 },
   infoTitle: { fontSize: '1.5rem', fontWeight: 900, marginBottom: 8 },
   infoText: { fontSize: '0.95rem', opacity: 0.9, marginBottom: 4 },
   infoStats: { display: 'flex', gap: 24, justifyContent: 'center', marginTop: 16, flexWrap: 'wrap' },
@@ -233,7 +233,7 @@ export default function TestSection({ test, questions, session, timeLeft, onStar
               Bạn đã trả lời <strong>{answeredCount}/{totalQuestions}</strong> câu.
             </p>
             {answeredCount < totalQuestions && (
-              <p style={{ color: '#f59e0b', marginBottom: 12, fontSize: '0.9rem' }}>
+              <p style={{ color: '#2563eb', marginBottom: 12, fontSize: '0.9rem' }}>
                 Còn {totalQuestions - answeredCount} câu chưa trả lời.
               </p>
             )}

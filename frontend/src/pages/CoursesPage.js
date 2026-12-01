@@ -4,7 +4,7 @@ import { courseAPI } from '../api/api';
 import { BookOpen, Users, Star, ChevronRight } from 'lucide-react';
 
 const LEVELS = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'];
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#ADD8E6', B1: '#FDBCB4', B2: '#f9a59b', C1: '#c084fc' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af' };
 const LEVEL_EMOJIS = { A1: '🌱', A2: '🌿', B1: '🌳', B2: '🚀', C1: '⭐' };
 
 export default function CoursesPage() {
@@ -55,7 +55,7 @@ export default function CoursesPage() {
             className="clay-btn"
             style={{
               background: selectedLevel === level
-                ? (level === 'ALL' ? 'linear-gradient(135deg, #22C55E, #16a34a)' : `linear-gradient(135deg, ${LEVEL_COLORS[level] || '#22C55E'}, ${LEVEL_COLORS[level] || '#16a34a'}bb)`)
+                ? (level === 'ALL' ? '#2563eb' : `#2563eb`)
                 : 'white',
               color: selectedLevel === level ? (level === 'ALL' ? 'white' : '#1a202c') : '#4a5568',
               padding: '8px 20px', fontSize: '0.9rem',
@@ -78,7 +78,7 @@ export default function CoursesPage() {
               {/* Course header */}
               <div style={{
                 height: 140, padding: 24,
-                background: `linear-gradient(135deg, ${LEVEL_COLORS[course.level] || '#22C55E'}44, ${LEVEL_COLORS[course.level] || '#22C55E'}22)`,
+                background: `#2563eb`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '4rem',
               }}>
@@ -88,10 +88,10 @@ export default function CoursesPage() {
               <div style={{ padding: 24 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                   <span style={{
-                    background: `${LEVEL_COLORS[course.level] || '#22C55E'}22`,
-                    color: LEVEL_COLORS[course.level] || '#22C55E',
+                    background: `${LEVEL_COLORS[course.level] || '#2563EB'}22`,
+                    color: LEVEL_COLORS[course.level] || '#2563EB',
                     fontWeight: 800, fontSize: '0.75rem', padding: '3px 10px', borderRadius: 8,
-                    border: `2px solid ${LEVEL_COLORS[course.level] || '#22C55E'}44`,
+                    border: `2px solid ${LEVEL_COLORS[course.level] || '#2563EB'}44`,
                   }}>
                     {course.level}
                   </span>
@@ -116,8 +116,8 @@ export default function CoursesPage() {
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#4a5568' }}>
                     <Users size={14} /> {(course.enrolledCount || 0).toLocaleString()}
                   </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#f59e0b' }}>
-                    <Star size={14} fill="#f59e0b" /> {course.rating}
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#2563eb' }}>
+                    <Star size={14} fill="#2563eb" /> {course.rating}
                   </span>
                 </div>
 

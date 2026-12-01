@@ -46,7 +46,7 @@ const TYPE_ICONS = {
   DRAG_DROP: <Grid3X3 size={16} />,
 };
 
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3B82F6', B1: '#8B5CF6', B2: '#F59E0B', C1: '#EF4444', C2: '#6366f1' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 // ─── Exercise Listing View ─────────────────────────────────────────────────────
 function ExerciseListing({ onStartExercise }) {
@@ -178,9 +178,9 @@ function ExerciseListing({ onStartExercise }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <div style={{
-                      width: 36, height: 36, borderRadius: 10, background: '#8b5cf622',
+                      width: 36, height: 36, borderRadius: 10, background: '#3b82f622',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: '#8b5cf6', flexShrink: 0,
+                      color: '#3b82f6', flexShrink: 0,
                     }}>
                       {TYPE_ICONS[ex.type] || <FileText size={16} />}
                     </div>
@@ -226,7 +226,7 @@ function ExerciseListing({ onStartExercise }) {
                   {bestScore != null ? (
                     <span style={{
                       fontSize: '0.78rem', fontWeight: 800,
-                      color: bestScore >= 8 ? '#22C55E' : bestScore >= 5 ? '#f59e0b' : '#ef4444',
+                      color: bestScore >= 8 ? '#2563EB' : bestScore >= 5 ? '#2563eb' : '#dc2626',
                     }}>
                       Cao nhất: {bestScore}/10
                     </span>
@@ -381,7 +381,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
     return (
       <div style={{ maxWidth: 900, margin: '0 auto', padding: 24, textAlign: 'center' }}>
         <div className="clay-card" style={{ padding: 40 }}>
-          <p style={{ color: '#ef4444', fontWeight: 600 }}>Không tìm thấy bài tập</p>
+          <p style={{ color: '#dc2626', fontWeight: 600 }}>Không tìm thấy bài tập</p>
           <button className="clay-btn clay-btn-primary" style={{ marginTop: 16 }}
             onClick={navigateBack}>← Quay lại danh sách</button>
         </div>
@@ -397,7 +397,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '24px' }}>
         <div className="clay-card" style={{ padding: 32, marginBottom: 24, textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 12,
-            color: (result.score || 0) >= 8 ? '#22C55E' : (result.score || 0) >= 5 ? '#f59e0b' : '#ef4444' }}>
+            color: (result.score || 0) >= 8 ? '#2563EB' : (result.score || 0) >= 5 ? '#2563eb' : '#dc2626' }}>
             {(result.score || 0) >= 8 ? '🎉' : (result.score || 0) >= 5 ? '👍' : '💪'}
           </div>
           <h2 style={{ fontWeight: 900, fontSize: '1.4rem', color: '#1a202c', marginBottom: 8 }}>
@@ -415,9 +415,9 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
 
         {/* AI Summary */}
         {aiGrading && (
-          <div className="clay-card" style={{ padding: 24, marginBottom: 24, border: '2px solid #8b5cf633',
-            background: 'linear-gradient(135deg, #8b5cf611, #8b5cf605)' }}>
-            <h3 style={{ fontWeight: 800, color: '#8b5cf6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="clay-card" style={{ padding: 24, marginBottom: 24, border: '2px solid #3b82f633',
+            background: '#2563eb' }}>
+            <h3 style={{ fontWeight: 800, color: '#3b82f6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
               🤖 Đánh giá từ AI
             </h3>
             {aiGrading.summary && (
@@ -433,7 +433,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ color: '#718096', fontSize: '0.82rem' }}>{d.feedback}</span>
                       <span style={{ fontWeight: 900, fontSize: '0.88rem',
-                        color: (d.score || 0) >= 7 ? '#22C55E' : (d.score || 0) >= 5 ? '#f59e0b' : '#ef4444' }}>
+                        color: (d.score || 0) >= 7 ? '#2563EB' : (d.score || 0) >= 5 ? '#2563eb' : '#dc2626' }}>
                         {d.score}/10
                       </span>
                     </div>
@@ -449,10 +449,10 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {(result.questionResults || []).map((qr, idx) => (
             <div key={idx} className="clay-card" style={{ padding: 20,
-              borderLeft: `4px solid ${qr.correct === true ? '#22C55E' : qr.correct === false ? '#ef4444' : '#8b5cf6'}` }}>
+              borderLeft: `4px solid ${qr.correct === true ? '#2563EB' : qr.correct === false ? '#dc2626' : '#3b82f6'}` }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                {qr.correct === true ? <CheckCircle size={20} color="#22C55E" style={{ flexShrink: 0, marginTop: 2 }} />
-                  : qr.correct === false ? <XCircle size={20} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
+                {qr.correct === true ? <CheckCircle size={20} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} />
+                  : qr.correct === false ? <XCircle size={20} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />
                     : <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>🤖</span>}
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
@@ -460,7 +460,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                       Câu {idx + 1}: {qr.question}
                     </span>
                     <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6,
-                      background: '#8b5cf622', color: '#8b5cf6', fontWeight: 700 }}>
+                      background: '#3b82f622', color: '#3b82f6', fontWeight: 700 }}>
                       {QUESTION_TYPE_LABELS[qr.type] || qr.type}
                     </span>
                   </div>
@@ -468,7 +468,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                   {qr.type === 'MULTIPLE_CHOICE' && (
                     <div style={{ fontSize: '0.85rem', color: '#718096' }}>
                       <span style={{ fontWeight: 600 }}>Đáp án của bạn: </span>
-                      <span style={{ color: qr.correct ? '#22C55E' : '#ef4444', fontWeight: 600 }}>
+                      <span style={{ color: qr.correct ? '#2563EB' : '#dc2626', fontWeight: 600 }}>
                         {qr.userAnswer || '(trống)'}
                       </span>
                     </div>
@@ -476,7 +476,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                   {qr.type === 'FILL_BLANK' && (
                     <div style={{ fontSize: '0.85rem', color: '#718096' }}>
                       <span style={{ fontWeight: 600 }}>Đáp án của bạn: </span>
-                      <span style={{ color: qr.correct ? '#22C55E' : '#ef4444', fontWeight: 600 }}>
+                      <span style={{ color: qr.correct ? '#2563EB' : '#dc2626', fontWeight: 600 }}>
                         {qr.userAnswer || '(trống)'}
                       </span>
                     </div>
@@ -490,9 +490,9 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                       )}
                       {qr.aiScore != null && (
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 12px', borderRadius: 20,
-                          background: qr.aiScore >= 7 ? '#22C55E11' : qr.aiScore >= 5 ? '#f59e0b11' : '#ef444411' }}>
+                          background: qr.aiScore >= 7 ? '#2563EB11' : qr.aiScore >= 5 ? '#2563eb11' : '#dc262611' }}>
                           <span style={{ fontWeight: 900, fontSize: '0.85rem',
-                            color: qr.aiScore >= 7 ? '#22C55E' : qr.aiScore >= 5 ? '#f59e0b' : '#ef4444' }}>
+                            color: qr.aiScore >= 7 ? '#2563EB' : qr.aiScore >= 5 ? '#2563eb' : '#dc2626' }}>
                             {qr.aiScore}/10
                           </span>
                           <span style={{ color: '#718096', fontSize: '0.78rem' }}>AI chấm</span>
@@ -512,11 +512,11 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                   {qr.correct === false && qr.correctAnswer && (
                     <div style={{ fontSize: '0.85rem', color: '#718096', marginTop: 4 }}>
                       <span style={{ fontWeight: 600 }}>Đáp án đúng: </span>
-                      <span style={{ color: '#22C55E', fontWeight: 600 }}>{qr.correctAnswer}</span>
+                      <span style={{ color: '#2563EB', fontWeight: 600 }}>{qr.correctAnswer}</span>
                     </div>
                   )}
                   {qr.explanation && (
-                    <div style={{ marginTop: 8, padding: '8px 12px', borderRadius: 8, background: '#8b5cf611', fontSize: '0.82rem', color: '#6b21a8' }}>
+                    <div style={{ marginTop: 8, padding: '8px 12px', borderRadius: 8, background: '#3b82f611', fontSize: '0.82rem', color: '#6b21a8' }}>
                       💡 {qr.explanation}
                     </div>
                   )}
@@ -550,8 +550,8 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
           </div>
           {timeLeft != null && (
             <div style={{ padding: '8px 16px', borderRadius: 10,
-              background: timeLeft < 60 ? '#ef444422' : '#f59e0b22',
-              color: timeLeft < 60 ? '#ef4444' : '#f59e0b',
+              background: timeLeft < 60 ? '#dc262622' : '#2563eb22',
+              color: timeLeft < 60 ? '#dc2626' : '#2563eb',
               fontWeight: 900, fontSize: '1.1rem' }}>
               ⏱ {formatTime(timeLeft)}
             </div>
@@ -560,7 +560,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         <div style={{ marginTop: 12, display: 'flex', gap: 6, alignItems: 'center' }}>
           <div style={{ flex: 1, background: 'rgba(0,0,0,0.06)', borderRadius: 6, height: 6, overflow: 'hidden' }}>
             <div style={{ width: `${(answeredCount / questions.length) * 100}%`,
-              height: '100%', background: '#22C55E', borderRadius: 6, transition: 'width 0.3s' }} />
+              height: '100%', background: '#2563EB', borderRadius: 6, transition: 'width 0.3s' }} />
           </div>
           <span style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>
             {answeredCount}/{questions.length} đã trả lời
@@ -579,14 +579,14 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         {questions.map((q, idx) => (
           <div key={q.id} className="clay-card" style={{ padding: 24 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, flexWrap: 'wrap' }}>
-              <span style={{ background: '#22C55E22', color: '#22C55E', padding: '3px 12px', borderRadius: 8, fontSize: '0.85rem', fontWeight: 800 }}>
+              <span style={{ background: '#2563EB22', color: '#2563EB', padding: '3px 12px', borderRadius: 8, fontSize: '0.85rem', fontWeight: 800 }}>
                 Câu {idx + 1}
               </span>
-              <span style={{ background: '#8b5cf622', color: '#8b5cf6', padding: '3px 10px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 700 }}>
+              <span style={{ background: '#3b82f622', color: '#3b82f6', padding: '3px 10px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 700 }}>
                 {QUESTION_TYPE_LABELS[q.type] || q.type}
               </span>
               {q.points > 1 && (
-                <span style={{ background: '#f59e0b22', color: '#f59e0b', padding: '3px 8px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 700 }}>
+                <span style={{ background: '#2563eb22', color: '#2563eb', padding: '3px 8px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 700 }}>
                   {q.points} điểm
                 </span>
               )}

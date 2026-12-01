@@ -229,9 +229,9 @@ const SpeakingRecorder = ({
   };
 
   const getDurationColor = () => {
-    if (recordingTime < minDuration) return '#ef4444';
-    if (recordingTime > maxDuration * 0.9) return '#f59e0b';
-    return '#22C55E';
+    if (recordingTime < minDuration) return '#dc2626';
+    if (recordingTime > maxDuration * 0.9) return '#2563eb';
+    return '#2563EB';
   };
 
   if (!isSupported) {
@@ -243,8 +243,8 @@ const SpeakingRecorder = ({
         border: '1px solid rgba(239,68,68,0.2)',
         textAlign: 'center',
       }}>
-        <AlertCircle size={24} color="#ef4444" style={{ marginBottom: 8 }} />
-        <p style={{ color: '#ef4444', fontWeight: 600 }}>Trình duyệt không hỗ trợ ghi âm</p>
+        <AlertCircle size={24} color="#dc2626" style={{ marginBottom: 8 }} />
+        <p style={{ color: '#dc2626', fontWeight: 600 }}>Trình duyệt không hỗ trợ ghi âm</p>
         <p style={{ color: '#718096', fontSize: '0.85rem', marginTop: 8 }}>
           Vui lòng sử dụng Chrome, Firefox, hoặc Edge để ghi âm
         </p>
@@ -265,7 +265,7 @@ const SpeakingRecorder = ({
           fontWeight: 500,
           lineHeight: 1.6,
         }}>
-          <strong style={{ color: '#f59e0b' }}>Hướng dẫn:</strong> {instructions}
+          <strong style={{ color: '#2563eb' }}>Hướng dẫn:</strong> {instructions}
         </div>
       )}
 
@@ -280,7 +280,7 @@ const SpeakingRecorder = ({
             alignItems: 'center',
             gap: 8,
             fontSize: '0.85rem',
-            color: '#ef4444',
+            color: '#dc2626',
             fontWeight: 600,
           }}>
             <AlertCircle size={16} />
@@ -306,7 +306,7 @@ const SpeakingRecorder = ({
             alignItems: 'center',
             gap: 8,
             fontSize: '0.85rem',
-            color: '#ef4444',
+            color: '#dc2626',
             fontWeight: 600,
           }}>
             <AlertCircle size={16} />
@@ -320,10 +320,10 @@ const SpeakingRecorder = ({
             height: 100,
             borderRadius: '50%',
             background: isRecording
-              ? 'linear-gradient(135deg, #ef4444, #dc2626)'
+              ? '#2563eb'
               : audioUrl
-              ? 'linear-gradient(135deg, #22C55E, #16a34a)'
-              : 'linear-gradient(135deg, #f59e0b, #d97706)',
+              ? '#2563eb'
+              : '#2563eb',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -347,7 +347,7 @@ const SpeakingRecorder = ({
             fontSize: '2rem',
             fontWeight: 900,
             fontFamily: 'monospace',
-            color: isRecording ? '#ef4444' : '#1a202c',
+            color: isRecording ? '#dc2626' : '#1a202c',
             marginBottom: 8,
           }}>
             {isRecording ? formatTime(recordingTime) : audioUrl ? formatTime(playbackTime) + ' / ' + formatTime(duration) : '00:00'}
@@ -411,7 +411,7 @@ const SpeakingRecorder = ({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                  background: '#2563eb',
                 }}
               >
                 <Square size={24} color="white" fill="white" />
@@ -451,7 +451,7 @@ const SpeakingRecorder = ({
                   background: 'rgba(239,68,68,0.1)',
                 }}
               >
-                <Trash2 size={20} color="#ef4444" />
+                <Trash2 size={20} color="#dc2626" />
               </button>
               <button
                 onClick={startRecording}
@@ -481,10 +481,10 @@ const SpeakingRecorder = ({
           color: '#718096',
           fontWeight: 600,
         }}>
-          <span style={{ color: recordingTime < minDuration ? '#ef4444' : '#22C55E' }}>
+          <span style={{ color: recordingTime < minDuration ? '#dc2626' : '#2563EB' }}>
             Tối thiểu: {minDuration}s
           </span>
-          <span style={{ color: recordingTime > maxDuration ? '#ef4444' : '#718096' }}>
+          <span style={{ color: recordingTime > maxDuration ? '#dc2626' : '#718096' }}>
             Tối đa: {maxDuration}s
           </span>
           <span style={{ color: getDurationColor() }}>
@@ -553,7 +553,7 @@ const SpeakingRecorder = ({
               <span style={{
                 fontWeight: 900,
                 fontSize: '1.1rem',
-                color: feedback.score >= 7 ? '#22C55E' : '#f59e0b',
+                color: feedback.score >= 7 ? '#2563EB' : '#2563eb',
               }}>
                 {feedback.score}/{feedback.maxScore}
               </span>
@@ -572,7 +572,7 @@ const SpeakingRecorder = ({
               padding: '4px 12px',
               borderRadius: 20,
               background: 'rgba(139,92,246,0.1)',
-              color: '#8b5cf6',
+              color: '#3b82f6',
               fontWeight: 700,
               fontSize: '0.8rem',
             }}>

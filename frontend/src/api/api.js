@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8085/api';
 
 // Create axios instance
 const api = axios.create({
@@ -155,10 +155,12 @@ export const forumAPI = {
 // ─── Gamification API ─────────────────────────────────────────────────────────
 export const gamificationAPI = {
   getStats: () => api.get('/gamification/stats'),
+  getLevel: () => api.get('/gamification/level'),
   getBadges: () => api.get('/gamification/badges'),
   getMyBadges: () => api.get('/gamification/my-badges'),
   getLeaderboard: (limit) => api.get('/gamification/leaderboard', { params: { limit } }),
   getStreak: () => api.get('/gamification/streak'),
+  recordActivity: () => api.post('/gamification/activity'),
 };
 
 // ─── Notification API ──────────────────────────────────────────────────────────
@@ -181,6 +183,7 @@ export const mentorAPI = {
 
 // ─── Placement Test API ────────────────────────────────────────────────────────
 export const placementAPI = {
+  getQuestions: () => api.get('/placement/questions'),
   start: (level) => api.post('/placement/start', {}, { params: { level } }),
   submit: (data) => api.post('/placement/submit', data),
   getResult: () => api.get('/placement/result'),
@@ -232,6 +235,16 @@ export const analyticsAPI = {
 // ─── AI Writing API ────────────────────────────────────────────────────────────
 export const writingAPI = {
   check: (text) => api.post('/ai/writing-check', { text }),
+};
+
+// ─── Speech API ────────────────────────────────────────────────────────────────
+export const speechAPI = {
+  transcribe: (formData) => api.post('/speech/transcribe', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  transcribeAndScore: (formData) => api.post('/speech/transcribe-and-score', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
 };
 
 // ─── Agent API ─────────────────────────────────────────────────────────────────
@@ -341,6 +354,17 @@ export const chatAPI = {
 export const recommendationAPI = {
   get: () => api.get('/recommendations'),
   getWeeklyPlan: () => api.get('/recommendations/weekly-plan'),
+};
+
+// ─── Personalization Engine API (Adaptive & Mistake Bank) ──────────────────────
+export const personalizationAPI = {
+  getProfile: () => api.get('/personalization/profile'),
+  updateProfile: (data) => api.put('/personalization/profile', data),
+  getDailyPlan: () => api.get('/personalization/daily-plan'),
+  getMistakes: () => api.get('/personalization/mistakes'),
+  addMistake: (data) => api.post('/personalization/mistakes', data),
+  resolveMistake: (id) => api.post(`/personalization/mistakes/${id}/resolve`),
+  getMistakeQuiz: () => api.get('/personalization/mistakes/quiz'),
 };
 
 // ─── Password Reset API ────────────────────────────────────────────────────────

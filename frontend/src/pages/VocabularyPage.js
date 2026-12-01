@@ -4,7 +4,7 @@ import { BookOpen, Check, X, Save, Shuffle, RotateCcw, Plus, Pencil, Edit3 } fro
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const CATEGORIES = ['Travel', 'Business', 'Daily', 'Academic', 'Food', 'Technology', 'Health', 'Sports'];
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3B82F6', B1: '#8B5CF6', B2: '#F59E0B', C1: '#EF4444', C2: '#6366f1' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 export default function VocabularyPage() {
   const { user } = useAuth();
@@ -307,7 +307,7 @@ export default function VocabularyPage() {
           style={{
             padding: '10px 20px',
             fontSize: '0.9rem',
-            background: '#8b5cf6',
+            background: '#3b82f6',
             color: 'white',
             border: 'none',
             borderRadius: '10px',
@@ -335,9 +335,9 @@ export default function VocabularyPage() {
         }}>
           {[
             { label: 'Đã lưu', value: stats.totalSaved, color: '#3b82f6' },
-            { label: 'Đã học', value: stats.totalLearned, color: '#22C55E' },
-            { label: 'Lượt ôn', value: stats.totalReviews, color: '#f59e0b' },
-            { label: 'Độ chính xác', value: stats.accuracy + '%', color: '#8b5cf6' },
+            { label: 'Đã học', value: stats.totalLearned, color: '#2563EB' },
+            { label: 'Lượt ôn', value: stats.totalReviews, color: '#2563eb' },
+            { label: 'Độ chính xác', value: stats.accuracy + '%', color: '#3b82f6' },
           ].map((s, i) => (
             <div key={i} className="clay-card" style={{ padding: 16, textAlign: 'center' }}>
               <div style={{ fontWeight: 900, fontSize: '1.4rem', color: s.color }}>{s.value}</div>
@@ -354,8 +354,8 @@ export default function VocabularyPage() {
             style={{
               padding: '10px 18px', border: 'none', cursor: 'pointer', fontWeight: 700,
               fontSize: '0.9rem', background: 'transparent',
-              color: activeTab === tab.id ? '#22C55E' : '#718096',
-              borderBottom: activeTab === tab.id ? '3px solid #22C55E' : '3px solid transparent',
+              color: activeTab === tab.id ? '#2563EB' : '#718096',
+              borderBottom: activeTab === tab.id ? '3px solid #2563EB' : '3px solid transparent',
               borderRadius: '8px 8px 0 0', transition: 'all 0.2s',
             }}>
             {tab.label}
@@ -416,12 +416,12 @@ export default function VocabularyPage() {
                             <button
                               onClick={() => handleEditWord(word)}
                               style={{
-                                background: '#f59e0b22',
-                                border: '1px solid #f59e0b44',
+                                background: '#2563eb22',
+                                border: '1px solid #2563eb44',
                                 borderRadius: 6,
                                 padding: '3px 7px',
                                 cursor: 'pointer',
-                                color: '#f59e0b',
+                                color: '#2563eb',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 display: 'flex',
@@ -434,12 +434,12 @@ export default function VocabularyPage() {
                             <button
                               onClick={() => handleDeleteWord(word.id, word.createdBy)}
                               style={{
-                                background: '#ef444422',
-                                border: '1px solid #ef444444',
+                                background: '#dc262622',
+                                border: '1px solid #dc262644',
                                 borderRadius: 6,
                                 padding: '3px 7px',
                                 cursor: 'pointer',
-                                color: '#ef4444',
+                                color: '#dc2626',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 display: 'flex',
@@ -462,7 +462,7 @@ export default function VocabularyPage() {
                       </div>
                     )}
                     <button
-                      className={`clay-btn ${isSaved ? 'clay-btn-green' : ''}`}
+                      className={`clay-btn ${isSaved ? 'clay-btn-primary' : ''}`}
                       style={{ fontSize: '0.82rem', padding: '5px 12px' }}
                       onClick={() => isSaved ? removeWord(word.id) : saveWord(word.id)}
                     >
@@ -489,15 +489,15 @@ export default function VocabularyPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '0.85rem', color: '#718096', marginBottom: 6 }}>
               <span>Thẻ {currentCard + 1} / {flashcards.length}</span>
               <span>
-                <span style={{ color: '#22C55E' }}>✓ {sessionStats.correct}</span>
+                <span style={{ color: '#2563EB' }}>✓ {sessionStats.correct}</span>
                 {' '}
-                <span style={{ color: '#ef4444' }}>✗ {sessionStats.incorrect}</span>
+                <span style={{ color: '#dc2626' }}>✗ {sessionStats.incorrect}</span>
               </span>
             </div>
             <div style={{ background: 'rgba(0,0,0,0.06)', borderRadius: 8, height: 6, overflow: 'hidden' }}>
               <div style={{
                 width: `${((currentCard) / flashcards.length) * 100}%`,
-                height: '100%', background: '#22C55E', borderRadius: 8, transition: 'width 0.3s',
+                height: '100%', background: '#2563EB', borderRadius: 8, transition: 'width 0.3s',
               }} />
             </div>
           </div>
@@ -510,7 +510,7 @@ export default function VocabularyPage() {
             return (
               <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }}>
                 <button
-                  className={`clay-btn ${isSaved ? 'clay-btn-green' : ''}`}
+                  className={`clay-btn ${isSaved ? 'clay-btn-primary' : ''}`}
                   style={{ fontSize: '0.85rem', padding: '8px 16px' }}
                   onClick={() => {
                     const vocabId = card.vocabularyId || card.id;
@@ -546,8 +546,8 @@ export default function VocabularyPage() {
                     visibility: flipped ? 'hidden' : 'visible',
                     backfaceVisibility: 'hidden',
                     minHeight: 220, borderRadius: 20, cursor: 'pointer',
-                    background: 'linear-gradient(135deg, #f59e0b22, #f59e0b11)',
-                    border: '2px solid #f59e0b33',
+                    background: '#2563eb',
+                    border: '2px solid #2563eb33',
                     display: 'flex', flexDirection: 'column',
                     alignItems: 'center', justifyContent: 'center',
                     padding: 40, textAlign: 'center',
@@ -576,16 +576,16 @@ export default function VocabularyPage() {
                     backfaceVisibility: 'hidden',
                     transform: 'rotateX(180deg)',
                     minHeight: 220, borderRadius: 20, cursor: 'pointer',
-                    background: 'linear-gradient(135deg, #22C55E22, #22C55E11)',
-                    border: '2px solid #22C55E33',
+                    background: '#2563eb',
+                    border: '2px solid #2563EB33',
                     display: 'flex', flexDirection: 'column',
                     alignItems: 'center', justifyContent: 'center',
                     padding: 40, textAlign: 'center',
-                    boxShadow: '0 8px 24px rgba(34,197,94,0.15)',
+                    boxShadow: '0 8px 24px rgba(37, 99, 235,0.15)',
                   }}
                     onClick={() => setFlipped(!flipped)}
                   >
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#22C55E', marginBottom: 8 }}>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#2563EB', marginBottom: 8 }}>
                       {card.translation}
                     </div>
                     {card.definition && (
@@ -614,7 +614,7 @@ export default function VocabularyPage() {
             <button
               onClick={() => markReview(false)}
               className="clay-btn"
-              style={{ padding: '12px 32px', fontSize: '1rem', background: '#ef444422', color: '#ef4444', border: '2px solid #ef444433' }}
+              style={{ padding: '12px 32px', fontSize: '1rem', background: '#dc262622', color: '#dc2626', border: '2px solid #dc262633' }}
             >
               <X size={18} /> Chưa nhớ
             </button>
@@ -628,7 +628,7 @@ export default function VocabularyPage() {
             <button
               onClick={() => markReview(true)}
               className="clay-btn"
-              style={{ padding: '12px 32px', fontSize: '1rem', background: '#22C55E22', color: '#22C55E', border: '2px solid #22C55E33' }}
+              style={{ padding: '12px 32px', fontSize: '1rem', background: '#2563EB22', color: '#2563EB', border: '2px solid #2563EB33' }}
             >
               <Check size={18} /> Nhớ rồi
             </button>
@@ -647,11 +647,11 @@ export default function VocabularyPage() {
           </h2>
           <div style={{ display: 'flex', gap: 20, justifyContent: 'center', marginBottom: 24 }}>
             <div className="clay-card" style={{ padding: 20, minWidth: 100, textAlign: 'center' }}>
-              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#22C55E' }}>{sessionStats.correct}</div>
+              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#2563EB' }}>{sessionStats.correct}</div>
               <div style={{ fontSize: '0.78rem', color: '#718096', fontWeight: 600 }}>Nhớ đúng</div>
             </div>
             <div className="clay-card" style={{ padding: 20, minWidth: 100, textAlign: 'center' }}>
-              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#ef4444' }}>{sessionStats.incorrect}</div>
+              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#dc2626' }}>{sessionStats.incorrect}</div>
               <div style={{ fontSize: '0.78rem', color: '#718096', fontWeight: 600 }}>Chưa nhớ</div>
             </div>
           </div>
@@ -667,7 +667,7 @@ export default function VocabularyPage() {
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <h3 style={{ fontWeight: 800, color: '#1a202c' }}>Từ đã lưu ({savedWords.length})</h3>
-            <button className="clay-btn clay-btn-green" onClick={() => startFlashcards('saved')} disabled={savedWords.length === 0}>
+            <button className="clay-btn clay-btn-primary" onClick={() => startFlashcards('saved')} disabled={savedWords.length === 0}>
               <Shuffle size={14} /> Luyện flashcard
             </button>
           </div>
@@ -682,7 +682,7 @@ export default function VocabularyPage() {
                 <div key={word.id} className="clay-card" style={{ padding: 16 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
                     <div style={{ fontWeight: 800, color: '#1a202c' }}>{word.word}</div>
-                    {word.learned && <span style={{ color: '#22C55E', fontSize: '0.75rem', fontWeight: 700 }}>✓ Đã học</span>}
+                    {word.learned && <span style={{ color: '#2563EB', fontSize: '0.75rem', fontWeight: 700 }}>✓ Đã học</span>}
                   </div>
                   <div style={{ fontSize: '0.85rem', color: '#718096', marginBottom: 4 }}>{word.translation}</div>
                   {word.pronunciation && (
@@ -743,7 +743,7 @@ export default function VocabularyPage() {
             <form onSubmit={handleSubmitWord}>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ display: 'block', fontWeight: 600, marginBottom: 6, color: '#4a5568', fontSize: '0.9rem' }}>
-                  Từ * <span style={{ color: '#ef4444' }}>(bắt buộc)</span>
+                  Từ * <span style={{ color: '#dc2626' }}>(bắt buộc)</span>
                 </label>
                 <input
                   type="text"
@@ -772,7 +772,7 @@ export default function VocabularyPage() {
 
               <div style={{ marginBottom: 16 }}>
                 <label style={{ display: 'block', fontWeight: 600, marginBottom: 6, color: '#4a5568', fontSize: '0.9rem' }}>
-                  Nghĩa * <span style={{ color: '#ef4444' }}>(bắt buộc)</span>
+                  Nghĩa * <span style={{ color: '#dc2626' }}>(bắt buộc)</span>
                 </label>
                 <input
                   type="text"
@@ -864,7 +864,7 @@ export default function VocabularyPage() {
                 >
                   Hủy
                 </button>
-                <button type="submit" className="clay-btn clay-btn-green">
+                <button type="submit" className="clay-btn clay-btn-primary">
                   <Plus size={14} /> {editingWord ? 'Lưu thay đổi' : 'Thêm từ'}
                 </button>
               </div>

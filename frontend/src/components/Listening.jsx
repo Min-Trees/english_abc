@@ -5,7 +5,7 @@ const S = {
   header: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 },
   title: { fontSize: '1.25rem', fontWeight: 700, color: '#1a202c', margin: 0 },
   audioPlayer: { background: 'white', borderRadius: 16, padding: 20, marginBottom: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', gap: 16 },
-  playBtn: { width: 56, height: 56, borderRadius: '50%', border: 'none', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', fontSize: '1.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  playBtn: { width: 56, height: 56, borderRadius: '50%', border: 'none', background: '#2563eb', color: 'white', fontSize: '1.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   progressWrapper: { flex: 1 },
   progressBar: { width: '100%', height: 6, borderRadius: 3, background: '#e2e8f0', cursor: 'pointer', position: 'relative', overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 3, background: '#3b82f6', transition: 'width 0.1s linear' },
@@ -16,7 +16,7 @@ const S = {
   optionBtn: { padding: '12px 16px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', textAlign: 'left', fontSize: '0.95rem', color: '#475569', cursor: 'pointer', transition: 'all 0.2s', fontWeight: 500 },
   optionSelected: { borderColor: '#3b82f6', background: '#eff6ff', color: '#1e40af' },
   optionCorrect: { borderColor: '#10b981', background: '#f0fdf4', color: '#15803d' },
-  optionWrong: { borderColor: '#ef4444', background: '#fef2f2', color: '#dc2626' },
+  optionWrong: { borderColor: '#dc2626', background: '#fef2f2', color: '#dc2626' },
   transcript: { background: '#f8fafc', borderRadius: 10, padding: 12, fontSize: '0.85rem', color: '#64748b', marginTop: 12, maxHeight: 200, overflowY: 'auto', border: '1px solid #e2e8f0' },
   showTranscriptBtn: { fontSize: '0.8rem', color: '#3b82f6', cursor: 'pointer', background: 'none', border: 'none', fontWeight: 600, marginTop: 8 },
 };

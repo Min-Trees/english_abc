@@ -3,7 +3,7 @@ import { agentAPI, resultAPI } from '../api/api';
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { Trophy, Target, TrendingUp } from 'lucide-react';
 
-const SKILL_COLORS = { WRITING: '#22C55E', SPEAKING: '#ADD8E6', READING: '#FDBCB4', LISTENING: '#c084fc' };
+const SKILL_COLORS = { WRITING: '#2563EB', SPEAKING: '#DBEAFE', READING: '#DBEAFE', LISTENING: '#c084fc' };
 
 export default function ProgressPage() {
   const [results, setResults] = useState([]);
@@ -90,13 +90,13 @@ export default function ProgressPage() {
         {/* Radar Chart */}
         <div className="clay-card" style={{ padding: 28 }}>
           <h3 style={{ fontWeight: 800, marginBottom: 20, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Target size={20} color="#22C55E" /> Tổng quan kỹ năng
+            <Target size={20} color="#2563EB" /> Tổng quan kỹ năng
           </h3>
           <ResponsiveContainer width="100%" height={250}>
             <RadarChart data={radarData}>
-              <PolarGrid stroke="rgba(173,216,230,0.4)" />
+              <PolarGrid stroke="rgba(219, 234, 254,0.4)" />
               <PolarAngleAxis dataKey="skill" tick={{ fontFamily: 'Nunito', fontWeight: 700, fontSize: 12 }} />
-              <Radar name="Score" dataKey="score" stroke="#22C55E" fill="#22C55E" fillOpacity={0.25} strokeWidth={2} />
+              <Radar name="Score" dataKey="score" stroke="#2563EB" fill="#2563EB" fillOpacity={0.25} strokeWidth={2} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
@@ -104,16 +104,16 @@ export default function ProgressPage() {
         {/* Line Chart */}
         <div className="clay-card" style={{ padding: 28 }}>
           <h3 style={{ fontWeight: 800, marginBottom: 20, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <TrendingUp size={20} color="#ADD8E6" /> Xu hướng điểm số
+            <TrendingUp size={20} color="#DBEAFE" /> Xu hướng điểm số
           </h3>
           {lineData.length > 0 ? (
             <ResponsiveContainer width="100%" height={250}>
               <LineChart data={lineData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(173,216,230,0.3)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(219, 234, 254,0.3)" />
                 <XAxis dataKey="name" tick={{ fontFamily: 'Nunito', fontWeight: 700, fontSize: 11 }} />
                 <YAxis domain={[0, 10]} tick={{ fontFamily: 'Nunito', fontWeight: 700, fontSize: 11 }} />
                 <Tooltip contentStyle={{ borderRadius: 12, fontFamily: 'Nunito', fontWeight: 700 }} />
-                <Line type="monotone" dataKey="score" stroke="#22C55E" strokeWidth={3} dot={{ fill: '#22C55E', r: 5 }} />
+                <Line type="monotone" dataKey="score" stroke="#2563EB" strokeWidth={3} dot={{ fill: '#2563EB', r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -128,7 +128,7 @@ export default function ProgressPage() {
       {guidance && (
         <div className="clay-card" style={{ padding: 28 }}>
           <h3 style={{ fontWeight: 800, marginBottom: 20, color: '#1a202c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Trophy size={20} color="#FDBCB4" /> Gợi ý từ AI
+            <Trophy size={20} color="#DBEAFE" /> Gợi ý từ AI
           </h3>
           <p style={{ color: '#4a5568', fontWeight: 600, lineHeight: 1.7, marginBottom: 20, fontSize: '1rem' }}>
             {guidance.content?.summary}
@@ -140,9 +140,9 @@ export default function ProgressPage() {
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {guidance.content.weaknesses.map((w, i) => (
                   <span key={i} style={{
-                    background: 'rgba(253,188,180,0.2)', color: '#7c2d12',
+                    background: 'rgba(37, 99, 235,0.2)', color: '#1d4ed8',
                     fontWeight: 700, fontSize: '0.85rem', padding: '6px 14px', borderRadius: 10,
-                    border: '2px solid rgba(253,188,180,0.4)',
+                    border: '2px solid rgba(37, 99, 235,0.4)',
                   }}>{w}</span>
                 ))}
               </div>
@@ -155,10 +155,10 @@ export default function ProgressPage() {
               {guidance.content.recommendations.map((rec, i) => (
                 <div key={i} style={{
                   display: 'flex', gap: 10, padding: '10px 16px', borderRadius: 12,
-                  background: 'rgba(34,197,94,0.05)', border: '2px solid rgba(34,197,94,0.12)',
+                  background: 'rgba(37, 99, 235,0.05)', border: '2px solid rgba(37, 99, 235,0.12)',
                   marginBottom: 8,
                 }}>
-                  <span style={{ color: '#22C55E', fontWeight: 900 }}>→</span>
+                  <span style={{ color: '#2563EB', fontWeight: 900 }}>→</span>
                   <span style={{ fontWeight: 600, color: '#4a5568', fontSize: '0.9rem' }}>{rec}</span>
                 </div>
               ))}

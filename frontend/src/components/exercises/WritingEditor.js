@@ -135,9 +135,9 @@ const WritingEditor = ({
   };
 
   const getWordCountColor = () => {
-    if (wordCount < minWords) return '#ef4444';
-    if (wordCount > maxWords) return '#f59e0b';
-    return '#22C55E';
+    if (wordCount < minWords) return '#dc2626';
+    if (wordCount > maxWords) return '#2563eb';
+    return '#2563EB';
   };
 
   const getWordCountMessage = () => {
@@ -159,7 +159,7 @@ const WritingEditor = ({
           fontWeight: 500,
           lineHeight: 1.6,
         }}>
-          <strong style={{ color: '#8b5cf6' }}>Hướng dẫn:</strong> {instructions}
+          <strong style={{ color: '#3b82f6' }}>Hướng dẫn:</strong> {instructions}
         </div>
       )}
 
@@ -174,7 +174,7 @@ const WritingEditor = ({
           transition: 'background 0.2s',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <FileText size={16} color="#8b5cf6" />
+            <FileText size={16} color="#3b82f6" />
             <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#4a5568' }}>
               Trình soạn thảo
             </span>
@@ -183,7 +183,7 @@ const WritingEditor = ({
                 width: 8,
                 height: 8,
                 borderRadius: '50%',
-                background: '#f59e0b',
+                background: '#2563eb',
               }} />
             )}
           </div>
@@ -232,7 +232,7 @@ const WritingEditor = ({
                 borderRadius: 6,
                 border: 'none',
                 background: 'rgba(239,68,68,0.1)',
-                color: '#ef4444',
+                color: '#dc2626',
                 fontWeight: 700,
                 fontSize: '0.75rem',
                 cursor: disabled ? 'not-allowed' : 'pointer',
@@ -306,7 +306,7 @@ const WritingEditor = ({
           alignItems: 'center',
           gap: 6,
           fontSize: '0.75rem',
-          color: '#22C55E',
+          color: '#2563EB',
           fontWeight: 600,
         }}>
           <Save size={12} />
@@ -343,7 +343,7 @@ const WritingEditor = ({
           padding: '10px 14px',
           borderRadius: 8,
           background: 'rgba(239,68,68,0.1)',
-          color: '#ef4444',
+          color: '#dc2626',
           fontSize: '0.85rem',
           fontWeight: 600,
         }}>
@@ -356,8 +356,8 @@ const WritingEditor = ({
         <div style={{
           padding: 16,
           borderRadius: 12,
-          background: feedback.score >= 7 ? 'rgba(34,197,94,0.06)' : 'rgba(245,158,11,0.06)',
-          border: `1px solid ${feedback.score >= 7 ? 'rgba(34,197,94,0.2)' : 'rgba(245,158,11,0.2)'}`,
+          background: feedback.score >= 7 ? 'rgba(37, 99, 235,0.06)' : 'rgba(245,158,11,0.06)',
+          border: `1px solid ${feedback.score >= 7 ? 'rgba(37, 99, 235,0.2)' : 'rgba(245,158,11,0.2)'}`,
         }}>
           <div style={{
             display: 'flex',
@@ -390,7 +390,7 @@ const WritingEditor = ({
               <span style={{
                 fontWeight: 900,
                 fontSize: '1.1rem',
-                color: feedback.score >= 7 ? '#22C55E' : '#f59e0b',
+                color: feedback.score >= 7 ? '#2563EB' : '#2563eb',
               }}>
                 {feedback.score}/{feedback.maxScore}
               </span>
@@ -403,7 +403,7 @@ const WritingEditor = ({
 
           {feedback.corrections && feedback.corrections.length > 0 && (
             <div style={{ marginBottom: 10 }}>
-              <strong style={{ fontSize: '0.8rem', color: '#ef4444' }}>Sửa lỗi:</strong>
+              <strong style={{ fontSize: '0.8rem', color: '#dc2626' }}>Sửa lỗi:</strong>
               <ul style={{ margin: '6px 0 0 16px', fontSize: '0.8rem', color: '#4a5568' }}>
                 {feedback.corrections.map((c, i) => (
                   <li key={i}>{c}</li>
@@ -414,7 +414,7 @@ const WritingEditor = ({
 
           {feedback.suggestions && feedback.suggestions.length > 0 && (
             <div>
-              <strong style={{ fontSize: '0.8rem', color: '#8b5cf6' }}>Gợi ý cải thiện:</strong>
+              <strong style={{ fontSize: '0.8rem', color: '#3b82f6' }}>Gợi ý cải thiện:</strong>
               <ul style={{ margin: '6px 0 0 16px', fontSize: '0.8rem', color: '#4a5568' }}>
                 {feedback.suggestions.map((s, i) => (
                   <li key={i}>{s}</li>

@@ -25,12 +25,12 @@ export default function FillBlankComponent({ question, value, onChange, showResu
     const getHighlightedText = (user, correct) => {
       const u = user.trim().toLowerCase();
       const c = correct.trim().toLowerCase();
-      if (u === c) return <span style={{ color: '#22C55E', fontWeight: 700 }}>{user}</span>;
+      if (u === c) return <span style={{ color: '#2563EB', fontWeight: 700 }}>{user}</span>;
       return (
         <>
-          <span style={{ textDecoration: 'line-through', color: '#ef4444' }}>{user}</span>
+          <span style={{ textDecoration: 'line-through', color: '#dc2626' }}>{user}</span>
           {' → '}
-          <span style={{ color: '#22C55E', fontWeight: 700 }}>{correct}</span>
+          <span style={{ color: '#2563EB', fontWeight: 700 }}>{correct}</span>
         </>
       );
     };
@@ -39,12 +39,12 @@ export default function FillBlankComponent({ question, value, onChange, showResu
       <div style={{ marginTop: 12 }}>
         <div style={{
           padding: 16, borderRadius: 12, background: isCorrect ? '#f0fdf4' : '#fef2f2',
-          border: `2px solid ${isCorrect ? '#22C55E33' : '#ef444433'}`,
+          border: `2px solid ${isCorrect ? '#2563EB33' : '#dc262633'}`,
         }}>
           <div style={{ marginBottom: 8 }}>
             <span style={{
               fontSize: '0.82rem', fontWeight: 700,
-              color: isCorrect ? '#22C55E' : '#ef4444',
+              color: isCorrect ? '#2563EB' : '#dc2626',
             }}>
               {isCorrect ? '✓ Đúng!' : '✗ Chưa đúng'}
             </span>
@@ -58,9 +58,9 @@ export default function FillBlankComponent({ question, value, onChange, showResu
         {result.explanation && (
           <div style={{
             marginTop: 8, padding: 12, borderRadius: 10,
-            background: '#8b5cf611', border: '1px solid #8b5cf633',
+            background: '#3b82f611', border: '1px solid #3b82f633',
           }}>
-            <span style={{ fontWeight: 700, color: '#8b5cf6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}

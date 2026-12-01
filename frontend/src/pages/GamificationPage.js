@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Trophy, Flame, Medal, ChevronRight, Crown } from 'lucide-react';
+import { gamificationAPI } from '../api/api';
+import PageHeader from '../components/ui/PageHeader';
+import StatCard from '../components/ui/StatCard';
+import { LoadingState, EmptyState } from '../components/ui/StateBlocks';
 
-const LEVEL_COLORS = {
-  A1: '#22C55E', A2: '#3B82F6', B1: '#8B5CF6', B2: '#F59E0B', C1: '#EF4444'
-};
+const TABS = [
+  { id: 'overview', label: 'Tổng quan' },
+  { id: 'streaks', label: 'Streak' },
+  { id: 'badges', label: 'Huy hiệu' },
+  { id: 'leaderboard', label: 'Bảng xếp hạng' },
+];
 
 export default function GamificationPage() {
   const { user } = useAuth();
@@ -13,204 +19,180 @@ export default function GamificationPage() {
   const [badges, setBadges] = useState([]);
   const [leaderboard, setLeaderboard] = useState([]);
   const [tab, setTab] = useState('overview');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchAll();
   }, []);
 
   const fetchAll = async () => {
-    const headers = { Authorization: `Bearer ${localStorage.getItem('token')}` };
+    setLoading(true);
     try {
-      const [lvRes, streakRes, badgeRes, lbRes] = await Promise.all([
-        fetch('/api/gamification/level', { headers }),
-        fetch('/api/gamification/streak', { headers }),
-        fetch('/api/gamification/badges', { headers }),
-        fetch('/api/gamification/leaderboard?limit=10', { headers })
+      const [lvRes, streakRes, badgeRes, lbRes] = await Promise.allSettled([
+        gamificationAPI.getLevel(),
+        gamificationAPI.getStreak(),
+        gamificationAPI.getBadges(),
+        gamificationAPI.getLeaderboard(10),
       ]);
-      if (lvRes.ok) setLevelInfo(await lvRes.json());
-      if (streakRes.ok) setStreak(await streakRes.json());
-      if (badgeRes.ok) setBadges(await badgeRes.json());
-      if (lbRes.ok) setLeaderboard(await lbRes.json());
+      if (lvRes.status === 'fulfilled') setLevelInfo(lvRes.value.data);
+      if (streakRes.status === 'fulfilled') setStreak(streakRes.value.data);
+      if (badgeRes.status === 'fulfilled') {
+        const raw = badgeRes.value.data;
+        const list = Array.isArray(raw) ? raw : [];
+        setBadges(list.map((b) => (b.badge ? { ...b.badge, earnedAt: b.earnedAt, earned: true } : b)));
+      }
+      if (lbRes.status === 'fulfilled') {
+        const raw = lbRes.value.data;
+        setLeaderboard(Array.isArray(raw) ? raw : raw?.data || []);
+      }
     } catch {}
+    finally { setLoading(false); }
   };
 
   const recordActivity = async () => {
     try {
-      await fetch('/api/gamification/activity', {
-        method: 'POST', headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await gamificationAPI.recordActivity();
       fetchAll();
     } catch {}
   };
 
-  return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
-      {/* Header */}
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 4 }}>
-          🏆 Thành tựu & Gamification
-        </h1>
-        <p style={{ color: '#718096', fontWeight: 600 }}>Theo dõi tiến độ, XP, streak và bảng xếp hạng</p>
+  if (loading && !levelInfo && !streak) {
+    return (
+      <div className="page-wrap">
+        <PageHeader title="Thành tựu" subtitle="Theo dõi XP, streak và bảng xếp hạng" />
+        <LoadingState message="Đang tải thành tựu..." />
       </div>
+    );
+  }
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 28, flexWrap: 'wrap' }}>
-        {[
-          { id: 'overview', label: '📊 Tổng quan', icon: <Trophy size={16} /> },
-          { id: 'streaks', label: '🔥 Streak', icon: <Flame size={16} /> },
-          { id: 'badges', label: '🎖️ Huy hiệu', icon: <Medal size={16} /> },
-          { id: 'leaderboard', label: '🏅 BXH', icon: <Crown size={16} /> },
-        ].map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)}
+  return (
+    <div className="page-wrap">
+      <PageHeader
+        title="Thành tựu"
+        subtitle="Theo dõi XP, streak và bảng xếp hạng"
+        action={<button type="button" className="clay-btn clay-btn-primary" onClick={recordActivity}>Điểm danh hôm nay</button>}
+      />
+
+      <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
+        {TABS.map(t => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
             className="clay-btn"
-            style={{
-              background: tab === t.id ? 'linear-gradient(135deg, #22C55E, #16a34a)' : 'white',
-              color: tab === t.id ? 'white' : '#4a5568',
-              display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.9rem',
-            }}>
-            {t.icon} {t.label}
+            aria-pressed={tab === t.id}
+            style={tab === t.id
+              ? { background: '#2563eb', color: '#fff', borderColor: '#2563eb' }
+              : { background: '#fff', color: '#334155' }}
+          >
+            {t.label}
           </button>
         ))}
       </div>
 
-      {/* Overview Tab */}
-      {tab === 'overview' && levelInfo && (
+      {(tab === 'overview') && (
         <div>
-          {/* Level Card */}
-          <div className="clay-card" style={{ padding: 32, marginBottom: 24,
-            background: 'linear-gradient(135deg, rgba(253,188,180,0.2), rgba(173,216,230,0.2))' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-              <div style={{
-                width: 100, height: 100, borderRadius: 24,
-                background: `linear-gradient(135deg, ${LEVEL_COLORS[user?.level]}44, ${LEVEL_COLORS[user?.level]}88)`,
-                border: `4px solid ${LEVEL_COLORS[user?.level]}`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                <span style={{ fontWeight: 900, fontSize: '2.5rem', color: LEVEL_COLORS[user?.level] }}>
-                  {user?.level}
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 900, fontSize: '1.3rem', color: '#1a202c', marginBottom: 4 }}>
-                  Level {user?.level}
+          {levelInfo ? (
+            <div className="clay-card" style={{ padding: 24, marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+                <div style={{
+                  width: 84, height: 84, borderRadius: 16,
+                  background: '#eff6ff', border: '1px solid #dbeafe',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontWeight: 800, fontSize: '1.6rem', color: '#1d4ed8',
+                  flexShrink: 0,
+                }}>
+                  {user?.level || levelInfo.level || '?'}
                 </div>
-                <div style={{ fontWeight: 700, color: '#718096', marginBottom: 12 }}>
-                  {levelInfo.totalXp} XP total
-                </div>
-                {/* Progress bar */}
-                <div style={{ background: 'rgba(0,0,0,0.08)', borderRadius: 12, height: 16, overflow: 'hidden', marginBottom: 6 }}>
-                  <div style={{
-                    width: `${levelInfo.progressPercent}%`,
-                    height: '100%',
-                    background: `linear-gradient(90deg, ${LEVEL_COLORS[user?.level]}, ${LEVEL_COLORS[user?.level]}aa)`,
-                    borderRadius: 12,
-                    transition: 'width 0.5s',
-                  }} />
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>
-                  <span>{levelInfo.currentThreshold} XP</span>
-                  <span>{levelInfo.xpToNextLevel} XP đến level tiếp</span>
-                  <span>{levelInfo.nextThreshold} XP</span>
+                <div style={{ flex: 1, minWidth: 240 }}>
+                  <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0f172a', marginBottom: 2 }}>
+                    Level {user?.level || levelInfo.level} · {levelInfo.totalXp} XP
+                  </div>
+                  <div style={{ background: '#eef2ff', borderRadius: 999, height: 8, overflow: 'hidden', margin: '10px 0 6px' }}>
+                    <div style={{ width: `${levelInfo.progressPercent || 0}%`, height: '100%', background: '#2563eb', borderRadius: 999 }} />
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#64748b' }}>
+                    <span>{levelInfo.currentThreshold} XP</span>
+                    <span>Còn {levelInfo.xpToNextLevel} XP lên tiếp</span>
+                    <span>{levelInfo.nextThreshold} XP</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <LoadingState message="Đang tải level..." />
+          )}
 
-          {/* Stats grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-            {[
-              { label: '🔥 Current Streak', value: streak?.currentStreak || 0, icon: '🔥', color: '#F59E0B' },
-              { label: '🏆 Longest Streak', value: streak?.longestStreak || 0, icon: '🏆', color: '#EF4444' },
-              { label: '🎖️ Badges Earned', value: badges.length, icon: '🎖️', color: '#8B5CF6' },
-              { label: '📅 Active Days', value: streak?.totalActiveDays || 0, icon: '📅', color: '#22C55E' },
-            ].map((s, i) => (
-              <div key={i} className="clay-card" style={{ padding: 24, textAlign: 'center' }}>
-                <div style={{ fontSize: '2rem', marginBottom: 8 }}>{s.icon}</div>
-                <div style={{ fontWeight: 900, fontSize: '1.5rem', color: s.color }}>{s.value}</div>
-                <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>{s.label}</div>
-              </div>
-            ))}
+          <div className="grid-auto">
+            <StatCard icon="🔥" label="Streak hiện tại" value={`${streak?.currentStreak || 0} ngày`} />
+            <StatCard icon="🏆" label="Streak dài nhất" value={`${streak?.longestStreak || 0} ngày`} />
+            <StatCard icon="🎖️" label="Huy hiệu" value={badges.filter((b) => b.earned).length || badges.length} />
+            <StatCard icon="📅" label="Ngày học" value={streak?.totalActiveDays ?? streak?.totalDays ?? 0} />
           </div>
         </div>
       )}
 
-      {/* Streaks Tab */}
       {tab === 'streaks' && (
         <div>
-          <div className="clay-card" style={{ padding: 32, marginBottom: 24, textAlign: 'center' }}>
-            <div style={{ fontSize: '4rem', marginBottom: 8 }}>
-              {streak?.currentStreak >= 7 ? '🔥' : streak?.currentStreak >= 3 ? '⭐' : '💪'}
-            </div>
-            <div style={{ fontWeight: 900, fontSize: '3rem', color: '#F59E0B', marginBottom: 4 }}>
+          <div className="clay-card" style={{ padding: 28, marginBottom: 16, textAlign: 'center' }}>
+            <div style={{ fontWeight: 800, fontSize: '2.4rem', color: '#1d4ed8', marginBottom: 2 }}>
               {streak?.currentStreak || 0} ngày
             </div>
-            <div style={{ color: '#718096', fontWeight: 600, marginBottom: 20 }}>Current Streak</div>
-            <button className="clay-btn clay-btn-primary" onClick={recordActivity}>
-              📝 Record Today's Activity
+            <div style={{ color: '#64748b', marginBottom: 16 }}>Streak hiện tại</div>
+            <button type="button" className="clay-btn clay-btn-primary" onClick={recordActivity}>
+              Điểm danh hôm nay
             </button>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-            <div className="clay-card" style={{ padding: 24, textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 4 }}>🏆</div>
-              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#EF4444' }}>{streak?.longestStreak || 0}</div>
-              <div style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 600 }}>Longest Streak</div>
+          <div className="grid-2">
+            <div className="clay-card" style={{ padding: 20, textAlign: 'center' }}>
+              <div style={{ fontWeight: 800, fontSize: '1.4rem', color: '#0f172a' }}>{streak?.longestStreak || 0}</div>
+              <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Streak dài nhất</div>
             </div>
-            <div className="clay-card" style={{ padding: 24, textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 4 }}>📅</div>
-              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#22C55E' }}>{streak?.totalActiveDays || 0}</div>
-              <div style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 600 }}>Total Active Days</div>
+            <div className="clay-card" style={{ padding: 20, textAlign: 'center' }}>
+              <div style={{ fontWeight: 800, fontSize: '1.4rem', color: '#0f172a' }}>{streak?.totalActiveDays ?? streak?.totalDays ?? 0}</div>
+              <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Tổng ngày học</div>
             </div>
           </div>
-          {/* Weekly goal */}
-          <div className="clay-card" style={{ padding: 24, marginTop: 16 }}>
-            <h3 style={{ fontWeight: 800, marginBottom: 16, color: '#1a202c' }}>🎯 Weekly Goal</h3>
+          <div className="clay-card" style={{ padding: 20, marginTop: 16 }}>
+            <h3 style={{ fontWeight: 700, marginBottom: 12, color: '#0f172a', fontSize: '0.95rem' }}>Mục tiêu tuần</h3>
             <div style={{ display: 'flex', gap: 8 }}>
-              {[1, 2, 3, 4, 5, 6, 7].map(day => (
-                <div key={day} style={{
-                  flex: 1, height: 40, borderRadius: 8,
-                  background: day <= (streak?.weeklyProgress || 0) ? '#22C55E' : 'rgba(0,0,0,0.06)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontWeight: 800, fontSize: '0.8rem',
-                  color: day <= (streak?.weeklyProgress || 0) ? 'white' : '#a0aec0',
-                }}>
-                  {day <= (streak?.weeklyProgress || 0) ? '✓' : day}
-                </div>
-              ))}
+              {[1, 2, 3, 4, 5, 6, 7].map(day => {
+                const done = day <= (streak?.weeklyProgress || 0);
+                return (
+                  <div key={day} style={{
+                    flex: 1, height: 36, borderRadius: 8,
+                    background: done ? '#2563eb' : '#f1f5f9',
+                    border: '1px solid #e2e8f0',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontWeight: 700, fontSize: '0.8rem',
+                    color: done ? '#fff' : '#94a3b8',
+                  }}>
+                    {done ? '✓' : day}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       )}
 
-      {/* Badges Tab */}
       {tab === 'badges' && (
         <div>
           {badges.length === 0 ? (
-            <div className="clay-card" style={{ padding: 60, textAlign: 'center' }}>
-              <div style={{ fontSize: '3rem', marginBottom: 16 }}>🎖️</div>
-              <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Chưa có badge nào</h3>
-              <p style={{ color: '#718096', fontWeight: 600 }}>Hoàn thành bài tập và streak để nhận badge!</p>
-            </div>
+            <EmptyState icon="🎖️" title="Chưa có huy hiệu" subtitle="Hoàn thành bài tập và streak để nhận huy hiệu." />
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }}>
               {badges.map((ub, i) => (
-                <div key={i} className="clay-card" style={{ padding: 20, textAlign: 'center' }}>
-                  <div style={{ fontSize: '3rem', marginBottom: 8 }}>
-                    {ub.badge?.icon || '🏅'}
+                <div key={ub.id || i} className="clay-card" style={{ padding: 16, textAlign: 'center', opacity: ub.earned === false ? 0.7 : 1 }}>
+                  <div style={{ fontSize: '2.2rem', marginBottom: 6 }}>{ub.icon || '🏅'}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a', marginBottom: 2 }}>
+                    {ub.name}
                   </div>
-                  <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#1a202c', marginBottom: 4 }}>
-                    {ub.badge?.name}
-                  </div>
-                  {ub.badge?.description && (
-                    <div style={{ fontSize: '0.75rem', color: '#718096', marginBottom: 8 }}>
-                      {ub.badge.description}
-                    </div>
+                  {ub.description && (
+                    <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: 6 }}>{ub.description}</div>
                   )}
-                  <div style={{ fontSize: '0.75rem', color: '#a0aec0' }}>
-                    +{ub.badge?.xpReward || 0} XP
-                  </div>
-                  <div style={{ fontSize: '0.7rem', color: '#a0aec0', marginTop: 4 }}>
-                    {new Date(ub.earnedAt).toLocaleDateString('vi-VN')}
+                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                    {ub.earnedAt ? new Date(ub.earnedAt).toLocaleDateString('vi-VN') : (ub.earned === false ? 'Chưa đạt' : '')}
                   </div>
                 </div>
               ))}
@@ -219,40 +201,32 @@ export default function GamificationPage() {
         </div>
       )}
 
-      {/* Leaderboard Tab */}
       {tab === 'leaderboard' && (
         <div>
-          {leaderboard.map((entry, i) => (
-            <div key={i} className="clay-card" style={{
-              padding: '16px 24px', marginBottom: 12,
-              border: i < 3 ? `2px solid ${
-                i === 0 ? '#FFD700' : i === 1 ? '#C0C0C0' : '#CD7F32'
-              }44` : undefined,
-              background: i === 0 ? 'rgba(255,215,0,0.05)' : undefined,
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          {leaderboard.length === 0 ? (
+            <EmptyState icon="🏅" title="Chưa có dữ liệu xếp hạng" subtitle="Hãy hoàn thành bài tập để lên bảng xếp hạng." />
+          ) : leaderboard.map((entry, i) => (
+            <div key={entry.userId || i} className="clay-card" style={{ padding: '14px 18px', marginBottom: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <div style={{
-                  width: 36, height: 36, borderRadius: 12,
-                  background: i === 0 ? '#FFD700' : i === 1 ? '#C0C0C0' : i === 2 ? '#CD7F32' : '#e2e8f0',
+                  width: 34, height: 34, borderRadius: 10,
+                  background: i === 0 ? '#2563eb' : '#eff6ff',
+                  border: '1px solid #dbeafe',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontWeight: 900, fontSize: '1rem',
-                  color: i < 3 ? 'white' : '#718096',
+                  fontWeight: 800, fontSize: '0.95rem',
+                  color: i === 0 ? '#fff' : '#1d4ed8',
                 }}>
-                  {i + 1}
+                  {entry.rank || i + 1}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontWeight: 800, color: '#1a202c' }}>
+                  <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.92rem' }}>
                     {entry.fullName || entry.username}
-                    {entry.userId === user?.id && <span style={{ color: '#22C55E', fontSize: '0.8rem', marginLeft: 6 }}>(Bạn)</span>}
+                    {entry.userId === user?.id && <span style={{ color: '#2563eb', fontSize: '0.78rem', marginLeft: 6 }}>(Bạn)</span>}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>
-                    Level {entry.level} • 🔥 {entry.streak} days
-                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Level {entry.level || 'A1'}</div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontWeight: 900, fontSize: '1.2rem', color: LEVEL_COLORS[entry.level] }}>
-                    {entry.totalPoints} XP
-                  </div>
+                <div style={{ fontWeight: 800, fontSize: '1rem', color: '#1d4ed8' }}>
+                  {entry.totalPoints ?? entry.points ?? 0} XP
                 </div>
               </div>
             </div>

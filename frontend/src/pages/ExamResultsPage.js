@@ -69,7 +69,7 @@ export default function ExamResultsPage() {
     return m + 'p ' + s + 'gi';
   };
 
-  const scoreColor = result.score >= 8 ? '#22C55E' : result.score >= 6 ? '#f59e0b' : '#ef4444';
+  const scoreColor = result.score >= 8 ? '#2563EB' : result.score >= 6 ? '#2563eb' : '#dc2626';
   const questionResults = result.questionResults || [];
 
   const correctCount = questionResults.filter(q => q.isCorrect).length;
@@ -85,13 +85,13 @@ export default function ExamResultsPage() {
       {/* Score card */}
       <div className="clay-card" style={{
         padding: 32, marginBottom: 24, textAlign: 'center',
-        background: 'linear-gradient(135deg, ' + scoreColor + '11, ' + scoreColor + '22)',
+        background: '#2563eb',
         border: '2px solid ' + scoreColor + '33',
       }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
           <div style={{
             width: 120, height: 120, borderRadius: 32,
-            background: 'linear-gradient(135deg, ' + scoreColor + ', ' + scoreColor + 'aa)',
+            background: '#2563eb',
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 8px 32px ' + scoreColor + '44',
           }}>
@@ -107,8 +107,8 @@ export default function ExamResultsPage() {
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 8,
           padding: '6px 16px', borderRadius: 20,
-          background: result.passed ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-          color: result.passed ? '#16a34a' : '#dc2626',
+          background: result.passed ? 'rgba(37, 99, 235,0.1)' : 'rgba(239,68,68,0.1)',
+          color: result.passed ? '#1d4ed8' : '#dc2626',
           fontWeight: 800, fontSize: '0.9rem', marginBottom: 16,
         }}>
           {result.passed ? <CheckCircle size={18} /> : <XCircle size={18} />}
@@ -124,11 +124,11 @@ export default function ExamResultsPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 16, maxWidth: 500, margin: '0 auto' }}>
           {[
-            { icon: <CheckCircle size={16} />, label: 'Đúng', value: correctCount + '/' + result.totalQuestions, color: '#22C55E' },
-            { icon: <XCircle size={16} />, label: 'Sai', value: wrongCount, color: '#ef4444' },
+            { icon: <CheckCircle size={16} />, label: 'Đúng', value: correctCount + '/' + result.totalQuestions, color: '#2563EB' },
+            { icon: <XCircle size={16} />, label: 'Sai', value: wrongCount, color: '#dc2626' },
             { icon: <Clock size={16} />, label: 'Thời gian', value: formatTime(result.timeSpentSeconds), color: '#3b82f6' },
-            { icon: <Award size={16} />, label: 'Điểm TB', value: (result.percentage || 0) + '%', color: '#8b5cf6' },
-            { icon: <Zap size={16} />, label: 'XP nhận', value: '+' + (result.xpEarned || 0), color: '#f59e0b' },
+            { icon: <Award size={16} />, label: 'Điểm TB', value: (result.percentage || 0) + '%', color: '#3b82f6' },
+            { icon: <Zap size={16} />, label: 'XP nhận', value: '+' + (result.xpEarned || 0), color: '#2563eb' },
           ].map((s, i) => (
             <div key={i} className="clay-card" style={{ padding: 14, textAlign: 'center' }}>
               <div style={{ color: s.color, marginBottom: 4 }}>{s.icon}</div>
@@ -149,7 +149,7 @@ export default function ExamResultsPage() {
           <button key={t.id} onClick={() => setActiveTab(t.id)}
             className="clay-btn"
             style={{
-              background: activeTab === t.id ? 'linear-gradient(135deg, #8b5cf6, #6366f1)' : 'white',
+              background: activeTab === t.id ? '#2563eb' : 'white',
               color: activeTab === t.id ? 'white' : '#4a5568',
               display: 'flex', alignItems: 'center', gap: 6,
             }}>
@@ -190,13 +190,13 @@ export default function ExamResultsPage() {
           {questionResults.map((qr, idx) => (
             <div key={idx} className="clay-card" style={{
               padding: 24, marginBottom: 16,
-              border: '2px solid ' + (qr.isCorrect ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'),
-              background: qr.isCorrect ? 'rgba(34,197,94,0.03)' : 'rgba(239,68,68,0.03)',
+              border: '2px solid ' + (qr.isCorrect ? 'rgba(37, 99, 235,0.2)' : 'rgba(239,68,68,0.2)'),
+              background: qr.isCorrect ? 'rgba(37, 99, 235,0.03)' : 'rgba(239,68,68,0.03)',
             }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
                 <div style={{
                   width: 32, height: 32, borderRadius: 10, flexShrink: 0,
-                  background: qr.isCorrect ? '#22C55E' : '#ef4444',
+                  background: qr.isCorrect ? '#2563EB' : '#dc2626',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
                   {qr.isCorrect ? <CheckCircle size={18} color="white" /> : <XCircle size={18} color="white" />}
@@ -205,11 +205,11 @@ export default function ExamResultsPage() {
                   <div style={{ fontWeight: 700, color: '#1a202c', marginBottom: 4 }}>
                     Câu {idx + 1}: {qr.question}
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: qr.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.85rem', color: qr.isCorrect ? '#1d4ed8' : '#dc2626', fontWeight: 700 }}>
                     Đáp án của bạn: {qr.userAnswer ? String.fromCharCode(65 + parseInt(qr.userAnswer)) : '—'}
                   </div>
                   {!qr.isCorrect && (
-                    <div style={{ fontSize: '0.85rem', color: '#16a34a', fontWeight: 700, marginTop: 4 }}>
+                    <div style={{ fontSize: '0.85rem', color: '#1d4ed8', fontWeight: 700, marginTop: 4 }}>
                       Đáp án đúng: {String.fromCharCode(65 + parseInt(qr.correctAnswer))}
                     </div>
                   )}
@@ -238,20 +238,20 @@ export default function ExamResultsPage() {
                 <>
                   <div style={{
                     width: (correctCount / result.totalQuestions) * 100 + '%',
-                    background: 'linear-gradient(90deg, #22C55E, #16a34a)',
+                    background: '#2563eb',
                     transition: 'width 0.5s',
                   }} />
                   <div style={{
                     width: (wrongCount / result.totalQuestions) * 100 + '%',
-                    background: 'linear-gradient(90deg, #ef4444, #dc2626)',
+                    background: '#2563eb',
                     transition: 'width 0.5s',
                   }} />
                 </>
               )}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>
-              <span style={{ color: '#22C55E' }}>Đúng: {correctCount} ({Math.round(correctCount / Math.max(result.totalQuestions, 1) * 100)}%)</span>
-              <span style={{ color: '#ef4444' }}>Sai: {wrongCount} ({Math.round(wrongCount / Math.max(result.totalQuestions, 1) * 100)}%)</span>
+              <span style={{ color: '#2563EB' }}>Đúng: {correctCount} ({Math.round(correctCount / Math.max(result.totalQuestions, 1) * 100)}%)</span>
+              <span style={{ color: '#dc2626' }}>Sai: {wrongCount} ({Math.round(wrongCount / Math.max(result.totalQuestions, 1) * 100)}%)</span>
             </div>
           </div>
 

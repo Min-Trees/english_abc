@@ -72,7 +72,7 @@ const STYLES = {
   },
 };
 
-const COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#ef4444'];
+const COLORS = ['#3b82f6', '#3b82f6', '#ec4899', '#10b981', '#2563eb', '#dc2626'];
 
 function getWordColor(word) {
   let hash = 0;
@@ -389,7 +389,7 @@ export default function VideoLearningPage() {
                 {!savedWords.has(wordData.word?.toLowerCase()) && (
                   <button
                     onClick={handleSaveWord}
-                    style={{ width: '100%', padding: '12px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 4px 12px #10b98140' }}
+                    style={{ width: '100%', padding: '12px', borderRadius: 12, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 4px 12px #10b98140' }}
                   >
                     📚 Save to Flashcards
                   </button>

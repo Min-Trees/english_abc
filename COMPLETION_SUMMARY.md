@@ -1,8 +1,20 @@
-# HOÀN THÀNH - ABC English Documentation & Setup
+# HOÀN THÀNH - ABC English System Startup, AI Audit & Enhancement Plan
 
-## Tóm tắt công việc (Summary)
-
-Đã hoàn thành việc **xóa emoji từ các diagram files** và **tạo hướng dẫn cài đặt toàn bộ hệ thống**.
+## Tóm tắt phiên làm việc gần nhất (Latest Session Summary)
+- [x] **Khởi động và vận hành hệ thống**:
+  - Chuyển cổng Backend sang **`8085`** để tránh xung đột với ứng dụng khác (`EduCRM` trên cổng 8080).
+  - Cập nhật database PostgreSQL cục bộ (`localhost:5432/abcenglish`), seed thành công 11 users, 5 courses, 19 lessons, từ vựng, tests, badges.
+  - Sửa lỗi nạp biến môi trường trong `run.ps1` cho PowerShell.
+  - Cả Frontend (port 3001) và Backend (port 8085) đã được kiểm thử End-to-End thành công (HTTP 200).
+- [x] **Phân tích mã nguồn & Nâng cấp AI Cốt lõi**:
+  - Khắc phục lỗi 404 Groq model cũ `llama-3.1-8b-instant`, chuyển sang model đa ngôn ngữ cực mạnh **`qwen/qwen3.8-27b`** và **`whisper-large-v3-turbo`** cho nhận diện giọng nói.
+  - Sửa lỗi xác thực `Bearer null` trong `AIGradingService.java`.
+  - Tạo mới `SpeechService.java` và `SpeechController.java` tích hợp Groq Whisper STT thật.
+  - Bỏ dữ liệu mock trong `AgentController.java`, kết nối với service AI thật.
+  - Bổ sung `RecommendationService.java` và `RecommendationController.java` cho lộ trình học cá nhân hóa.
+  - Biên dịch toàn bộ 172 class backend thành công (`BUILD SUCCESS`).
+- [x] **Kế hoạch phát triển**: Lập tài liệu kế hoạch chi tiết tại `implementation_plan.md` tập trung vào 4 giai đoạn AI (Streaming SSE, Whisper STT, IELTS Rubric Evaluator, Adaptive Recommendations).
+- [x] **Dừng dịch vụ an toàn**: Dừng các tiến trình nền giải phóng cổng 8085 và 3001 theo yêu cầu.
 
 ---
 

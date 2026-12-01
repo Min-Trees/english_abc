@@ -1,23 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { storyAPI } from '../api/api';
+import PageHeader from '../components/ui/PageHeader';
+import { LoadingState, EmptyState } from '../components/ui/StateBlocks';
 
-const COLORS = {
-  bg: '#0f172a',
-  card: '#1e293b',
-  accent: '#38bdf8',
-  gold: '#fbbf24',
-  success: '#22c55e',
-  error: '#ef4444',
-  text: '#f1f5f9',
-  muted: '#94a3b8',
-};
-
-function ProgressBar({ value, max, color }) {
+function ProgressBar({ value, max }) {
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
-    <div style={{ height: 8, background: '#334155', borderRadius: 99, overflow: 'hidden', width: '100%' }}>
-      <div style={{ height: '100%', width: `${pct}%`, background: color || '#38bdf8', borderRadius: 99, transition: 'width 0.5s ease' }} />
+    <div style={{ height: 8, background: '#eef2ff', borderRadius: 999, overflow: 'hidden', width: '100%' }}>
+      <div style={{ height: '100%', width: `${pct}%`, background: '#2563eb', borderRadius: 999 }} />
     </div>
   );
 }
@@ -52,7 +43,7 @@ export default function StoryModePage() {
         setStories(res.data.data || []);
       }
     } catch {
-      setError('Cannot connect to server');
+      setError('Không thể kết nối máy chủ');
     } finally {
       setLoading(false);
     }
@@ -74,10 +65,10 @@ export default function StoryModePage() {
           setScore(data.score);
         }
       } else {
-        setError(res.data.message || 'Story not found');
+        setError(res.data.message || 'Không tìm thấy truyện');
       }
     } catch {
-      setError('Cannot load story');
+      setError('Không tải được truyện');
     } finally {
       setLoading(false);
     }
@@ -107,7 +98,7 @@ export default function StoryModePage() {
             setCompleted(true);
             setScore(data.score);
             setCurrentStory((prev) => ({ ...prev, completed: true, score: data.score }));
-          }, 2000);
+          }, 1500);
         }
       }
     } catch {
@@ -129,80 +120,54 @@ export default function StoryModePage() {
     setFeedback(null);
   };
 
-  const restartStory = () => {
-    navigate('/stories');
-  };
-
   const currentStepData = currentStory?.steps?.[currentStep];
   const steps = currentStory?.steps || [];
   const options = currentStepData?.options || [];
 
   if (loading) {
     return (
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>📖</div>
-        <div style={{ color: '#94a3b8', fontSize: '1.1rem', fontWeight: 600 }}>Loading story...</div>
+      <div className="page-wrap">
+        <PageHeader title="Story Mode" subtitle="Học tiếng Anh qua truyện tương tác" />
+        <LoadingState message="Đang tải truyện..." />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: '4rem', marginBottom: 16 }}>📖</div>
-        <h2 style={{ color: '#f1f5f9', marginBottom: 8 }}>Error</h2>
-        <p style={{ color: '#94a3b8', marginBottom: 20 }}>{error}</p>
-        <button onClick={() => navigate('/stories')} style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: '#38bdf8', color: '#0f172a', fontWeight: 700, cursor: 'pointer' }}>
-          Back to Stories
-        </button>
+      <div className="page-wrap" style={{ textAlign: 'center' }}>
+        <EmptyState icon="📖" title="Có lỗi" subtitle={error} action={<button type="button" className="clay-btn clay-btn-primary" onClick={() => navigate('/stories')}>Về danh sách</button>} />
       </div>
     );
   }
 
-  // ── Story List View ────────────────────────────────────────────
   if (!storyId) {
     return (
-      <div style={{ maxWidth: 960, margin: '0 auto', padding: '24px' }}>
-        <div style={{ marginBottom: 32 }}>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#f1f5f9', margin: '0 0 8px' }}>
-            📖 Story Mode
-          </h1>
-          <p style={{ color: '#94a3b8', margin: 0 }}>Learn English through interactive stories</p>
-        </div>
-
+      <div className="page-wrap">
+        <PageHeader title="Story Mode" subtitle="Học tiếng Anh qua truyện tương tác" />
         {stories.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 0', background: '#1e293b', borderRadius: 20 }}>
-            <div style={{ fontSize: '4rem', marginBottom: 16 }}>📚</div>
-            <h3 style={{ color: '#f1f5f9', marginBottom: 8 }}>No stories available</h3>
-            <p style={{ color: '#94a3b8' }}>Check back later for new stories!</p>
-          </div>
+          <EmptyState icon="📚" title="Chưa có truyện" subtitle="Quay lại sau nhé." />
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
+          <div className="grid-auto">
             {stories.map((story) => (
-              <div
-                key={story.id}
-                style={{ background: '#1e293b', borderRadius: 16, overflow: 'hidden', border: '1px solid #334155', transition: 'transform 0.2s, box-shadow 0.2s' }}
-                onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.4)'; }}
-                onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
-              >
-                <div style={{ height: 120, background: `linear-gradient(135deg, ${getStoryColor(story.level)}, ${getStoryColor(story.level)}88)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
+              <div key={story.id} className="clay-card" style={{ padding: 0, overflow: 'hidden' }}>
+                <div style={{ height: 90, background: '#eff6ff', borderBottom: '1px solid #dbeafe', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem' }}>
                   📖
                 </div>
                 <div style={{ padding: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                    <span style={{ padding: '2px 8px', borderRadius: 99, background: '#334155', color: '#94a3b8', fontSize: '0.75rem', fontWeight: 600 }}>
+                    <span style={{ padding: '2px 8px', borderRadius: 999, background: '#eff6ff', border: '1px solid #dbeafe', color: '#1d4ed8', fontSize: '0.72rem', fontWeight: 700 }}>
                       {story.level || 'A1'}
                     </span>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{story.estimatedMinutes} min</span>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>• {story.totalSteps} steps</span>
+                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{story.estimatedMinutes} phút • {story.totalSteps} bước</span>
                   </div>
-                  <h3 style={{ color: '#f1f5f9', margin: '0 0 8px', fontSize: '1.1rem' }}>{story.title}</h3>
-                  <p style={{ color: '#94a3b8', margin: '0 0 16px', fontSize: '0.85rem', lineHeight: 1.4 }}>{story.description}</p>
+                  <h3 style={{ color: '#0f172a', margin: '0 0 6px', fontSize: '1rem', fontWeight: 800 }}>{story.title}</h3>
+                  <p style={{ color: '#64748b', margin: '0 0 12px', fontSize: '0.85rem', lineHeight: 1.5 }}>{story.description}</p>
                   <Link
                     to={`/stories/${story.id}`}
-                    style={{ display: 'block', textAlign: 'center', padding: '10px', borderRadius: 10, background: '#38bdf8', color: '#0f172a', textDecoration: 'none', fontWeight: 700, fontSize: '0.9rem' }}
+                    style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 10, background: '#2563eb', color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: '0.88rem' }}
                   >
-                    Start Reading →
+                    Đọc tiếp →
                   </Link>
                 </div>
               </div>
@@ -213,167 +178,150 @@ export default function StoryModePage() {
     );
   }
 
-  // ── Story Reading View ─────────────────────────────────────────
   if (completed || score !== null) {
     return (
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: '5rem', marginBottom: 24 }}>
+      <div className="page-wrap" style={{ maxWidth: 640, textAlign: 'center' }}>
+        <div style={{ fontSize: '3.5rem', marginBottom: 12 }}>
           {score >= 80 ? '🏆' : score >= 50 ? '👏' : '💪'}
         </div>
-        <h1 style={{ color: '#f1f5f9', fontSize: '2rem', marginBottom: 8 }}>
-          {score >= 80 ? 'Excellent!' : score >= 50 ? 'Good Job!' : 'Keep Practicing!'}
+        <h1 style={{ color: '#0f172a', fontSize: '1.6rem', marginBottom: 4, fontWeight: 800 }}>
+          {score >= 80 ? 'Xuất sắc!' : score >= 50 ? 'Tốt lắm!' : 'Cố gắng thêm nhé!'}
         </h1>
-        <div style={{ fontSize: '3rem', fontWeight: 900, color: score >= 80 ? '#fbbf24' : score >= 50 ? '#38bdf8' : '#f97316', marginBottom: 24 }}>
+        <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#1d4ed8', marginBottom: 20 }}>
           {score}%
         </div>
-        <div style={{ background: '#1e293b', borderRadius: 16, padding: 24, marginBottom: 24, border: '1px solid #334155' }}>
-          <h3 style={{ color: '#f1f5f9', margin: '0 0 16px' }}>Summary</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, textAlign: 'left' }}>
-            <div style={{ background: '#0f172a', borderRadius: 12, padding: 12 }}>
-              <div style={{ color: '#64748b', fontSize: '0.8rem' }}>Correct</div>
-              <div style={{ color: '#22c55e', fontSize: '1.5rem', fontWeight: 700 }}>
+        <div className="clay-card" style={{ padding: 20, marginBottom: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, textAlign: 'left' }}>
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, padding: 12 }}>
+              <div style={{ color: '#64748b', fontSize: '0.8rem' }}>Đúng</div>
+              <div style={{ color: '#1d4ed8', fontSize: '1.4rem', fontWeight: 800 }}>
                 {currentStory?.correctCount ?? feedback?.correctCount ?? 0}
               </div>
             </div>
-            <div style={{ background: '#0f172a', borderRadius: 12, padding: 12 }}>
-              <div style={{ color: '#64748b', fontSize: '0.8rem' }}>Total</div>
-              <div style={{ color: '#f1f5f9', fontSize: '1.5rem', fontWeight: 700 }}>
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, padding: 12 }}>
+              <div style={{ color: '#64748b', fontSize: '0.8rem' }}>Tổng</div>
+              <div style={{ color: '#0f172a', fontSize: '1.4rem', fontWeight: 800 }}>
                 {steps.length}
               </div>
             </div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-          <Link to="/stories" style={{ padding: '12px 24px', borderRadius: 12, background: '#334155', color: '#f1f5f9', textDecoration: 'none', fontWeight: 700 }}>
-            All Stories
-          </Link>
-          <button onClick={loadStory} style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: '#38bdf8', color: '#0f172a', fontWeight: 700, cursor: 'pointer' }}>
-            Read Again
-          </button>
+          <Link to="/stories" className="clay-btn" style={{ textDecoration: 'none' }}>Tất cả truyện</Link>
+          <button type="button" onClick={loadStory} className="clay-btn clay-btn-primary">Đọc lại</button>
         </div>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: '24px' }}>
-      {/* Header */}
-      <div style={{ marginBottom: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div className="page-wrap" style={{ maxWidth: 720 }}>
+      <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <Link to="/stories" style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600 }}>
-            ← All Stories
+          <Link to="/stories" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 600 }}>
+            ← Tất cả truyện
           </Link>
-          <h1 style={{ margin: '4px 0 0', fontSize: '1.3rem', fontWeight: 800, color: '#f1f5f9' }}>
+          <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
             {currentStory?.title}
           </h1>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Step {currentStep + 1} of {steps.length}</div>
-          <div style={{ color: '#38bdf8', fontWeight: 700, fontSize: '0.9rem' }}>
-            {currentStory?.correctCount || 0} correct
+          <div style={{ color: '#64748b', fontSize: '0.8rem' }}>Bước {currentStep + 1}/{steps.length}</div>
+          <div style={{ color: '#1d4ed8', fontWeight: 700, fontSize: '0.88rem' }}>
+            {currentStory?.correctCount || 0} đúng
           </div>
         </div>
       </div>
 
-      {/* Progress */}
-      <div style={{ marginBottom: 24 }}>
-        <ProgressBar value={currentStep + 1} max={steps.length} color="#38bdf8" />
+      <div style={{ marginBottom: 16 }}>
+        <ProgressBar value={currentStep + 1} max={steps.length} />
       </div>
 
-      {/* Story Content */}
       {currentStepData && (
-        <div style={{ background: '#1e293b', borderRadius: 20, overflow: 'hidden', marginBottom: 20, border: '1px solid #334155' }}>
+        <div className="clay-card" style={{ padding: 22, marginBottom: 16 }}>
           {currentStepData.imageUrl && (
-            <img src={currentStepData.imageUrl} alt="" style={{ width: '100%', height: 200, objectFit: 'cover' }} />
+            <img src={currentStepData.imageUrl} alt="" style={{ width: '100%', height: 180, objectFit: 'cover', borderRadius: 10, marginBottom: 12 }} />
           )}
-          <div style={{ padding: 28 }}>
-            <div style={{ fontSize: '1rem', color: '#e2e8f0', lineHeight: 1.8, marginBottom: currentStepData.question ? 20 : 0 }}>
-              {currentStepData.content}
-            </div>
-
-            {currentStepData.question && (
-              <div style={{ background: '#0f172a', borderRadius: 12, padding: 16 }}>
-                <div style={{ color: '#fbbf24', fontWeight: 700, fontSize: '0.9rem', marginBottom: 12 }}>
-                  ❓ {currentStepData.question}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {options.map((opt, i) => {
-                    const label = ['A', 'B', 'C'][i];
-                    const isSelected = selectedAnswer === label;
-                    const isCorrect = feedback?.correctAnswer === label;
-                    const isWrong = isSelected && feedback && !feedback.correct;
-                    const bg = isCorrect ? '#22c55e18' : isWrong ? '#ef444418' : isSelected ? '#38bdf818' : '#1e293b';
-                    const border = isCorrect ? '#22c55e' : isWrong ? '#ef4444' : isSelected ? '#38bdf8' : '#334155';
-
-                    return (
-                      <button
-                        key={i}
-                        onClick={() => !feedback && handleAnswer(label)}
-                        disabled={!!feedback}
-                        style={{
-                          padding: '14px 16px',
-                          borderRadius: 12,
-                          background: bg,
-                          border: `2px solid ${border}`,
-                          color: '#f1f5f9',
-                          textAlign: 'left',
-                          cursor: feedback ? 'default' : 'pointer',
-                          fontWeight: 600,
-                          fontSize: '0.95rem',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 12,
-                          transition: 'all 0.2s',
-                        }}
-                      >
-                        <span style={{ width: 28, height: 28, borderRadius: '50%', background: isSelected ? border : '#334155', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', flexShrink: 0 }}>
-                          {label}
-                        </span>
-                        {opt}
-                        {isCorrect && <span style={{ marginLeft: 'auto', color: '#22c55e' }}>✓</span>}
-                        {isWrong && <span style={{ marginLeft: 'auto', color: '#ef4444' }}>✗</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+          <div style={{ fontSize: '1rem', color: '#0f172a', lineHeight: 1.8, marginBottom: currentStepData.question ? 16 : 0 }}>
+            {currentStepData.content}
           </div>
+
+          {currentStepData.question && (
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, padding: 14 }}>
+              <div style={{ color: '#1d4ed8', fontWeight: 700, fontSize: '0.9rem', marginBottom: 10 }}>
+                {currentStepData.question}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {options.map((opt, i) => {
+                  const label = ['A', 'B', 'C'][i];
+                  const isSelected = selectedAnswer === label;
+                  const isCorrect = feedback?.correctAnswer === label;
+                  const isWrong = isSelected && feedback && !feedback.correct;
+
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => !feedback && handleAnswer(label)}
+                      disabled={!!feedback}
+                      style={{
+                        padding: '12px 14px',
+                        borderRadius: 10,
+                        background: isCorrect ? '#eff6ff' : '#ffffff',
+                        border: `1px solid ${isCorrect ? '#2563eb' : isWrong ? '#fca5a5' : isSelected ? '#2563eb' : '#e2e8f0'}`,
+                        color: '#0f172a',
+                        textAlign: 'left',
+                        cursor: feedback ? 'default' : 'pointer',
+                        fontWeight: 600,
+                        fontSize: '0.92rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                      }}
+                    >
+                      <span style={{ width: 26, height: 26, borderRadius: '50%', background: isSelected || isCorrect ? '#2563eb' : '#f1f5f9', color: isSelected || isCorrect ? '#fff' : '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', flexShrink: 0 }}>
+                        {label}
+                      </span>
+                      {opt}
+                      {isCorrect && <span style={{ marginLeft: 'auto', color: '#2563eb' }}>✓</span>}
+                      {isWrong && <span style={{ marginLeft: 'auto', color: '#dc2626' }}>✗</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* Feedback */}
       {feedback && (
-        <div style={{ background: feedback.correct ? '#22c55e18' : '#ef444418', border: `1px solid ${feedback.correct ? '#22c55e' : '#ef4444'}`, borderRadius: 16, padding: 20, marginBottom: 20 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <span style={{ fontSize: '1.5rem' }}>{feedback.correct ? '✅' : '❌'}</span>
-            <span style={{ fontWeight: 700, color: feedback.correct ? '#22c55e' : '#ef4444', fontSize: '1rem' }}>
-              {feedback.correct ? 'Correct!' : 'Incorrect'}
+        <div className="clay-card" style={{ padding: 18, marginBottom: 16, borderColor: feedback.correct ? '#bfdbfe' : '#fecaca' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <span style={{ fontSize: '1.3rem' }}>{feedback.correct ? '✅' : '❌'}</span>
+            <span style={{ fontWeight: 700, color: feedback.correct ? '#1d4ed8' : '#dc2626', fontSize: '0.95rem' }}>
+              {feedback.correct ? 'Đúng rồi!' : 'Chưa đúng'}
             </span>
           </div>
           {!feedback.correct && (
-            <div style={{ color: '#f1f5f9', marginBottom: 8 }}>
-              Correct answer: <strong style={{ color: '#22c55e' }}>{feedback.correctAnswer}</strong>
+            <div style={{ color: '#0f172a', marginBottom: 6, fontSize: '0.9rem' }}>
+              Đáp án đúng: <strong style={{ color: '#1d4ed8' }}>{feedback.correctAnswer}</strong>
             </div>
           )}
           {feedback.explanation && (
-            <div style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.5 }}>
-              💡 {feedback.explanation}
+            <div style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.5 }}>
+              {feedback.explanation}
             </div>
           )}
           <button
+            type="button"
             onClick={goNextStep}
-            style={{ marginTop: 16, padding: '10px 24px', borderRadius: 10, border: 'none', background: '#38bdf8', color: '#0f172a', fontWeight: 700, cursor: 'pointer' }}
+            className="clay-btn clay-btn-primary"
+            style={{ marginTop: 12 }}
           >
-            {feedback.isLastStep ? 'See Results' : 'Next →'}
+            {feedback.isLastStep ? 'Xem kết quả' : 'Tiếp →'}
           </button>
         </div>
       )}
     </div>
   );
-}
-
-function getStoryColor(level) {
-  const map = { A1: '#22c55e', A2: '#10b981', B1: '#38bdf8', B2: '#8b5cf6', C1: '#f97316', C2: '#ef4444' };
-  return map[level] || '#38bdf8';
 }

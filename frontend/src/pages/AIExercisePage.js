@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { CheckCircle, XCircle, Clock, Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, Sparkles, ArrowLeft, ArrowRight, Volume2 } from 'lucide-react';
 import { aiExerciseAPI } from '../api/aiExerciseApi';
+import { speechAPI } from '../api/api';
 import ResultDisplay from '../components/exercises/ResultDisplay';
 
 const SKILL_COLORS = {
-  READING: '#8B5CF6',
+  READING: '#3b82f6',
   LISTENING: '#3B82F6',
-  WRITING: '#F59E0B',
-  SPEAKING: '#22C55E',
+  WRITING: '#2563eb',
+  SPEAKING: '#2563EB',
 };
 
 const SKILL_LABELS = {
@@ -25,10 +26,10 @@ function ReadingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* Passage */}
-      <div className="clay-card" style={{ padding: 24, background: '#faf5ff', border: '2px solid #8b5cf633' }}>
+      <div className="clay-card" style={{ padding: 24, background: '#faf5ff', border: '2px solid #3b82f633' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <span style={{ fontSize: '1.2rem' }}>📖</span>
-          <h3 style={{ fontWeight: 800, color: '#8b5cf6', margin: 0, fontSize: '0.95rem' }}>
+          <h3 style={{ fontWeight: 800, color: '#3b82f6', margin: 0, fontSize: '0.95rem' }}>
             Đoạn văn đọc hiểu
           </h3>
         </div>
@@ -116,9 +117,9 @@ function ListeningExercise({ exercise, answers, onAnswer, onAIGrade, gradingResu
             className="clay-btn"
             style={{
               width: 52, height: 52, borderRadius: '50%',
-              background: playing ? '#ef444422' : '#3b82f622',
-              color: playing ? '#ef4444' : '#3b82f6',
-              border: `2px solid ${playing ? '#ef444433' : '#3b82f633'}`,
+              background: playing ? '#dc262622' : '#3b82f622',
+              color: playing ? '#dc2626' : '#3b82f6',
+              border: `2px solid ${playing ? '#dc262633' : '#3b82f633'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer',
               flexShrink: 0,
@@ -150,7 +151,7 @@ function ListeningExercise({ exercise, answers, onAnswer, onAIGrade, gradingResu
 
           <div style={{ textAlign: 'right' }}>
             <div style={{
-              fontSize: '0.78rem', fontWeight: 700, color: listenCount >= 2 ? '#ef4444' : '#718096',
+              fontSize: '0.78rem', fontWeight: 700, color: listenCount >= 2 ? '#dc2626' : '#718096',
             }}>
               {listenCount >= 2 ? 'Đã hết lượt' : `${listenCount}/2 lượt`}
             </div>
@@ -223,10 +224,10 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* Writing Prompt */}
-      <div className="clay-card" style={{ padding: 24, background: '#fffbeb', border: '2px solid #f59e0b33' }}>
+      <div className="clay-card" style={{ padding: 24, background: '#fffbeb', border: '2px solid #2563eb33' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <span style={{ fontSize: '1.2rem' }}>✍️</span>
-          <h3 style={{ fontWeight: 800, color: '#f59e0b', margin: 0, fontSize: '0.95rem' }}>
+          <h3 style={{ fontWeight: 800, color: '#2563eb', margin: 0, fontSize: '0.95rem' }}>
             Đề bài viết
           </h3>
         </div>
@@ -265,7 +266,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
           style={{
             width: '100%', minHeight: 280, padding: 16,
             fontSize: '0.95rem', borderRadius: '0 0 12px 12px',
-            border: `2px solid ${wordCount >= minWords ? '#22C55E33' : '#e2e8f0'}`,
+            border: `2px solid ${wordCount >= minWords ? '#2563EB33' : '#e2e8f0'}`,
             borderTop: 'none',
             resize: 'vertical', fontFamily: 'inherit', outline: 'none',
             lineHeight: 1.8, transition: 'border-color 0.2s',
@@ -279,7 +280,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
           marginTop: 12, flexWrap: 'wrap', gap: 8,
         }}>
           <span style={{
-            fontSize: '0.82rem', color: wordCount >= minWords ? '#22C55E' : '#ef4444',
+            fontSize: '0.82rem', color: wordCount >= minWords ? '#2563EB' : '#dc2626',
             fontWeight: 600,
           }}>
             {wordCount} / {minWords} từ {wordCount >= minWords ? '✓' : '(tối thiểu)'}
@@ -303,13 +304,13 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
         {grading && (
           <div style={{
             marginTop: 16, padding: 16, borderRadius: 12,
-            background: grading.score >= 7 ? '#22C55E11' : grading.score >= 5 ? '#f59e0b11' : '#ef444411',
-            border: `2px solid ${grading.score >= 7 ? '#22C55E33' : grading.score >= 5 ? '#f59e0b33' : '#ef444433'}`,
+            background: grading.score >= 7 ? '#2563EB11' : grading.score >= 5 ? '#2563eb11' : '#dc262611',
+            border: `2px solid ${grading.score >= 7 ? '#2563EB33' : grading.score >= 5 ? '#2563eb33' : '#dc262633'}`,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.5rem', fontWeight: 900,
-                color: grading.score >= 7 ? '#22C55E' : grading.score >= 5 ? '#f59e0B' : '#ef4444',
+                color: grading.score >= 7 ? '#2563EB' : grading.score >= 5 ? '#f59e0B' : '#dc2626',
               }}>
                 {grading.score?.toFixed(1)}/10
               </span>
@@ -361,6 +362,15 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
   const currentTranscript = transcripts[currentQ?.id] || '';
   const grading = gradingResults?.[currentQ?.id];
 
+  const speakQuestion = (text) => {
+    if (!text || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.9;
+    window.speechSynthesis.speak(utter);
+  };
+
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -375,38 +385,31 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
         const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
         const url = URL.createObjectURL(blob);
         setAudioUrls((prev) => ({ ...prev, [currentQ.id]: url }));
+        setIsProcessing(true);
 
-        // Attempt speech recognition
-        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-        recognition.continuous = true;
-        recognition.interimResults = true;
-        recognition.lang = 'en-US';
+        try {
+          const formData = new FormData();
+          formData.append('file', blob, 'speaking.webm');
+          formData.append('prompt', currentQ?.question || 'Speaking exercise');
 
-        let finalText = '';
-        recognition.onresult = (event) => {
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            if (event.results[i].isFinal) {
-              finalText += event.results[i][0].transcript;
-            }
-          }
-        };
-        recognition.onend = () => {
+          const response = await speechAPI.transcribe(formData);
+          const finalText = response?.data?.transcript || response?.data?.text || '';
+
           if (finalText) {
             setTranscripts((prev) => ({ ...prev, [currentQ.id]: finalText }));
             setLocalAnswers((prev) => ({ ...prev, [`q_${currentQ.id}`]: finalText }));
             onAnswer(currentQ.id, finalText);
           }
+        } catch (err) {
+          console.error('Speech transcription error:', err);
+        } finally {
           setIsProcessing(false);
-        };
-
-        try { recognition.start(); } catch {}
-        setTimeout(() => { try { recognition.stop(); } catch {} }, 3000);
+        }
       };
 
       recorder.start();
       setMediaRecorder(recorder);
       setRecording(true);
-      setIsProcessing(true);
     } catch (err) {
       alert('Không thể truy cập microphone: ' + err.message);
     }
@@ -450,9 +453,9 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
               className="clay-btn"
               style={{
                 padding: '4px 12px', fontSize: '0.8rem',
-                background: i === currentIdx ? '#22C55E22' : '#f3f4f6',
-                color: i === currentIdx ? '#22C55E' : '#718096',
-                border: i === currentIdx ? '2px solid #22C55E' : '2px solid transparent',
+                background: i === currentIdx ? '#2563EB22' : '#f3f4f6',
+                color: i === currentIdx ? '#2563EB' : '#718096',
+                border: i === currentIdx ? '2px solid #2563EB' : '2px solid transparent',
               }}
             >
               Câu {i + 1}
@@ -463,10 +466,10 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
       )}
 
       {/* Current Question */}
-      <div className="clay-card" style={{ padding: 24, background: '#f0fdf4', border: '2px solid #22C55E33' }}>
+      <div className="clay-card" style={{ padding: 24, background: '#f0fdf4', border: '2px solid #2563EB33' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <span style={{ fontSize: '1.2rem' }}>🎤</span>
-          <h3 style={{ fontWeight: 800, color: '#22C55E', margin: 0, fontSize: '0.95rem' }}>
+          <h3 style={{ fontWeight: 800, color: '#2563EB', margin: 0, fontSize: '0.95rem' }}>
             Câu hỏi {currentIdx + 1}/{questions.length}
           </h3>
         </div>
@@ -477,6 +480,14 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
         }}>
           {currentQ?.question}
         </div>
+        <button
+          type="button"
+          onClick={() => speakQuestion(currentQ?.question)}
+          className="clay-btn"
+          style={{ marginTop: 10, padding: '6px 14px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+        >
+          <Volume2 size={14} /> Nghe câu hỏi mẫu
+        </button>
       </div>
 
       {/* Recording Controls */}
@@ -486,7 +497,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
             {[...Array(8)].map((_, i) => (
               <div key={i} style={{
                 width: 5, height: 10 + Math.random() * 20,
-                background: '#ef4444', borderRadius: 4,
+                background: '#dc2626', borderRadius: 4,
                 animation: `wave 0.5s ease-in-out ${i * 0.1}s infinite alternate`,
               }} />
             ))}
@@ -498,9 +509,9 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
           className="clay-btn"
           style={{
             width: 72, height: 72, borderRadius: '50%',
-            background: recording ? '#ef444422' : '#22C55E22',
-            color: recording ? '#ef4444' : '#22C55E',
-            border: `3px solid ${recording ? '#ef444433' : '#22C55E33'}`,
+            background: recording ? '#dc262622' : '#2563EB22',
+            color: recording ? '#dc2626' : '#2563EB',
+            border: `3px solid ${recording ? '#dc262633' : '#2563EB33'}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 16px', fontSize: '2rem', cursor: 'pointer',
           }}
@@ -550,14 +561,14 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
         {grading && (
           <div style={{
             marginTop: 16, padding: 16, borderRadius: 12,
-            background: grading.score >= 7 ? '#22C55E11' : grading.score >= 5 ? '#f59e0b11' : '#ef444411',
-            border: `2px solid ${grading.score >= 7 ? '#22C55E33' : grading.score >= 5 ? '#f59e0b33' : '#ef444433'}`,
+            background: grading.score >= 7 ? '#2563EB11' : grading.score >= 5 ? '#2563eb11' : '#dc262611',
+            border: `2px solid ${grading.score >= 7 ? '#2563EB33' : grading.score >= 5 ? '#2563eb33' : '#dc262633'}`,
             textAlign: 'left',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.5rem', fontWeight: 900,
-                color: grading.score >= 7 ? '#22C55E' : grading.score >= 5 ? '#f59e0B' : '#ef4444',
+                color: grading.score >= 7 ? '#2563EB' : grading.score >= 5 ? '#f59e0B' : '#dc2626',
               }}>
                 {grading.score?.toFixed(1)}/10
               </span>
@@ -640,14 +651,14 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
     <div className="clay-card" style={{ padding: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
         <span style={{
-          background: '#22C55E22', color: '#22C55E',
+          background: '#2563EB22', color: '#2563EB',
           padding: '3px 10px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 800,
         }}>
           Câu {index + 1}
         </span>
         {question.points > 1 && (
           <span style={{
-            background: '#f59e0b22', color: '#f59e0b',
+            background: '#2563eb22', color: '#2563eb',
             padding: '3px 8px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 700,
           }}>
             {question.points} điểm
@@ -672,18 +683,18 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
 
           if (showResult) {
             if (opt === question.correctAnswer) {
-              bg = '#22C55E11';
-              border = '2px solid #22C55E';
+              bg = '#2563EB11';
+              border = '2px solid #2563EB';
               color = '#166534';
               fontWeight = 700;
             } else if (isSelected && opt !== question.correctAnswer) {
-              bg = '#ef444411';
-              border = '2px solid #ef4444';
+              bg = '#dc262611';
+              border = '2px solid #dc2626';
               color = '#991b1b';
             }
           } else if (isSelected) {
-            bg = 'rgba(34,197,94,0.06)';
-            border = '2px solid #22C55E';
+            bg = 'rgba(37, 99, 235,0.06)';
+            border = '2px solid #2563EB';
             color = '#166534';
           }
 
@@ -703,8 +714,8 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
               <span style={{
                 width: 26, height: 26, borderRadius: '50%',
                 background: showResult
-                  ? (opt === question.correctAnswer ? '#22C55E' : isSelected ? '#ef4444' : '#e2e8f0')
-                  : (isSelected ? '#22C55E' : 'rgba(0,0,0,0.08)'),
+                  ? (opt === question.correctAnswer ? '#2563EB' : isSelected ? '#dc2626' : '#e2e8f0')
+                  : (isSelected ? '#2563EB' : 'rgba(0,0,0,0.08)'),
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: (showResult && (opt === question.correctAnswer || isSelected)) || isSelected ? 'white' : '#718096',
                 fontSize: '0.78rem', fontWeight: 800, flexShrink: 0,
@@ -723,7 +734,7 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
       {showResult && grading?.aiFeedback && (
         <div style={{
           marginTop: 12, padding: 10, borderRadius: 10,
-          background: '#8b5cf611', border: '1px solid #8b5cf633',
+          background: '#3b82f611', border: '1px solid #3b82f633',
           fontSize: '0.82rem', color: '#6b21a8',
         }}>
           💬 {grading.aiFeedback}
@@ -858,7 +869,7 @@ export default function AIExercisePage() {
           <div style={{
             width: 48, height: 48, borderRadius: '50%',
             border: '4px solid #e2e8f0',
-            borderTopColor: SKILL_COLORS[skill] || '#8b5cf6',
+            borderTopColor: SKILL_COLORS[skill] || '#3b82f6',
             animation: 'spin 0.8s linear infinite',
             margin: '0 auto 16px',
           }} />
@@ -873,7 +884,7 @@ export default function AIExercisePage() {
     return (
       <div style={{ maxWidth: 900, margin: '0 auto', padding: 24, textAlign: 'center' }}>
         <div className="clay-card" style={{ padding: 40 }}>
-          <p style={{ color: '#ef4444', fontWeight: 600, marginBottom: 16 }}>
+          <p style={{ color: '#dc2626', fontWeight: 600, marginBottom: 16 }}>
             Không tìm thấy bài tập
           </p>
           <button className="clay-btn clay-btn-primary" onClick={() => navigate('/ai-exercises')}>
@@ -933,8 +944,8 @@ export default function AIExercisePage() {
           {timeLeft != null && (
             <div style={{
               padding: '8px 16px', borderRadius: 10,
-              background: timeLeft < 60 ? '#ef444422' : '#f59e0b22',
-              color: timeLeft < 60 ? '#ef4444' : '#f59e0b',
+              background: timeLeft < 60 ? '#dc262622' : '#2563eb22',
+              color: timeLeft < 60 ? '#dc2626' : '#2563eb',
               fontWeight: 900, fontSize: '1.1rem',
             }}>
               ⏱ {formatTime(timeLeft)}
@@ -946,7 +957,7 @@ export default function AIExercisePage() {
             <div style={{
               width: `${questions.length > 0 ? (answeredCount / questions.length) * 100 : 0}%`,
               height: '100%',
-              background: SKILL_COLORS[skill] || '#22C55E',
+              background: SKILL_COLORS[skill] || '#2563EB',
               borderRadius: 6, transition: 'width 0.3s',
             }} />
           </div>

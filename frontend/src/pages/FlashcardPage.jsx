@@ -3,32 +3,11 @@ import { Link } from 'react-router-dom';
 import { flashcardAPI } from '../api/api';
 
 const RATINGS = [
-  { key: 'again', label: 'Again', color: '#ef4444', bg: '#fef2f2', icon: '↩', hint: '< 1 day' },
-  { key: 'hard', label: 'Hard', color: '#f97316', bg: '#fff7ed', icon: '😓', hint: '~1.2× longer' },
-  { key: 'good', label: 'Good', color: '#22c55e', bg: '#f0fdf4', icon: '👍', hint: '2× longer' },
-  { key: 'easy', label: 'Easy', color: '#3b82f6', bg: '#eff6ff', icon: '😎', hint: '2.5× longer' },
+  { key: 'again', label: 'Quên', sub: '< 1 ngày', color: 'var(--brand-rose)', bg: 'var(--brand-rose-light)', icon: '↩', keyNum: '1' },
+  { key: 'hard', label: 'Khó', sub: '~2 ngày', color: 'var(--brand-amber)', bg: 'var(--brand-amber-light)', icon: '😓', keyNum: '2' },
+  { key: 'good', label: 'Nhớ tốt', sub: '~4 ngày', color: 'var(--brand-blue)', bg: 'var(--brand-blue-light)', icon: '👍', keyNum: '3' },
+  { key: 'easy', label: 'Rất dễ', sub: '~7 ngày', color: 'var(--brand-emerald)', bg: 'var(--brand-emerald-light)', icon: '😎', keyNum: '4' },
 ];
-
-function ProgressRing({ value, max, size = 80, stroke = 8, color = '#3b82f6' }) {
-  const pct = max > 0 ? value / max : 0;
-  const r = (size - stroke) / 2;
-  const circ = 2 * Math.PI * r;
-  const offset = circ - pct * circ;
-
-  return (
-    <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth={stroke} />
-      <circle
-        cx={size / 2} cy={size / 2} r={r} fill="none"
-        stroke={color} strokeWidth={stroke}
-        strokeDasharray={circ}
-        strokeDashoffset={offset}
-        strokeLinecap="round"
-        style={{ transition: 'stroke-dashoffset 0.6s ease' }}
-      />
-    </svg>
-  );
-}
 
 export default function FlashcardPage() {
   const [cards, setCards] = useState([]);
@@ -41,6 +20,11 @@ export default function FlashcardPage() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [addForm, setAddForm] = useState({ word: '', translation: '', pronunciation: '', level: 'A1' });
   const [addError, setAddError] = useState('');
+
+  // Mobile Touch Swipe Gesture State
+  const [touchStartX, setTouchStartX] = useState(0);
+  const [touchDeltaX, setTouchDeltaX] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
 
   const loadCards = useCallback(async () => {
     setLoading(true);
@@ -89,8 +73,32 @@ export default function FlashcardPage() {
   };
 
   const handleFlip = () => {
-    if (saving) return;
+    if (saving || Math.abs(touchDeltaX) > 10) return;
     setFlipped((f) => !f);
+  };
+
+  const handleTouchStart = (e) => {
+    if (saving || !currentCard) return;
+    setTouchStartX(e.touches[0].clientX);
+    setTouchDeltaX(0);
+    setIsSwiping(true);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!isSwiping || saving) return;
+    const delta = e.touches[0].clientX - touchStartX;
+    setTouchDeltaX(delta);
+  };
+
+  const handleTouchEnd = () => {
+    if (!isSwiping || saving) return;
+    setIsSwiping(false);
+    if (touchDeltaX > 85) {
+      handleRating('good');
+    } else if (touchDeltaX < -85) {
+      handleRating('again');
+    }
+    setTouchDeltaX(0);
   };
 
   const handleAddCard = async (e) => {
@@ -114,15 +122,6 @@ export default function FlashcardPage() {
     }
   };
 
-  const handleDeleteCard = async (vocabularyId) => {
-    if (!window.confirm('Delete this card?')) return;
-    try {
-      await flashcardAPI.deleteCard(vocabularyId);
-      setCards((prev) => prev.filter((c) => c.vocabularyId !== vocabularyId));
-      loadCards();
-    } catch {}
-  };
-
   if (loading) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '80px 24px', textAlign: 'center' }}>
@@ -144,9 +143,9 @@ export default function FlashcardPage() {
         {stats && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 24 }}>
             {[
-              { label: 'Total Saved', value: stats.totalSaved, color: '#8b5cf6' },
-              { label: 'Learned', value: stats.totalLearned, color: '#22c55e' },
-              { label: 'Due Today', value: stats.dueToday, color: '#f59e0b' },
+              { label: 'Total Saved', value: stats.totalSaved, color: '#3b82f6' },
+              { label: 'Learned', value: stats.totalLearned, color: '#2563EB' },
+              { label: 'Due Today', value: stats.dueToday, color: '#2563eb' },
             ].map((s) => (
               <div key={s.label} style={{ background: 'white', borderRadius: 16, padding: 16, textAlign: 'center', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
                 <div style={{ fontSize: '1.8rem', fontWeight: 900, color: s.color }}>{s.value || 0}</div>
@@ -164,7 +163,7 @@ export default function FlashcardPage() {
           </p>
           <button
             onClick={() => { setDone(false); loadCards(); }}
-            style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: '#8b5cf6', color: 'white', fontWeight: 700, cursor: 'pointer', marginRight: 8 }}
+            style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: '#3b82f6', color: 'white', fontWeight: 700, cursor: 'pointer', marginRight: 8 }}
           >
             Practice Again
           </button>
@@ -227,12 +226,12 @@ export default function FlashcardPage() {
                 {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((l) => <option key={l} value={l}>{l}</option>)}
               </select>
             </div>
-            {addError && <div style={{ color: '#ef4444', fontSize: '0.85rem', fontWeight: 600 }}>{addError}</div>}
+            {addError && <div style={{ color: '#dc2626', fontSize: '0.85rem', fontWeight: 600 }}>{addError}</div>}
             <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
               <button type="button" onClick={() => setShowAddForm(false)} style={{ flex: 1, padding: '12px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', fontWeight: 700, cursor: 'pointer' }}>
                 Cancel
               </button>
-              <button type="submit" style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: '#8b5cf6', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
+              <button type="submit" style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: '#3b82f6', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
                 Add Card
               </button>
             </div>
@@ -262,48 +261,95 @@ export default function FlashcardPage() {
           </Link>
           <button
             onClick={() => setShowAddForm(true)}
-            style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: '#8b5cf6', color: 'white', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
+            style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: '#3b82f6', color: 'white', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
           >
             + Add Card
           </button>
         </div>
       </div>
 
-      {/* Progress */}
+      {/* Progress Stats */}
       {stats && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginBottom: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
           {[
-            { label: 'Saved', value: stats.totalSaved, color: '#8b5cf6' },
-            { label: 'Learned', value: stats.totalLearned, color: '#22c55e' },
-            { label: 'Due', value: stats.dueToday, color: '#f59e0b' },
-            { label: 'Accuracy', value: `${Math.round(stats.accuracy || 0)}%`, color: '#3b82f6' },
+            { label: 'Đã lưu', value: stats.totalSaved, color: 'var(--brand-blue)' },
+            { label: 'Thuộc sâu', value: stats.totalLearned, color: 'var(--brand-emerald)' },
+            { label: 'Cần ôn hôm nay', value: stats.dueToday, color: 'var(--brand-rose)' },
+            { label: 'Độ chính xác', value: `${Math.round(stats.accuracy || 0)}%`, color: 'var(--brand-purple)' },
           ].map((s) => (
-            <div key={s.label} style={{ background: 'white', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: s.color }}>{s.value}</div>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600 }}>{s.label}</div>
+            <div key={s.label} className="clay-card" style={{ padding: '12px 10px', textAlign: 'center' }}>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: s.color }}>{s.value}</div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>{s.label}</div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Card */}
+      {/* Card with Mobile Touch Swipe & 3D Flip */}
       {currentCard && (
         <div
           onClick={handleFlip}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
           style={{
             perspective: 1000,
-            marginBottom: 24,
+            marginBottom: 20,
             cursor: 'pointer',
+            position: 'relative',
+            touchAction: 'pan-y',
           }}
         >
+          {/* Swipe Indicator Badges on Mobile */}
+          {touchDeltaX > 35 && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 20,
+                left: 20,
+                zIndex: 30,
+                background: 'var(--brand-emerald)',
+                color: 'white',
+                padding: '8px 16px',
+                borderRadius: 20,
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
+                animation: 'fadeIn 0.15s ease',
+              }}
+            >
+              👉 NHỚ TỐT (+4 ngày)
+            </div>
+          )}
+          {touchDeltaX < -35 && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 20,
+                right: 20,
+                zIndex: 30,
+                background: 'var(--brand-rose)',
+                color: 'white',
+                padding: '8px 16px',
+                borderRadius: 20,
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                boxShadow: '0 4px 12px rgba(244, 63, 94, 0.4)',
+                animation: 'fadeIn 0.15s ease',
+              }}
+            >
+              👈 CHƯA NHỚ (&lt; 1 ngày)
+            </div>
+          )}
+
           <div
             style={{
               position: 'relative',
               width: '100%',
               minHeight: 280,
-              transition: 'transform 0.6s',
+              transition: isSwiping ? 'none' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
               transformStyle: 'preserve-3d',
-              transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+              transform: `${flipped ? 'rotateY(180deg)' : 'rotateY(0deg)'} translateX(${touchDeltaX}px) rotate(${touchDeltaX * 0.05}deg)`,
             }}
           >
             {/* Front */}
@@ -311,30 +357,32 @@ export default function FlashcardPage() {
               style={{
                 position: 'absolute', inset: 0,
                 backfaceVisibility: 'hidden',
-                background: 'linear-gradient(135deg, #8b5cf6, #a78bfa)',
+                background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
                 borderRadius: 24,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: 32,
-                boxShadow: '0 12px 40px rgba(139,92,246,0.3)',
+                boxShadow: 'var(--shadow-glow)',
               }}
             >
-              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 600 }}>FRONT</div>
+              <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
+                THẺ TỪ VỰNG (FRONT)
+              </div>
               <div style={{ color: 'white', fontSize: '2.5rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
                 {currentCard.word}
               </div>
               {currentCard.pronunciation && (
-                <div style={{ color: 'rgba(255,255,255,0.7)', fontStyle: 'italic', fontSize: '1rem', marginBottom: 8 }}>
+                <div style={{ color: 'rgba(255,255,255,0.85)', fontStyle: 'italic', fontSize: '1.1rem', marginBottom: 8 }}>
                   {currentCard.pronunciation}
                 </div>
               )}
-              <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', marginTop: 16 }}>
-                Tap to reveal meaning
+              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', marginTop: 16 }}>
+                Chạm để lật xem nghĩa (hoặc nhấn phím Space) 👆
               </div>
               {currentCard.level && (
-                <div style={{ position: 'absolute', top: 16, right: 16, padding: '4px 10px', borderRadius: 99, background: 'rgba(255,255,255,0.2)', color: 'white', fontSize: '0.75rem', fontWeight: 700 }}>
+                <div style={{ position: 'absolute', top: 16, right: 16, padding: '4px 10px', borderRadius: 99, background: 'rgba(255,255,255,0.25)', color: 'white', fontSize: '0.75rem', fontWeight: 800 }}>
                   {currentCard.level}
                 </div>
               )}
@@ -346,26 +394,28 @@ export default function FlashcardPage() {
                 position: 'absolute', inset: 0,
                 backfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg)',
-                background: 'white',
+                background: 'var(--card-bg)',
                 borderRadius: 24,
                 padding: 32,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 12px 40px rgba(0,0,0,0.15)',
-                border: '2px solid #e2e8f0',
+                boxShadow: 'var(--shadow-lg)',
+                border: '2px solid var(--border)',
               }}
             >
-              <div style={{ color: '#94a3b8', fontSize: '0.8rem', marginBottom: 12, fontWeight: 600 }}>BACK</div>
-              <div style={{ color: '#1a202c', fontSize: '2rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
+                NGHĨA & NGỮ CẢNH (BACK)
+              </div>
+              <div style={{ color: 'var(--brand-blue)', fontSize: '2.2rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
                 {currentCard.translation}
               </div>
-              <div style={{ fontSize: '0.9rem', color: '#64748b', fontStyle: 'italic', textAlign: 'center', lineHeight: 1.5 }}>
+              <div style={{ fontSize: '1rem', color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'center', lineHeight: 1.5 }}>
                 {currentCard.word}
               </div>
-              <div style={{ marginTop: 12, fontSize: '0.8rem', color: '#94a3b8' }}>
-                {currentCard.reviewCount} reviews • {currentCard.correctCount} correct
+              <div style={{ marginTop: 16, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                Đã ôn tập: {currentCard.reviewCount} lần · Nhớ đúng: {currentCard.correctCount} lần
               </div>
             </div>
           </div>
@@ -383,7 +433,7 @@ export default function FlashcardPage() {
               style={{
                 padding: '14px 8px',
                 borderRadius: 14,
-                border: `2px solid ${r.color}40`,
+                border: `1.5px solid ${r.color}`,
                 background: r.bg,
                 cursor: saving ? 'not-allowed' : 'pointer',
                 opacity: saving ? 0.6 : 1,
@@ -391,12 +441,12 @@ export default function FlashcardPage() {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 2,
+                gap: 3,
               }}
             >
               <span style={{ fontSize: '1.3rem' }}>{r.icon}</span>
-              <span style={{ fontWeight: 800, color: r.color, fontSize: '0.9rem' }}>{r.label}</span>
-              <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>{r.hint}</span>
+              <span style={{ fontWeight: 800, color: r.color, fontSize: '0.92rem' }}>{r.label}</span>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>{r.sub}</span>
             </button>
           ))}
         </div>
@@ -404,24 +454,24 @@ export default function FlashcardPage() {
 
       {/* Flip hint */}
       {!flipped && currentCard && (
-        <div style={{ textAlign: 'center', marginBottom: 20, color: '#64748b', fontSize: '0.9rem', fontWeight: 600 }}>
-          👆 Click the card to flip
+        <div style={{ textAlign: 'center', marginBottom: 18, color: 'var(--text-secondary)', fontSize: '0.88rem', fontWeight: 600 }}>
+          👆 Chạm thẻ để lật xem nghĩa · 👈 Vuốt trái (Quên) · 👉 Vuốt phải (Nhớ)
         </div>
       )}
 
       {/* Review Progress Bar */}
-      <div style={{ background: '#f1f5f9', borderRadius: 10, height: 8, overflow: 'hidden' }}>
+      <div style={{ background: 'var(--bg-soft)', borderRadius: 10, height: 8, overflow: 'hidden' }}>
         <div
           style={{
             height: '100%',
             width: `${cards.length > 0 ? ((currentIndex) / cards.length) * 100 : 0}%`,
-            background: 'linear-gradient(90deg, #8b5cf6, #a78bfa)',
+            background: 'var(--brand-blue)',
             transition: 'width 0.4s ease',
           }}
         />
       </div>
-      <div style={{ textAlign: 'right', fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>
-        {currentIndex} reviewed
+      <div style={{ textAlign: 'right', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>
+        Đã ôn {currentIndex} / {cards.length} thẻ
       </div>
 
       {renderAddForm()}

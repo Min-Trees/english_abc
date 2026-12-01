@@ -64,8 +64,8 @@ function Setup-Environment {
     # Create .env for frontend
     $frontendEnvPath = Join-Path $FRONTEND_DIR ".env"
     $frontendEnvContent = @"
-REACT_APP_API_URL=http://localhost:8080/api
-REACT_APP_WS_URL=http://localhost:8080
+REACT_APP_API_URL=http://localhost:8085/api
+REACT_APP_WS_URL=http://localhost:8085
 "@
     if (-not (Test-Path $frontendEnvPath)) {
         Set-Content -Path $frontendEnvPath -Value $frontendEnvContent -Encoding UTF8
@@ -131,9 +131,9 @@ function Install-Dependencies {
 # KILL SPECIFIC PORTS
 # ============================================================
 function Kill-Ports {
-    Write-Step "Killing processes on ports 8080 and 3001..."
+    Write-Step "Killing processes on ports 8085 and 3001..."
 
-    $ports = @(8080, 3001)
+    $ports = @(8085, 3001)
     foreach ($port in $ports) {
         $pids = @()
         try {
@@ -177,9 +177,9 @@ function Kill-Ports {
 function Stop-All {
     Write-Step "Stopping all services..."
 
-    # Kill processes on port 8080 (Backend)
-    Write-Host "  Killing processes on port 8080..."
-    $backendPids = Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
+    # Kill processes on port 8085 (Backend)
+    Write-Host "  Killing processes on port 8085..."
+    $backendPids = Get-NetTCPConnection -LocalPort 8085 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
     foreach ($pid in $backendPids) {
         if ($pid -and $pid -ne 0) {
             try {
@@ -205,7 +205,7 @@ function Stop-All {
     Write-Host "  Scanning with netstat..."
     $netstatOutput = netstat -ano 2>$null
     if ($netstatOutput) {
-        $allPorts = @(8080, 3001)
+        $allPorts = @(8085, 3001)
         foreach ($port in $allPorts) {
             $matches = $netstatOutput | Select-String ":$port\s+.*LISTENING" -AllMatches
             foreach ($match in $matches) {
@@ -225,7 +225,7 @@ function Stop-All {
     Get-Process -Name "node","npm","java" -ErrorAction SilentlyContinue | ForEach-Object {
         try {
             $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
-            if ($cmd -match "spring-boot|javaw|react-scripts|npm.*start") {
+            if (($cmd -match "spring-boot|react-scripts|npm.*start" -or ($cmd -match "java" -and $cmd -match "abcenglish")) -and $cmd -notmatch "educrm") {
                 Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
                 Write-Success "  Killed $($_.ProcessName) PID $($_.Id)"
             }
@@ -241,14 +241,14 @@ function Stop-All {
 # ============================================================
 function Show-Status {
     $fe = netstat -ano | Select-String ":3001.*LISTENING"
-    $be = netstat -ano | Select-String ":8080.*LISTENING"
+    $be = netstat -ano | Select-String ":8085.*LISTENING"
 
     Write-Host ""
     if ($fe) { Write-Success "Frontend (port 3001): RUNNING" }
     else { Write-Warn "Frontend (port 3001): STOPPED" }
 
-    if ($be) { Write-Success "Backend (port 8080): RUNNING" }
-    else { Write-Warn "Backend (port 8080): STOPPED" }
+    if ($be) { Write-Success "Backend (port 8085): RUNNING" }
+    else { Write-Warn "Backend (port 8085): STOPPED" }
     Write-Host ""
 }
 
@@ -274,8 +274,8 @@ function Load-EnvFile {
 # ============================================================
 function Start-Backend {
     Write-Step "Starting Backend (Spring Boot)..."
-    Write-Host "  -> http://localhost:8080/api"
-    Write-Host "  -> Health check: http://localhost:8080/api/health"
+    Write-Host "  -> http://localhost:8085/api"
+    Write-Host "  -> Health check: http://localhost:8085/api/health"
     Write-Host ""
 
     # Load environment variables from .env file
@@ -294,9 +294,7 @@ function Start-Backend {
         }
     }
 
-    # Build command with env vars
-    $envVars = ($envBlock.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join "; "
-    $runCommand = "cd '$BACKEND_DIR'; $envVars; mvn spring-boot:run"
+    $runCommand = "cd '$BACKEND_DIR'; if (Test-Path .env) { Get-Content .env | ForEach-Object { if (`$_ -match '^([^=]+)=(.*)$' -and -not `$_.StartsWith('#')) { [Environment]::SetEnvironmentVariable(`$matches[1].Trim(), `$matches[2].Trim(), 'Process') } } }; mvn spring-boot:run"
 
     Write-Host "  Loading GROQ_API_KEY from .env..."
     if ($envBlock.ContainsKey("GROQ_API_KEY")) {
@@ -312,7 +310,7 @@ function Start-Backend {
     $waited = 0
     while ($waited -lt $maxWait) {
         Start-Sleep -Seconds 3
-        $running = netstat -ano | Select-String ":8080.*LISTENING"
+        $running = netstat -ano | Select-String ":8085.*LISTENING"
         if ($running) {
             Write-Success "Backend is ready!"
             return $true
@@ -339,14 +337,21 @@ function Start-Frontend {
         -PassThru -WindowStyle Normal
 
     Write-Step "Waiting for frontend to start..."
-    Start-Sleep -Seconds 10
-
-    $running = netstat -ano | Select-String ":3001.*LISTENING"
-    if ($running) {
-        Write-Success "Frontend is ready!"
-    } else {
-        Write-Warn "Frontend may still be starting. Check the frontend window."
+    $maxWaitFe = 60
+    $waitedFe = 0
+    while ($waitedFe -lt $maxWaitFe) {
+        Start-Sleep -Seconds 3
+        $running = netstat -ano | Select-String ":3001.*LISTENING"
+        if ($running) {
+            Write-Success "Frontend is ready!"
+            return $true
+        }
+        $waitedFe += 3
+        Write-Host "  Waiting for frontend... ($waitedFe/$maxWaitFe seconds)"
     }
+
+    Write-Warn "Frontend may still be starting. Check the frontend window."
+    return $false
 }
 
 # ============================================================
@@ -389,7 +394,7 @@ function Start-All {
     Write-Host "=============================================="
     Write-Host ""
     Write-Host "  - Frontend: http://localhost:3001"
-    Write-Host "  - Backend:  http://localhost:8080/api"
+    Write-Host "  - Backend:  http://localhost:8085/api"
     Write-Host ""
     Write-Host "Open http://localhost:3001 in your browser"
     Write-Host ""

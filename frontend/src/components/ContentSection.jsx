@@ -17,19 +17,19 @@ const S = {
   grammarTitle: { fontWeight: 700, color: '#1e40af', marginBottom: 4 },
   grammarText: { color: '#475569', fontSize: '0.9rem', lineHeight: 1.6 },
   keyPoint: { display: 'flex', gap: 10, marginBottom: 8, alignItems: 'flex-start' },
-  keyBullet: { width: 24, height: 24, borderRadius: '50%', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, flexShrink: 0 },
+  keyBullet: { width: 24, height: 24, borderRadius: '50%', background: '#2563eb', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, flexShrink: 0 },
   keyText: { color: '#475569', fontSize: '0.95rem', lineHeight: 1.5 },
   videoWrapper: { position: 'relative', borderRadius: 12, overflow: 'hidden', background: '#000', marginBottom: 16 },
   videoEl: { width: '100%', maxHeight: 400, display: 'block' },
   subtitleBar: { position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent, rgba(0,0,0,0.8))', color: 'white', padding: '12px 16px', fontSize: '1rem', textAlign: 'center', fontWeight: 500 },
   navBtns: { display: 'flex', gap: 12, marginTop: 24, justifyContent: 'center' },
-  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
+  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
   btnSecondary: { padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.95rem' },
   progressBar: { height: 6, borderRadius: 3, background: '#e2e8f0', overflow: 'hidden', marginTop: 16 },
-  progressFill: { height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, #10b981, #059669)', transition: 'width 0.5s ease' },
+  progressFill: { height: '100%', borderRadius: 3, background: '#2563eb', transition: 'width 0.5s ease' },
 };
 
-const VOCAB_COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#ef4444'];
+const VOCAB_COLORS = ['#3b82f6', '#3b82f6', '#ec4899', '#10b981', '#2563eb', '#dc2626'];
 
 function getVocabColor(word) {
   let hash = 0;

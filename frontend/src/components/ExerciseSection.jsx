@@ -14,7 +14,7 @@ const S = {
   exerciseInfo: { fontSize: '0.85rem', color: '#64748b' },
   progress: { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#64748b' },
   progressBar: { width: 120, height: 6, borderRadius: 3, background: '#e2e8f0', overflow: 'hidden' },
-  progressFill: { height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, #3b82f6, #1d4ed8)' },
+  progressFill: { height: '100%', borderRadius: 3, background: '#2563eb' },
   timer: { padding: '6px 12px', borderRadius: 8, background: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.85rem', fontFamily: 'monospace', fontWeight: 600, color: '#334155' },
   timerWarning: { background: '#fef2f2', borderColor: '#fecaca', color: '#dc2626' },
   questionCard: { background: 'white', borderRadius: 16, padding: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', marginBottom: 16 },
@@ -24,9 +24,9 @@ const S = {
   passageTitle: { fontSize: '0.9rem', fontWeight: 700, color: '#334155', marginBottom: 8 },
   fillBlankInput: { width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #e2e8f0', fontSize: '1rem', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' },
   navBtns: { display: 'flex', gap: 12, marginTop: 20, justifyContent: 'center', flexWrap: 'wrap' },
-  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
+  btnPrimary: { padding: '10px 24px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' },
   btnSecondary: { padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.95rem' },
-  btnSubmit: { padding: '12px 32px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', boxShadow: '0 4px 12px #10b98140' },
+  btnSubmit: { padding: '12px 32px', borderRadius: 10, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', boxShadow: '0 4px 12px #10b98140' },
   btnDisabled: { opacity: 0.5, cursor: 'not-allowed' },
   resultCard: { background: 'white', borderRadius: 16, padding: 24, boxShadow: '0 4px 16px rgba(0,0,0,0.08)', marginTop: 16 },
   resultHeader: { textAlign: 'center', marginBottom: 20 },
@@ -48,9 +48,9 @@ const S = {
 
 function getScoreBg(score) {
   if (score === null || score === undefined) return '#64748b';
-  if (score >= 8) return 'linear-gradient(135deg, #10b981, #059669)';
-  if (score >= 6) return 'linear-gradient(135deg, #f59e0b, #d97706)';
-  return 'linear-gradient(135deg, #ef4444, #dc2626)';
+  if (score >= 8) return '#2563eb';
+  if (score >= 6) return '#2563eb';
+  return '#2563eb';
 }
 
 function getTypeIcon(type) {

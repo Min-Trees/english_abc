@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { Sun, Moon } from 'lucide-react';
 import './App.css';
 import './index.css';
 
@@ -36,6 +38,10 @@ import RankingPage from './pages/RankingPage';
 import SkillSelectionPage from './pages/SkillSelectionPage';
 import AIExercisePage from './pages/AIExercisePage';
 import Sidebar from './components/Sidebar';
+import MobileHeader from './components/mobile/MobileHeader';
+import MobileDrawer from './components/mobile/MobileDrawer';
+import MobileBottomNav from './components/mobile/MobileBottomNav';
+import CommandPalette from './components/CommandPalette';
 import VideoLearningPage from './pages/VideoLearningPage';
 import StoryModePage from './pages/StoryModePage';
 import FlashcardPage from './pages/FlashcardPage';
@@ -45,9 +51,11 @@ import CreateEditLessonPage from './pages/CreateEditLessonPage';
 // ============== SIDEBAR LAYOUT WRAPPER ==============
 function SidebarLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
     const saved = localStorage.getItem('sidebarOpen');
     return saved !== null ? saved === 'true' : true;
   });
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   const toggleSidebar = () => {
     const next = !sidebarOpen;
@@ -57,18 +65,23 @@ function SidebarLayout({ children }) {
 
   return (
     <div className="app-with-sidebar">
+      {/* Mobile Top App Bar (visible on screens <= 768px) */}
+      <MobileHeader onOpenDrawer={() => setMobileDrawerOpen(true)} />
+
+      {/* Mobile Slide-out Drawer */}
+      <MobileDrawer isOpen={mobileDrawerOpen} onClose={() => setMobileDrawerOpen(false)} />
+
+      {/* Desktop Collapsible Sidebar (visible on screens > 768px) */}
       <Sidebar open={sidebarOpen} onToggle={toggleSidebar} />
+
       <main
-        className="main-content"
-        style={{
-          marginLeft: sidebarOpen ? 260 : 72,
-          transition: 'margin-left 0.3s cubic-bezier(0.4,0,0.2,1)',
-          minHeight: '100vh',
-          flex: 1,
-        }}
+        className={`main-content ${sidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'}`}
       >
         {children}
       </main>
+
+      {/* Mobile Bottom Navigation Bar (visible on screens <= 768px) */}
+      <MobileBottomNav onOpenDrawer={() => setMobileDrawerOpen(true)} />
     </div>
   );
 }
@@ -86,6 +99,7 @@ function Footer() {
 // ============== NAVBAR (for unauthenticated pages) ==============
 function Navbar() {
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -96,13 +110,24 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <Link to="/" className="brand-logo">ABC English</Link>
+        <Link to="/" className="brand-logo">
+          ABC <span style={{ color: 'var(--brand-blue)' }}>English</span>
+        </Link>
       </div>
       <div className="navbar-links">
         <Link to="/">Home</Link>
         <Link to="/courses">Courses</Link>
         <Link to="/vocabulary">Vocabulary</Link>
         <Link to="/agent">AI Agent</Link>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="theme-toggle-btn"
+          title={isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+          aria-label="Toggle dark/light mode"
+        >
+          {isDark ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
         {user ? (
           <>
             <Link to="/dashboard">Dashboard</Link>
@@ -126,18 +151,20 @@ function Navbar() {
 // ============== APP ==============
 function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Auth pages: NO sidebar */}
-          <Route path="/login" element={<><Navbar /><div className="main-content"><LoginPage /></div><Footer /></>} />
-          <Route path="/register" element={<><Navbar /><div className="main-content"><RegisterPage /></div><Footer /></>} />
-          <Route path="/forgot-password" element={<><Navbar /><div className="main-content"><ForgotPasswordPage /></div><Footer /></>} />
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
+          <CommandPalette />
+          <Routes>
+            {/* Auth pages: NO sidebar */}
+            <Route path="/login" element={<><Navbar /><div className="main-content"><LoginPage /></div><Footer /></>} />
+            <Route path="/register" element={<><Navbar /><div className="main-content"><RegisterPage /></div><Footer /></>} />
+            <Route path="/forgot-password" element={<><Navbar /><div className="main-content"><ForgotPasswordPage /></div><Footer /></>} />
 
-          {/* All other pages: WITH sidebar */}
-          <Route path="/*" element={
-            <SidebarLayout>
-              <Routes>
+            {/* All other pages: WITH sidebar */}
+            <Route path="/*" element={
+              <SidebarLayout>
+                <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/home" element={<LandingPage />} />
                 <Route path="/courses" element={<CoursesPage />} />
@@ -183,6 +210,7 @@ function App() {
         </Routes>
       </Router>
     </AuthProvider>
+    </ThemeProvider>
   );
 }
 

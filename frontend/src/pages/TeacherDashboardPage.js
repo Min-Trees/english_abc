@@ -253,7 +253,7 @@ export default function TeacherDashboardPage() {
         <p style={{ color: '#718096', fontWeight: 600, marginBottom: 20 }}>
           Chỉ Giáo viên mới có quyền truy cập trang này.
         </p>
-        <a href="/admin" style={{ padding: '12px 24px', background: '#ef4444', color: 'white', borderRadius: 10, textDecoration: 'none', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <a href="/admin" style={{ padding: '12px 24px', background: '#dc2626', color: 'white', borderRadius: 10, textDecoration: 'none', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           → Trang Quản trị
         </a>
       </div>
@@ -279,7 +279,7 @@ export default function TeacherDashboardPage() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28 }}>
         <div style={{
           width: 52, height: 52, borderRadius: 14,
-          background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
+          background: '#2563eb',
           display: 'flex', alignItems: 'center', justifyContent: 'center'
         }}>
           <GraduationCap size={26} color="white" />
@@ -295,7 +295,7 @@ export default function TeacherDashboardPage() {
         {user.role === 'ADMIN' && (
           <a href="/admin" style={{
             marginLeft: 'auto', padding: '8px 16px', borderRadius: 10,
-            border: '2px solid #ef4444', color: '#ef4444', textDecoration: 'none',
+            border: '2px solid #dc2626', color: '#dc2626', textDecoration: 'none',
             fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: 6
           }}>
             <Shield size={14} /> Admin <ArrowRight size={14} />
@@ -307,9 +307,9 @@ export default function TeacherDashboardPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 28 }}>
         {[
           { icon: <GraduationCap size={20} />, value: stats.totalCourses, label: 'Courses', color: '#3b82f6' },
-          { icon: <BookOpen size={20} />, value: stats.totalLessons, label: 'Lessons', color: '#22c55e' },
-          { icon: <FileText size={20} />, value: myExercises.length, label: 'Exercises', color: '#8b5cf6' },
-          { icon: <Users size={20} />, value: stats.totalStudents, label: 'Students', color: '#f59e0b' },
+          { icon: <BookOpen size={20} />, value: stats.totalLessons, label: 'Lessons', color: '#2563EB' },
+          { icon: <FileText size={20} />, value: myExercises.length, label: 'Exercises', color: '#3b82f6' },
+          { icon: <Users size={20} />, value: stats.totalStudents, label: 'Students', color: '#2563eb' },
         ].map((s, i) => (
           <div key={i} style={{
             background: 'white', borderRadius: 16, padding: '16px 20px',
@@ -331,7 +331,7 @@ export default function TeacherDashboardPage() {
             style={{
               padding: '8px 16px', borderRadius: 10, border: 'none',
               background: activeTab === tab.id
-                ? 'linear-gradient(135deg, #3b82f6, #2563eb)'
+                ? '#2563eb'
                 : 'white',
               color: activeTab === tab.id ? 'white' : '#64748b',
               fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer',
@@ -352,9 +352,9 @@ export default function TeacherDashboardPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 { label: 'Tạo khóa học mới', icon: <Plus size={16} />, color: '#3b82f6', action: () => setActiveTab('courses') },
-                { label: 'Tạo bài học mới', icon: <BookOpen size={16} />, color: '#22c55e', action: () => setActiveTab('lessons') },
-                { label: 'Tạo bài tập mới', icon: <FileText size={16} />, color: '#8b5cf6', action: () => setActiveTab('exercises') },
-                { label: 'Tạo bằng AI', icon: <Wand2 size={16} />, color: '#f59e0b', action: () => setActiveTab('ai') },
+                { label: 'Tạo bài học mới', icon: <BookOpen size={16} />, color: '#2563EB', action: () => setActiveTab('lessons') },
+                { label: 'Tạo bài tập mới', icon: <FileText size={16} />, color: '#3b82f6', action: () => setActiveTab('exercises') },
+                { label: 'Tạo bằng AI', icon: <Wand2 size={16} />, color: '#2563eb', action: () => setActiveTab('ai') },
               ].map((action, i) => (
                 <button key={i} onClick={action.action}
                   style={{
@@ -475,7 +475,7 @@ export default function TeacherDashboardPage() {
                           <span>{c.category || 'General'}</span>
                           <span>•</span>
                           <span>{c.enrolledCount || 0} enrolled</span>
-                          {c.featured && <span style={{ color: '#f59e0b' }}>⭐ Featured</span>}
+                          {c.featured && <span style={{ color: '#2563eb' }}>⭐ Featured</span>}
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: 4 }}>
@@ -484,7 +484,7 @@ export default function TeacherDashboardPage() {
                           <Plus size={12} /> Lesson
                         </button>
                         <button onClick={(e) => { e.stopPropagation(); handleDeleteCourse(c.id); }}
-                          className="btn btn-sm" style={{ padding: '3px 8px', color: '#ef4444' }}>
+                          className="btn btn-sm" style={{ padding: '3px 8px', color: '#dc2626' }}>
                           <Trash2 size={12} />
                         </button>
                       </div>
@@ -562,7 +562,7 @@ export default function TeacherDashboardPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                         <div style={{
                           width: 36, height: 36, borderRadius: 10,
-                          background: lesson.active === false ? '#fef3c7' : '#22c55e',
+                          background: lesson.active === false ? '#fef3c7' : '#2563EB',
                           color: lesson.active === false ? '#92400e' : 'white',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontWeight: 900, fontSize: '0.875rem', flexShrink: 0
@@ -584,7 +584,7 @@ export default function TeacherDashboardPage() {
                           </button>
                           <button className="btn btn-sm"
                             onClick={() => handleDeleteLesson(lesson.id)}
-                            style={{ color: '#ef4444' }}>
+                            style={{ color: '#dc2626' }}>
                             <Trash2 size={13} />
                           </button>
                         </div>
@@ -654,7 +654,7 @@ export default function TeacherDashboardPage() {
         <div>
           <div className="clay-card" style={{ padding: 24, marginBottom: 16 }}>
             <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Wand2 size={20} color="#8b5cf6" /> Tạo bài tập bằng AI
+              <Wand2 size={20} color="#3b82f6" /> Tạo bài tập bằng AI
             </h3>
             <p style={{ color: '#718096', fontSize: '0.88rem', marginBottom: 20 }}>
               Nhập chủ đề và để AI tạo câu hỏi tự động
@@ -681,7 +681,7 @@ export default function TeacherDashboardPage() {
             <button onClick={generateWithAI} disabled={!topic.trim() || generating}
               style={{
                 padding: '10px 24px', borderRadius: 10, border: 'none',
-                background: !topic.trim() || generating ? '#94a3b8' : 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+                background: !topic.trim() || generating ? '#94a3b8' : '#2563eb',
                 color: 'white', fontWeight: 700, cursor: !topic.trim() || generating ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', gap: 8,
               }}>
@@ -709,7 +709,7 @@ export default function TeacherDashboardPage() {
                     </div>
                   ))}
                   {q.correctAnswer !== undefined && (
-                    <div style={{ color: '#22c55e', fontSize: '0.85rem', fontWeight: 700, marginTop: 6 }}>
+                    <div style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 700, marginTop: 6 }}>
                       ✓ Đáp án: {q.options?.[parseInt(q.correctAnswer)] || q.correctAnswer}
                     </div>
                   )}
@@ -758,7 +758,7 @@ export default function TeacherDashboardPage() {
                   </div>
                   <span style={{
                     padding: '4px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700,
-                    background: ex.active ? '#22c55e22' : '#fef3c7',
+                    background: ex.active ? '#2563EB22' : '#fef3c7',
                     color: ex.active ? '#15803d' : '#92400e',
                   }}>
                     {ex.active ? '✓ Đã duyệt' : '⏳ Chờ duyệt'}

@@ -7,7 +7,7 @@ import {
   Zap, Award, Target, BarChart2, Filter, Calendar
 } from 'lucide-react';
 
-const LEVEL_COLORS = { A1: '#22C55E', A2: '#3B82F6', B1: '#8B5CF6', B2: '#F59E0B', C1: '#EF4444', C2: '#6366f1' };
+const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 export default function RankingPage() {
   const { user } = useAuth();
@@ -37,9 +37,9 @@ export default function RankingPage() {
   }, [period, levelFilter, limit]);
 
   const getRankStyle = (rank) => {
-    if (rank === 1) return { bg: 'linear-gradient(135deg, #FFD700, #FFA500)', color: 'white', shadow: '0 4px 20px rgba(255,215,0,0.4)' };
-    if (rank === 2) return { bg: 'linear-gradient(135deg, #C0C0C0, #A0A0A0)', color: 'white', shadow: '0 4px 20px rgba(192,192,192,0.4)' };
-    if (rank === 3) return { bg: 'linear-gradient(135deg, #CD7F32, #B8601A)', color: 'white', shadow: '0 4px 20px rgba(205,127,50,0.4)' };
+    if (rank === 1) return { bg: '#2563eb', color: 'white', shadow: '0 4px 20px rgba(255,215,0,0.4)' };
+    if (rank === 2) return { bg: '#2563eb', color: 'white', shadow: '0 4px 20px rgba(192,192,192,0.4)' };
+    if (rank === 3) return { bg: '#2563eb', color: 'white', shadow: '0 4px 20px rgba(205,127,50,0.4)' };
     return { bg: 'rgba(0,0,0,0.04)', color: '#718096', shadow: 'none' };
   };
 
@@ -48,7 +48,7 @@ export default function RankingPage() {
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', marginBottom: 8 }}>
-          <Crown size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#FFD700' }} />
+          <Crown size={28} style={{ marginRight: 10, verticalAlign: 'middle', color: '#2563eb' }} />
           Bảng Xếp Hạng
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
@@ -60,14 +60,14 @@ export default function RankingPage() {
       {myRank && myRank.globalRank && (
         <div className="clay-card" style={{
           padding: 24, marginBottom: 24, textAlign: 'center',
-          background: 'linear-gradient(135deg, rgba(253,188,180,0.2), rgba(173,216,230,0.2))',
-          border: '2px solid rgba(253,188,180,0.3)',
+          background: '#eff6ff',
+          border: '2px solid rgba(37, 99, 235,0.3)',
         }}>
           <div style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 700, marginBottom: 4 }}>Thứ hạng của bạn</div>
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16 }}>
             <div style={{
               width: 64, height: 64, borderRadius: 20,
-              background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
+              background: '#2563eb',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontWeight: 900, fontSize: '1.8rem', color: 'white',
             }}>
@@ -96,7 +96,7 @@ export default function RankingPage() {
             <button key={p.id} onClick={() => setPeriod(p.id)}
               className="clay-btn"
               style={{
-                background: period === p.id ? 'linear-gradient(135deg, #8b5cf6, #6366f1)' : 'white',
+                background: period === p.id ? '#2563eb' : 'white',
                 color: period === p.id ? 'white' : '#4a5568',
                 display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px',
               }}>
@@ -157,7 +157,7 @@ export default function RankingPage() {
                 }}>
                   {entry.level}
                 </div>
-                <div style={{ fontWeight: 900, fontSize: '1.2rem', color: '#8b5cf6' }}>
+                <div style={{ fontWeight: 900, fontSize: '1.2rem', color: '#3b82f6' }}>
                   {entry.totalPoints} XP
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#718096', fontWeight: 600 }}>
@@ -215,7 +215,7 @@ export default function RankingPage() {
                       <td style={{ padding: '12px 16px' }}>
                         <div style={{ fontWeight: 800, color: '#1a202c', fontSize: '0.9rem' }}>
                           {entry.fullName}
-                          {isMe && <span style={{ marginLeft: 6, color: '#8b5cf6', fontSize: '0.75rem' }}>(Bạn)</span>}
+                          {isMe && <span style={{ marginLeft: 6, color: '#3b82f6', fontSize: '0.75rem' }}>(Bạn)</span>}
                         </div>
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
@@ -230,8 +230,8 @@ export default function RankingPage() {
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-                          <Zap size={14} color="#f59e0b" />
-                          <span style={{ fontWeight: 900, color: '#f59e0b', fontSize: '0.9rem' }}>
+                          <Zap size={14} color="#2563eb" />
+                          <span style={{ fontWeight: 900, color: '#2563eb', fontSize: '0.9rem' }}>
                             {entry.totalPoints}
                           </span>
                         </div>
@@ -245,15 +245,15 @@ export default function RankingPage() {
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <span style={{
                           fontWeight: 800, fontSize: '0.85rem',
-                          color: entry.avgScore >= 8 ? '#22C55E' : entry.avgScore >= 6 ? '#f59e0b' : '#ef4444',
+                          color: entry.avgScore >= 8 ? '#2563EB' : entry.avgScore >= 6 ? '#2563eb' : '#dc2626',
                         }}>
                           {entry.avgScore}/10
                         </span>
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-                          <Award size={14} color="#8b5cf6" />
-                          <span style={{ fontWeight: 800, color: '#8b5cf6', fontSize: '0.85rem' }}>
+                          <Award size={14} color="#3b82f6" />
+                          <span style={{ fontWeight: 800, color: '#3b82f6', fontSize: '0.85rem' }}>
                             {entry.badgeCount}
                           </span>
                         </div>
@@ -264,11 +264,11 @@ export default function RankingPage() {
                             <div style={{
                               width: (entry.progressPercent || 0) + '%',
                               height: '100%',
-                              background: 'linear-gradient(90deg, #8b5cf6, #6366f1)',
+                              background: '#2563eb',
                               borderRadius: 3,
                             }} />
                           </div>
-                          <span style={{ fontWeight: 800, fontSize: '0.75rem', color: '#8b5cf6', minWidth: 28 }}>
+                          <span style={{ fontWeight: 800, fontSize: '0.75rem', color: '#3b82f6', minWidth: 28 }}>
                             {entry.progressPercent || 0}%
                           </span>
                         </div>

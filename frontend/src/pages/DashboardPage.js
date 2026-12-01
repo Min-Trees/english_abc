@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { agentAPI, resultAPI, adminAPI, dailyAPI } from '../api/api';
-import { BarChart2, Trophy, Zap, Target, ChevronRight, Shield, Settings } from 'lucide-react';
+import { agentAPI, resultAPI, adminAPI, dailyAPI, personalizationAPI } from '../api/api';
+import { Trophy, Target, ChevronRight, Shield, Settings, Brain, ShieldAlert } from 'lucide-react';
+import { PageHeader, StatCard } from '../components/ui';
 
 function AdminSummary() {
   const [stats, setStats] = useState(null);
@@ -13,9 +14,9 @@ function AdminSummary() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
             { label: 'Tổng users', value: stats.totalUsers, icon: '👥', color: '#3b82f6' },
-            { label: 'Khóa học', value: stats.totalCourses, icon: '📚', color: '#22C55E' },
-            { label: 'Bài tập', value: stats.totalExercises, icon: '📝', color: '#f59e0b' },
-            { label: 'Kết quả', value: stats.totalResults, icon: '✅', color: '#8b5cf6' },
+            { label: 'Khóa học', value: stats.totalCourses, icon: '📚', color: '#2563EB' },
+            { label: 'Bài tập', value: stats.totalExercises, icon: '📝', color: '#2563eb' },
+            { label: 'Kết quả', value: stats.totalResults, icon: '✅', color: '#3b82f6' },
           ].map((s, i) => (
             <div key={i} className="clay-card" style={{ padding: 18, textAlign: 'center' }}>
               <div style={{ fontSize: '1.5rem', marginBottom: 6 }}>{s.icon}</div>
@@ -25,10 +26,10 @@ function AdminSummary() {
           ))}
         </div>
       )}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div className="grid-2">
         <Link to="/admin" style={{ textDecoration: 'none' }}>
           <div className="clay-card" style={{ padding: 24, textAlign: 'center', cursor: 'pointer', border: '2px solid rgba(239,68,68,0.2)' }}>
-            <Shield size={32} color="#ef4444" style={{ marginBottom: 8 }} />
+            <Shield size={32} color="#dc2626" style={{ marginBottom: 8 }} />
             <div style={{ fontWeight: 800, color: '#1a202c' }}>Admin Panel</div>
             <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Quản lý users & hệ thống</div>
           </div>
@@ -47,7 +48,7 @@ function AdminSummary() {
 
 function TeacherSummary() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+    <div className="grid-2">
       <Link to="/teacher" style={{ textDecoration: 'none' }}>
         <div className="clay-card" style={{ padding: 24, textAlign: 'center', cursor: 'pointer', border: '2px solid rgba(59,130,246,0.2)' }}>
           <Settings size={32} color="#3b82f6" style={{ marginBottom: 8 }} />
@@ -72,6 +73,8 @@ export default function DashboardPage() {
   const [results, setResults] = useState([]);
   const [dailyChallenge, setDailyChallenge] = useState(null);
   const [weeklyProgress, setWeeklyProgress] = useState([]);
+  const [dailyPlan, setDailyPlan] = useState(null);
+  const [unresolvedMistakesCount, setUnresolvedMistakesCount] = useState(0);
 
   useEffect(() => {
     if (user?.userId) {
@@ -79,7 +82,22 @@ export default function DashboardPage() {
     }
     resultAPI.getMyResults().then(r => setResults(r.data)).catch(() => {});
     loadDailyChallenge();
+    loadPersonalization();
   }, [user]);
+
+  const loadPersonalization = async () => {
+    try {
+      const [planRes, mistakesRes] = await Promise.all([
+        personalizationAPI.getDailyPlan().catch(() => null),
+        personalizationAPI.getMistakes().catch(() => null),
+      ]);
+      if (planRes?.data?.data) setDailyPlan(planRes.data.data);
+      if (mistakesRes?.data?.data) {
+        const unresolved = mistakesRes.data.data.filter(m => !m.resolved);
+        setUnresolvedMistakesCount(unresolved.length);
+      }
+    } catch {}
+  };
 
   const loadDailyChallenge = async () => {
     try {
@@ -101,65 +119,146 @@ export default function DashboardPage() {
     : '—';
 
   const quickActions = [
-    { to: '/agent', icon: '🤖', label: 'AI Tutor', desc: 'Chat với AI', color: '#FDBCB4' },
-    { to: '/agent?tab=score', icon: '📊', label: 'Chấm điểm', desc: 'Nộp bài', color: '#ADD8E6' },
-    { to: '/exercises', icon: '📝', label: 'Bài tập', desc: 'Luyện tập', color: '#22C55E' },
-    { to: '/analytics', icon: '📈', label: 'Phân tích', desc: 'Xem thống kê', color: '#c084fc' },
+    { to: '/recommendations', icon: '🧠', label: 'Lộ trình AI', desc: 'Thích ứng cá nhân', color: 'var(--brand-blue)' },
+    { to: '/flashcards', icon: '🃏', label: 'Flashcards', desc: 'Lặp lại ngắt quãng SRS', color: 'var(--brand-purple)' },
+    { to: '/placement-test', icon: '🎯', label: 'Thi xếp lớp', desc: 'Kiểm tra trình độ CAT', color: 'var(--brand-amber)' },
+    { to: '/agent', icon: '🤖', label: 'AI Tutor', desc: 'Gia sư trò chuyện', color: 'var(--brand-blue)' },
+    { to: '/exercises', icon: '📝', label: 'Bài tập', desc: 'Luyện 4 kỹ năng', color: 'var(--brand-emerald)' },
+    { to: '/ranking', icon: '🏆', label: 'Bảng xếp hạng', desc: 'Thi đua bạn bè', color: 'var(--brand-rose)' },
   ];
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
-      {/* Welcome */}
+    <div className="page-wrap">
+      <PageHeader
+        icon="👋"
+        title={`Chào mừng trở lại, ${user?.fullName || user?.username}!`}
+        subtitle="Tiếp tục hành trình học tiếng Anh của bạn hôm nay 🚀"
+      />
+
+      {/* Welcome summary */}
       <div className="clay-card" style={{
-        padding: 36, marginBottom: 32,
-        background: 'linear-gradient(135deg, rgba(253,188,180,0.2), rgba(173,216,230,0.2))',
-        display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap',
+        padding: 24, marginBottom: 24,
+        background: 'var(--card-bg)', border: '1px solid var(--border)',
       }}>
-        <div style={{
-          width: 80, height: 80, borderRadius: 28,
-          background: 'linear-gradient(135deg, #FDBCB4, #22C55E)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '2.5rem', flexShrink: 0,
-          boxShadow: '0 8px 24px rgba(253,188,180,0.5)',
-        }}>
-          👋
-        </div>
-        <div style={{ flex: 1 }}>
-          <h1 style={{ fontWeight: 900, fontSize: '1.8rem', color: '#1a202c', marginBottom: 6 }}>
-            Chào mừng trở lại, {user?.fullName || user?.username}!
-          </h1>
-          <p style={{ color: '#718096', fontWeight: 600 }}>Tiếp tục hành trình học tiếng Anh của bạn hôm nay 🚀</p>
-        </div>
-        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
-          {[
-            { label: 'Level', value: user?.level, color: '#22C55E' },
-            { label: 'Điểm', value: user?.totalPoints || 0, color: '#FDBCB4' },
-            { label: 'TB Score', value: avgScore, color: '#ADD8E6' },
-          ].map((stat, i) => (
-            <div key={i} style={{ textAlign: 'center', minWidth: 70 }}>
-              <div style={{ fontWeight: 900, fontSize: '1.5rem', color: stat.color }}>{stat.value}</div>
-              <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 700 }}>{stat.label}</div>
-            </div>
-          ))}
+        <div className="grid-auto">
+          <StatCard label="Level" value={user?.level || 'B1'} color="var(--brand-blue)" />
+          <StatCard icon="⭐" label="Điểm XP" value={user?.totalPoints || 0} color="var(--brand-amber)" />
+          <StatCard icon="📊" label="Điểm TB" value={avgScore} color="var(--brand-emerald)" />
         </div>
       </div>
 
+      {/* AI Adaptive Learning Hub Widget */}
+      <div className="clay-card" style={{
+        padding: 24, marginBottom: 28,
+        background: 'var(--card-bg)', border: '1px solid var(--border)',
+        boxShadow: 'var(--shadow-sm)',
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{
+              width: 42, height: 42, borderRadius: 12,
+              background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
+              color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexShrink: 0,
+            }}>
+              <Brain size={22} />
+            </div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <h3 style={{ margin: 0, fontWeight: 800, fontSize: '1.15rem', color: 'var(--text)' }}>
+                  Lộ trình Thích ứng AI hôm nay
+                </h3>
+                <span style={{
+                  fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: 6,
+                  background: 'var(--brand-blue-light)', color: 'var(--brand-blue)',
+                }}>
+                  Cấp độ {user?.level || 'B1'}
+                </span>
+              </div>
+              <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                3 nhiệm vụ vi mô được thiết kế riêng theo điểm yếu & mục tiêu của bạn
+              </p>
+            </div>
+          </div>
+
+          <Link to="/recommendations" style={{ textDecoration: 'none' }}>
+            <button className="clay-btn clay-btn-primary" style={{ padding: '8px 16px', fontSize: '0.84rem', gap: 6, fontWeight: 700 }}>
+              <span>Vào học ngay</span>
+              <ChevronRight size={15} />
+            </button>
+          </Link>
+        </div>
+
+        {/* 3 Tasks Preview */}
+        {dailyPlan?.tasks && dailyPlan.tasks.length > 0 && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12, marginTop: 14 }}>
+            {dailyPlan.tasks.map((task, i) => (
+              <Link key={i} to={task.route || '/recommendations'} style={{ textDecoration: 'none' }}>
+                <div style={{
+                  padding: '14px 16px', borderRadius: 14,
+                  background: 'var(--bg-soft)', border: '1px solid var(--border)',
+                  transition: 'all 0.2s ease', cursor: 'pointer',
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <span style={{
+                      fontSize: '0.72rem', fontWeight: 800, padding: '2px 6px', borderRadius: 6,
+                      background: i === 0 ? 'var(--brand-blue-light)' : i === 1 ? 'var(--brand-rose-light)' : 'var(--brand-amber-light)',
+                      color: i === 0 ? 'var(--brand-blue)' : i === 1 ? 'var(--brand-rose)' : 'var(--brand-amber)',
+                    }}>
+                      Nhiệm vụ #{i + 1}
+                    </span>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      ⏱️ {task.duration}
+                    </span>
+                  </div>
+                  <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text)', marginBottom: 4 }}>
+                    {task.title}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                    {task.description}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Unresolved Mistakes Alert */}
+        {unresolvedMistakesCount > 0 && (
+          <div style={{
+            marginTop: 16, padding: '10px 14px', borderRadius: 12,
+            background: 'var(--brand-rose-light)', border: '1px solid rgba(239, 68, 68, 0.2)',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: 'var(--text)' }}>
+              <ShieldAlert size={18} color="var(--brand-rose)" />
+              <span>Bạn có <b>{unresolvedMistakesCount} câu hỏi</b> cần củng cố trong <b>Sổ tay lỗi sai</b>.</span>
+            </div>
+            <Link to="/recommendations" style={{ textDecoration: 'none' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--brand-rose)' }}>
+                Luyện tập ngay →
+              </span>
+            </Link>
+          </div>
+        )}
+      </div>
+
       {/* Quick Actions */}
-      <h2 style={{ fontWeight: 800, fontSize: '1.3rem', color: '#1a202c', marginBottom: 20 }}>⚡ Hành động nhanh</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 36 }}>
+      <h2 style={{ fontWeight: 800, fontSize: '1.25rem', color: 'var(--text)', marginBottom: 16 }}>⚡ Hành động nhanh</h2>
+      <div className="grid-auto" style={{ marginBottom: 32 }}>
         {quickActions.map((action, i) => (
           <Link key={i} to={action.to} style={{ textDecoration: 'none' }}>
-            <div className="clay-card" style={{ padding: 24, textAlign: 'center', cursor: 'pointer' }}>
+            <div className="clay-card" style={{ padding: 20, textAlign: 'center', cursor: 'pointer' }}>
               <div style={{
-                width: 56, height: 56, borderRadius: 18,
-                background: `linear-gradient(135deg, ${action.color}44, ${action.color}22)`,
+                width: 52, height: 52, borderRadius: 16,
+                background: 'var(--bg-soft)', border: '1px solid var(--border)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.8rem', margin: '0 auto 12px',
+                fontSize: '1.6rem', margin: '0 auto 10px',
               }}>
                 {action.icon}
               </div>
-              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 4 }}>{action.label}</div>
-              <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>{action.desc}</div>
+              <div style={{ fontWeight: 800, color: 'var(--text)', marginBottom: 2, fontSize: '0.95rem' }}>{action.label}</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{action.desc}</div>
             </div>
           </Link>
         ))}
@@ -175,7 +274,7 @@ export default function DashboardPage() {
                 display: 'inline-flex', alignItems: 'center', gap: 4,
                 padding: '4px 12px', borderRadius: 100,
                 fontSize: '0.8rem', fontWeight: 700,
-                background: 'linear-gradient(135deg, #FF6B35, #FF8C42)',
+                background: '#2563eb',
                 color: 'white',
               }}>
                 🔥 {dailyChallenge.streak.currentStreak} ngày
@@ -186,8 +285,8 @@ export default function DashboardPage() {
           <Link to="/daily-challenge" style={{ textDecoration: 'none' }}>
             <div style={{
               background: dailyChallenge.alreadyCompleted
-                ? 'linear-gradient(135deg, #22c55e, #16a34a)'
-                : 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+                ? '#2563eb'
+                : '#2563eb',
               borderRadius: 20,
               padding: 24,
               color: 'white',
@@ -279,7 +378,7 @@ export default function DashboardPage() {
                         border: day.isToday ? '2px solid white' : 'none',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: '0.65rem', fontWeight: 900,
-                        color: day.completed ? '#22c55e' : 'white',
+                        color: day.completed ? '#2563EB' : 'white',
                       }}>
                         {day.completed ? '✓' : i + 1}
                       </div>
@@ -299,12 +398,12 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div className="grid-2">
         {/* Role-based section */}
         {(user?.role === 'ADMIN' || user?.role === 'TEACHER') && (
           <div className="clay-card" style={{ padding: 28, gridColumn: '1 / -1' }}>
             <h3 style={{ fontWeight: 800, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8, color: '#1a202c' }}>
-              {user.role === 'ADMIN' ? <><Shield size={20} color="#ef4444" /> Quản lý hệ thống</> : <><Settings size={20} color="#3b82f6" /> Công cụ giảng dạy</>}
+              {user.role === 'ADMIN' ? <><Shield size={20} color="#dc2626" /> Quản lý hệ thống</> : <><Settings size={20} color="#3b82f6" /> Công cụ giảng dạy</>}
             </h3>
             {user.role === 'ADMIN' ? <AdminSummary /> : <TeacherSummary />}
           </div>
@@ -313,7 +412,7 @@ export default function DashboardPage() {
         {/* AI Guidance */}
         <div className="clay-card" style={{ padding: 28 }}>
           <h3 style={{ fontWeight: 800, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8, color: '#1a202c' }}>
-            <Target size={20} color="#22C55E" /> Gợi ý từ AI
+            <Target size={20} color="#2563EB" /> Gợi ý từ AI
           </h3>
           {guidance ? (
             <div>
@@ -324,18 +423,18 @@ export default function DashboardPage() {
                 <div key={i} style={{
                   display: 'flex', alignItems: 'flex-start', gap: 10,
                   padding: '10px 14px', borderRadius: 12,
-                  background: 'rgba(34,197,94,0.06)', marginBottom: 8,
-                  border: '2px solid rgba(34,197,94,0.12)',
+                  background: 'rgba(37, 99, 235,0.06)', marginBottom: 8,
+                  border: '2px solid rgba(37, 99, 235,0.12)',
                 }}>
-                  <span style={{ color: '#22C55E', fontWeight: 900, flexShrink: 0 }}>→</span>
+                  <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}>→</span>
                   <span style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>{rec}</span>
                 </div>
               ))}
               {guidance.content?.nextLesson && (
                 <div style={{
                   marginTop: 16, padding: '12px 16px', borderRadius: 14,
-                  background: 'linear-gradient(135deg, rgba(253,188,180,0.2), rgba(173,216,230,0.2))',
-                  border: '2px solid rgba(253,188,180,0.3)',
+                  background: '#eff6ff',
+                  border: '2px solid rgba(37, 99, 235,0.3)',
                 }}>
                   <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 700 }}>Bài học tiếp theo</div>
                   <div style={{ fontWeight: 800, color: '#1a202c', marginTop: 4 }}>{guidance.content.nextLesson}</div>
@@ -353,7 +452,7 @@ export default function DashboardPage() {
         {/* Recent Results */}
         <div className="clay-card" style={{ padding: 28 }}>
           <h3 style={{ fontWeight: 800, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8, color: '#1a202c' }}>
-            <Trophy size={20} color="#FDBCB4" /> Kết quả gần đây
+            <Trophy size={20} color="#DBEAFE" /> Kết quả gần đây
           </h3>
           {results.length > 0 ? (
             results.slice(0, 5).map((r, i) => (
@@ -373,7 +472,7 @@ export default function DashboardPage() {
                 </div>
                 <div style={{
                   fontWeight: 900, fontSize: '1.2rem',
-                  color: r.score >= 8 ? '#22C55E' : r.score >= 5 ? '#f59e0b' : '#ef4444',
+                  color: r.score >= 8 ? '#2563EB' : r.score >= 5 ? '#2563eb' : '#dc2626',
                 }}>
                   {r.score}/10
                 </div>

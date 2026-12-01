@@ -23,9 +23,9 @@ const Timer = ({
   const getTimerColor = (seconds, maxSeconds) => {
     if (maxSeconds <= 0) return { color: '#718096', bg: 'rgba(113,128,150,0.1)' };
     const ratio = seconds / maxSeconds;
-    if (ratio <= 0.1) return { color: '#ef4444', bg: 'rgba(239,68,68,0.1)' };
-    if (ratio <= 0.25) return { color: '#f59e0b', bg: 'rgba(245,158,11,0.1)' };
-    return { color: '#22C55E', bg: 'rgba(34,197,94,0.1)' };
+    if (ratio <= 0.1) return { color: '#dc2626', bg: 'rgba(239,68,68,0.1)' };
+    if (ratio <= 0.25) return { color: '#2563eb', bg: 'rgba(245,158,11,0.1)' };
+    return { color: '#2563EB', bg: 'rgba(37, 99, 235,0.1)' };
   };
 
   const totalStyle = getTimerColor(totalTimeLeft, totalTime);
@@ -105,7 +105,7 @@ const Timer = ({
             display: 'flex',
             alignItems: 'center',
             gap: 4,
-            color: '#ef4444',
+            color: '#dc2626',
             fontWeight: 700,
             fontSize: '0.75rem',
             animation: 'pulse 1s ease-in-out infinite',

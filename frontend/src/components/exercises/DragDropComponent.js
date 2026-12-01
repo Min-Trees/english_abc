@@ -144,14 +144,14 @@ export default function DragDropComponent({ question, value, onChange, showResul
         {/* Score summary */}
         <div style={{
           padding: 12, borderRadius: 10, marginBottom: 12,
-          background: isCorrect ? '#22C55E11' : correctRatio > 0 ? '#f59e0b11' : '#ef444411',
-          border: `2px solid ${isCorrect ? '#22C55E33' : correctRatio > 0 ? '#f59e0b33' : '#ef444433'}`,
+          background: isCorrect ? '#2563EB11' : correctRatio > 0 ? '#2563eb11' : '#dc262611',
+          border: `2px solid ${isCorrect ? '#2563EB33' : correctRatio > 0 ? '#2563eb33' : '#dc262633'}`,
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{
               fontSize: '1.2rem', fontWeight: 900,
-              color: isCorrect ? '#22C55E' : correctRatio > 0 ? '#f59e0b' : '#ef4444',
+              color: isCorrect ? '#2563EB' : correctRatio > 0 ? '#2563eb' : '#dc2626',
             }}>
               {isCorrect ? '✓' : `${result.correctPlacements || 0}/${result.totalPlacements || 0}`}
             </span>
@@ -187,9 +187,9 @@ export default function DragDropComponent({ question, value, onChange, showResul
                     display: 'flex', alignItems: 'center', gap: 10,
                     padding: '8px 12px', borderRadius: 10,
                     background: itemText
-                      ? (wasCorrect ? '#22C55E11' : '#ef444411')
+                      ? (wasCorrect ? '#2563EB11' : '#dc262611')
                       : 'rgba(0,0,0,0.03)',
-                    border: `2px solid ${itemText ? (wasCorrect ? '#22C55E33' : '#ef444433') : '#e2e8f0'}`,
+                    border: `2px solid ${itemText ? (wasCorrect ? '#2563EB33' : '#dc262633') : '#e2e8f0'}`,
                   }}>
                     <span style={{ fontSize: '0.82rem', color: '#a0aec0', width: 40, flexShrink: 0 }}>
                       {slot.replace('slot_', 'Vị trí ')}{slot.replace('slot_', '')}
@@ -208,7 +208,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
 
           {/* Correct answer */}
           <div>
-            <div style={{ fontWeight: 700, color: '#22C55E', fontSize: '0.82rem', marginBottom: 8 }}>
+            <div style={{ fontWeight: 700, color: '#2563EB', fontSize: '0.82rem', marginBottom: 8 }}>
               Đáp án đúng
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -220,10 +220,10 @@ export default function DragDropComponent({ question, value, onChange, showResul
                   <div key={slot} style={{
                     display: 'flex', alignItems: 'center', gap: 10,
                     padding: '8px 12px', borderRadius: 10,
-                    background: '#22C55E11',
-                    border: '2px solid #22C55E33',
+                    background: '#2563EB11',
+                    border: '2px solid #2563EB33',
                   }}>
-                    <span style={{ fontSize: '0.82rem', color: '#22C55E', width: 40, flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.82rem', color: '#2563EB', width: 40, flexShrink: 0 }}>
                       {slot.replace('slot_', 'Vị trí ')}{slot.replace('slot_', '')}
                     </span>
                     <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#166534' }}>
@@ -237,8 +237,8 @@ export default function DragDropComponent({ question, value, onChange, showResul
         </div>
 
         {result.explanation && (
-          <div style={{ padding: 12, borderRadius: 10, background: '#8b5cf611', border: '1px solid #8b5cf633' }}>
-            <span style={{ fontWeight: 700, color: '#8b5cf6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
+          <div style={{ padding: 12, borderRadius: 10, background: '#3b82f611', border: '1px solid #3b82f633' }}>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}
@@ -283,7 +283,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
                 style={{
                   padding: '8px 16px', borderRadius: 10, cursor: showResult ? 'default' : (isPlaced ? 'default' : 'grab'),
                   background: isPlaced ? 'rgba(0,0,0,0.04)' : '#fff',
-                  border: `2px solid ${isPlaced ? '#e2e8f0' : '#8b5cf633'}`,
+                  border: `2px solid ${isPlaced ? '#e2e8f0' : '#3b82f633'}`,
                   opacity: isPlaced ? 0.4 : 1,
                   fontWeight: 700, fontSize: '0.88rem', color: '#1a202c',
                   userSelect: 'none',
@@ -321,13 +321,13 @@ export default function DragDropComponent({ question, value, onChange, showResul
                   display: 'flex', alignItems: 'center', gap: 12,
                   padding: itemText ? '10px 14px' : '14px 14px',
                   borderRadius: 12, minHeight: 44,
-                  background: isOver ? '#8b5cf622' : (itemText ? '#8b5cf611' : 'rgba(0,0,0,0.02)'),
-                  border: `2px dashed ${isOver ? '#8b5cf6' : (itemText ? '#8b5cf633' : '#e2e8f0')}`,
+                  background: isOver ? '#3b82f622' : (itemText ? '#3b82f611' : 'rgba(0,0,0,0.02)'),
+                  border: `2px dashed ${isOver ? '#3b82f6' : (itemText ? '#3b82f633' : '#e2e8f0')}`,
                   transition: 'all 0.2s',
                 }}
               >
                 <span style={{
-                  background: '#8b5cf622', color: '#8b5cf6',
+                  background: '#3b82f622', color: '#3b82f6',
                   padding: '3px 10px', borderRadius: 8,
                   fontSize: '0.78rem', fontWeight: 800,
                   flexShrink: 0,

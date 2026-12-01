@@ -12,7 +12,7 @@ const S = {
   slot: { padding: '12px 16px', borderRadius: 10, border: '2px dashed #cbd5e1', background: 'white', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', transition: 'all 0.2s' },
   slotFilled: { borderStyle: 'solid', borderColor: '#3b82f6', background: '#eff6ff' },
   slotCorrect: { borderStyle: 'solid', borderColor: '#10b981', background: '#f0fdf4' },
-  slotWrong: { borderStyle: 'solid', borderColor: '#ef4444', background: '#fef2f2' },
+  slotWrong: { borderStyle: 'solid', borderColor: '#dc2626', background: '#fef2f2' },
   item: { padding: '10px 14px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', cursor: 'grab', fontSize: '0.9rem', color: '#475569', fontWeight: 500, transition: 'all 0.2s', userSelect: 'none' },
   itemDragging: { opacity: 0.5, cursor: 'grabbing' },
   itemUsed: { opacity: 0.4, pointerEvents: 'none' },

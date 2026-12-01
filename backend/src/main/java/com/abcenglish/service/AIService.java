@@ -30,7 +30,7 @@ public class AIService {
     @Value("${groq.api.key:your_groq_api_key_here}")
     private String groqApiKey;
 
-    @Value("${groq.api.model:llama-3.1-8b-instant}")
+    @Value("${groq.api.model:qwen/qwen3.8-27b}")
     private String groqModel;
 
     public AIService(AIChatHistoryRepository chatHistoryRepository, WebClient.Builder webClientBuilder) {
@@ -92,9 +92,12 @@ public class AIService {
 
             messages.add(Map.of("role", "user", "content", userMessage));
 
+            String modelToUse = (groqModel != null && !groqModel.isBlank() && !groqModel.contains("llama-3.1-8b-instant"))
+                    ? groqModel : "qwen/qwen3.8-27b";
+
             // Build request
             Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("model", groqModel);
+            requestBody.put("model", modelToUse);
             requestBody.put("messages", messages);
             requestBody.put("temperature", 0.7);
             requestBody.put("max_tokens", 1024);

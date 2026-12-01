@@ -13,7 +13,7 @@ const S = {
   optionBtn: { padding: '12px 16px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', textAlign: 'left', fontSize: '0.9rem', color: '#475569', cursor: 'pointer', transition: 'all 0.2s', fontWeight: 500 },
   optionSelected: { borderColor: '#3b82f6', background: '#eff6ff', color: '#1e40af' },
   optionCorrect: { borderColor: '#10b981', background: '#f0fdf4', color: '#15803d' },
-  optionWrong: { borderColor: '#ef4444', background: '#fef2f2', color: '#dc2626' },
+  optionWrong: { borderColor: '#dc2626', background: '#fef2f2', color: '#dc2626' },
   feedbackBox: { padding: '12px 16px', borderRadius: 10, marginTop: 12, fontSize: '0.9rem' },
   feedbackCorrect: { background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#15803d' },
   feedbackWrong: { background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626' },
