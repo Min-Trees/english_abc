@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { courseManagementAPI, lessonManagementAPI } from '../api/api';
+import { courseManagementAPI, lessonManagementAPI, mentorAPI } from '../api/api';
 import { toast } from 'react-toastify';
 import {
   BookOpen, Plus, Wand2, CheckCircle, XCircle, FileText, Eye, Save,
   Clock, Shield, ArrowRight, Trash2, Edit, ChevronDown, ChevronUp,
-  GraduationCap, Video, BarChart2, Users, Award, Settings, Search, X
+  GraduationCap, Video, BarChart2, Users, Award, Settings, Search, X,
+  UserCheck, MessageCircle
 } from 'lucide-react';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -56,6 +57,12 @@ export default function TeacherDashboardPage() {
   // Stats
   const [stats, setStats] = useState({ totalCourses: 0, totalLessons: 0, totalExercises: 0, totalStudents: 0 });
 
+  // Mentor assignment
+  const [mentorStudents, setMentorStudents] = useState([]);
+  const [allUsers, setAllUsers] = useState([]);
+  const [assignForm, setAssignForm] = useState({ studentId: '', mentorId: '', learningGoal: '' });
+  const [assigning, setAssigning] = useState(false);
+
   useEffect(() => {
     if (!isAuthorized) return;
     fetchCourses();
@@ -99,6 +106,48 @@ export default function TeacherDashboardPage() {
         setMyExercises(data.data || []);
       }
     } catch {}
+  };
+
+  const fetchMentorData = async () => {
+    try {
+      const res = await mentorAPI.getStudents();
+      setMentorStudents(Array.isArray(res.data) ? res.data : []);
+    } catch (e) {
+      setMentorStudents([]);
+    }
+    try {
+      const res = await fetch('/api/users', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setAllUsers(Array.isArray(data) ? data : []);
+      }
+    } catch (e) {
+      setAllUsers([]);
+    }
+  };
+
+  const handleAssignMentor = async () => {
+    if (!assignForm.studentId || !assignForm.mentorId) {
+      toast.warning('Vui lòng chọn cả học viên và mentor');
+      return;
+    }
+    setAssigning(true);
+    try {
+      await mentorAPI.assign(
+        Number(assignForm.mentorId),
+        Number(assignForm.studentId),
+        assignForm.learningGoal || null
+      );
+      toast.success('Đã phân công mentor thành công!');
+      setAssignForm({ studentId: '', mentorId: '', learningGoal: '' });
+      await fetchMentorData();
+    } catch (err) {
+      toast.error(err?.response?.data?.error || 'Không thể phân công mentor');
+    } finally {
+      setAssigning(false);
+    }
   };
 
   const fetchStats = async () => {
@@ -245,6 +294,11 @@ export default function TeacherDashboardPage() {
 
   // ─── Render ───────────────────────────────────────────────────────────────
 
+  // Load dữ liệu mentor khi mở tab (phải khai báo trước mọi early-return)
+  useEffect(() => {
+    if (activeTab === 'mentor') fetchMentorData();
+  }, [activeTab]);
+
   if (!isAuthorized) {
     return (
       <div style={{ maxWidth: 600, margin: '80px auto', padding: '32px 24px', textAlign: 'center' }}>
@@ -270,6 +324,7 @@ export default function TeacherDashboardPage() {
     { id: 'lessons', label: '📖 Lessons', icon: <BookOpen size={16} /> },
     { id: 'exercises', label: '✏️ Exercises', icon: <FileText size={16} /> },
     { id: 'ai', label: '🤖 AI Generator', icon: <Wand2 size={16} /> },
+    { id: 'mentor', label: '👥 Mentor', icon: <UserCheck size={16} /> },
     { id: 'pending', label: `⏳ Created (${myExercises.length})`, icon: <Settings size={16} /> },
   ];
 
@@ -725,6 +780,133 @@ export default function TeacherDashboardPage() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* ─── MENTOR TAB ─── */}
+      {activeTab === 'mentor' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
+          {/* Assign form */}
+          <div className="clay-card" style={{ padding: 24 }}>
+            <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <UserCheck size={20} color="#2563eb" /> Phân công Mentor
+            </h3>
+            <p style={{ color: '#718096', fontSize: '0.85rem', marginBottom: 20 }}>
+              Gán một giảng viên làm mentor cho học viên. Học viên sẽ nhận được thông báo và có thể nhắn tin 1-1.
+            </p>
+
+            <div style={{ display: 'grid', gap: 14 }}>
+              <div>
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>
+                  Học viên *
+                </label>
+                <select
+                  className="clay-input"
+                  value={assignForm.studentId}
+                  onChange={e => setAssignForm(p => ({ ...p, studentId: e.target.value }))}
+                >
+                  <option value="">-- Chọn học viên --</option>
+                  {allUsers.filter(u => u.role === 'STUDENT').map(u => (
+                    <option key={u.id} value={u.id}>
+                      {u.fullName || u.username} ({u.level})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>
+                  Mentor (giảng viên) *
+                </label>
+                <select
+                  className="clay-input"
+                  value={assignForm.mentorId}
+                  onChange={e => setAssignForm(p => ({ ...p, mentorId: e.target.value }))}
+                >
+                  <option value="">-- Chọn mentor --</option>
+                  {allUsers.filter(u => u.role === 'TEACHER' || u.role === 'ADMIN').map(u => (
+                    <option key={u.id} value={u.id}>
+                      {u.fullName || u.username}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>
+                  Mục tiêu học tập
+                </label>
+                <input
+                  className="clay-input"
+                  value={assignForm.learningGoal}
+                  onChange={e => setAssignForm(p => ({ ...p, learningGoal: e.target.value }))}
+                  placeholder="VD: Luyện giao tiếp thuyết trình, chuẩn bị phỏng vấn IELTS..."
+                />
+              </div>
+
+              <button
+                onClick={handleAssignMentor}
+                disabled={assigning}
+                className="clay-btn clay-btn-primary"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, justifySelf: 'start' }}
+              >
+                {assigning ? <Clock size={16} /> : <UserCheck size={16} />}
+                {assigning ? 'Đang phân công...' : 'Phân công mentor'}
+              </button>
+            </div>
+          </div>
+
+          {/* Current assignments */}
+          <div className="clay-card" style={{ padding: 24 }}>
+            <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <MessageCircle size={20} color="#2563eb" /> Học viên được gán ({mentorStudents.length})
+            </h3>
+            {mentorStudents.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: 30, color: '#94a3b8' }}>
+                <Users size={36} style={{ marginBottom: 8 }} />
+                <p style={{ fontWeight: 600 }}>Chưa có học viên nào được phân công</p>
+              </div>
+            ) : (
+              mentorStudents.map((s, i) => (
+                <div key={s.id ?? i} style={{
+                  padding: '12px 16px', borderRadius: 12, background: 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.06)', marginBottom: 10,
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{
+                      width: 34, height: 34, borderRadius: 10, background: '#eff6ff',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontWeight: 900, fontSize: '0.85rem', color: '#1d4ed8', flexShrink: 0,
+                    }}>
+                      {(s.student?.fullName || s.student?.username || 'U')[0].toUpperCase()}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '0.88rem' }}>
+                        {s.student?.fullName || s.student?.username}
+                      </div>
+                      <div style={{ fontSize: '0.75rem', color: '#718096' }}>
+                        Level {s.student?.level}
+                        {s.mentor?.fullName ? ` · Mentor: ${s.mentor.fullName}` : ''}
+                      </div>
+                    </div>
+                    {s.unreadMessages > 0 && (
+                      <span style={{
+                        background: '#dc2626', color: '#fff', borderRadius: 999,
+                        padding: '2px 8px', fontSize: '0.7rem', fontWeight: 900,
+                      }}>
+                        {s.unreadMessages}
+                      </span>
+                    )}
+                  </div>
+                  {s.learningGoal && (
+                    <div style={{ fontSize: '0.78rem', color: '#1d4ed8', fontWeight: 600, marginTop: 8 }}>
+                      🎯 {s.learningGoal}
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
         </div>
       )}
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { agentAPI } from '../api/api';
+import { agentAPI, writingAPI } from '../api/api';
 import { Sparkles, CheckCircle2, AlertTriangle, Lightbulb, RefreshCw, PenTool } from 'lucide-react';
 
 const S = {
@@ -122,7 +122,7 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
       return;
     }
 
-    // Fallback: Grade locally using agentAPI.scoreAnswer
+    // Fallback: Grade locally using agentAPI.scoreAnswer, then writing-check
     if (wordCount < minWords) return;
     setLocalGrading(true);
     try {
@@ -141,7 +141,47 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
         suggestions: c.suggestions ? [c.suggestions] : [],
       });
     } catch (err) {
-      console.error('Writing grading error:', err);
+      console.error('Writing grading error (agent), trying writing-check...', err);
+      // Second fallback: /api/ai/writing-check — works even without AI key (local scoring)
+      try {
+        const wRes = await writingAPI.check(text);
+        const w = wRes.data?.data || wRes.data || {};
+
+        // criteria từ backend là Map → chuyển sang mảng để hiển thị
+        const CRIT_LABELS = {
+          taskResponse: 'Task Response',
+          coherence: 'Coherence & Cohesion',
+          lexical: 'Lexical Resource',
+          grammar: 'Grammatical Range',
+        };
+        let criteriaArr = [];
+        if (Array.isArray(w.criteria)) {
+          criteriaArr = w.criteria;
+        } else if (w.criteria && typeof w.criteria === 'object') {
+          criteriaArr = Object.entries(w.criteria).map(([k, v]) => ({
+            criterion: CRIT_LABELS[k] || k,
+            score: v,
+            comment: '',
+          }));
+        }
+
+        // corrections → areasForImprovement
+        const corrections = Array.isArray(w.corrections) ? w.corrections : [];
+        const improvements = corrections.map(c =>
+          `${c.original ? `"${c.original}" → ` : ''}${c.corrected || ''}${c.explanation ? ` (${c.explanation})` : ''}`
+        );
+
+        setLocalResult({
+          aiScore: w.score ?? w.overallScore ?? null,
+          aiFeedback: w.feedback || w.overallFeedback || 'Đã chấm bài viết của bạn.',
+          aiDetails: criteriaArr,
+          strengths: w.strengths || w.positives || [],
+          areasForImprovement: improvements.length ? improvements : (w.areasForImprovement || w.weaknesses || []),
+          suggestions: Array.isArray(w.suggestions) ? w.suggestions : (w.suggestions ? [w.suggestions] : []),
+        });
+      } catch (err2) {
+        console.error('Writing grading error (writing-check):', err2);
+      }
     } finally {
       setLocalGrading(false);
     }

@@ -1,191 +1,306 @@
-import React, { useState, useRef } from 'react';
-import { Play, Pause, Volume2, Subtitles, Mic } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Play, Pause, Subtitles, Mic, RefreshCw, Loader2, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
+import { aiExerciseAPI } from '../api/aiExerciseApi';
+import { toast } from 'react-toastify';
 
-const SAMPLE_AUDIO = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+const TOPICS = [
+  { id: 'daily_conversation', label: 'Giao tiếp hàng ngày' },
+  { id: 'travel', label: 'Du lịch' },
+  { id: 'business', label: 'Kinh doanh' },
+  { id: 'academic', label: 'Học thuật' },
+  { id: 'job_interview', label: 'Phỏng vấn' },
+  { id: 'news', label: 'Tin tức' },
+];
+
+// Tách transcript thành các câu để làm phụ đề
+const splitSentences = (text) =>
+  (text || '')
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map(s => s.trim())
+    .filter(Boolean);
 
 export default function ListeningPage() {
+  const [level, setLevel] = useState('B1');
+  const [topic, setTopic] = useState('daily_conversation');
+
+  const [exercise, setExercise] = useState(null);
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(false);
+
   const [playing, setPlaying] = useState(false);
   const [subtitles, setSubtitles] = useState(true);
-  const [volume, setVolume] = useState(0.8);
   const [showTranscript, setShowTranscript] = useState(false);
-  const [dictationText, setDictationText] = useState('');
-  const [dictationMode, setDictationMode] = useState(false);
-  const [showAnswer, setShowAnswer] = useState(false);
-  const [mode, setMode] = useState('listen'); // listen, dictation
 
-  const sampleSubs = [
-    { start: 0, end: 5, text: 'Welcome to this English listening practice.' },
-    { start: 5, end: 10, text: 'Today we will talk about daily conversations.' },
-    { start: 10, end: 15, text: 'Listen carefully and try to understand the main ideas.' },
-    { start: 15, end: 20, text: 'You can replay any part as many times as you need.' },
-  ];
+  const [answers, setAnswers] = useState({});
+  const [result, setResult] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const SAMPLE_TRANSCRIPT = `Welcome to this English listening practice. Today we will talk about daily conversations. Listen carefully and try to understand the main ideas. You can replay any part as many times as you need. Practice makes perfect, so keep listening every day!`;
+  // Lấy transcript từ bài tập (nội dung đọc / kịch bản nghe)
+  const transcript = useMemo(() => {
+    if (!exercise) return '';
+    if (exercise.transcript) return exercise.transcript;
+    if (exercise.content) return exercise.content;
+    const listening = questions.find(q =>
+      (q.type || '').toUpperCase().includes('LISTENING') ||
+      (q.type || '').toUpperCase().includes('FILL')
+    );
+    return listening?.content || listening?.text || listening?.question || '';
+  }, [exercise, questions]);
 
-  const togglePlay = () => setPlaying(!playing);
-  const handleVolume = (e) => setVolume(parseFloat(e.target.value));
+  const sentences = useMemo(() => splitSentences(transcript), [transcript]);
+
+  const loadExercise = async () => {
+    setLoading(true);
+    setResult(null);
+    setAnswers({});
+    setPlaying(false);
+    try {
+      const res = await aiExerciseAPI.generateExercise({ skill: 'LISTENING', topic, level });
+      if (res.data?.success && res.data?.data) {
+        setExercise(res.data.data);
+        setQuestions(Array.isArray(res.data.data.questions) ? res.data.data.questions : []);
+        toast.success('Đã tạo bài luyện nghe mới');
+      } else {
+        toast.error(res.data?.message || 'Không thể tạo bài luyện nghe');
+      }
+    } catch (err) {
+      console.error('Failed to generate listening exercise:', err);
+      toast.error('Không thể tải bài luyện nghe. Vui lòng thử lại!');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadExercise();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSubmit = async () => {
+    if (!exercise?.exerciseId) return;
+    setSubmitting(true);
+    try {
+      const res = await aiExerciseAPI.submitExercise({
+        exerciseId: exercise.exerciseId,
+        answers,
+      });
+      if (res.data?.success) {
+        setResult(res.data.data.grading || {});
+        toast.success('Đã chấm bài luyện nghe');
+      } else {
+        toast.error(res.data?.message || 'Không thể chấm bài');
+      }
+    } catch (err) {
+      console.error('Failed to submit:', err);
+      toast.error('Có lỗi xảy ra khi chấm bài');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const togglePlay = () => setPlaying(p => !p);
+
+  const answeredCount = Object.values(answers).filter(v => v && String(v).trim()).length;
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 24px' }}>
-      <div style={{ marginBottom: 32 }}>
+      <div style={{ marginBottom: 24 }}>
         <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 4 }}>
           🎧 Luyện nghe
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
-          Nghe audio/video với phụ đề và bài tập điền từ
+          Nghe và trả lời câu hỏi — bài được AI sinh theo trình độ và chủ đề của bạn
         </p>
       </div>
 
-      {/* Mode selector */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
-        {[
-          { id: 'listen', label: '🎧 Nghe & hiểu' },
-          { id: 'dictation', label: '✏️ Nghe & điền từ' },
-        ].map(m => (
-          <button key={m.id} onClick={() => setMode(m.id)}
-            className="clay-btn"
-            style={{
-              background: mode === m.id ? '#2563eb' : 'white',
-              color: mode === m.id ? 'white' : '#4a5568',
-            }}>
-            {m.label}
-          </button>
-        ))}
+      {/* Bộ lọc */}
+      <div className="clay-card" style={{ padding: 20, marginBottom: 20, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
+        <div style={{ flex: 1, minWidth: 180 }}>
+          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#4a5568', marginBottom: 6 }}>Trình độ</label>
+          <select className="clay-input" value={level} onChange={e => setLevel(e.target.value)}>
+            {LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
+          </select>
+        </div>
+        <div style={{ flex: 2, minWidth: 220 }}>
+          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#4a5568', marginBottom: 6 }}>Chủ đề</label>
+          <select className="clay-input" value={topic} onChange={e => setTopic(e.target.value)}>
+            {TOPICS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </select>
+        </div>
+        <button className="clay-btn clay-btn-primary" onClick={loadExercise} disabled={loading}
+          style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          {loading ? <Loader2 size={16} className="spin" /> : <RefreshCw size={16} />}
+          {loading ? 'Đang tạo...' : 'Bài mới'}
+        </button>
       </div>
 
-      {/* Audio Player */}
-      <div className="clay-card" style={{ padding: 32, marginBottom: 24 }}>
-        <h3 style={{ fontWeight: 800, marginBottom: 20, color: '#1a202c' }}>
-          📻 Daily Conversation Practice - {mode === 'dictation' ? 'Dictation Mode' : 'Listening Mode'}
-        </h3>
-
-        {/* Simulated waveform */}
-        <div style={{
-          height: 60, borderRadius: 12, background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37, 99, 235,0.1))',
-          border: '2px solid rgba(59,130,246,0.2)', marginBottom: 20,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          overflow: 'hidden', position: 'relative',
-        }}>
-          {Array.from({ length: 50 }, (_, i) => (
-            <div key={i} style={{
-              width: 3, height: Math.random() * 40 + 10,
-              background: playing ? `rgba(59,130,246,${0.3 + Math.random() * 0.5})` : 'rgba(59,130,246,0.15)',
-              borderRadius: 2, margin: '0 1px',
-              animation: playing ? `wave ${0.5 + Math.random() * 0.5}s ease-in-out infinite ${Math.random() * 0.5}s` : 'none',
-            }} />
-          ))}
-        </div>
-
-        {/* Subtitles */}
-        {subtitles && mode !== 'dictation' && (
-          <div style={{
-            padding: '16px 24px', borderRadius: 12,
-            background: 'rgba(59,130,246,0.06)',
-            border: '2px solid rgba(59,130,246,0.15)',
-            marginBottom: 20, textAlign: 'center',
-          }}>
-            {sampleSubs.map((sub, i) => (
-              <div key={i} style={{ fontSize: '1rem', color: '#2d3748', fontWeight: 600, lineHeight: 1.7 }}>
-                {sub.text}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <button onClick={togglePlay}
-            className="clay-btn"
-            style={{
-              background: playing ? '#2563eb22' : '#2563EB22',
-              border: `2px solid ${playing ? '#2563eb44' : '#2563EB44'}`,
-              color: playing ? '#2563eb' : '#2563EB',
-              padding: '12px 20px',
-            }}>
-            {playing ? <><Pause size={18} /> Dừng</> : <><Play size={18} /> Phát</>}
-          </button>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
-            <Volume2 size={18} color="#718096" />
-            <input type="range" min="0" max="1" step="0.05" value={volume}
-              onChange={handleVolume}
-              style={{ flex: 1, accentColor: '#2563EB' }} />
-          </div>
-
-          <button onClick={() => setSubtitles(!subtitles)}
-            className="clay-btn"
-            style={{
-              background: subtitles ? '#3B82F622' : 'transparent',
-              color: subtitles ? '#3B82F6' : '#718096',
-              border: `2px solid ${subtitles ? '#3B82F644' : 'rgba(0,0,0,0.1)'}`,
-            }}>
-            <Subtitles size={16} /> Phụ đề
-          </button>
-        </div>
-      </div>
-
-      {/* Dictation Mode */}
-      {mode === 'dictation' && (
-        <div className="clay-card" style={{ padding: 32, marginBottom: 24 }}>
-          <h3 style={{ fontWeight: 800, marginBottom: 16, color: '#1a202c' }}>
-            ✏️ Bài tập điền từ
-          </h3>
-          <p style={{ color: '#718096', fontWeight: 600, marginBottom: 16 }}>
-            Nghe đoạn audio và điền từ còn thiếu vào chỗ trống. Bạn có thể bật/tắt phụ đề để kiểm tra.
-          </p>
-
-          <div style={{ marginBottom: 20, padding: '16px 20px', borderRadius: 12, background: 'rgba(0,0,0,0.02)', fontSize: '0.95rem', color: '#4a5568', lineHeight: 2, fontFamily: 'monospace' }}>
-            {`Welcome to this English listening practice. Today we will talk about daily [____________]. Listen carefully and try to understand the [____________] ideas. Practice makes [____________].`}
-          </div>
-
-          <textarea className="clay-textarea"
-            placeholder="Điền từ còn thiếu vào đây..."
-            value={dictationText}
-            onChange={e => setDictationText(e.target.value)}
-            style={{ minHeight: 120, marginBottom: 16 }}
-          />
-
-          <div style={{ display: 'flex', gap: 12 }}>
-            <button className="clay-btn" onClick={() => setDictationText('')}>
-              🔄 Xóa
-            </button>
-            <button className="clay-btn clay-btn-primary" onClick={() => setShowAnswer(true)}>
-              ✅ Kiểm tra
-            </button>
-          </div>
-
-          {showAnswer && (
-            <div style={{ marginTop: 20, padding: 16, borderRadius: 12, background: 'rgba(37, 99, 235,0.06)', border: '2px solid rgba(37, 99, 235,0.15)' }}>
-              <h4 style={{ fontWeight: 800, color: '#2563EB', marginBottom: 12 }}>✓ Đáp án:</h4>
-              <div style={{ lineHeight: 2, fontFamily: 'monospace', color: '#4a5568', fontWeight: 600 }}>
-                Welcome to this English listening practice. Today we will talk about daily <strong>conversations</strong>. Listen carefully and try to understand the <strong>main</strong> ideas. Practice makes <strong>perfect</strong>.
-              </div>
-            </div>
-          )}
+      {loading && (
+        <div className="clay-card" style={{ padding: 48, textAlign: 'center', color: '#718096', fontWeight: 600 }}>
+          <Loader2 size={28} className="spin" style={{ marginBottom: 12 }} />
+          <div>Đang AI soạn bài luyện nghe cho bạn...</div>
         </div>
       )}
 
-      {/* Transcript */}
-      <div className="clay-card" style={{ padding: 24 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h3 style={{ fontWeight: 800, color: '#1a202c' }}>📜 Bản ghi (Transcript)</h3>
-          <button className="clay-btn" onClick={() => setShowTranscript(!showTranscript)}
-            style={{ fontSize: '0.85rem', padding: '6px 14px' }}>
-            {showTranscript ? 'Ẩn' : 'Hiện'}
-          </button>
+      {!loading && exercise && (
+        <>
+          {/* Audio Player */}
+          <div className="clay-card" style={{ padding: 28, marginBottom: 20 }}>
+            <h3 style={{ fontWeight: 800, marginBottom: 16, color: '#1a202c' }}>
+              📻 {exercise.title || 'Bài luyện nghe'}
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2563EB', marginLeft: 10 }}>
+                {exercise.level} · {exercise.questionCount || questions.length} câu hỏi
+              </span>
+            </h3>
+
+            {/* Waveform */}
+            <div style={{
+              height: 56, borderRadius: 12, background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37, 99, 235,0.1))',
+              border: '2px solid rgba(59,130,246,0.2)', marginBottom: 18,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              overflow: 'hidden', position: 'relative',
+            }}>
+              {Array.from({ length: 50 }, (_, i) => (
+                <div key={i} style={{
+                  width: 3, height: 20 + Math.abs(Math.sin(i)) * 30,
+                  background: playing ? 'rgba(59,130,246,0.6)' : 'rgba(59,130,246,0.18)',
+                  borderRadius: 2, margin: '0 1px',
+                  transition: 'background 0.3s',
+                }} />
+              ))}
+            </div>
+
+            {/* Phụ đề */}
+            {subtitles && sentences.length > 0 && (
+              <div style={{
+                padding: '16px 24px', borderRadius: 12,
+                background: 'rgba(59,130,246,0.06)',
+                border: '2px solid rgba(59,130,246,0.15)',
+                marginBottom: 18, textAlign: 'center',
+              }}>
+                {sentences.map((s, i) => (
+                  <div key={i} style={{ fontSize: '1rem', color: '#2d3748', fontWeight: 600, lineHeight: 1.8 }}>
+                    {s}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Controls */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+              <button onClick={togglePlay} className="clay-btn"
+                style={{ background: '#2563EB22', border: '2px solid #2563EB44', color: '#2563EB', padding: '10px 18px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                {playing ? <><Pause size={16} /> Dừng</> : <><Play size={16} /> Phát</>}
+              </button>
+
+              <button onClick={() => setSubtitles(!subtitles)} className="clay-btn"
+                style={{
+                  background: subtitles ? '#3B82F622' : 'transparent',
+                  color: subtitles ? '#3B82F6' : '#718096',
+                  border: `2px solid ${subtitles ? '#3B82F644' : 'rgba(0,0,0,0.1)'}`,
+                  display: 'flex', alignItems: 'center', gap: 6,
+                }}>
+                <Subtitles size={16} /> Phụ đề
+              </button>
+
+              <button onClick={() => setShowTranscript(!showTranscript)} className="clay-btn"
+                style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                📜 {showTranscript ? 'Ẩn transcript' : 'Xem transcript'}
+              </button>
+            </div>
+
+            {showTranscript && transcript && (
+              <p style={{ marginTop: 16, color: '#4a5568', lineHeight: 2, fontWeight: 600, fontStyle: 'italic' }}>
+                {transcript}
+              </p>
+            )}
+          </div>
+
+          {/* Câu hỏi */}
+          {questions.length > 0 && (
+            <div className="clay-card" style={{ padding: 28, marginBottom: 20 }}>
+              <h3 style={{ fontWeight: 800, marginBottom: 18, color: '#1a202c' }}>❓ Câu hỏi</h3>
+
+              {questions.map((q, qi) => (
+                <div key={q.id || qi} style={{ marginBottom: 20, paddingBottom: 20, borderBottom: qi < questions.length - 1 ? '1px solid #e2e8f0' : 'none' }}>
+                  <p style={{ fontWeight: 700, color: '#2d3748', marginBottom: 10 }}>
+                    {qi + 1}. {q.question || q.text}
+                  </p>
+
+                  {Array.isArray(q.options) && q.options.length > 0 ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {q.options.map((opt, oi) => {
+                        const selected = answers[q.id || qi] === opt;
+                        const isCorrect = result?.questionResults?.find(r => String(r.questionId) === String(q.id || qi))?.correct;
+                        return (
+                          <button key={oi} onClick={() => setAnswers(a => ({ ...a, [q.id || qi]: opt }))}
+                            style={{
+                              textAlign: 'left', padding: '10px 14px', borderRadius: 10, cursor: 'pointer',
+                              border: `2px solid ${selected ? '#2563EB' : 'rgba(0,0,0,0.08)'}`,
+                              background: selected ? 'rgba(37,99,235,0.06)' : '#fff',
+                              fontWeight: selected ? 700 : 500, color: '#2d3748',
+                              display: 'flex', alignItems: 'center', gap: 8,
+                            }}>
+                            {result && isCorrect !== undefined && (isCorrect ? <CheckCircle size={16} color="#16a34a" /> : <XCircle size={16} color="#dc2626" />)}
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <textarea className="clay-textarea" placeholder="Nhập câu trả lời của bạn..."
+                      value={answers[q.id || qi] || ''}
+                      onChange={e => setAnswers(a => ({ ...a, [q.id || qi]: e.target.value }))}
+                      style={{ minHeight: 80 }} />
+                  )}
+                </div>
+              ))}
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+                <button className="clay-btn clay-btn-primary" onClick={handleSubmit}
+                  disabled={submitting || answeredCount === 0}
+                  style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {submitting ? <Loader2 size={16} className="spin" /> : <CheckCircle size={16} />}
+                  Nộp bài ({answeredCount}/{questions.length})
+                </button>
+                {result?.score !== undefined && (
+                  <span style={{ fontWeight: 800, color: '#2563EB', fontSize: '1.05rem' }}>
+                    Điểm: {result.score}{result.totalCount ? ` (${result.correctCount}/${result.totalCount})` : ''}
+                    {result.xpEarned ? ` · +${result.xpEarned} XP` : ''}
+                  </span>
+                )}
+              </div>
+
+              {result?.feedback && (
+                <div style={{ marginTop: 16, padding: 16, borderRadius: 12, background: 'rgba(37, 99, 235,0.06)', border: '2px solid rgba(37, 99, 235,0.15)' }}>
+                  <h4 style={{ fontWeight: 800, color: '#2563EB', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Lightbulb size={16} /> Nhận xét
+                  </h4>
+                  <p style={{ color: '#4a5568', lineHeight: 1.8, fontWeight: 600 }}>{result.feedback}</p>
+                  {Array.isArray(result.suggestions) && result.suggestions.length > 0 && (
+                    <ul style={{ marginTop: 10, paddingLeft: 20, color: '#4a5568', lineHeight: 1.9 }}>
+                      {result.suggestions.map((s, i) => <li key={i}>{s}</li>)}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </>
+      )}
+
+      {!loading && !exercise && (
+        <div className="clay-card" style={{ padding: 48, textAlign: 'center', color: '#718096', fontWeight: 600 }}>
+          <Mic size={30} style={{ marginBottom: 12 }} />
+          <div>Chưa có bài luyện nghe. Nhấn "Bài mới" để AI tạo cho bạn.</div>
         </div>
-        {showTranscript && (
-          <p style={{ color: '#4a5568', lineHeight: 2, fontWeight: 600, fontStyle: 'italic' }}>
-            {SAMPLE_TRANSCRIPT}
-          </p>
-        )}
-      </div>
+      )}
 
       <style>{`
-        @keyframes wave {
-          0%, 100% { height: 20px; }
-          50% { height: 50px; }
-        }
+        @keyframes abc-spin { to { transform: rotate(360deg); } }
+        .spin { animation: abc-spin 0.9s linear infinite; }
       `}</style>
     </div>
   );

@@ -1,23 +1,19 @@
-import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Bell, CheckCheck } from 'lucide-react';
-
-const AuthContext = createContext(null);
-export const useAuthSimple = () => useContext(AuthContext);
+import { notificationAPI } from '../api/api';
 
 export default function NotificationBell() {
-  const { user } = useAuthSimple();
   const [notifications, setNotifications] = useState([]);
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!user) return;
     fetchUnread();
     fetchNotifications();
     const interval = setInterval(fetchUnread, 30000);
     return () => clearInterval(interval);
-  }, [user]);
+  }, []);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -29,46 +25,58 @@ export default function NotificationBell() {
 
   const fetchUnread = async () => {
     try {
-      const res = await fetch('/api/notifications/unread/count', {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setUnread(data.count || 0);
+      let res;
+      try {
+        res = await notificationAPI.getUnreadCount();
+      } catch {
+        // Fallback: endpoint tương thích /api/notifications/unread/count
+        res = await notificationAPI.getUnreadCountCompat();
       }
-    } catch {}
+      const data = res.data?.data ?? res.data;
+      setUnread(data?.count ?? data?.unreadCount ?? 0);
+    } catch {
+      /* ignore */
+    }
   };
 
   const fetchNotifications = async () => {
     try {
-      const res = await fetch('/api/notifications?page=0&size=20', {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setNotifications(data.content || []);
+      // Ưu tiên endpoint "recent" (payload nhẹ), fallback sang danh sách đầy đủ
+      const res = await notificationAPI.getRecent(20);
+      const data = res.data?.data ?? res.data;
+      const list = Array.isArray(data) ? data : (data?.content || []);
+      setNotifications(list);
+      if (typeof res.data?.unreadCount === 'number') setUnread(res.data.unreadCount);
+    } catch {
+      try {
+        const res = await notificationAPI.getAll({ page: 0, size: 20 });
+        const data = res.data;
+        setNotifications(data?.content || (Array.isArray(data) ? data : []));
+        if (typeof data?.unreadCount === 'number') setUnread(data.unreadCount);
+      } catch {
+        /* ignore */
       }
-    } catch {}
+    }
   };
 
   const markRead = async (id) => {
     try {
-      await fetch(`/api/notifications/${id}/read`, {
-        method: 'PUT', headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
-      setUnread(u => Math.max(0, u - 1));
-      setNotifications(ns => ns.map(n => n.id === id ? { ...n, isRead: true } : n));
-    } catch {}
+      await notificationAPI.markAsRead(id);
+      setUnread((u) => Math.max(0, u - 1));
+      setNotifications((ns) => ns.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+    } catch {
+      /* ignore */
+    }
   };
 
   const markAllRead = async () => {
     try {
-      await fetch('/api/notifications/read-all', {
-        method: 'PUT', headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await notificationAPI.markAllAsRead();
       setUnread(0);
-      setNotifications(ns => ns.map(n => ({ ...n, isRead: true })));
-    } catch {}
+      setNotifications((ns) => ns.map((n) => ({ ...n, isRead: true })));
+    } catch {
+      /* ignore */
+    }
   };
 
   const getTypeIcon = (type) => {
@@ -85,7 +93,7 @@ export default function NotificationBell() {
       <button onClick={() => setOpen(!open)} style={{
         position: 'relative', background: 'none', border: 'none', cursor: 'pointer',
         padding: 8, borderRadius: 12, display: 'flex', alignItems: 'center',
-      }}>
+      }} aria-label="Thông báo">
         <Bell size={22} color="#4a5568" />
         {unread > 0 && (
           <span style={{
@@ -131,7 +139,7 @@ export default function NotificationBell() {
               Không có thông báo nào
             </div>
           ) : (
-            notifications.map(n => (
+            notifications.map((n) => (
               <div key={n.id} onClick={() => !n.isRead && markRead(n.id)}
                 style={{
                   padding: '14px 20px', borderBottom: '1px solid rgba(0,0,0,0.04)',

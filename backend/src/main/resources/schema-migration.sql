@@ -51,6 +51,53 @@ BEGIN
     UPDATE test_sessions SET answered_count = 0 WHERE answered_count IS NULL;
     UPDATE test_sessions SET current_section = 'INFO' WHERE current_section IS NULL;
 
+    -- Add active column to courses (approval status for admin dashboard)
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'courses' AND column_name = 'active') THEN
+        ALTER TABLE courses ADD COLUMN active BOOLEAN DEFAULT FALSE;
+    END IF;
+
+    -- Fix existing NULL values for courses.active
+    UPDATE courses SET active = false WHERE active IS NULL;
+
+    -- ── Mở rộng cột varchar(255) → TEXT cho bảng từ vựng ──────────────
+    -- Dữ liệu từ nguồn mở (từ điển Wiktionary/TVTD) có nghĩa tiếng Việt
+    -- và ví dụ dài hơn 255 ký tự → cần TEXT để không bị cắt/tràn.
+    DO $$
+DECLARE
+    col_rec RECORD;
+BEGIN
+    FOR col_rec IN
+        SELECT column_name FROM information_schema.columns
+        WHERE table_name = 'vocabulary_words'
+          AND data_type = 'character varying'
+          AND column_name IN ('word','pronunciation','translation','definition',
+                              'example','example_translation','category',
+                              'audio_url','image_url')
+    LOOP
+        EXECUTE format('ALTER TABLE vocabulary_words ALTER COLUMN %I TYPE TEXT', col_rec.column_name);
+    END LOOP;
+END $$;
+
+    -- Đảm bảo các cột bắt buộc cho dữ liệu nguồn mở
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'vocabulary_words' AND column_name = 'example_translation') THEN
+        ALTER TABLE vocabulary_words ADD COLUMN example_translation TEXT;
+    END IF;
+
+    -- Cột category của lesson_vocabulary cũng cần TEXT
+    DO $$
+    DECLARE
+        col_rec RECORD;
+    BEGIN
+        FOR col_rec IN
+            SELECT column_name FROM information_schema.columns
+            WHERE table_name = 'lesson_vocabulary'
+              AND data_type = 'character varying'
+              AND column_name IN ('word','pronunciation','translation','definition','example','audio_url')
+        LOOP
+            EXECUTE format('ALTER TABLE lesson_vocabulary ALTER COLUMN %I TYPE TEXT', col_rec.column_name);
+        END LOOP;
+    END $$;
+
 EXCEPTION WHEN OTHERS THEN
     RAISE NOTICE 'Migration skipped or failed: %', SQLERRM;
 END $$;

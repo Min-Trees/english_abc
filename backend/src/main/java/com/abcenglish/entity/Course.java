@@ -28,6 +28,8 @@ public class Course {
     private String category;
     private boolean featured = false;
     private int enrolledCount;
+    @Column(nullable = true, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean active = Boolean.FALSE;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -68,6 +70,8 @@ public class Course {
     public void setCategory(String category) { this.category = category; }
     public boolean isFeatured() { return featured; }
     public void setFeatured(boolean featured) { this.featured = featured; }
+    public boolean isActive() { return Boolean.TRUE.equals(active); }
+    public void setActive(boolean active) { this.active = active; }
     public int getEnrolledCount() { return enrolledCount; }
     public void setEnrolledCount(int enrolledCount) { this.enrolledCount = enrolledCount; }
     public LocalDateTime getCreatedAt() { return createdAt; }

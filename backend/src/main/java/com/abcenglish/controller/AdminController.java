@@ -1,6 +1,7 @@
 package com.abcenglish.controller;
 
 import com.abcenglish.entity.Course;
+import com.abcenglish.entity.QuizResult;
 import com.abcenglish.entity.User;
 import com.abcenglish.repository.*;
 import org.springframework.data.domain.Page;
@@ -272,6 +273,95 @@ public class AdminController {
         reports.put("topCourses", topCourses);
 
         return ResponseEntity.ok(reports);
+    }
+
+    /**
+     * Phân tích tổng quan: phân bố level, phân bố vai trò, hoạt động theo ngày.
+     */
+    @GetMapping("/analytics")
+    public ResponseEntity<Map<String, Object>> getAnalytics() {
+        Map<String, Object> analytics = new LinkedHashMap<>();
+
+        List<User> allUsers = userRepository.findAll();
+
+        // Phân bố theo level
+        Map<String, Integer> byLevel = new LinkedHashMap<>();
+        for (User.Level lvl : User.Level.values()) {
+            byLevel.put(lvl.name(), 0);
+        }
+        // Phân bố theo vai trò
+        Map<String, Integer> byRole = new LinkedHashMap<>();
+        for (User.Role role : User.Role.values()) {
+            byRole.put(role.name(), 0);
+        }
+
+        long totalPoints = 0;
+        for (User u : allUsers) {
+            if (u.getLevel() != null) {
+                byLevel.merge(u.getLevel().name(), 1, Integer::sum);
+            }
+            if (u.getRole() != null) {
+                byRole.merge(u.getRole().name(), 1, Integer::sum);
+            }
+            totalPoints += u.getForumReputation();
+        }
+
+        analytics.put("totalUsers", allUsers.size());
+        analytics.put("usersByLevel", byLevel);
+        analytics.put("usersByRole", byRole);
+        analytics.put("totalCourses", courseRepository.count());
+        analytics.put("totalLessons", lessonRepository.count());
+        analytics.put("totalExercises", exerciseRepository.count());
+        analytics.put("totalVocabulary", vocabularyRepository.count());
+        analytics.put("totalQuizAttempts", quizResultRepository.count());
+        analytics.put("totalReputation", totalPoints);
+
+        // Top 10 người dùng theo điểm bài tập
+        Map<Long, Integer> pointsByUser = new HashMap<>();
+        for (QuizResult qr : quizResultRepository.findAll()) {
+            if (qr.getUserId() != null) {
+                pointsByUser.merge(qr.getUserId(), (int) qr.getScore(), Integer::sum);
+            }
+        }
+        List<Map<String, Object>> topLearners = new ArrayList<>();
+        pointsByUser.entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+                .limit(10)
+                .forEach(entry -> {
+                    User u = userRepository.findById(entry.getKey()).orElse(null);
+                    if (u == null) return;
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("userId", u.getId());
+                    m.put("username", u.getUsername());
+                    m.put("fullName", u.getFullName() != null ? u.getFullName() : u.getUsername());
+                    m.put("level", u.getLevel() != null ? u.getLevel().name() : "A1");
+                    m.put("points", entry.getValue());
+                    topLearners.add(m);
+                });
+        analytics.put("topLearners", topLearners);
+
+        // Hoạt động 7 ngày gần nhất
+        List<Map<String, Object>> activity = new ArrayList<>();
+        java.time.LocalDate today = java.time.LocalDate.now();
+        for (int i = 6; i >= 0; i--) {
+            java.time.LocalDate date = today.minusDays(i);
+            java.time.LocalDateTime from = date.atStartOfDay();
+            java.time.LocalDateTime to = date.plusDays(1).atStartOfDay();
+
+            long attempts = quizResultRepository.findAll().stream()
+                    .filter(q -> q.getCompletedAt() != null
+                            && !q.getCompletedAt().isBefore(from)
+                            && q.getCompletedAt().isBefore(to))
+                    .count();
+
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("date", date.toString());
+            m.put("attempts", attempts);
+            activity.add(m);
+        }
+        analytics.put("weeklyActivity", activity);
+
+        return ResponseEntity.ok(analytics);
     }
 
     private Map<String, Object> userToDto(User u) {

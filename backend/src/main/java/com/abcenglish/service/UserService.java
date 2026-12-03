@@ -59,6 +59,21 @@ public class UserService {
         User user = opt.get();
         if (updates.containsKey("fullName")) user.setFullName((String) updates.get("fullName"));
         if (updates.containsKey("avatarUrl")) user.setAvatarUrl((String) updates.get("avatarUrl"));
+        if (updates.containsKey("email")) {
+            Object raw = updates.get("email");
+            String email = raw == null ? null : raw.toString().trim();
+            if (email != null && !email.isEmpty()) {
+                if (!email.contains("@")) {
+                    throw new IllegalArgumentException("Email không hợp lệ");
+                }
+                // Không cho đổi email sang email đã dùng bởi tài khoản khác
+                Optional<User> existing = userRepository.findByEmail(email);
+                if (existing.isPresent() && !existing.get().getId().equals(id)) {
+                    throw new IllegalArgumentException("Email đã được sử dụng bởi tài khoản khác");
+                }
+                user.setEmail(email);
+            }
+        }
         if (updates.containsKey("level")) {
             try { user.setLevel(User.Level.valueOf((String) updates.get("level"))); } catch (Exception ignored) {}
         }

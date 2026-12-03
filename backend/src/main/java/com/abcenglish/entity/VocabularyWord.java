@@ -10,25 +10,34 @@ public class VocabularyWord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String word;
 
+    @Column(columnDefinition = "TEXT")
     private String pronunciation;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String translation;
 
     @Column(columnDefinition = "TEXT")
     private String definition;
 
+    @Column(columnDefinition = "TEXT")
     private String example;
+
+    @Column(columnDefinition = "TEXT")
     private String exampleTranslation;
 
     @Enumerated(EnumType.STRING)
     private User.Level level;
 
+    @Column(columnDefinition = "TEXT")
     private String category;
+
+    @Column(columnDefinition = "TEXT")
     private String audioUrl;
+
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
     private int timesReviewed;
     private int timesCorrect;

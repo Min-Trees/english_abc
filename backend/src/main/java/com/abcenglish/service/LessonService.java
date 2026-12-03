@@ -178,6 +178,40 @@ public class LessonService {
         return progress;
     }
 
+    /**
+     * Cập nhật tiến độ học bài (0-100). Dùng để lưu tiến độ khi người dùng
+     * đang xem bài học mà chưa hoàn thành.
+     */
+    @Transactional
+    public UserProgress updateProgress(Long lessonId, Long userId, int progressPercent) {
+        int clamped = Math.min(Math.max(progressPercent, 0), 100);
+
+        Optional<UserProgress> existing = progressRepository.findByUserIdAndLessonId(userId, lessonId);
+        UserProgress progress;
+        if (existing.isPresent()) {
+            progress = existing.get();
+        } else {
+            Lesson lesson = lessonRepository.findById(lessonId).orElse(null);
+            progress = new UserProgress();
+            progress.setUserId(userId);
+            progress.setLessonId(lessonId);
+            if (lesson != null) {
+                progress.setCourseId(lesson.getCourseId());
+            }
+        }
+
+        // Đánh dấu hoàn thành khi đạt 100%
+        if (clamped >= 100 && !progress.isCompleted()) {
+            progress.setCompleted(true);
+            progress.setCompletedAt(LocalDateTime.now());
+        }
+
+        // Lưu phần trăm vào trường score (tối đa 100)
+        progress.setScore(Math.max(progress.getScore(), clamped));
+        progress.setLastAccessedAt(LocalDateTime.now());
+        return progressRepository.save(progress);
+    }
+
     @Transactional
     public Lesson createLesson(Long courseId, String title, String content, String videoUrl,
                               int orderIndex, int durationMinutes) {

@@ -124,9 +124,51 @@ public class PlacementController {
         return ResponseEntity.ok(Map.of("success", true, "count", list.size(), "data", list));
     }
 
+    @PostMapping("/start")
+    public ResponseEntity<?> startTest(@RequestParam(required = false) String level,
+                                       Authentication authentication) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("success", true);
+        result.put("startedAt", LocalDateTime.now().toString());
+        result.put("level", level != null ? level : "A1");
+        result.put("totalQuestions", QUESTION_BANK.size());
+        result.put("message", "Bắt đầu bài kiểm tra trình độ. Hãy trả lời tất cả câu hỏi.");
+        return ResponseEntity.ok(result);
+    }
+
+    /**
+     * Kết quả bài kiểm tra trình độ gần nhất của người dùng.
+     */
+    @GetMapping("/result")
+    public ResponseEntity<?> getResult(Authentication authentication) {
+        User user = null;
+        if (authentication != null && authentication.getName() != null) {
+            user = userRepository.findByUsername(authentication.getName()).orElse(null);
+        }
+        if (user == null) {
+            return ResponseEntity.ok(Map.of("success", false, "message", "Chưa có kết quả kiểm tra trình độ"));
+        }
+
+        UserLearningProfile profile = profileRepository.findByUserId(user.getId()).orElse(null);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("success", true);
+        result.put("level", user.getLevel() != null ? user.getLevel().name() : "A1");
+        result.put("completed", profile != null);
+        if (profile != null) {
+            result.put("currentCefrLevel", profile.getCurrentCefrLevel());
+            result.put("listeningScore", profile.getListeningScore());
+            result.put("readingScore", profile.getReadingScore());
+            result.put("writingScore", profile.getWritingScore());
+            result.put("speakingScore", profile.getSpeakingScore());
+            result.put("targetGoal", profile.getTargetGoal());
+            result.put("dailyTimeCommitment", profile.getDailyTimeCommitment());
+            result.put("updatedAt", profile.getUpdatedAt());
+        }
+        return ResponseEntity.ok(result);
+    }
+
     @PostMapping("/submit")
-    public ResponseEntity<?> submitTest(
-            @RequestBody Map<String, Object> body,
+    public ResponseEntity<?> submitTest(            @RequestBody Map<String, Object> body,
             Authentication authentication
     ) {
         @SuppressWarnings("unchecked")

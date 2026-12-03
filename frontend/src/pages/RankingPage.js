@@ -22,7 +22,7 @@ export default function RankingPage() {
     setLoading(true);
     Promise.all([
       rankingAPI.get(period, limit, levelFilter || null),
-      rankingAPI.getMyRank(),
+      rankingAPI.getMyRank(period),
     ])
       .then(([rankingRes, myRankRes]) => {
         setRanking(rankingRes.data || []);
@@ -90,6 +90,7 @@ export default function RankingPage() {
         <div style={{ display: 'flex', gap: 8 }}>
           {[
             { id: 'all', label: 'Tất cả', icon: <Trophy size={14} /> },
+            { id: 'daily', label: 'Hôm nay', icon: <Zap size={14} /> },
             { id: 'weekly', label: 'Tuần', icon: <Flame size={14} /> },
             { id: 'monthly', label: 'Tháng', icon: <BarChart2 size={14} /> },
           ].map(p => (

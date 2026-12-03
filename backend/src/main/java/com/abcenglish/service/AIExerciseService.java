@@ -44,6 +44,20 @@ public class AIExerciseService {
     @Value("${groq.api.key:your_groq_api_key_here}")
     private String groqApiKey;
 
+    @Value("${groq.api.model:qwen/qwen3.8-27b}")
+    private String groqModel;
+
+    /**
+     * Model dùng để sinh câu hỏi. Ưu tiên model cấu hình, nếu model đó không còn khả dụng
+     * trên Groq (đã bị gỡ) thì dùng model dự phòng.
+     */
+    private String resolveModel() {
+        if (groqModel != null && !groqModel.isBlank() && !groqModel.contains("llama-3.1-8b-instant")) {
+            return groqModel;
+        }
+        return "qwen/qwen3.8-27b";
+    }
+
     public AIExerciseService(
             ExerciseRepository exerciseRepository,
             ExerciseQuestionRepository questionRepository,
@@ -136,10 +150,39 @@ public class AIExerciseService {
                 questions = generateQuestionsForExercise(exercise);
             }
 
+            // Bài đã tạo trước đó có thể chưa có nội dung (passage / kịch bản nghe)
+            if (needsContent(exercise) && (exercise.getContent() == null || exercise.getContent().isBlank())) {
+                ensureContent(exercise);
+            }
+
             return buildExerciseData(exercise, questions);
         } catch (Exception e) {
             log.error("Error generating exercise: {}", e.getMessage(), e);
             throw new RuntimeException("Không thể tạo bài tập: " + e.getMessage());
+        }
+    }
+
+    /** Bài READing / LISTENING cần nội dung để người học đọc & nghe. */
+    private boolean needsContent(Exercise exercise) {
+        if (exercise.getType() == null) return false;
+        return exercise.getType() == Exercise.ExerciseType.READING
+                || exercise.getType() == Exercise.ExerciseType.LISTENING;
+    }
+
+    /** Sinh nội dung mặc định cho bài đã tồn tại nhưng thiếu content. */
+    private void ensureContent(Exercise exercise) {
+        try {
+            String skill = exercise.getType().name();
+            String topic = exercise.getTopic() != null ? exercise.getTopic() : "general";
+            String level = exercise.getLevel() != null ? exercise.getLevel().name() : "A1";
+            if ("LISTENING".equals(skill)) {
+                exercise.setContent(getDefaultListeningScript(topic, level));
+            } else {
+                exercise.setContent(getDefaultPassage(topic, level));
+            }
+            exerciseRepository.save(exercise);
+        } catch (Exception e) {
+            log.warn("Could not generate content for exercise {}: {}", exercise.getId(), e.getMessage());
         }
     }
 
@@ -306,7 +349,7 @@ Return JSON:
                 .uri("/openai/v1/chat/completions")
                 .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of(
-                    "model", "llama-3.1-8b-instant",
+                    "model", resolveModel(),
                     "messages", List.of(Map.of("role", "user", "content", prompt)),
                     "temperature", 0.7,
                     "max_tokens", 2048
@@ -776,6 +819,9 @@ Return JSON:
         data.setLevel(exercise.getLevel() != null ? exercise.getLevel().name() : null);
         data.setDurationMinutes(exercise.getDurationMinutes());
         data.setQuestionCount(questions.size());
+        // Nội dung bài đọc / kịch bản nghe (dùng làm transcript & phụ đề)
+        data.setTranscript(exercise.getContent());
+        data.setContent(exercise.getContent());
 
         List<Map<String, Object>> questionList = questions.stream().map(q -> {
             Map<String, Object> m = new LinkedHashMap<>();

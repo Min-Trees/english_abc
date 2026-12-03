@@ -14,12 +14,36 @@ const mockSavedWords = [
   { id: 1, word: 'Hello', translation: 'Xin chào', learned: false, reviewCount: 2, correctCount: 1 },
 ];
 
-const setupFetch = (responses) => {
-  let idx = 0;
-  global.fetch = jest.fn().mockImplementation(() => {
+// Mock fetch theo URL de khong phu thuoc thu tu goi.
+// - /api/vocabulary/categories -> danh sach chu de
+// - /api/vocabulary?...        -> danh sach tu vung
+// - /api/saved-words/stats     -> thong ke
+// - /api/saved-words           -> tu da luu
+const setupFetch = (responses = {}) => {
+  const defaults = {
+    '/api/vocabulary/categories': { data: [] },
+    '/api/saved-words/stats': { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
+    '/api/saved-words': { data: mockSavedWords },
+    '/api/vocabulary': { data: mockWords },
+  };
+
+  global.fetch = jest.fn().mockImplementation((url) => {
+    const u = String(url || '');
+    let payload = null;
+    // So khop chinh xac truoc (categories truoc vocabulary)
+    for (const key of Object.keys(defaults)) {
+      if (u.includes(key)) {
+        payload = defaults[key];
+        break;
+      }
+    }
+    if (!payload) {
+      // Fallback: tra phan tu dau tinh con lai (tuong thich mock cu)
+      payload = Array.isArray(responses) ? (responses.shift() || { data: [] }) : { data: [] };
+    }
     return Promise.resolve({
       ok: true,
-      json: () => Promise.resolve(responses[idx++] || { data: [] }),
+      json: () => Promise.resolve(payload),
     });
   });
 };
@@ -31,11 +55,7 @@ describe('VocabularyPage', () => {
 
   describe('Rendering', () => {
     test('should render page heading', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
@@ -46,11 +66,7 @@ describe('VocabularyPage', () => {
     });
 
     test('should render tab buttons', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
@@ -62,11 +78,7 @@ describe('VocabularyPage', () => {
     });
 
     test('should render level filter buttons', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
@@ -76,11 +88,7 @@ describe('VocabularyPage', () => {
 
   describe('Vocabulary Display', () => {
     test('should display vocabulary words', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
@@ -89,11 +97,7 @@ describe('VocabularyPage', () => {
     });
 
     test('should display pronunciation', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
@@ -103,31 +107,26 @@ describe('VocabularyPage', () => {
 
   describe('Tab Navigation', () => {
     test('should switch to saved words tab', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 
       await screen.findByText('Hello');
-      // Find the "Đã lưu" tab button (3rd tab, index 2)
-      const buttons = await screen.findAllByRole('button');
-      const savedTab = buttons[2]; // 💾 Đã lưu is the 3rd tab
-      fireEvent.click(savedTab);
+      // Click theo ten nut, khong dua vao index (vi cac nut khac dung o trang
+      // cung la role="button" nen index khong on dinh).
+      // "💾 Đã lưu" la tab; các nut "Đã lưu" tren the tu van cung trung ten nen
+      // phai dung chinh xac (exact) de tranh nhieu khop.
+      fireEvent.click(screen.getByRole('button', { name: '💾 Đã lưu' }));
 
-      expect(await screen.findByText('Hello')).toBeInTheDocument();
+      // Tab "Đã lưu" phai hien thi danh sach tu da luu
+      expect(await screen.findByText(/Từ đã lưu \(1\)/)).toBeInTheDocument();
+      expect(await screen.findByText('Xin chào')).toBeInTheDocument();
     });
   });
 
   describe('Word Saving', () => {
     test('should have save button for vocabulary words', async () => {
-      setupFetch([
-        { data: mockWords },
-        { data: mockSavedWords },
-        { data: { totalSaved: 1, totalLearned: 0, totalReviews: 2, accuracy: 50 } },
-      ]);
+      setupFetch();
 
       render(<VocabularyPage />);
 

@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react';
-import { certificateAPI } from '../api/api';
-import { Skeleton } from '../hooks/useReactQuery';
+import { certificateAPI, courseAPI } from '../api/api';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { Award, Download, ExternalLink, Loader2, Sparkles, Lock } from 'lucide-react';
+import { PageHeader, LoadingState, EmptyState } from '../components/ui';
 
 const CertificatesPage = () => {
   const [certificates, setCertificates] = useState([]);
+  const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState(null);
+  const [generating, setGenerating] = useState(null);
 
   useEffect(() => {
     loadCertificates();
@@ -14,102 +19,280 @@ const CertificatesPage = () => {
   const loadCertificates = async () => {
     try {
       const res = await certificateAPI.getMy();
-      setCertificates(res.data || []);
+      const data = res.data;
+      setCertificates(Array.isArray(data) ? data : data?.content || []);
     } catch (err) {
       console.error('Error loading certificates:', err);
+      setCertificates([]);
     } finally {
       setLoading(false);
     }
   };
 
+  /**
+   * Kiểm tra các khóa học đã đăng ký nhưng chưa có chứng chỉ,
+   * để gợi ý người học có thể cấp chứng chỉ.
+   */
+  const loadPending = async () => {
+    try {
+      const res = await courseAPI.getMyCourses();
+      const courses = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+      const checks = await Promise.all(
+        courses.map(c =>
+          certificateAPI.checkEligibility(c.id)
+            .then(r => ({ course: c, ...(r.data || {}) }))
+            .catch(() => null)
+        )
+      );
+      setPending(checks.filter(c => c && c.eligible && !c.alreadyIssued));
+    } catch (err) {
+      console.warn('Could not load pending certificates:', err);
+    }
+  };
+
+  useEffect(() => {
+    loadPending();
+  }, []);
+
+  const handleGenerate = async (courseId) => {
+    setGenerating(courseId);
+    try {
+      const res = await certificateAPI.generate(courseId);
+      if (res.data?.success !== false) {
+        toast.success('Chứng chỉ đã được cấp thành công!');
+        await loadCertificates();
+        await loadPending();
+      } else {
+        toast.error(res.data?.message || res.data?.error || 'Không thể cấp chứng chỉ');
+      }
+    } catch (err) {
+      console.error('Generate certificate failed:', err);
+      toast.error(err?.response?.data?.message || err?.response?.data?.error || 'Không thể cấp chứng chỉ');
+    } finally {
+      setGenerating(null);
+    }
+  };
+
+  const handleDownload = async (courseId) => {
+    setDownloading(courseId);
+    try {
+      const res = await certificateAPI.download(courseId);
+      const data = res.data;
+
+      // Mở cửa sổ in để người dùng lưu dạng PDF
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) return;
+
+      const issuedAt = data?.issuedAtLabel || data?.issuedAt || '';
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="vi">
+          <head>
+            <meta charset="utf-8" />
+            <title>Chứng chỉ - ${data?.courseTitle || ''}</title>
+            <style>
+              body { font-family: Georgia, 'Times New Roman', serif; margin: 0; padding: 40px; color: #0f172a; }
+              .cert { border: 6px double #2563eb; padding: 48px; text-align: center; max-width: 800px; margin: 0 auto; }
+              .brand { color: #2563eb; font-weight: bold; letter-spacing: 2px; font-size: 14px; text-transform: uppercase; }
+              h1 { font-size: 34px; margin: 16px 0 8px; }
+              .label { color: #64748b; font-size: 14px; margin: 24px 0 6px; }
+              .value { font-size: 24px; font-weight: bold; }
+              .meta { margin-top: 32px; font-size: 13px; color: #64748b; line-height: 1.8; }
+              .code { font-family: monospace; color: #2563eb; font-weight: bold; }
+              @media print { body { padding: 0; } .cert { border-color: #000; } }
+            </style>
+          </head>
+          <body>
+            <div class="cert">
+              <div class="brand">ABC English Learning Platform</div>
+              <h1>CHỨNG CHỈ HOÀN THÀNH</h1>
+              <p style="color:#64748b; font-size:14px; font-style:italic;">Certificate of Completion</p>
+
+              <div class="label">Chứng nhận học viên</div>
+              <div class="value">${data?.recipientName || ''}</div>
+
+              <div class="label">đã hoàn thành khóa học</div>
+              <div class="value">${data?.courseTitle || ''}</div>
+
+              <div class="label">Trình độ</div>
+              <div class="value">${data?.level || ''}</div>
+
+              <div class="label">Điểm trung bình</div>
+              <div class="value">${data?.finalScore ?? 0} / 10</div>
+
+              <div class="meta">
+                Ngày cấp: ${issuedAt}<br />
+                Mã chứng chỉ: <span class="code">${data?.certificateCode || ''}</span><br />
+                ${data?.totalLessons ? `Số bài học hoàn thành: ${data.totalLessons}` : ''}
+              </div>
+            </div>
+            <script>window.onload = function() { window.print(); };</script>
+          </body>
+        </html>
+      `);
+      win.document.close();
+    } catch (err) {
+      console.error('Error downloading certificate:', err);
+      alert('Không thể tải chứng chỉ. Vui lòng thử lại.');
+    } finally {
+      setDownloading(null);
+    }
+  };
+
   if (loading) {
     return (
-      <div className="p-6 max-w-4xl mx-auto">
-        <Skeleton className="h-8 w-48 mb-6" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[1, 2].map((i) => (
-            <Skeleton key={i} className="h-64 w-full rounded-xl" />
-          ))}
-        </div>
+      <div className="page-wrap">
+        <LoadingState icon="🏆" title="Đang tải chứng chỉ..." subtitle="Khoảnh khắc!" />
       </div>
     );
   }
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Chứng chỉ của tôi</h1>
-        <p className="text-gray-600 mt-1">Các chứng chỉ bạn đã đạt được</p>
-      </div>
+    <div className="page-wrap">
+      <PageHeader
+        icon={<Award size={28} color="#2563EB" />}
+        title="Chứng Chỉ Của Tôi"
+        subtitle="Các chứng chỉ bạn đã đạt được sau khi hoàn thành khóa học"
+      />
+
+      {/* Chứng chỉ đủ điều kiện cấp nhưng chưa được cấp */}
+      {pending.length > 0 && (
+        <div className="clay-card" style={{
+          padding: 24, marginBottom: 24,
+          background: '#eff6ff', border: '2px solid #dbeafe',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
+            <Sparkles size={20} color="#2563eb" />
+            <div style={{ fontWeight: 800, color: '#1a202c' }}>
+              Bạn đã đủ điều kiện nhận chứng chỉ!
+            </div>
+          </div>
+          <div style={{ display: 'grid', gap: 12 }}>
+            {pending.map((p) => (
+              <div key={p.course.id} style={{
+                display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap',
+                padding: '14px 18px', background: '#ffffff', borderRadius: 14,
+                border: '1px solid #dbeafe',
+              }}>
+                <div style={{ flex: 1, minWidth: 180 }}>
+                  <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 2 }}>
+                    {p.course.title}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
+                    Điểm TB {p.averageScore ?? 0}/10 · {p.completedLessons}/{p.totalLessons} bài học
+                  </div>
+                </div>
+                <button
+                  onClick={() => handleGenerate(p.course.id)}
+                  disabled={generating === p.course.id}
+                  className="clay-btn clay-btn-primary"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+                >
+                  {generating === p.course.id
+                    ? <Loader2 size={15} className="spin" />
+                    : <Award size={15} />}
+                  {generating === p.course.id ? 'Đang cấp...' : 'Cấp chứng chỉ'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {certificates.length === 0 ? (
-        <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
-          <div className="text-8xl mb-4">🏆</div>
-          <h2 className="text-2xl font-bold mb-2">Chưa có chứng chỉ nào</h2>
-          <p className="text-gray-600 mb-6">
-            Hoàn thành các khóa học để nhận chứng chỉ!
-          </p>
-          <Link
-            to="/courses"
-            className="inline-block px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700"
-          >
-            Khám phá khóa học
-          </Link>
-        </div>
+        <EmptyState
+          icon="🏆"
+          title={pending.length > 0 ? 'Chưa có chứng chỉ nào được cấp' : 'Chưa có chứng chỉ nào'}
+          subtitle={pending.length > 0
+            ? 'Bạn đã hoàn thành khóa học — hãy cấp chứng chỉ ở phần bên trên.'
+            : 'Hoàn thành toàn bộ bài học của một khóa học để nhận chứng chỉ tốt nghiệp.'}
+          action={
+            pending.length > 0 ? null : (
+              <Link to="/courses" className="clay-btn clay-btn-primary">
+                Khám phá khóa học
+              </Link>
+            )
+          }
+        />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid-2">
           {certificates.map((cert) => (
-            <div
-              key={cert.id}
-              className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg overflow-hidden border-2 border-blue-200"
-            >
-              {/* Certificate Header */}
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white text-center">
-                <div className="text-4xl mb-2">🎓</div>
-                <h3 className="text-lg font-medium opacity-90">ABC English Certificate</h3>
-                <p className="text-sm opacity-75">Chứng chỉ hoàn thành khóa học</p>
+            <div key={cert.id} className="clay-card" style={{ overflow: 'hidden' }}>
+              {/* Header */}
+              <div style={{
+                background: '#2563eb',
+                padding: '24px',
+                textAlign: 'center',
+                color: '#ffffff',
+              }}>
+                <div style={{ fontSize: '2.2rem', marginBottom: 6 }}>🎓</div>
+                <div style={{ fontWeight: 800, letterSpacing: 1.5, fontSize: '0.8rem', opacity: 0.9 }}>
+                  ABC ENGLISH
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>
+                  Chứng Chỉ Hoàn Thành
+                </div>
               </div>
 
-              {/* Certificate Body */}
-              <div className="p-6">
-                <div className="text-center mb-4">
-                  <p className="text-sm text-gray-600 mb-1">Học viên</p>
-                  <p className="text-xl font-bold text-gray-800">{cert.userName}</p>
-                </div>
-
-                <div className="text-center mb-4">
-                  <p className="text-sm text-gray-600 mb-1">Khóa học</p>
-                  <p className="text-lg font-medium text-blue-700">{cert.courseName}</p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="text-center p-3 bg-white rounded-lg">
-                    <p className="text-sm text-gray-500">Trình độ</p>
-                    <p className="text-lg font-bold text-gray-800">{cert.level}</p>
-                  </div>
-                  <div className="text-center p-3 bg-white rounded-lg">
-                    <p className="text-sm text-gray-500">Điểm số</p>
-                    <p className="text-lg font-bold text-green-600">{cert.finalScore}%</p>
+              {/* Body */}
+              <div style={{ padding: 24 }}>
+                <div style={{ textAlign: 'center', marginBottom: 20 }}>
+                  <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: 4 }}>Học viên</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>
+                    {cert.recipientName || cert.userName || 'Học viên'}
                   </div>
                 </div>
 
-                <div className="text-center text-sm text-gray-500 mb-4">
-                  <p>Ngày hoàn thành: {cert.completionDate}</p>
-                  <p className="mt-1">Số: {cert.certificateNumber}</p>
+                <div style={{ textAlign: 'center', marginBottom: 20 }}>
+                  <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: 4 }}>Khóa học</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#2563eb' }}>
+                    {cert.courseTitle || cert.courseName}
+                  </div>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="grid-2" style={{ gap: 12, marginBottom: 20 }}>
+                  <div style={{ textAlign: 'center', padding: 12, background: '#eff6ff', borderRadius: 10, border: '1px solid #dbe4f5' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Trình độ</div>
+                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>{cert.level || '—'}</div>
+                  </div>
+                  <div style={{ textAlign: 'center', padding: 12, background: '#eff6ff', borderRadius: 10, border: '1px solid #dbe4f5' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Điểm trung bình</div>
+                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#2563eb' }}>
+                      {cert.finalScore ?? 0}/10
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{
+                  fontSize: '0.8rem', color: '#64748b', textAlign: 'center',
+                  padding: '10px 12px', background: '#f8fafc', borderRadius: 10,
+                  border: '1px solid #e2e8f0', marginBottom: 16, lineHeight: 1.7,
+                }}>
+                  <div>Ngày cấp: {cert.issuedAtLabel || cert.issuedAt || '—'}</div>
+                  <div style={{ fontFamily: 'monospace', color: '#2563eb', fontWeight: 700 }}>
+                    Mã: {cert.certificateCode || cert.certificateNumber || '—'}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: 10 }}>
                   <button
-                    onClick={() => certificateAPI.download(cert.courseId)}
-                    className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                    onClick={() => handleDownload(cert.courseId)}
+                    disabled={downloading === cert.courseId}
+                    className="clay-btn clay-btn-primary"
+                    style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
                   >
-                    Tải PDF
+                    {downloading === cert.courseId
+                      ? <Loader2 size={16} className="spin" />
+                      : <Download size={16} />}
+                    Tải chứng chỉ
                   </button>
                   <Link
                     to={`/courses/${cert.courseId}`}
-                    className="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition-colors"
+                    className="clay-btn"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
                   >
-                    Xem khóa học
+                    <ExternalLink size={16} />
+                    Khóa học
                   </Link>
                 </div>
               </div>

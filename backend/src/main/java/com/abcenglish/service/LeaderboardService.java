@@ -135,6 +135,10 @@ public class LeaderboardService {
         return getLeaderboard("weekly", null, limit);
     }
 
+    public List<Map<String, Object>> getMonthlyLeaderboard(int limit) {
+        return getLeaderboard("monthly", null, limit);
+    }
+
     public List<Map<String, Object>> getContestRanking(LocalDate startDate, LocalDate endDate, int limit) {
         List<User> users = userRepository.findByRole(User.Role.STUDENT);
         LocalDateTime since = startDate.atStartOfDay();

@@ -31,11 +31,29 @@ public class DatabaseMigrationRunner {
             DatabaseMetaData metaData = conn.getMetaData();
 
             migrateTestSessions(metaData, conn);
+            migrateCourses(metaData, conn);
 
             log.info("[DB-MIGRATION] Database migration completed successfully");
         } catch (Exception e) {
             log.error("[DB-MIGRATION] Migration failed: {}", e.getMessage(), e);
         }
+    }
+
+    /**
+     * Đảm bảo bảng courses có cột active (trạng thái duyệt của Admin).
+     */
+    private void migrateCourses(DatabaseMetaData metaData, Connection conn) throws Exception {
+        if (!tableExists(metaData, "courses")) {
+            return;
+        }
+
+        if (!columnExists(metaData, "courses", "active")) {
+            executeQuietly(conn, "ALTER TABLE courses ADD COLUMN active BOOLEAN DEFAULT FALSE");
+            log.info("[DB-MIGRATION] Added courses.active column");
+        }
+
+        // Sửa các giá trị NULL trước khi áp đặt NOT NULL
+        executeQuietly(conn, "UPDATE courses SET active = false WHERE active IS NULL");
     }
 
     private void migrateTestSessions(DatabaseMetaData metaData, Connection conn) throws Exception {

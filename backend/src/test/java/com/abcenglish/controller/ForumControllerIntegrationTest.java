@@ -49,7 +49,8 @@ class ForumControllerIntegrationTest {
     void getPosts_withoutAuth_shouldReturnList() throws Exception {
         mockMvc.perform(get("/api/forum/posts"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.data").isArray());
+            .andExpect(jsonPath("$.data.posts").isArray())
+            .andExpect(jsonPath("$.data.page").exists());
     }
 
     @Test
@@ -59,7 +60,8 @@ class ForumControllerIntegrationTest {
                 .param("page", "0")
                 .param("size", "10"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.data").isArray());
+            .andExpect(jsonPath("$.data.posts").isArray())
+            .andExpect(jsonPath("$.data.sort").value("popular"));
     }
 
     @Test

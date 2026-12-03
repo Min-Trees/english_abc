@@ -54,6 +54,12 @@ public class RankingController {
         return ResponseEntity.ok(ApiResponse.ok(leaderboardService.getWeeklyLeaderboard(limit)));
     }
 
+    @GetMapping("/monthly")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getMonthlyRanking(
+            @RequestParam(defaultValue = "10") int limit) {
+        return ResponseEntity.ok(ApiResponse.ok(leaderboardService.getMonthlyLeaderboard(limit)));
+    }
+
     @GetMapping("/level/{level}")
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getRankingByLevel(
             @PathVariable String level,

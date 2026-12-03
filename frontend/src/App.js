@@ -47,6 +47,9 @@ import StoryModePage from './pages/StoryModePage';
 import FlashcardPage from './pages/FlashcardPage';
 import LessonPage from './pages/LessonPage';
 import CreateEditLessonPage from './pages/CreateEditLessonPage';
+import CertificatesPage from './pages/CertificatesPage';
+import ProfilePage from './pages/ProfilePage';
+import PublicProfilePage from './pages/PublicProfilePage';
 
 // ============== SIDEBAR LAYOUT WRAPPER ==============
 function SidebarLayout({ children }) {
@@ -204,6 +207,9 @@ function App() {
                 <Route path="/complete-test/:testId" element={<CompleteTestPage />} />
                 <Route path="/complete-result/:resultId" element={<CompleteResultPage />} />
                 <Route path="/ranking" element={<RankingPage />} />
+                <Route path="/certificates" element={<CertificatesPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/users/:userId" element={<PublicProfilePage />} />
               </Routes>
             </SidebarLayout>
           } />

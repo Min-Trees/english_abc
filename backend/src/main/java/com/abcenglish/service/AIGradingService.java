@@ -28,7 +28,7 @@ public class AIGradingService {
     @Value("${groq.api.key:your_groq_api_key_here}")
     private String groqApiKey;
 
-    @Value("${groq.api.model:llama-3.1-8b-instant}")
+    @Value("${groq.api.model:qwen/qwen3.8-27b}")
     private String groqModel;
 
     public static record GradingResult(

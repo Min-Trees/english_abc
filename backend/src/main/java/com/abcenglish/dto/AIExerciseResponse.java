@@ -46,6 +46,7 @@ public class AIExerciseResponse {
         private Integer durationMinutes;
         private GradingResult grading;
         private String transcript;
+        private String content;
         private List<Map<String, Object>> savedResults;
 
         public Long getExerciseId() { return exerciseId; }
@@ -68,6 +69,8 @@ public class AIExerciseResponse {
         public void setGrading(GradingResult grading) { this.grading = grading; }
         public String getTranscript() { return transcript; }
         public void setTranscript(String transcript) { this.transcript = transcript; }
+        public String getContent() { return content; }
+        public void setContent(String content) { this.content = content; }
         public List<Map<String, Object>> getSavedResults() { return savedResults; }
         public void setSavedResults(List<Map<String, Object>> savedResults) { this.savedResults = savedResults; }
     }

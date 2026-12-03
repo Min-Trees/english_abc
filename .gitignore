@@ -54,3 +54,20 @@ backend/.env.*.local
 # ======================
 logs/
 *.tmp
+
+# ======================
+# Raw dataset downloads (~715 MB)
+# Nguồn dữ liệu thô tải từ Internet — không commit vì quá lớn.
+# Chạy lại: python fetch_sources.py .. fetch_sources4.py + fetch_wiktionary.py
+# ======================
+dataset-sources/
+*.jsonl.gz
+*.db
+
+# ======================
+# Build output / logs của dev server
+# ======================
+backend-run.log
+backend-run.err.log
+frontend-run.log
+frontend-run.err.log

@@ -243,7 +243,8 @@ public class AIExerciseController {
         m.put("questions", data.getQuestions());
         m.put("questionCount", data.getQuestionCount());
         m.put("durationMinutes", data.getDurationMinutes());
-        m.put("content", null); // passage/script from exercise entity
+        m.put("content", data.getContent());
+        m.put("transcript", data.getTranscript());
         return m;
     }
 

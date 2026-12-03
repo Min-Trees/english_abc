@@ -44,6 +44,7 @@ class ForumServiceTest {
     private User testUser;
     private ForumPost testPost;
     private ForumComment testComment;
+    private ForumUpvote upVote;
 
     @BeforeEach
     void setUp() {
@@ -69,6 +70,12 @@ class ForumServiceTest {
         testComment.setUserId(1L);
         testComment.setContent("Test comment");
         testComment.setUpvoteCount(0);
+
+        upVote = new ForumUpvote();
+        upVote.setId(1L);
+        upVote.setUserId(5L);
+        upVote.setPostId(1L);
+        upVote.setVoteType(ForumUpvote.VoteType.UP);
     }
 
     // ─── Post Retrieval Tests ─────────────────────────────────────────────────
@@ -124,22 +131,23 @@ class ForumServiceTest {
     void getPostById_withCurrentUser_shouldShowVotedStatus() {
         when(postRepository.findById(1L)).thenReturn(Optional.of(testPost));
         when(userRepository.findById(1L)).thenReturn(Optional.of(testUser));
-        when(upvoteRepository.existsByUserIdAndPostId(5L, 1L)).thenReturn(true);
+        when(upvoteRepository.findAllByUserIdAndPostId(5L, 1L)).thenReturn(List.of(upVote));
 
         Map<String, Object> result = forumService.getPostById(1L, 5L);
 
-        assertTrue((Boolean) result.get("userVoted"));
+        assertTrue((Boolean) result.get("userUpvoted"));
+        assertFalse((Boolean) result.get("userDownvoted"));
     }
 
     @Test
     void getPostById_withoutAuth_shouldReturnUserVotedFalse() {
         when(postRepository.findById(1L)).thenReturn(Optional.of(testPost));
         when(userRepository.findById(1L)).thenReturn(Optional.of(testUser));
-        when(upvoteRepository.existsByUserIdAndPostId(any(), anyLong())).thenReturn(false);
 
         Map<String, Object> result = forumService.getPostById(1L, null);
 
-        assertFalse((Boolean) result.get("userVoted"));
+        assertNull(result.get("userUpvoted"));
+        assertNull(result.get("userDownvoted"));
     }
 
     // ─── Post Creation Tests ───────────────────────────────────────────────────
@@ -208,7 +216,7 @@ class ForumServiceTest {
         assertTrue(result);
         verify(upvoteRepository).deleteByCommentId(testComment.getId());
         verify(upvoteRepository).deleteByPostId(1L);
-        verify(commentRepository).deleteAll(anyList());
+        verify(commentRepository).delete(testComment);
         verify(postRepository).delete(testPost);
     }
 
@@ -306,6 +314,7 @@ class ForumServiceTest {
 
     @Test
     void getComments_shouldReturnEnrichedComments() {
+        when(commentRepository.findByPostIdOrderByUpvoteCountDesc(1L)).thenReturn(List.of(testComment));
         when(commentRepository.findByPostIdOrderByCreatedAtAsc(1L)).thenReturn(List.of(testComment));
         when(userRepository.findAllById(Set.of(1L))).thenReturn(List.of(testUser));
 

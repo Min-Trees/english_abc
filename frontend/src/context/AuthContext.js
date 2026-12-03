@@ -4,7 +4,7 @@ import { authAPI } from '../api/api';
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
+  const [user, setUserState] = useState(() => {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved) : null;
   });
@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
       const authData = responseData.data; // AuthResponse is wrapped in responseData.data
       localStorage.setItem('token', authData.token);
       localStorage.setItem('user', JSON.stringify(authData));
-      setUser(authData);
+      setUserState(authData);
       return authData;
     } finally {
       setLoading(false);
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
     const authData = data.data || data; // Support both wrapped and unwrapped responses
     localStorage.setItem('token', authData.token);
     localStorage.setItem('user', JSON.stringify(authData));
-    setUser(authData);
+    setUserState(authData);
   };
 
   const register = async (userData) => {
@@ -48,8 +48,16 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // Đồng bộ lại user trong context (dùng sau khi cập nhật hồ sơ)
+  const setUser = (next) => {
+    if (next) {
+      localStorage.setItem('user', JSON.stringify(next));
+    }
+    setUserState(next);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading, handleSocialLogin }}>
+    <AuthContext.Provider value={{ user, setUser, login, register, logout, loading, handleSocialLogin }}>
       {children}
     </AuthContext.Provider>
   );

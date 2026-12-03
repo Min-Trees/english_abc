@@ -64,9 +64,17 @@ public class ApplicationConfig {
                 .requestMatchers("/api/agent/**").permitAll()
                 .requestMatchers("/api/speech/**").permitAll()
                 .requestMatchers("/api/recommendations/**").permitAll()
+                // Public personalization
                 .requestMatchers("/api/personalization/**").permitAll()
                 .requestMatchers("/api/flashcards/**").permitAll()
                 .requestMatchers("/api/placement/**").permitAll()
+                // Analytics / learning path / certificate / chat / notifications
+                // yêu cầu đăng nhập (được bảo vệ bởi anyRequest().authenticated())
+                .requestMatchers("/api/analytics/**").authenticated()
+                .requestMatchers("/api/learning-path/**").authenticated()
+                .requestMatchers("/api/certificate/**").authenticated()
+                .requestMatchers("/api/chat/**").authenticated()
+                .requestMatchers("/api/notifications/**").authenticated()
                 // Public tests (read-only)
                 .requestMatchers(HttpMethod.GET, "/api/tests").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/tests/{id}").permitAll()

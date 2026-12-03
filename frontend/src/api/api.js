@@ -78,6 +78,7 @@ export const authAPI = {
   logout: () => api.post('/auth/logout'),
   refreshToken: (token) => api.post('/auth/refresh', { refreshToken: token }),
   socialLogin: (provider, token) => api.post(`/auth/social/${provider}`, { token }),
+  changePassword: (data) => api.post('/auth/change-password', data),
 };
 
 // ─── User API ─────────────────────────────────────────────────────────────────
@@ -92,6 +93,9 @@ export const userAPI = {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
   },
+  // Hồ sơ công khai của người dùng khác
+  getPublicProfile: (id) => api.get(`/users/${id}`),
+  getByUsername: (username) => api.get(`/users/username/${username}`),
 };
 
 // ─── Course API ───────────────────────────────────────────────────────────────
@@ -104,6 +108,8 @@ export const courseAPI = {
   getProgress: (courseId) => api.get(`/courses/${courseId}/progress`),
   getMyCourses: () => api.get('/courses/my'),
   search: (query) => api.get('/courses/search', { params: { q: query } }),
+  getFeatured: () => api.get('/courses/featured'),
+  getByLevel: (level) => api.get(`/courses/level/${level}`),
 };
 
 // ─── Lesson API ───────────────────────────────────────────────────────────────
@@ -166,10 +172,12 @@ export const gamificationAPI = {
 // ─── Notification API ──────────────────────────────────────────────────────────
 export const notificationAPI = {
   getAll: (params) => api.get('/notifications', { params }),
+  getRecent: (limit = 10) => api.get('/notifications/recent', { params: { limit } }),
   markAsRead: (id) => api.put(`/notifications/${id}/read`),
   markAllAsRead: () => api.put('/notifications/read-all'),
   delete: (id) => api.delete(`/notifications/${id}`),
   getUnreadCount: () => api.get('/notifications/unread-count'),
+  getUnreadCountCompat: () => api.get('/notifications/unread/count'),
 };
 
 // ─── Mentor API ────────────────────────────────────────────────────────────────
@@ -179,6 +187,8 @@ export const mentorAPI = {
   requestMentor: () => api.post('/mentor/request'),
   getMessages: (assignmentId) => api.get(`/mentor/messages/${assignmentId}`),
   sendMessage: (assignmentId, content) => api.post(`/mentor/messages/${assignmentId}`, { content }),
+  assign: (mentorId, studentId, learningGoal) =>
+    api.post('/mentor/assign', { mentorId, studentId, learningGoal }),
 };
 
 // ─── Placement Test API ────────────────────────────────────────────────────────
@@ -218,6 +228,7 @@ export const certificateAPI = {
   get: (courseId) => api.get(`/certificate/${courseId}`),
   generate: (courseId) => api.post(`/certificate/${courseId}/generate`),
   download: (courseId) => api.get(`/certificate/${courseId}/download`),
+  checkEligibility: (courseId) => api.get(`/certificate/${courseId}/eligibility`),
 };
 
 // ─── Analytics API ─────────────────────────────────────────────────────────────
@@ -253,6 +264,7 @@ export const agentAPI = {
   generateExercises: (data) => api.post('/agent/generate-exercises', data),
   chat: (data) => api.post('/agent/chat', data),
   getGuidance: (userId) => api.get(`/agent/guidance/${userId}`),
+  getHistory: (userId, limit = 20) => api.get('/agent/history', { params: { userId, limit } }),
 };
 
 // ─── Video Learning API ─────────────────────────────────────────────────────────
@@ -314,10 +326,22 @@ export const testAPI = {
 export const rankingAPI = {
   get: (period = 'all', limit = 10, level = null) =>
     api.get('/ranking', { params: { period, limit, level } }),
+  getDaily: (limit = 10) => api.get('/ranking/daily', { params: { limit } }),
   getWeekly: (limit = 10) => api.get('/ranking/weekly', { params: { limit } }),
   getMonthly: (limit = 10) => api.get('/ranking/monthly', { params: { limit } }),
   getByLevel: (level, limit = 10) => api.get(`/ranking/level/${level}`, { params: { limit } }),
-  getMyRank: () => api.get('/ranking/my-rank'),
+  getMyRank: (period = 'all') => api.get('/ranking/my-rank', { params: { period } }),
+};
+
+// ─── Dashboard API ─────────────────────────────────────────────────────────────
+export const dashboardAPI = {
+  getStats: () => api.get('/dashboard/stats'),
+};
+
+// ─── AI Chat API (legacy /api/ai) ─────────────────────────────────────────────
+export const aiChatAPI = {
+  chat: (data) => api.post('/ai/chat', data),
+  getHistory: (userId) => api.get('/ai/history', { params: { userId } }),
 };
 
 // ─── Admin API ─────────────────────────────────────────────────────────────────
@@ -348,6 +372,7 @@ export const chatAPI = {
   markAsSeen: (senderId) => api.post(`/chat/conversation/${senderId}/seen`),
   getUnreadCount: () => api.get('/chat/unread-count'),
   getRecentChats: () => api.get('/chat/recent'),
+  getContacts: (q) => api.get('/chat/contacts', { params: { q } }),
 };
 
 // ─── Recommendation API ────────────────────────────────────────────────────────

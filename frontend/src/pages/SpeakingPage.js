@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Mic, Square, Volume2, RefreshCw, CheckCircle, AlertCircle, Sparkles, Award } from 'lucide-react';
 import { speechAPI, agentAPI } from '../api/api';
+import { aiExerciseAPI } from '../api/aiExerciseApi';
 import { toast } from 'react-toastify';
 
 const TOPICS = ['Daily Life', 'Travel', 'Business', 'Academic', 'Interview', 'Free Talk'];
@@ -66,7 +67,39 @@ export default function SpeakingPage() {
   const timerRef = useRef(null);
   const chunksRef = useRef([]);
 
-  const currentSample = SAMPLE_PROMPTS[topic]?.[level] || SAMPLE_PROMPTS['Daily Life']['B1'];
+  // Prompt sinh bởi AI (null = dùng prompt mẫu tĩnh)
+  const [aiPrompt, setAiPrompt] = useState(null);
+  const [loadingPrompt, setLoadingPrompt] = useState(false);
+
+  const currentSample = aiPrompt || SAMPLE_PROMPTS[topic]?.[level] || SAMPLE_PROMPTS['Daily Life']['B1'];
+
+  /**
+   * Sinh câu nói mẫu theo chủ đề + trình độ bằng AI.
+   * Nếu AI không khả dụng thì giữ prompt mẫu tĩnh.
+   */
+  const generatePrompt = async () => {
+    setLoadingPrompt(true);
+    try {
+      const res = await aiExerciseAPI.generateExercise({
+        skill: 'SPEAKING',
+        topic: topic.toLowerCase().replace(/\s+/g, '_'),
+        level,
+      });
+      if (res.data?.success && res.data?.data) {
+        const questions = res.data.data.questions || [];
+        const first = questions[0];
+        const prompt = first?.question || first?.text || res.data.data.content;
+        if (prompt) {
+          setAiPrompt(prompt);
+          toast.success('AI đã tạo câu nói mẫu mới!');
+        }
+      }
+    } catch (err) {
+      console.warn('AI prompt generation failed, using built-in sample:', err);
+    } finally {
+      setLoadingPrompt(false);
+    }
+  };
 
   useEffect(() => {
     return () => {
@@ -259,9 +292,16 @@ export default function SpeakingPage() {
             <Sparkles size={18} color="#2563EB" />
             {mode === 'compare' ? 'Câu mẫu cần luyện đọc:' : 'Đề tài yêu cầu phát biểu:'}
           </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button onClick={generatePrompt} disabled={loadingPrompt} className="clay-btn"
+            style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', color: '#2563EB', fontWeight: 700 }}>
+            <RefreshCw size={16} className={loadingPrompt ? 'spin' : ''} />
+            {loadingPrompt ? 'Đang tạo...' : 'Câu mới (AI)'}
+          </button>
           <button onClick={() => playTTS(currentSample)} className="clay-btn" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', color: '#2563EB', fontWeight: 700 }}>
             <Volume2 size={16} /> Nghe giọng mẫu
           </button>
+        </div>
         </div>
         <p style={{ fontSize: '1.15rem', color: '#1a202c', fontWeight: 700, lineHeight: 1.6, margin: 0 }}>
           "{currentSample}"
@@ -441,6 +481,8 @@ export default function SpeakingPage() {
           0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
           50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
         }
+        @keyframes abc-spin { to { transform: rotate(360deg); } }
+        .spin { animation: abc-spin 0.9s linear infinite; }
       `}</style>
     </div>
   );

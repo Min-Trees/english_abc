@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { Mail, ArrowLeft } from 'lucide-react';
+import { passwordResetAPI } from '../api/api';
 
 export default function ForgotPasswordPage() {
   const [step, setStep] = useState('request'); // request, verify
@@ -14,22 +15,31 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      });
-      const data = await res.json();
-      if (res.ok) {
-        toast.success(data.message);
-        setStep('verify');
-      } else {
-        toast.error(data.error || 'Có lỗi xảy ra');
+      const res = await passwordResetAPI.request(email);
+      const data = res.data || {};
+      toast.success(data.message || 'Mã OTP đã được gửi tới email của bạn');
+      // Trong môi trường demo, hiển thị OTP để người dùng tiện thao tác
+      if (data.otp) {
+        setOtp(String(data.otp));
+        toast.info(`Mã OTP (demo): ${data.otp}`);
       }
-    } catch {
-      toast.error('Có lỗi xảy ra');
+      setStep('verify');
+    } catch (err) {
+      toast.error(err?.response?.data?.error || 'Có lỗi xảy ra');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
+  };
+
+  const verifyOtpCode = async () => {
+    try {
+      await passwordResetAPI.verifyOtp(email, otp);
+      toast.success('Mã OTP hợp lệ');
+      return true;
+    } catch (err) {
+      toast.error(err?.response?.data?.error || 'Mã OTP không hợp lệ');
+      return false;
+    }
   };
 
   const resetPassword = async (e) => {
@@ -40,22 +50,16 @@ export default function ForgotPasswordPage() {
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, otp, newPassword })
-      });
-      const data = await res.json();
-      if (res.ok) {
-        toast.success('Đặt lại mật khẩu thành công!');
-        setTimeout(() => window.location.href = '/login', 1500);
-      } else {
-        toast.error(data.error || 'Có lỗi xảy ra');
-      }
-    } catch {
-      toast.error('Có lỗi xảy ra');
+      const ok = await verifyOtpCode();
+      if (!ok) return;
+      const res = await passwordResetAPI.reset(email, otp, newPassword);
+      toast.success(res.data?.message || 'Đặt lại mật khẩu thành công!');
+      setTimeout(() => { window.location.href = '/login'; }, 1500);
+    } catch (err) {
+      toast.error(err?.response?.data?.error || 'Có lỗi xảy ra');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (

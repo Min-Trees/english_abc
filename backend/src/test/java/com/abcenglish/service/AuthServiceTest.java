@@ -3,6 +3,7 @@ package com.abcenglish.service;
 import com.abcenglish.dto.AuthRequest;
 import com.abcenglish.dto.RegisterRequest;
 import com.abcenglish.entity.User;
+import com.abcenglish.repository.PasswordResetTokenRepository;
 import com.abcenglish.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,6 +27,9 @@ class AuthServiceTest {
     @Mock
     private UserRepository userRepository;
 
+    @Mock
+    private PasswordResetTokenRepository passwordResetTokenRepository;
+
     private JwtService jwtService;
     private PasswordEncoder passwordEncoder;
     private AuthService authService;
@@ -37,7 +41,7 @@ class AuthServiceTest {
             "testSecretKeyForUnitTestingPurposeOnly123456789012345678901234567890");
         ReflectionTestUtils.setField(jwtService, "jwtExpirationMs", 86400000L);
         passwordEncoder = new BCryptPasswordEncoder();
-        authService = new AuthService(userRepository, passwordEncoder, jwtService);
+        authService = new AuthService(userRepository, passwordEncoder, jwtService, passwordResetTokenRepository);
     }
 
     @Test

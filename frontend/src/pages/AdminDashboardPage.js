@@ -216,6 +216,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
     { id: 'tests', label: 'Quản lý Tests', icon: <TestTube size={16} /> },
     { id: 'moderation', label: 'Duyệt nội dung', icon: <Shield size={16} /> },
     { id: 'ranking', label: 'Xếp hạng', icon: <Trophy size={16} /> },
+    { id: 'maintenance', label: 'Bảo trì', icon: <Trash2 size={16} /> },
   ];
 
   // Admin-only guard — teachers go to /teacher
@@ -684,6 +685,96 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* ── MAINTENANCE TAB ── */}
+      {tab === 'maintenance' && (
+        <MaintenancePanel />
+      )}
+    </div>
+  );
+}
+
+// ─── Maintenance Panel ────────────────────────────────────────────────────────
+function MaintenancePanel() {
+  const [confirmText, setConfirmText] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const RESET_CODE = 'XOA-ALL';
+
+  const handleReset = async () => {
+    if (confirmText.trim().toUpperCase() !== RESET_CODE) {
+      toast.error(`Vui lòng nhập chính xác "${RESET_CODE}" để xác nhận`);
+      return;
+    }
+    setLoading(true);
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/admin/reset/all', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(body?.message || 'Xóa dữ liệu thất bại');
+        return;
+      }
+      setDone(true);
+      toast.success('Đã xóa toàn bộ dữ liệu. Hãy restart backend để nạp lại dữ liệu mẫu.');
+    } catch (e) {
+      toast.error('Không thể kết nối backend');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="clay-card" style={{ padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+        <Trash2 size={20} style={{ color: '#dc2626' }} />
+        <h3 style={{ fontWeight: 800, color: '#1a202c', fontSize: '1.05rem' }}>Xóa toàn bộ dữ liệu hệ thống</h3>
+      </div>
+      <p style={{ color: '#4a5568', fontWeight: 600, fontSize: '0.9rem', lineHeight: 1.6, marginBottom: 18 }}>
+        Tính năng này xóa toàn bộ bản ghi của hệ thống (người dùng, khóa học, bài học, bài tập,
+        kết quả test, diễn đàn, thông báo, chứng chỉ...). Hãy khởi động lại backend để nạp lại
+        dữ liệu mẫu. Thao tác này <strong style={{ color: '#dc2626' }}>không thể hoàn tác</strong>.
+      </p>
+
+      <div style={{ padding: 16, borderRadius: 12, background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', marginBottom: 18 }}>
+        <div style={{ fontWeight: 800, color: '#dc2626', fontSize: '0.85rem', marginBottom: 8 }}>⚠️ Xác nhận</div>
+        <p style={{ color: '#4a5568', fontWeight: 600, fontSize: '0.85rem', marginBottom: 12 }}>
+          Nhập <code style={{ background: 'rgba(0,0,0,0.06)', padding: '2px 8px', borderRadius: 6, fontWeight: 800 }}>{RESET_CODE}</code> để xác nhận xóa dữ liệu.
+        </p>
+        <input
+          className="clay-input"
+          value={confirmText}
+          onChange={e => { setConfirmText(e.target.value); setDone(false); }}
+          placeholder={RESET_CODE}
+          style={{ maxWidth: 260, marginBottom: 12 }}
+        />
+        <button
+          className="clay-btn"
+          onClick={handleReset}
+          disabled={loading || confirmText.trim().toUpperCase() !== RESET_CODE}
+          style={{
+            background: loading || confirmText.trim().toUpperCase() !== RESET_CODE ? '#cbd5e0' : '#dc2626',
+            color: 'white',
+            cursor: loading || confirmText.trim().toUpperCase() !== RESET_CODE ? 'not-allowed' : 'pointer',
+          }}
+        >
+          {loading ? '⏳ Đang xóa...' : '🗑️ Xóa toàn bộ dữ liệu'}
+        </button>
+      </div>
+
+      {done && (
+        <div className="clay-card" style={{ padding: 16, background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.25)' }}>
+          <div style={{ fontWeight: 800, color: '#15803d', fontSize: '0.9rem', marginBottom: 6 }}>✅ Đã xóa thành công</div>
+          <p style={{ color: '#4a5568', fontWeight: 600, fontSize: '0.85rem' }}>
+            Restart backend (hoặc chạy lại seed script) để nạp lại dữ liệu mẫu. Thông tin đăng nhập mặc định:
+            admin / admin123
+          </p>
         </div>
       )}
     </div>

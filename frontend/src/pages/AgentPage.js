@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { agentAPI } from '../api/api';
+import { agentAPI, aiChatAPI } from '../api/api';
+import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { Send, BookOpen, MessageCircle, Target, Volume2, Mic, MicOff, RefreshCw, CheckCircle, Sparkles, Award } from 'lucide-react';
 
@@ -104,6 +105,7 @@ export default function AgentPage() {
 
 // ─── ChatTab with Multi-Persona, TTS & Speech Input ─────────────────────────
 function ChatTab() {
+  const { user } = useAuth();
   const [activePersona, setActivePersona] = useState(PERSONAS[0]);
   const [messages, setMessages] = useState([
     {
@@ -115,12 +117,53 @@ function ChatTab() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const bottomRef = useRef(null);
   const recognitionRef = useRef(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
+
+  // Tải lịch sử hội thoại AI từ server
+  const toggleHistory = async () => {
+    const next = !showHistory;
+    setShowHistory(next);
+    if (!next || history.length > 0) return;
+
+    setHistoryLoading(true);
+    try {
+      // AuthResponse dùng field `userId` (không phải `id`)
+      const storedUser = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null;
+      const userId = storedUser?.userId ?? storedUser?.id ?? user?.userId;
+      if (!userId) {
+        toast.info('Chưa đăng nhập để xem lịch sử');
+        return;
+      }
+      let data = null;
+      try {
+        const res = await agentAPI.getHistory(userId, 20);
+        data = res.data;
+      } catch (e) {
+        // Fallback: lịch sử chat AI qua endpoint /api/ai/history
+        const alt = await aiChatAPI.getHistory(userId);
+        data = alt.data;
+      }
+      const list = Array.isArray(data) ? data : (data?.data || []);
+      // Chuẩn hoá: /api/ai/history trả entity (userMessage/aiResponse), /api/agent/history trả map (message/response)
+      setHistory(list.map(h => ({
+        ...h,
+        message: h.message ?? h.userMessage,
+        response: h.response ?? h.aiResponse,
+      })));
+    } catch (err) {
+      console.warn('Could not load AI history:', err);
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
 
   const speakText = (text) => {
     if (!window.speechSynthesis) return;
@@ -179,16 +222,29 @@ function ChatTab() {
 
     try {
       const promptWithPersona = `[Persona: ${activePersona.name} - ${activePersona.prompt}]\n${currentInput}`;
-      const { data } = await agentAPI.chat({
-        message: promptWithPersona,
-        sessionType: activePersona.id === 'IELTS' ? 'IELTS_COACH' : 'CHATBOT',
-      });
+      let content = null;
+      try {
+        const { data } = await agentAPI.chat({
+          message: promptWithPersona,
+          sessionType: activePersona.id === 'IELTS' ? 'IELTS_COACH' : 'CHATBOT',
+        });
 
-      const c = data?.content || data;
-      let content = c.message || c.response || (typeof c === 'string' ? c : 'Tôi đã nhận được tin nhắn của bạn.');
-      if (c.examples?.length) content += '\n\n**Ví dụ:**\n' + c.examples.map((e) => `• ${e}`).join('\n');
-      if (c.tip) content += '\n\n💡 **Tip:** ' + c.tip;
+        const c = data?.content || data;
+        content = c.message || c.response || (typeof c === 'string' ? c : null);
+        if (c.examples?.length) content += '\n\n**Ví dụ:**\n' + c.examples.map((e) => `• ${e}`).join('\n');
+        if (c.tip) content += '\n\n💡 **Tip:** ' + c.tip;
+      } catch (agentErr) {
+        console.warn('agentAPI.chat failed, falling back to /api/ai/chat', agentErr);
+        // Fallback: endpoint AI chat cơ bản
+        const alt = await aiChatAPI.chat({
+          message: promptWithPersona,
+          userId: user?.userId ?? undefined,
+        });
+        const ad = alt.data?.data || alt.data || {};
+        content = ad.response || ad.content || (typeof ad === 'string' ? ad : null);
+      }
 
+      if (!content) content = 'Tôi đã nhận được tin nhắn của bạn.';
       setMessages((prev) => [...prev, { role: 'assistant', content, type: 'chatbot' }]);
     } catch (err) {
       console.error('Chat error:', err);
@@ -256,7 +312,64 @@ function ChatTab() {
             );
           })}
         </div>
+        <button
+          type="button"
+          onClick={toggleHistory}
+          className="clay-btn"
+          style={{
+            marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6,
+            padding: '6px 12px', fontSize: '0.8rem', flexShrink: 0,
+            background: showHistory ? '#2563eb' : '#ffffff',
+            color: showHistory ? '#fff' : '#475569',
+          }}
+        >
+          <RefreshCw size={13} /> Lịch sử
+        </button>
       </div>
+
+      {/* Lịch sử hội thoại */}
+      {showHistory && (
+        <div style={{
+          borderBottom: '2px solid #e2e8f0', background: '#f8fafc',
+          maxHeight: 240, overflowY: 'auto', padding: '12px 20px',
+        }}>
+          {historyLoading ? (
+            <div style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', padding: 10 }}>
+              ⏳ Đang tải lịch sử...
+            </div>
+          ) : history.length === 0 ? (
+            <div style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', padding: 10 }}>
+              Chưa có lịch sử hội thoại nào.
+            </div>
+          ) : (
+            history.map((h, i) => (
+              <div
+                key={h.id ?? i}
+                onClick={() => {
+                  setMessages((prev) => [
+                    ...prev,
+                    { role: 'user', content: h.message },
+                    { role: 'assistant', content: h.response, type: 'chatbot' },
+                  ]);
+                  setShowHistory(false);
+                }}
+                style={{
+                  padding: '10px 14px', marginBottom: 8, background: '#ffffff',
+                  borderRadius: 12, border: '1px solid #e2e8f0', cursor: 'pointer',
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.83rem', color: '#1d4ed8', marginBottom: 3 }}>
+                  Bạn: {h.message}
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
+                  <strong style={{ color: '#2563eb' }}>AI:</strong> {String(h.response || '').slice(0, 160)}
+                  {String(h.response || '').length > 160 ? '…' : ''}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      )}
 
       {/* Messages Area */}
       <div style={{ height: 480, overflowY: 'auto', padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>

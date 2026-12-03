@@ -1,11 +1,13 @@
 package com.abcenglish.controller;
 
+import com.abcenglish.dto.AIExerciseResponse.AIExerciseData;
 import com.abcenglish.dto.ApiResponse;
 import com.abcenglish.entity.Exercise;
 import com.abcenglish.entity.ExerciseQuestion;
 import com.abcenglish.entity.User;
 import com.abcenglish.repository.ExerciseRepository;
 import com.abcenglish.repository.ExerciseQuestionRepository;
+import com.abcenglish.service.AIExerciseService;
 import com.abcenglish.service.EnhancedExerciseService;
 import com.abcenglish.service.JwtService;
 import com.abcenglish.service.VocabularyService;
@@ -27,17 +29,20 @@ public class EnhancedExerciseController {
     private final JwtService jwtService;
     private final ExerciseRepository exerciseRepository;
     private final ExerciseQuestionRepository questionRepository;
+    private final AIExerciseService aiExerciseService;
 
     public EnhancedExerciseController(EnhancedExerciseService exerciseService,
                                     VocabularyService vocabularyService,
                                     JwtService jwtService,
                                     ExerciseRepository exerciseRepository,
-                                    ExerciseQuestionRepository questionRepository) {
+                                    ExerciseQuestionRepository questionRepository,
+                                    AIExerciseService aiExerciseService) {
         this.exerciseService = exerciseService;
         this.vocabularyService = vocabularyService;
         this.jwtService = jwtService;
         this.exerciseRepository = exerciseRepository;
         this.questionRepository = questionRepository;
+        this.aiExerciseService = aiExerciseService;
     }
 
     @GetMapping
@@ -73,12 +78,36 @@ public class EnhancedExerciseController {
             m.put("type", e.getType() != null ? e.getType().name() : null);
             m.put("level", e.getLevel() != null ? e.getLevel().name() : null);
             m.put("duration", e.getDurationMinutes());
+            m.put("maxScore", e.getMaxScore());
             m.put("topic", e.getTopic());
+            m.put("category", e.getCategory());
             m.put("active", e.isActive());
             return m;
         }).toList();
 
         return ResponseEntity.ok(ApiResponse.ok(result));
+    }
+
+    /**
+     * Sinh bài tập mới theo kỹ năng / chủ đề / trình độ.
+     * Body: { "skillType": "WRITING", "level": "B1", "topic": "Climate Change" }
+     */
+    @PostMapping("/generate")
+    public ResponseEntity<ApiResponse<AIExerciseData>> generateExercise(
+            @RequestBody Map<String, Object> body,
+            HttpServletRequest request) {
+        Long userId = jwtService.extractUserId(request);
+
+        String skillType = body.get("skillType") != null ? body.get("skillType").toString() : "MIXED";
+        String level = body.get("level") != null ? body.get("level").toString() : "B1";
+        String topic = body.get("topic") != null ? body.get("topic").toString() : null;
+
+        try {
+            AIExerciseData data = aiExerciseService.generateExercise(skillType, topic, level, userId);
+            return ResponseEntity.ok(ApiResponse.ok(data));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(ApiResponse.error("Failed to generate exercise"));
+        }
     }
 
     @GetMapping("/{id}")
@@ -185,5 +214,24 @@ public class EnhancedExerciseController {
             return m;
         }).toList();
         return ResponseEntity.ok(ApiResponse.ok(resultList));
+    }
+
+    /**
+     * Duyệt bài tập (Admin): kích hoạt bài tập cho người học.
+     */
+    @PostMapping("/{id}/approve")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> approveExercise(@PathVariable Long id) {
+        Exercise exercise = exerciseRepository.findById(id).orElse(null);
+        if (exercise == null) {
+            return ResponseEntity.status(404).body(ApiResponse.error("Exercise not found"));
+        }
+        exercise.setActive(true);
+        exerciseRepository.save(exercise);
+
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("exerciseId", id);
+        data.put("active", true);
+        data.put("message", "Đã duyệt bài tập");
+        return ResponseEntity.ok(ApiResponse.ok("Exercise approved", data));
     }
 }

@@ -15,7 +15,10 @@ export default function LearningPathPage() {
   useEffect(() => {
     learningPathAPI.getPath()
       .then(r => setPath(r.data))
-      .catch(() => {})
+      .catch((err) => {
+        console.error('Error loading learning path:', err);
+        setPath(null);
+      })
       .finally(() => setLoading(false));
   }, []);
 

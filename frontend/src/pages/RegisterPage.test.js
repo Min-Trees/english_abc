@@ -33,14 +33,14 @@ describe('RegisterPage', () => {
       fireEvent.click(screen.getByRole('button', { name: /tiếp theo/i }));
     });
     await waitFor(() => {
-      expect(screen.getByText('Nhóm tuổi của bạn')).toBeInTheDocument();
+      expect(screen.getByText('Chọn nhóm tuổi của bạn')).toBeInTheDocument();
     });
   };
 
   describe('Rendering', () => {
     test('should render step 1 heading', () => {
       renderRegisterPage();
-      expect(screen.getByText('Tạo tài khoản')).toBeInTheDocument();
+      expect(screen.getByText('Tạo tài khoản mới')).toBeInTheDocument();
     });
 
     test('should render form inputs', () => {
@@ -92,7 +92,7 @@ describe('RegisterPage', () => {
       });
 
       await waitFor(() => {
-        expect(screen.queryByText('Nhóm tuổi của bạn')).not.toBeInTheDocument();
+        expect(screen.queryByText('Chọn nhóm tuổi của bạn')).not.toBeInTheDocument();
       });
     });
   });
@@ -121,7 +121,7 @@ describe('RegisterPage', () => {
       });
 
       await waitFor(() => {
-        expect(screen.getByText('Tạo tài khoản')).toBeInTheDocument();
+        expect(screen.getByText('Tạo tài khoản mới')).toBeInTheDocument();
       });
     });
   });

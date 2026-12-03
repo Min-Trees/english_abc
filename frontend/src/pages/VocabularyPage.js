@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, Check, X, Save, Shuffle, RotateCcw, Plus, Pencil, Edit3 } from 'lucide-react';
+import { BookOpen, Check, X, Save, Shuffle, RotateCcw, Plus, Edit3 } from 'lucide-react';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const CATEGORIES = ['Travel', 'Business', 'Daily', 'Academic', 'Food', 'Technology', 'Health', 'Sports'];
+const DEFAULT_CATEGORIES = ['Travel', 'Business', 'Daily', 'Academic', 'Food', 'Technology', 'Health', 'Sports'];
 const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
 export default function VocabularyPage() {
@@ -15,6 +15,7 @@ export default function VocabularyPage() {
   const [loading, setLoading] = useState(false);
   const [filterLevel, setFilterLevel] = useState(user?.level || 'A1');
   const [filterCategory, setFilterCategory] = useState('');
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
 
   // Flashcard state
   const [flashcards, setFlashcards] = useState([]);
@@ -81,9 +82,28 @@ export default function VocabularyPage() {
     } catch {}
   }, []);
 
+  const fetchCategories = useCallback(async () => {
+    try {
+      const res = await fetch('/api/vocabulary/categories', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.data || []);
+        if (list.length > 0) {
+          setCategories(list.map(c => (typeof c === 'string' ? c : c.name)));
+        }
+      }
+    } catch {}
+  }, []);
+
   useEffect(() => {
     fetchVocabulary();
   }, [fetchVocabulary]);
+
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
 
   useEffect(() => {
     fetchSavedWords();
@@ -375,7 +395,7 @@ export default function VocabularyPage() {
             <select className="clay-input" style={{ minWidth: 140 }} value={filterCategory}
               onChange={e => setFilterCategory(e.target.value)}>
               <option value="">Tất cả chủ đề</option>
-              {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+              {categories.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <button className="clay-btn" onClick={() => startFlashcards('all')} disabled={words.length === 0}>
               <Shuffle size={14} /> Luyện tất cả
@@ -851,7 +871,7 @@ export default function VocabularyPage() {
                     onChange={(e) => setNewWord({ ...newWord, category: e.target.value })}
                   >
                     <option value="">Chọn chủ đề</option>
-                    {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                    {categories.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, LogOut } from 'lucide-react';
+import { BookOpen, LogOut, User } from 'lucide-react';
 import NotificationBell from './NotificationBell';
 
 export default function Navbar() {
@@ -96,6 +96,9 @@ export default function Navbar() {
             zIndex: 300,
           }}>
             <Link to="/dashboard" style={{ display: 'block', padding: '8px 12px', fontSize: '0.85rem', color: '#334155', textDecoration: 'none' }}>Trang học tập</Link>
+            <Link to="/profile" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', fontSize: '0.85rem', color: '#334155', textDecoration: 'none' }}>
+              <User size={15} /> Hồ sơ &amp; Cài đặt
+            </Link>
             <button
               onClick={handleLogout}
               style={{

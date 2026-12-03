@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ai")
@@ -42,5 +43,24 @@ public class AIController {
     @GetMapping("/history")
     public ResponseEntity<List<AIChatHistory>> getChatHistory(@RequestParam Long userId) {
         return ResponseEntity.ok(chatHistoryRepository.findByUserIdOrderByCreatedAtDesc(userId));
+    }
+
+    /**
+     * Chấm điểm và góp ý bài viết tiếng Anh.
+     * Body: { "text": "...", "prompt": "..." (tuỳ chọn) }
+     */
+    @PostMapping("/writing-check")
+    public ResponseEntity<Map<String, Object>> writingCheck(@RequestBody Map<String, Object> body) {
+        String text = body.get("text") == null ? null : body.get("text").toString();
+        String prompt = body.get("prompt") == null ? null : body.get("prompt").toString();
+
+        if (text == null || text.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "success", false,
+                    "error", "Nội dung bài viết không được để trống"));
+        }
+
+        Map<String, Object> result = aiService.checkWriting(text, prompt);
+        return ResponseEntity.ok(result);
     }
 }

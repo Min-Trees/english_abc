@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { MessageCircle, Eye, Plus, ArrowUp, ArrowDown, X, BookOpen, Search, Filter, CheckCircle, Star, TrendingUp, Loader, Wand2 } from 'lucide-react';
+import { toast } from 'react-toastify';
+import { MessageCircle, Eye, Plus, ArrowUp, ArrowDown, X, BookOpen, Search, Filter, CheckCircle, Star, TrendingUp, Loader, Wand2, Trash2 } from 'lucide-react';
 
 const PER_PAGE = 15;
 
@@ -204,10 +205,47 @@ export default function ForumPage() {
     } catch {}
   };
 
+  const deleteComment = async (commentId) => {
+    if (!window.confirm('Xoá bình luận này?')) return;
+    try {
+      const res = await fetch(`/api/forum/comments/${commentId}`, {
+        method: 'DELETE',
+        headers,
+      });
+      if (res.ok) {
+        toast.success('Đã xoá bình luận');
+        if (selectedPost) fetchPostDetail(selectedPost.id);
+        fetchPosts();
+      } else {
+        toast.error('Không thể xoá bình luận (chỉ tác giả mới xoá được)');
+      }
+    } catch {
+      toast.error('Không thể xoá bình luận');
+    }
+  };
+
+  const deletePost = async (postId) => {
+    if (!window.confirm('Xoá bài viết này? Toàn bộ bình luận cũng sẽ bị xoá.')) return;
+    try {
+      const res = await fetch(`/api/forum/posts/${postId}`, {
+        method: 'DELETE',
+        headers,
+      });
+      if (res.ok) {
+        toast.success('Đã xoá bài viết');
+        if (selectedPost?.id === postId) setSelectedPost(null);
+        fetchPosts();
+      } else {
+        toast.error('Không thể xoá bài viết (chỉ tác giả mới xoá được)');
+      }
+    } catch {
+      toast.error('Không thể xoá bài viết');
+    }
+  };
+
   const acceptAnswer = async (postId, commentId) => {
     try {
-      await fetch(`/api/forum/posts/${postId}/accept/${commentId}`, {
-        method: 'POST',
+      await fetch(`/api/forum/posts/${postId}/accept/${commentId}`, {        method: 'POST',
         headers,
       });
       if (selectedPost) fetchPostDetail(selectedPost.id);
@@ -344,6 +382,18 @@ export default function ForumPage() {
             <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
               <Eye size={12} /> {post.viewCount || 0}
             </span>
+            {user?.userId === post.userId && (
+              <button
+                onClick={(e) => { e.stopPropagation(); deletePost(post.id); }}
+                title="Xoá bài viết"
+                style={{
+                  marginLeft: 'auto', background: 'none', border: 'none',
+                  cursor: 'pointer', color: '#cbd5e0', display: 'flex', padding: 2,
+                }}
+              >
+                <Trash2 size={14} />
+              </button>
+            )}
           </div>
           {post.tags && (
             <div style={{ marginTop: 8, display: 'flex', gap: 5, flexWrap: 'wrap' }}>
@@ -635,6 +685,13 @@ export default function ForumPage() {
                       style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: comment.userDownvoted ? '#dc2626' : '#cbd5e0' }}>
                       <ArrowDown size={16} />
                     </button>
+                    {user?.userId === comment.userId && (
+                      <button onClick={() => deleteComment(comment.id)}
+                        title="Xoá bình luận"
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 3, color: '#cbd5e0', display: 'flex' }}>
+                        <Trash2 size={14} />
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#4a5568', lineHeight: 1.7, marginBottom: 8 }}>

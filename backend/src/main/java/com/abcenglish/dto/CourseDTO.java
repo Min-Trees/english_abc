@@ -17,6 +17,7 @@ public class CourseDTO {
     private String category;
     private boolean featured;
     private int enrolledCount;
+    private boolean active;
     private LocalDateTime createdAt;
 
     public CourseDTO() {}
@@ -36,6 +37,7 @@ public class CourseDTO {
         dto.setCategory(course.getCategory());
         dto.setFeatured(course.isFeatured());
         dto.setEnrolledCount(course.getEnrolledCount());
+        dto.setActive(course.isActive());
         dto.setCreatedAt(course.getCreatedAt());
         return dto;
     }
@@ -66,6 +68,8 @@ public class CourseDTO {
     public void setFeatured(boolean featured) { this.featured = featured; }
     public int getEnrolledCount() { return enrolledCount; }
     public void setEnrolledCount(int enrolledCount) { this.enrolledCount = enrolledCount; }
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

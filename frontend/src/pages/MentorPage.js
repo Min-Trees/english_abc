@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { mentorAPI, agentAPI } from '../api/api';
-import { MessageCircle, Send, User, Bot, Sparkles, Volume2, Clock, CheckCircle } from 'lucide-react';
+import { mentorAPI, agentAPI, chatAPI } from '../api/api';
+import { MessageCircle, Send, User, Bot, Sparkles, Volume2, Clock, CheckCircle, Search, Users } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 export default function MentorPage() {
@@ -12,7 +13,16 @@ export default function MentorPage() {
   const [selectedConv, setSelectedConv] = useState(null);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
-  const [mode, setMode] = useState('human'); // 'human' or 'ai'
+  const [mode, setMode] = useState('human'); // 'human' | 'ai' | 'direct'
+
+  // Direct chat (chatAPI) state
+  const [contacts, setContacts] = useState([]);
+  const [contactQuery, setContactQuery] = useState('');
+  const [activeContact, setActiveContact] = useState(null);
+  const [directMessages, setDirectMessages] = useState([]);
+  const [directInput, setDirectInput] = useState('');
+  const [directLoading, setDirectLoading] = useState(false);
+  const directEndRef = useRef(null);
 
   // AI Mentor conversation state
   const [aiMessages, setAiMessages] = useState([
@@ -41,6 +51,74 @@ export default function MentorPage() {
   useEffect(() => {
     aiMessagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [aiMessages, aiLoading]);
+
+  useEffect(() => {
+    directEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [directMessages]);
+
+  // Load danh sách liên hệ khi vào chế độ chat trực tiếp
+  useEffect(() => {
+    if (mode === 'direct') {
+      loadContacts();
+    }
+  }, [mode]);
+
+  const loadContacts = async (q = '') => {
+    setDirectLoading(true);
+    try {
+      const res = await chatAPI.getContacts(q || undefined);
+      const data = res.data;
+      setContacts(Array.isArray(data) ? data : (data?.data || []));
+    } catch (err) {
+      console.error('Load contacts failed:', err);
+      toast.error('Không thể tải danh sách liên hệ');
+    } finally {
+      setDirectLoading(false);
+    }
+  };
+
+  const openConversation = async (contact) => {
+    setActiveContact(contact);
+    setDirectMessages([]);
+    setDirectLoading(true);
+    try {
+      const res = await chatAPI.getConversation(contact.id, 0, 50);
+      const data = res.data;
+      const list = Array.isArray(data) ? data : (data?.content || data?.messages || []);
+      setDirectMessages(list);
+    } catch (err) {
+      console.error('Load conversation failed:', err);
+    } finally {
+      setDirectLoading(false);
+    }
+  };
+
+  const sendDirectMessage = async () => {
+    const text = directInput.trim();
+    if (!text || !activeContact) return;
+    setDirectInput('');
+    // optimistic update
+    const optimistic = {
+      id: `tmp-${Date.now()}`,
+      senderId: user?.id,
+      receiverId: activeContact.id,
+      content: text,
+      sentAt: new Date().toISOString(),
+      _pending: true,
+    };
+    setDirectMessages(prev => [...prev, optimistic]);
+    try {
+      await chatAPI.send(activeContact.id, text);
+      const res = await chatAPI.getConversation(activeContact.id, 0, 50);
+      const data = res.data;
+      const list = Array.isArray(data) ? data : (data?.content || data?.messages || []);
+      if (list.length) setDirectMessages(list);
+    } catch (err) {
+      console.error('Send direct message failed:', err);
+      setDirectMessages(prev => prev.filter(m => m.id !== optimistic.id));
+      toast.error('Không thể gửi tin nhắn');
+    }
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -199,6 +277,26 @@ export default function MentorPage() {
               }}
             >
               <Bot size={15} /> AI Mentor 24/7
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('direct')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '8px 16px',
+                borderRadius: 10,
+                border: 'none',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+                background: mode === 'direct' ? '#ffffff' : 'transparent',
+                color: mode === 'direct' ? '#1d4ed8' : '#64748b',
+                boxShadow: mode === 'direct' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
+              }}
+            >
+              <Users size={15} /> Chat trực tiếp
             </button>
           </div>
         )}
@@ -484,6 +582,178 @@ export default function MentorPage() {
                       <Bot size={18} /> Chuyển sang AI Mentor 24/7
                     </button>
                   )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ── Direct chat mode (chatAPI) ── */}
+      {!isMentor && mode === 'direct' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 20, alignItems: 'start' }}>
+          {/* Contacts list */}
+          <div className="clay-card" style={{ padding: 0, overflow: 'hidden' }}>
+            <div style={{ padding: '14px 16px', borderBottom: '2px solid #e2e8f0' }}>
+              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 10 }}>
+                Liên hệ ({contacts.length})
+              </div>
+              <div style={{ position: 'relative' }}>
+                <Search
+                  size={15}
+                  color="#94a3b8"
+                  style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)' }}
+                />
+                <input
+                  className="clay-input"
+                  placeholder="Tìm người dùng..."
+                  value={contactQuery}
+                  onChange={(e) => setContactQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') loadContacts(contactQuery);
+                  }}
+                  style={{ padding: '8px 12px 8px 32px', fontSize: '0.85rem' }}
+                />
+              </div>
+            </div>
+
+            {directLoading && contacts.length === 0 ? (
+              <div style={{ padding: 24, textAlign: 'center', color: '#718096', fontWeight: 600 }}>
+                Đang tải...
+              </div>
+            ) : contacts.length === 0 ? (
+              <div style={{ padding: 24, textAlign: 'center', color: '#718096', fontWeight: 600, fontSize: '0.85rem' }}>
+                Không tìm thấy người dùng
+              </div>
+            ) : (
+              contacts.map((c, i) => (
+                <div
+                  key={c.id ?? i}
+                  onClick={() => openConversation(c)}
+                  style={{
+                    padding: '12px 16px',
+                    cursor: 'pointer',
+                    borderBottom: '1px solid #f1f5f9',
+                    background: activeContact?.id === c.id ? '#eff6ff' : 'transparent',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{
+                      width: 34, height: 34, borderRadius: 10,
+                      background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontWeight: 900, fontSize: '0.85rem', color: '#1d4ed8', flexShrink: 0,
+                    }}>
+                      {(c.fullName || c.username || 'U')[0].toUpperCase()}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '0.86rem' }}>
+                        {c.fullName || c.username}
+                      </div>
+                      <div style={{ fontSize: '0.72rem', color: '#718096' }}>
+                        {c.role}{c.level ? ` · ${c.level}` : ''}
+                      </div>
+                    </div>
+                    <Link
+                      to={`/users/${c.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      title="Xem hồ sơ"
+                      style={{ color: '#94a3b8', display: 'flex', padding: 4 }}
+                    >
+                      <User size={15} />
+                    </Link>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Conversation */}
+          <div className="clay-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 520 }}>
+            {activeContact ? (
+              <>
+                <div style={{ padding: '14px 20px', borderBottom: '2px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{
+                    width: 36, height: 36, borderRadius: 10, background: '#2563eb',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontWeight: 900, color: '#fff', fontSize: '0.9rem',
+                  }}>
+                    {(activeContact.fullName || activeContact.username || 'U')[0].toUpperCase()}
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 800, color: '#1a202c', fontSize: '0.92rem' }}>
+                      {activeContact.fullName || activeContact.username}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                      {activeContact.role} · {activeContact.level}
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ flex: 1, overflowY: 'auto', padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {directLoading ? (
+                    <div style={{ textAlign: 'center', color: '#718096', fontWeight: 600, padding: 30 }}>
+                      Đang tải tin nhắn...
+                    </div>
+                  ) : directMessages.length === 0 ? (
+                    <div style={{ textAlign: 'center', color: '#718096', fontWeight: 600, padding: 30 }}>
+                      Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên!
+                    </div>
+                  ) : (
+                    directMessages.map((msg, i) => {
+                      const isMine = msg.senderId === user?.id;
+                      return (
+                        <div key={msg.id ?? i} style={{ display: 'flex', justifyContent: isMine ? 'flex-end' : 'flex-start' }}>
+                          <div style={{
+                            maxWidth: '72%',
+                            padding: '10px 16px',
+                            borderRadius: 18,
+                            background: isMine ? '#2563eb' : '#f1f5f9',
+                            color: isMine ? 'white' : '#1e293b',
+                            fontWeight: 500,
+                            fontSize: '0.92rem',
+                            lineHeight: 1.6,
+                            opacity: msg._pending ? 0.6 : 1,
+                          }}>
+                            {msg.content}
+                            <div style={{ fontSize: '0.68rem', opacity: 0.7, marginTop: 4, textAlign: 'right' }}>
+                              {new Date(msg.sentAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                  <div ref={directEndRef} />
+                </div>
+
+                <div style={{ padding: '16px 20px', borderTop: '2px solid #e2e8f0', display: 'flex', gap: 10 }}>
+                  <input
+                    className="clay-input"
+                    placeholder="Nhập tin nhắn..."
+                    value={directInput}
+                    onChange={(e) => setDirectInput(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && sendDirectMessage()}
+                    style={{ flex: 1, padding: '10px 16px', borderRadius: 12 }}
+                  />
+                  <button
+                    className="clay-btn clay-btn-primary"
+                    onClick={sendDirectMessage}
+                    style={{ padding: '10px 20px', borderRadius: 12 }}
+                  >
+                    <Send size={16} />
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
+                <div style={{ textAlign: 'center', maxWidth: 400 }}>
+                  <div style={{ fontSize: '3rem', marginBottom: 16 }}>💬</div>
+                  <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>
+                    Chọn một người để bắt đầu chat
+                  </h3>
+                  <p style={{ color: '#64748b', fontWeight: 500, lineHeight: 1.6 }}>
+                    Tìm kiếm giảng viên hoặc bạn học để trao đổi trực tiếp về bài học.
+                  </p>
                 </div>
               </div>
             )}

@@ -393,7 +393,8 @@ public class ForumService {
     public List<Map<String, Object>> getComments(Long postId, String sort) {
         List<ForumComment> comments;
         if ("score".equalsIgnoreCase(sort)) {
-            comments = commentRepository.findByPostIdOrderByUpvoteCountDesc(postId);
+            // Copy sang list mới để có thể sort (list từ repository có thể bất biến)
+            comments = new ArrayList<>(commentRepository.findByPostIdOrderByUpvoteCountDesc(postId));
             // Put accepted answer first
             comments.sort((a, b) -> {
                 if (a.isAccepted() && !b.isAccepted()) return -1;
@@ -401,7 +402,7 @@ public class ForumService {
                 return Integer.compare(b.getUpvoteCount(), a.getUpvoteCount());
             });
         } else {
-            comments = commentRepository.findByPostIdOrderByCreatedAtAsc(postId);
+            comments = new ArrayList<>(commentRepository.findByPostIdOrderByCreatedAtAsc(postId));
         }
         return enrichComments(comments);
     }

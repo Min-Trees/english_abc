@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { agentAPI, resultAPI, adminAPI, dailyAPI, personalizationAPI } from '../api/api';
-import { Trophy, Target, ChevronRight, Shield, Settings, Brain, ShieldAlert } from 'lucide-react';
+import { agentAPI, resultAPI, adminAPI, dailyAPI, personalizationAPI, dashboardAPI } from '../api/api';
+import { Trophy, Target, ChevronRight, Shield, Settings, Brain, ShieldAlert, Flame, CalendarCheck, Crosshair } from 'lucide-react';
 import { PageHeader, StatCard } from '../components/ui';
 
 function AdminSummary() {
@@ -75,10 +75,14 @@ export default function DashboardPage() {
   const [weeklyProgress, setWeeklyProgress] = useState([]);
   const [dailyPlan, setDailyPlan] = useState(null);
   const [unresolvedMistakesCount, setUnresolvedMistakesCount] = useState(0);
+  const [dashStats, setDashStats] = useState(null);
 
   useEffect(() => {
     if (user?.userId) {
       agentAPI.getGuidance(user.userId).then(r => setGuidance(r.data)).catch(() => {});
+      dashboardAPI.getStats()
+        .then(r => setDashStats(r?.data?.data || r?.data || null))
+        .catch(() => {});
     }
     resultAPI.getMyResults().then(r => setResults(r.data)).catch(() => {});
     loadDailyChallenge();
@@ -146,6 +150,106 @@ export default function DashboardPage() {
           <StatCard icon="📊" label="Điểm TB" value={avgScore} color="var(--brand-emerald)" />
         </div>
       </div>
+
+      {/* Learning Statistics (from /api/dashboard/stats) */}
+      {dashStats && (
+        <div className="clay-card" style={{
+          padding: 24, marginBottom: 24,
+          background: 'var(--card-bg)', border: '1px solid var(--border)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18, flexWrap: 'wrap' }}>
+            <Crosshair size={20} color="var(--brand-blue)" />
+            <h3 style={{ margin: 0, fontWeight: 800, fontSize: '1.1rem', color: 'var(--text)' }}>
+              Thống kê học tập của bạn
+            </h3>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginBottom: 20 }}>
+            {[
+              { label: 'Bài học hôm nay', value: dashStats.lessonsCompletedToday ?? 0, icon: <CalendarCheck size={16} />, color: 'var(--brand-blue)' },
+              { label: 'Bài tập hôm nay', value: dashStats.exercisesDoneToday ?? 0, icon: <Target size={16} />, color: 'var(--brand-emerald)' },
+              { label: 'Chuỗi học tập', value: `${dashStats.learningStreak ?? 0} ngày`, icon: <Flame size={16} />, color: 'var(--brand-amber)' },
+              { label: 'Độ chính xác hôm nay', value: `${dashStats.accuracyToday ?? 0}%`, icon: <Trophy size={16} />, color: 'var(--brand-purple)' },
+            ].map((s, i) => (
+              <div key={i} style={{
+                padding: '14px 16px', borderRadius: 14,
+                background: 'var(--bg-soft)', border: '1px solid var(--border)',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: s.color, marginBottom: 6 }}>
+                  {s.icon}
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)' }}>{s.label}</span>
+                </div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text)' }}>{s.value}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* 7-day activity chart */}
+          {Array.isArray(dashStats.weeklyActivity) && dashStats.weeklyActivity.length > 0 && (
+            <div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: 10 }}>
+                Hoạt động 7 ngày gần nhất
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 96 }}>
+                {dashStats.weeklyActivity.map((day, i) => {
+                  const max = Math.max(...dashStats.weeklyActivity.map(d => d.completedLessons || 0), 1);
+                  const h = Math.max(6, Math.round(((day.completedLessons || 0) / max) * 84));
+                  return (
+                    <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                      <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
+                        {day.completedLessons || 0}
+                      </span>
+                      <div style={{
+                        width: '100%',
+                        height: h,
+                        borderRadius: '8px 8px 4px 4px',
+                        background: (day.completedLessons || 0) > 0
+                          ? 'linear-gradient(180deg, var(--brand-blue), var(--brand-purple))'
+                          : 'var(--bg-soft)',
+                        border: (day.completedLessons || 0) > 0 ? 'none' : '1px solid var(--border)',
+                      }} />
+                      <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                        {day.dayOfWeek || day.date?.slice(5)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Recent activity */}
+          {Array.isArray(dashStats.recentActivity) && dashStats.recentActivity.length > 0 && (
+            <div style={{ marginTop: 20 }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: 10 }}>
+                Hoạt động gần đây
+              </div>
+              {dashStats.recentActivity.slice(0, 3).map((act, i) => (
+                <div key={i} style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  padding: '9px 13px', borderRadius: 10, marginBottom: 7,
+                  background: 'var(--bg-soft)', border: '1px solid var(--border)',
+                }}>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text)' }}>
+                      {act.courseTitle}
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      {act.completedAt ? new Date(act.completedAt).toLocaleString('vi-VN') : ''}
+                      {act.timeSpentMinutes ? ` • ${act.timeSpentMinutes} phút` : ''}
+                    </div>
+                  </div>
+                  {act.score != null && (
+                    <span style={{ fontWeight: 900, fontSize: '0.9rem', color: 'var(--brand-blue)' }}>
+                      {act.score}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* AI Adaptive Learning Hub Widget */}
       <div className="clay-card" style={{

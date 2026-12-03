@@ -18,7 +18,10 @@ export default function LearningAnalyticsPage() {
   useEffect(() => {
     analyticsAPI.getMyAnalytics()
       .then(r => setData(r.data))
-      .catch(() => {})
+      .catch((err) => {
+        console.error('Error loading analytics:', err);
+        setData(null);
+      })
       .finally(() => setLoading(false));
   }, []);
 

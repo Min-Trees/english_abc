@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courseAPI } from '../api/api';
-import { BookOpen, Users, Star, ChevronRight } from 'lucide-react';
+import { BookOpen, Users, Star, ChevronRight, Search, Flame } from 'lucide-react';
 
 const LEVELS = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'];
 const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af' };
@@ -10,32 +10,61 @@ const LEVEL_EMOJIS = { A1: '🌱', A2: '🌿', B1: '🌳', B2: '🚀', C1: '⭐'
 export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [filtered, setFiltered] = useState([]);
+  const [featured, setFeatured] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState('ALL');
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    courseAPI.getAll().then(r => {
-      const data = Array.isArray(r.data) ? r.data : (r.data?.data || []);
-      setCourses(data);
-      setFiltered(data);
-    }).catch(() => {
-      // Fallback demo data
-      const demo = [
-        { id:1, title:'English for Beginners', description:'Start your English journey with essential vocabulary and grammar basics.', level:'A1', instructor:'Ms. Sarah Johnson', totalLessons:24, enrolledCount:1250, rating:4.8 },
-        { id:2, title:'Elementary English', description:'Build confidence with everyday conversations and simple grammar.', level:'A2', instructor:'Mr. David Chen', totalLessons:32, enrolledCount:980, rating:4.7 },
-        { id:3, title:'Pre-Intermediate English', description:'Expand your language skills with more complex structures and topics.', level:'B1', instructor:'Ms. Emily Parker', totalLessons:40, enrolledCount:750, rating:4.9 },
-        { id:4, title:'Intermediate English', description:'Master grammar, idioms, and professional communication.', level:'B2', instructor:'Mr. James Wilson', totalLessons:48, enrolledCount:520, rating:4.6 },
-        { id:5, title:'Advanced English', description:'Achieve near-native fluency with advanced writing and critical thinking.', level:'C1', instructor:'Dr. Lisa Thompson', totalLessons:56, enrolledCount:380, rating:4.9 },
-      ];
-      setCourses(demo);
-      setFiltered(demo);
-    }).finally(() => setLoading(false));
+    Promise.resolve()
+      .then(() => courseAPI.getAll())
+      .then(r => {
+        const data = Array.isArray(r?.data) ? r.data : (r?.data?.data || []);
+        setCourses(data);
+        setFiltered(data);
+      }).catch(err => {
+        console.error('Failed to load courses:', err);
+        setError('Không thể tải danh sách khóa học. Vui lòng kiểm tra kết nối máy chủ rồi thử lại.');
+      }).finally(() => setLoading(false));
+
+    // Khóa học nổi bật
+    // Lưu ý: getFeatured() có thể trả về undefined nếu API lỗi/mock thiếu,
+    // nên phải chuẩn hoá trước khi gọi .then() để tránh TypeError.
+    Promise.resolve()
+      .then(() => courseAPI.getFeatured())
+      .then(r => {
+        const data = Array.isArray(r?.data) ? r.data : (r?.data?.data || []);
+        setFeatured(data);
+      })
+      .catch(() => setFeatured([]));
   }, []);
 
-  const filterByLevel = (level) => {
+  /**
+   * Lọc theo trình độ — dùng API server-side `/courses/level/{level}`,
+   * fallback về lọc client-side nếu API lỗi.
+   */
+  const filterByLevel = async (level) => {
     setSelectedLevel(level);
-    setFiltered(level === 'ALL' ? courses : courses.filter(c => c.level === level));
+    if (level === 'ALL') {
+      setFiltered(courses);
+      return;
+    }
+    try {
+      const res = await courseAPI.getByLevel(level);
+      const data = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+      setFiltered(data);
+    } catch (err) {
+      console.warn('Level filter API failed, fallback to client-side:', err);
+      setFiltered(courses.filter(c => c.level === level));
+    }
   };
+
+  const visibleCourses = search.trim()
+    ? filtered.filter(c =>
+      (c.title || '').toLowerCase().includes(search.toLowerCase()) ||
+      (c.description || '').toLowerCase().includes(search.toLowerCase()))
+    : filtered;
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
@@ -44,6 +73,22 @@ export default function CoursesPage() {
           📚 Khóa học tiếng Anh
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>Chọn cấp độ phù hợp và bắt đầu học ngay hôm nay</p>
+      </div>
+
+      {/* Search */}
+      <div style={{ marginBottom: 20, position: 'relative', maxWidth: 480 }}>
+        <Search
+          size={17}
+          color="#94a3b8"
+          style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)' }}
+        />
+        <input
+          className="clay-input"
+          placeholder="Tìm khóa học theo tên hoặc mô tả..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{ padding: '11px 16px 11px 40px' }}
+        />
       </div>
 
       {/* Level filter */}
@@ -66,13 +111,81 @@ export default function CoursesPage() {
         ))}
       </div>
 
+      {/* Featured courses */}
+      {!search.trim() && selectedLevel === 'ALL' && featured.length > 0 && (
+        <div style={{ marginBottom: 36 }}>
+          <h2 style={{
+            fontWeight: 900, fontSize: '1.25rem', color: '#1a202c',
+            marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8,
+          }}>
+            <Flame size={20} color="#dc2626" /> Khóa học nổi bật
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
+            {featured.slice(0, 3).map(course => (
+              <Link key={course.id} to={`/courses/${course.id}`} style={{ textDecoration: 'none' }}>
+                <div className="clay-card" style={{ padding: 0, overflow: 'hidden', cursor: 'pointer', border: '2px solid #dbeafe' }}>
+                  <div style={{
+                    padding: '18px 22px', background: 'linear-gradient(135deg, #2563eb, #3b82f6)',
+                    color: '#fff',
+                  }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 900, letterSpacing: 1, opacity: 0.9, marginBottom: 4 }}>
+                      NỔI BẬT
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '1.02rem' }}>{course.title}</div>
+                  </div>
+                  <div style={{ padding: 18 }}>
+                    <p style={{
+                      fontSize: '0.83rem', color: '#718096', fontWeight: 600,
+                      lineHeight: 1.6, marginBottom: 12,
+                      display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                    }}>
+                      {course.description}
+                    </p>
+                    <div style={{ display: 'flex', gap: 14, fontSize: '0.8rem', fontWeight: 700, color: '#4a5568' }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <BookOpen size={13} /> {course.totalLessons} bài
+                      </span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#2563eb' }}>
+                        <Star size={13} fill="#2563eb" /> {course.rating}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}>
           ⏳ Đang tải...
         </div>
+      ) : error ? (
+        <div className="clay-card" style={{ padding: 48, textAlign: 'center' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>⚠️</div>
+          <p style={{ color: '#4a5568', fontWeight: 700, marginBottom: 16 }}>{error}</p>
+          <button className="clay-btn clay-btn-primary" onClick={() => window.location.reload()}>
+            🔄 Thử lại
+          </button>
+        </div>
+      ) : visibleCourses.length === 0 ? (
+        <div className="clay-card" style={{ padding: 48, textAlign: 'center' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>📭</div>
+          <p style={{ color: '#4a5568', fontWeight: 700, marginBottom: 6 }}>
+            {search.trim()
+              ? 'Không tìm thấy khóa học phù hợp'
+              : (selectedLevel === 'ALL' ? 'Chưa có khóa học nào' : `Chưa có khóa học ở trình độ ${selectedLevel}`)}
+          </p>
+          <p style={{ color: '#718096', fontSize: '0.9rem' }}>
+            {search.trim()
+              ? 'Thử từ khóa khác hoặc xóa ô tìm kiếm.'
+              : 'Hãy thử chọn trình độ khác hoặc quay lại sau.'}
+          </p>
+        </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 24 }}>
-          {filtered.map(course => (
+          {visibleCourses.map(course => (
             <Link key={course.id} to={`/courses/${course.id}`} style={{ textDecoration: 'none' }}>
             <div className="clay-card" style={{ padding: 0, overflow: 'hidden', cursor: 'pointer' }}>
               {/* Course header */}

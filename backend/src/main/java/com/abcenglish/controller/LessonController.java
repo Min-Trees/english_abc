@@ -71,4 +71,21 @@ public class LessonController {
         UserProgress progress = lessonService.completeLesson(id, userId, score, timeSpent);
         return ResponseEntity.ok(ApiResponse.ok(progress));
     }
+
+    /**
+     * Cập nhật tiến độ học bài (0-100).
+     */
+    @PutMapping("/{id}/progress")
+    public ResponseEntity<ApiResponse<UserProgress>> updateProgress(
+            @PathVariable Long id,
+            @RequestBody Map<String, Object> body,
+            HttpServletRequest request) {
+        Long userId = jwtService.extractUserId(request);
+        if (userId == null) return ResponseEntity.status(401).body(ApiResponse.error("Authentication required"));
+        int percent = body.get("progress") != null
+                ? ((Number) body.get("progress")).intValue()
+                : (body.get("percent") != null ? ((Number) body.get("percent")).intValue() : 0);
+        UserProgress progress = lessonService.updateProgress(id, userId, percent);
+        return ResponseEntity.ok(ApiResponse.ok(progress));
+    }
 }

@@ -150,6 +150,24 @@ public class ForumController {
         return ResponseEntity.ok(ApiResponse.ok(result));
     }
 
+    /**
+     * Alias upvote: tương đương vote với voteType = "up".
+     */
+    @PostMapping("/posts/{id}/upvote")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> upvotePost(
+            @PathVariable Long id,
+            HttpServletRequest request) {
+        Long userId = jwtService.extractUserId(request);
+        if (userId == null) {
+            return ResponseEntity.status(401).body(ApiResponse.error("Authentication required"));
+        }
+        var result = forumService.votePost(userId, id, "up");
+        if (result == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(ApiResponse.ok(result));
+    }
+
     // ─── GET /api/forum/posts/{id}/comments ────────────────────────────────────────
     @GetMapping("/posts/{id}/comments")
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getComments(
@@ -208,6 +226,24 @@ public class ForumController {
         }
         String voteType = body.get("voteType") != null ? body.get("voteType").toString() : "up";
         var result = forumService.voteComment(userId, id, voteType);
+        if (result == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(ApiResponse.ok(result));
+    }
+
+    /**
+     * Alias upvote cho bình luận.
+     */
+    @PostMapping("/comments/{id}/upvote")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> upvoteComment(
+            @PathVariable Long id,
+            HttpServletRequest request) {
+        Long userId = jwtService.extractUserId(request);
+        if (userId == null) {
+            return ResponseEntity.status(401).body(ApiResponse.error("Authentication required"));
+        }
+        var result = forumService.voteComment(userId, id, "up");
         if (result == null) {
             return ResponseEntity.notFound().build();
         }

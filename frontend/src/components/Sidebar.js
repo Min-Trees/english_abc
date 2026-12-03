@@ -8,7 +8,7 @@ import {
   Users, Shield, MessageCircle,
   Sparkles, Trophy, Mic, Headphones,
   Target, Award, Calendar, ChevronLeft, ChevronRight, GraduationCap,
-  LogOut, Sun, Moon, Brain, Search
+  LogOut, Sun, Moon, Brain, Search, User
 } from 'lucide-react';
 
 const STUDENT_ITEMS = [
@@ -34,6 +34,7 @@ const MORE_STUDENT_ITEMS = [
   { to: '/agent', icon: <Bot size={20} />, label: 'AI Tutor' },
   { to: '/certificates', icon: <Award size={20} />, label: 'Chứng chỉ' },
   { to: '/gamification', icon: <Trophy size={20} />, label: 'Thành tựu & BXH' },
+  { to: '/profile', icon: <User size={20} />, label: 'Hồ sơ & Cài đặt' },
 ];
 
 const BOTTOM_NAV_ITEMS = [

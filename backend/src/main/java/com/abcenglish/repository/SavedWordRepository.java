@@ -5,18 +5,21 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface SavedWordRepository extends JpaRepository<SavedWord, Long> {
     List<SavedWord> findByUserIdOrderBySavedAtDesc(Long userId);
-    
+
     List<SavedWord> findByUserIdAndLearnedFalseOrderBySavedAtDesc(Long userId);
-    
+
     boolean existsByUserIdAndVocabularyId(Long userId, Long vocabularyId);
-    
+
+    Optional<SavedWord> findByUserIdAndVocabularyId(Long userId, Long vocabularyId);
+
     void deleteByUserIdAndVocabularyId(Long userId, Long vocabularyId);
-    
+
     int countByUserIdAndLearnedFalse(Long userId);
-    
+
     int countByUserId(Long userId);
 }
