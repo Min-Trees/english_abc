@@ -1,429 +1,506 @@
 # ============================================================
-# ABC English - Quick Start Script
+# ABC English - Quick Start & Full Database Restore Script
+# Compatible with Windows PowerShell 5.1+ and PowerShell 7+
 # ============================================================
 param(
-    [Parameter(Position=0)]
-    [ValidateSet("start", "stop", "status", "setup")]
-    [string]$Action = "start"
+    [Parameter(Position = 0)]
+    [ValidateSet("start", "stop", "status", "setup", "import-db", "help")]
+    [string]$Action = "start",
+
+    [switch]$ForceImportDb,
+    [switch]$NoBrowser
 )
+
+$ErrorActionPreference = "Continue"
+$OutputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $PROJECT_ROOT = $PSScriptRoot
 $FRONTEND_DIR = Join-Path $PROJECT_ROOT "frontend"
-$BACKEND_DIR = Join-Path $PROJECT_ROOT "backend"
+$BACKEND_DIR  = Join-Path $PROJECT_ROOT "backend"
+$DB_DIR       = Join-Path $PROJECT_ROOT "database"
+$DB_DUMP_FILE = Join-Path $DB_DIR "abcenglish_full.sql"
 
-$GREEN = "`e[32m"
-$YELLOW = "`e[33m"
-$RED = "`e[31m"
-$CYAN = "`e[36m"
-$RESET = "`e[0m"
-
-function Write-Step { param([string]$Msg); Write-Host "${CYAN}[>>>]${RESET} $Msg" }
-function Write-Success { param([string]$Msg); Write-Host "${GREEN}[OK]${RESET} $Msg" }
-function Write-Warn { param([string]$Msg); Write-Host "${YELLOW}[WARN]${RESET} $Msg" }
-function Write-Fail { param([string]$Msg); Write-Host "${RED}[FAIL]${RESET} $Msg" }
+function Write-Step    { param([string]$Msg); Write-Host "[>>>] $Msg" -ForegroundColor Cyan }
+function Write-Success { param([string]$Msg); Write-Host "[OK]  $Msg" -ForegroundColor Green }
+function Write-Warn    { param([string]$Msg); Write-Host "[WARN] $Msg" -ForegroundColor Yellow }
+function Write-Fail    { param([string]$Msg); Write-Host "[FAIL] $Msg" -ForegroundColor Red }
 
 # ============================================================
-# CHECK PREREQUISITES
+# HELPERS: ENV FILE PARSING & SYNC
+# ============================================================
+function Read-EnvMap {
+    param([string]$Path)
+    $map = @{}
+    if (Test-Path $Path) {
+        Get-Content $Path -Encoding UTF8 | ForEach-Object {
+            $line = $_.Trim()
+            if ($line -and -not $line.StartsWith("#") -and $line -match "^([^=]+)=(.*)$") {
+                $k = $matches[1].Trim()
+                $v = $matches[2].Trim()
+                $map[$k] = $v
+            }
+        }
+    }
+    return $map
+}
+
+function Sync-Environment {
+    Write-Step "Checking environment configuration (.env)..."
+
+    $frontendEnvPath = Join-Path $FRONTEND_DIR ".env"
+    if (-not (Test-Path $frontendEnvPath)) {
+        $frontendEnvContent = @"
+REACT_APP_API_URL=http://localhost:8085/api
+REACT_APP_WS_URL=http://localhost:8085
+PORT=3001
+"@
+        Set-Content -Path $frontendEnvPath -Value $frontendEnvContent -Encoding UTF8
+        Write-Success "Created $frontendEnvPath"
+    }
+
+    $rootEnvPath    = Join-Path $PROJECT_ROOT ".env"
+    $backendEnvPath = Join-Path $BACKEND_DIR ".env"
+    $rootMap        = Read-EnvMap $rootEnvPath
+
+    if (-not (Test-Path $backendEnvPath)) {
+        $groqKey = if ($rootMap.ContainsKey("GROQ_API_KEY") -and $rootMap["GROQ_API_KEY"]) {
+            $rootMap["GROQ_API_KEY"]
+        } else {
+            "your_groq_api_key_here"
+        }
+        $dbUrl = if ($rootMap.ContainsKey("DB_URL") -and $rootMap["DB_URL"]) {
+            $rootMap["DB_URL"]
+        } else {
+            "jdbc:postgresql://localhost:5432/abcenglish?characterEncoding=UTF-8"
+        }
+        $dbUser = if ($rootMap.ContainsKey("DB_USERNAME") -and $rootMap["DB_USERNAME"]) {
+            $rootMap["DB_USERNAME"]
+        } else {
+            "postgres"
+        }
+        $dbPass = if ($rootMap.ContainsKey("DB_PASSWORD") -and $rootMap["DB_PASSWORD"]) {
+            $rootMap["DB_PASSWORD"]
+        } else {
+            "postgres"
+        }
+        $jwtSecret = if ($rootMap.ContainsKey("JWT_SECRET") -and $rootMap["JWT_SECRET"]) {
+            $rootMap["JWT_SECRET"]
+        } else {
+            "abcEnglishSecretKey2024VeryLongAndSecureKeyForJWTSigning"
+        }
+
+        $backendEnvContent = @"
+PORT=8085
+GROQ_API_KEY=$groqKey
+GROQ_API_MODEL=qwen/qwen3.8-27b
+GROQ_WHISPER_MODEL=whisper-large-v3-turbo
+DB_URL=$dbUrl
+DB_USERNAME=$dbUser
+DB_PASSWORD=$dbPass
+JWT_SECRET=$jwtSecret
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=noreply@example.com
+MAIL_PASSWORD=your_email_password
+REDIS_HOST=localhost
+REDIS_PORT=6379
+APP_BASE_URL=http://localhost:3001
+"@
+        Set-Content -Path $backendEnvPath -Value $backendEnvContent -Encoding UTF8
+        Write-Success "Created $backendEnvPath"
+    } else {
+        Write-Success "Found $backendEnvPath"
+    }
+}
+
+function Load-BackendEnvToProcess {
+    $map = Read-EnvMap (Join-Path $BACKEND_DIR ".env")
+    foreach ($k in $map.Keys) {
+        [Environment]::SetEnvironmentVariable($k, $map[$k], "Process")
+    }
+    return $map
+}
+
+# ============================================================
+# PREREQUISITES
 # ============================================================
 function Check-Prerequisites {
-    Write-Step "Checking prerequisites..."
+    Write-Step "Checking prerequisites (Node.js, Java, Maven)..."
 
-    # Check Node.js
-    $nodeVersion = node --version 2>$null
-    if (-not $nodeVersion) {
-        Write-Fail "Node.js is not installed. Please install Node.js 18+ from https://nodejs.org"
+    $nodeVer = node --version 2>$null
+    if (-not $nodeVer) {
+        Write-Fail "Node.js is not installed. Please install Node.js 18+."
         return $false
     }
-    Write-Success "Node.js: $nodeVersion"
+    Write-Success "Node.js: $nodeVer"
 
-    # Check Maven
-    $mvnVersion = mvn --version 2>$null
-    if (-not $mvnVersion) {
-        Write-Fail "Maven is not installed. Please install Maven from https://maven.apache.org"
+    $javaCmd = Get-Command "java" -ErrorAction SilentlyContinue
+    if (-not $javaCmd) {
+        Write-Fail "Java 17+ is not installed or not in PATH."
         return $false
     }
-    Write-Success "Maven: $(($mvnVersion -split "`n")[0])"
+    $javaOut = @(& cmd /c "java -version 2>&1")
+    $javaVer = if ($javaOut.Count -gt 0) { "$($javaOut[0])" } else { $javaCmd.Source }
+    Write-Success "Java: $javaVer"
 
-    # Check Java
-    $javaVersion = java -version 2>&1
-    if ($LASTEXITCODE -ne 0) {
-        Write-Fail "Java is not installed. Please install Java 17+"
+    $mvnCmd = Get-Command "mvn" -ErrorAction SilentlyContinue
+    if (-not $mvnCmd) {
+        Write-Fail "Apache Maven is not installed or not in PATH."
         return $false
     }
-    Write-Success "Java: $(($javaVersion -split "`n")[0])"
+    $mvnOut = @(& cmd /c "mvn -version 2>&1")
+    $mvnVer = if ($mvnOut.Count -gt 0) { "$($mvnOut[0])" } else { $mvnCmd.Source }
+    Write-Success "Maven: $mvnVer"
 
     return $true
 }
 
 # ============================================================
-# SETUP ENVIRONMENT
+# POSTGRESQL LOCATE & AUTO-RESTORE DATABASE
 # ============================================================
-function Setup-Environment {
-    Write-Step "Setting up environment..."
+function Find-PsqlExecutable {
+    $cmd = Get-Command "psql" -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
 
-    # Create .env for frontend
-    $frontendEnvPath = Join-Path $FRONTEND_DIR ".env"
-    $frontendEnvContent = @"
-REACT_APP_API_URL=http://localhost:8085/api
-REACT_APP_WS_URL=http://localhost:8085
-"@
-    if (-not (Test-Path $frontendEnvPath)) {
-        Set-Content -Path $frontendEnvPath -Value $frontendEnvContent -Encoding UTF8
-        Write-Success "Created $frontendEnvPath"
-    } else {
-        Write-Warn "$frontendEnvPath already exists, skipping..."
+    $pgRoots = @(
+        "C:\Program Files\PostgreSQL",
+        "C:\Program Files (x86)\PostgreSQL"
+    )
+    foreach ($root in $pgRoots) {
+        if (Test-Path $root) {
+            $candidates = Get-ChildItem -Path $root -Directory -ErrorAction SilentlyContinue |
+                Sort-Object {
+                    if ($_.Name -match '^\d+') { [int]$matches[0] } else { 0 }
+                } -Descending
+            foreach ($dir in $candidates) {
+                $psql = Join-Path $dir.FullName "bin\psql.exe"
+                if (Test-Path $psql) { return $psql }
+            }
+        }
+    }
+    return $null
+}
+
+function Ensure-PostgresService {
+    $svc = Get-Service -Name "*postgres*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($svc) {
+        if ($svc.Status -ne "Running") {
+            Write-Step "Starting PostgreSQL service ($($svc.Name))..."
+            try {
+                Start-Service -Name $svc.Name -ErrorAction Stop
+                Start-Sleep -Seconds 2
+                Write-Success "PostgreSQL service started."
+            } catch {
+                Write-Warn "Could not start service automatically (try running as Administrator): $($_.Exception.Message)"
+            }
+        } else {
+            Write-Success "PostgreSQL service ($($svc.Name)): Running"
+        }
+    }
+}
+
+function Parse-DbConfig {
+    $envMap = Read-EnvMap (Join-Path $BACKEND_DIR ".env")
+    $dbUrl  = if ($envMap.ContainsKey("DB_URL"))      { $envMap["DB_URL"] }      else { "jdbc:postgresql://localhost:5432/abcenglish" }
+    $dbUser = if ($envMap.ContainsKey("DB_USERNAME")) { $envMap["DB_USERNAME"] } else { "postgres" }
+    $dbPass = if ($envMap.ContainsKey("DB_PASSWORD")) { $envMap["DB_PASSWORD"] } else { "postgres" }
+
+    $pgHost = "localhost"
+    $pgPort = "5432"
+    $dbName = "abcenglish"
+    if ($dbUrl -match "jdbc:postgresql://([^:/]+):(\d+)/([^?]+)") {
+        $pgHost = $matches[1]
+        $pgPort = $matches[2]
+        $dbName = $matches[3]
+    }
+    return @{
+        Host     = $pgHost
+        Port     = $pgPort
+        Database = $dbName
+        User     = $dbUser
+        Password = $dbPass
+    }
+}
+
+function Ensure-Database {
+    param([switch]$ForceImport)
+
+    Write-Step "Checking PostgreSQL database & seed data..."
+    Ensure-PostgresService
+
+    $psql = Find-PsqlExecutable
+    if (-not $psql) {
+        Write-Warn "psql.exe not found in PATH or C:\Program Files\PostgreSQL. Skipping automated SQL dump import (Spring Boot SeedDataImporter will still run if needed)."
+        return $true
     }
 
-    # Create .env for backend
-    $backendEnvPath = Join-Path $BACKEND_DIR ".env"
-    $backendEnvContent = @"
-# Groq API Key - Get yours at https://console.groq.com
-GROQ_API_KEY=your_groq_api_key_here
+    $cfg = Parse-DbConfig
+    $env:PGPASSWORD = $cfg.Password
 
-# Database Configuration
-DB_URL=jdbc:postgresql://localhost:5432/abcenglish
-DB_USERNAME=postgres
-DB_PASSWORD=your_password_here
-
-# JWT Secret
-JWT_SECRET=abcEnglishSecretKey2024VeryLongAndSecureKeyForJWTSigning
-
-# Email Configuration (Optional)
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=noreply@example.com
-MAIL_PASSWORD=your_email_password
-"@
-    if (-not (Test-Path $backendEnvPath)) {
-        Set-Content -Path $backendEnvPath -Value $backendEnvContent -Encoding UTF8
-        Write-Success "Created $backendEnvPath"
-    } else {
-        Write-Warn "$backendEnvPath already exists, skipping..."
+    # Verify PostgreSQL connectivity
+    $null = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -tAc "SELECT 1;" 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Fail "Cannot connect to PostgreSQL at $($cfg.Host):$($cfg.Port) as user '$($cfg.User)'. Check DB_PASSWORD in backend\.env."
+        return $false
     }
 
-    Write-Success "Environment setup complete!"
+    # Ensure target database exists
+    $dbExists = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$($cfg.Database)';" 2>$null
+    $createdNew = $false
+    if ($dbExists.Trim() -ne "1") {
+        Write-Step "Creating database '$($cfg.Database)'..."
+        & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -c "CREATE DATABASE $($cfg.Database) WITH ENCODING 'UTF8';"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Fail "Failed to create database '$($cfg.Database)'."
+            return $false
+        }
+        $createdNew = $true
+        Write-Success "Created database '$($cfg.Database)'."
+    }
+
+    # Check if database already has vocabulary data
+    $vocabCountRaw = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d $cfg.Database -tAc "SELECT COUNT(*) FROM vocabulary_words;" 2>$null
+    $vocabCount = 0
+    if ($LASTEXITCODE -eq 0 -and ($vocabCountRaw.Trim() -match '^\d+$')) {
+        $vocabCount = [int]$vocabCountRaw.Trim()
+    }
+
+    $needImport = $ForceImport -or $createdNew -or ($vocabCount -eq 0)
+
+    if ($needImport) {
+        if (-not (Test-Path $DB_DUMP_FILE)) {
+            Write-Warn "Dump file not found: $DB_DUMP_FILE. Spring Boot will seed basic data on boot."
+            return $true
+        }
+
+        if ($ForceImport -and $vocabCount -gt 0) {
+            Write-Warn "Force re-importing full database from database\abcenglish_full.sql..."
+        } else {
+            Write-Step "Database is empty/fresh -> Importing full dataset from database\abcenglish_full.sql..."
+        }
+
+        & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d $cfg.Database -v ON_ERROR_STOP=1 -q -f $DB_DUMP_FILE | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Fail "Database restore encountered an error."
+            return $false
+        }
+
+        $summary = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d $cfg.Database -tAc "SELECT (SELECT count(*) FROM vocabulary_words) || ' vocab | ' || (SELECT count(*) FROM courses) || ' courses | ' || (SELECT count(*) FROM lessons) || ' lessons | ' || (SELECT count(*) FROM exercise_questions) || ' questions | ' || (SELECT count(*) FROM users) || ' users';" 2>$null
+        Write-Success "Full database restored: $($summary.Trim())"
+    } else {
+        Write-Success "Database '$($cfg.Database)' is ready ($vocabCount vocabulary words already loaded). Run '.\run.ps1 import-db' to restore snapshot anytime."
+    }
+
+    return $true
 }
 
 # ============================================================
-# INSTALL DEPENDENCIES
+# DEPENDENCIES & PORT MANAGEMENT
 # ============================================================
 function Install-Dependencies {
-    Write-Step "Installing dependencies..."
-
-    # Install frontend dependencies
-    Write-Step "Installing frontend dependencies..."
+    Write-Step "Installing frontend npm dependencies (first-time setup)..."
     Push-Location $FRONTEND_DIR
     try {
-        npm install 2>&1 | Out-Null
+        & cmd /c "npm install"
         if ($LASTEXITCODE -eq 0) {
-            Write-Success "Frontend dependencies installed"
+            Write-Success "Frontend dependencies installed."
         } else {
-            Write-Warn "Frontend dependencies installation may have issues"
+            Write-Warn "npm install returned non-zero exit code ($LASTEXITCODE)."
         }
     } finally {
         Pop-Location
     }
-
-    Write-Success "Dependencies installed!"
 }
 
-# ============================================================
-# KILL SPECIFIC PORTS
-# ============================================================
 function Kill-Ports {
-    Write-Step "Killing processes on ports 8085 and 3001..."
-
-    $ports = @(8085, 3001)
-    foreach ($port in $ports) {
+    Write-Step "Clearing ports 8085 (Backend) and 3001 (Frontend)..."
+    foreach ($port in @(8085, 3001)) {
         $pids = @()
         try {
-            $connections = Get-NetTCPConnection -LocalPort $port -ErrorAction SilentlyContinue
-            $pids = $connections | Select-Object -ExpandProperty OwningProcess -Unique
+            $pids = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
+                Select-Object -ExpandProperty OwningProcess -Unique
         } catch { }
 
-        foreach ($processId in $pids) {
-            if ($processId -and $processId -ne 0) {
-                try {
-                    $proc = Get-Process -Id $processId -ErrorAction SilentlyContinue
-                    $name = if ($proc) { $proc.ProcessName } else { "PID $processId" }
-                    Stop-Process -Id $processId -Force -ErrorAction SilentlyContinue
-                    Write-Success "  Killed $name (PID $processId) on port $port"
-                } catch { }
+        if (-not $pids) {
+            $lines = netstat -ano 2>$null | Select-String ":$port\s+.*LISTENING"
+            foreach ($line in $lines) {
+                $parts = ($line.Line.Trim()) -split '\s+'
+                if ($parts[-1] -match '^\d+$') { $pids += [int]$parts[-1] }
             }
         }
 
-        # Fallback via netstat
-        $output = netstat -ano 2>$null | Select-String ":$port\s+.*LISTENING" -AllMatches
-        foreach ($line in $output) {
-            $parts = $line.Line -split '\s+'
-            $processId = $parts[-1]
-            if ($processId -and $processId -match '^\d+$') {
+        foreach ($procId in ($pids | Select-Object -Unique)) {
+            if ($procId -and $procId -ne 0) {
                 try {
-                    $proc = Get-Process -Id $processId -ErrorAction SilentlyContinue
-                    $name = if ($proc) { $proc.ProcessName } else { "PID $processId" }
-                    Stop-Process -Id $processId -Force -ErrorAction SilentlyContinue
-                    Write-Success "  Killed $name (PID $processId) on port $port"
+                    Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
+                    Write-Success "  Stopped PID $procId on port $port"
                 } catch { }
             }
         }
     }
-
     Start-Sleep -Seconds 1
 }
 
-# ============================================================
-# STOP ALL
-# ============================================================
 function Stop-All {
-    Write-Step "Stopping all services..."
+    Write-Step "Stopping ABC English services..."
+    Kill-Ports
 
-    # Kill processes on port 8085 (Backend)
-    Write-Host "  Killing processes on port 8085..."
-    $backendPids = Get-NetTCPConnection -LocalPort 8085 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
-    foreach ($pid in $backendPids) {
-        if ($pid -and $pid -ne 0) {
-            try {
-                Stop-Process -Id $pid -Force -ErrorAction SilentlyContinue
-                Write-Success "  Killed PID $pid (backend)"
-            } catch { }
-        }
-    }
-
-    # Kill processes on port 3001 (Frontend)
-    Write-Host "  Killing processes on port 3001..."
-    $frontendPids = Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
-    foreach ($pid in $frontendPids) {
-        if ($pid -and $pid -ne 0) {
-            try {
-                Stop-Process -Id $pid -Force -ErrorAction SilentlyContinue
-                Write-Success "  Killed PID $pid (frontend)"
-            } catch { }
-        }
-    }
-
-    # Also try netstat fallback for compatibility
-    Write-Host "  Scanning with netstat..."
-    $netstatOutput = netstat -ano 2>$null
-    if ($netstatOutput) {
-        $allPorts = @(8085, 3001)
-        foreach ($port in $allPorts) {
-            $matches = $netstatOutput | Select-String ":$port\s+.*LISTENING" -AllMatches
-            foreach ($match in $matches) {
-                $parts = $match.Line -split '\s+'
-                $pid = $parts[-1]
-                if ($pid -and $pid -match '^\d+$') {
-                    try {
-                        Stop-Process -Id $pid -Force -ErrorAction SilentlyContinue
-                        Write-Success "  Killed PID $pid (port $port)"
-                    } catch { }
-                }
-            }
-        }
-    }
-
-    # Kill Node.js and Java processes that might be running the servers
-    Get-Process -Name "node","npm","java" -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-Process -Name "node", "java" -ErrorAction SilentlyContinue | ForEach-Object {
         try {
             $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
-            if (($cmd -match "spring-boot|react-scripts|npm.*start" -or ($cmd -match "java" -and $cmd -match "abcenglish")) -and $cmd -notmatch "educrm") {
+            if ($cmd -and ($cmd -match "abc-english|abcenglish") -and ($cmd -match "spring-boot|react-scripts")) {
                 Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
-                Write-Success "  Killed $($_.ProcessName) PID $($_.Id)"
+                Write-Success "  Stopped $($_.ProcessName) PID $($_.Id)"
             }
         } catch { }
     }
-
-    Start-Sleep -Seconds 2
-    Write-Success "All services stopped."
+    Write-Success "All ABC English services stopped."
 }
 
-# ============================================================
-# CHECK STATUS
-# ============================================================
-function Show-Status {
-    $fe = netstat -ano | Select-String ":3001.*LISTENING"
-    $be = netstat -ano | Select-String ":8085.*LISTENING"
-
-    Write-Host ""
-    if ($fe) { Write-Success "Frontend (port 3001): RUNNING" }
-    else { Write-Warn "Frontend (port 3001): STOPPED" }
-
-    if ($be) { Write-Success "Backend (port 8085): RUNNING" }
-    else { Write-Warn "Backend (port 8085): STOPPED" }
-    Write-Host ""
-}
-
-# ============================================================
-# LOAD ENV FROM FILE
-# ============================================================
-function Load-EnvFile {
-    $envFile = Join-Path $BACKEND_DIR ".env"
-    if (Test-Path $envFile) {
-        Get-Content $envFile | ForEach-Object {
-            if ($_ -match "^([^=]+)=(.*)$") {
-                $key = $matches[1].Trim()
-                $value = $matches[2].Trim()
-                [Environment]::SetEnvironmentVariable($key, $value, "Process")
-            }
-        }
-        Write-Success "Loaded environment from .env file"
+function Test-HttpOk {
+    param([string]$Url)
+    try {
+        $resp = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 2 -ErrorAction Stop
+        return ($resp.StatusCode -ge 200 -and $resp.StatusCode -lt 400)
+    } catch {
+        return $false
     }
 }
 
+function Show-Status {
+    $beUp = Test-HttpOk "http://localhost:8085/api/health"
+    $fePort = netstat -ano 2>$null | Select-String ":3001\s+.*LISTENING"
+
+    Write-Host ""
+    if ($beUp) { Write-Success "Backend  (http://localhost:8085/api): RUNNING" }
+    else       { Write-Warn    "Backend  (http://localhost:8085/api): STOPPED / STARTING" }
+
+    if ($fePort) { Write-Success "Frontend (http://localhost:3001):     RUNNING" }
+    else         { Write-Warn    "Frontend (http://localhost:3001):     STOPPED / STARTING" }
+    Write-Host ""
+}
+
 # ============================================================
-# START BACKEND
+# START BACKEND & FRONTEND
 # ============================================================
 function Start-Backend {
-    Write-Step "Starting Backend (Spring Boot)..."
-    Write-Host "  -> http://localhost:8085/api"
-    Write-Host "  -> Health check: http://localhost:8085/api/health"
-    Write-Host ""
-
-    # Load environment variables from .env file
-    Load-EnvFile
-
-    # Read .env and prepare environment block for Start-Process
-    $envBlock = @{}
-    $envFile = Join-Path $BACKEND_DIR ".env"
-    if (Test-Path $envFile) {
-        Get-Content $envFile | ForEach-Object {
-            if ($_ -match "^([^=]+)=(.*)$" -and -not $_.StartsWith("#")) {
-                $key = $matches[1].Trim()
-                $value = $matches[2].Trim()
-                $envBlock[$key] = $value
-            }
-        }
+    Write-Step "Starting Backend (Spring Boot on port 8085)..."
+    $envMap = Load-BackendEnvToProcess
+    if ($envMap.ContainsKey("GROQ_API_KEY") -and $envMap["GROQ_API_KEY"] -ne "your_groq_api_key_here") {
+        Write-Success "GROQ_API_KEY loaded from backend\.env"
+    } else {
+        Write-Warn "GROQ_API_KEY is using placeholder (AI endpoints will use offline fallback)."
     }
 
-    $runCommand = "cd '$BACKEND_DIR'; if (Test-Path .env) { Get-Content .env | ForEach-Object { if (`$_ -match '^([^=]+)=(.*)$' -and -not `$_.StartsWith('#')) { [Environment]::SetEnvironmentVariable(`$matches[1].Trim(), `$matches[2].Trim(), 'Process') } } }; mvn spring-boot:run"
+    $beCmd = "Set-Location '$BACKEND_DIR'; Get-Content .env -Encoding UTF8 | ForEach-Object { if (`$_ -match '^([^=#]+)=(.*)$') { [Environment]::SetEnvironmentVariable(`$matches[1].Trim(), `$matches[2].Trim(), 'Process') } }; mvn spring-boot:run"
+    $null = Start-Process powershell.exe -WorkingDirectory $BACKEND_DIR -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $beCmd -PassThru -WindowStyle Normal
 
-    Write-Host "  Loading GROQ_API_KEY from .env..."
-    if ($envBlock.ContainsKey("GROQ_API_KEY")) {
-        Write-Success "  GROQ_API_KEY: $($envBlock['GROQ_API_KEY'].Substring(0, [Math]::Min(10, $envBlock['GROQ_API_KEY'].Length)))..."
-    }
-
-    $backendProcess = Start-Process powershell -WorkingDirectory $BACKEND_DIR -ArgumentList `
-        "-NoExit", "-Command", $runCommand `
-        -PassThru -WindowStyle Normal
-
-    Write-Step "Waiting for backend to start..."
-    $maxWait = 90
-    $waited = 0
+    Write-Step "Waiting for Backend API health (http://localhost:8085/api/health)..."
+    $maxWait = 120
+    $waited  = 0
     while ($waited -lt $maxWait) {
-        Start-Sleep -Seconds 3
-        $running = netstat -ano | Select-String ":8085.*LISTENING"
-        if ($running) {
-            Write-Success "Backend is ready!"
+        if (Test-HttpOk "http://localhost:8085/api/health") {
+            Write-Success "Backend is UP and healthy! (${waited}s)"
             return $true
         }
+        Start-Sleep -Seconds 3
         $waited += 3
-        Write-Host "  Waiting... ($waited/$maxWait seconds)"
+        Write-Host "  Waiting for Backend... (${waited}/${maxWait}s)" -ForegroundColor DarkGray
     }
-
-    Write-Warn "Backend may still be starting. Check the backend window."
+    Write-Warn "Backend is taking longer than expected; check the Backend terminal window."
     return $false
 }
 
-# ============================================================
-# START FRONTEND
-# ============================================================
 function Start-Frontend {
-    Write-Step "Starting Frontend (React)..."
-    Write-Host "  -> http://localhost:3001"
-    Write-Host ""
+    Write-Step "Starting Frontend (React on port 3001)..."
+    $feCmd = "Set-Location '$FRONTEND_DIR'; `$env:PORT='3001'; `$env:BROWSER='none'; npm start"
+    $null = Start-Process powershell.exe -WorkingDirectory $FRONTEND_DIR -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $feCmd -PassThru -WindowStyle Normal
 
-    $frontendProcess = Start-Process powershell -WorkingDirectory $FRONTEND_DIR -ArgumentList `
-        "-NoExit", "-Command", `
-        "cd '$FRONTEND_DIR'; npm start" `
-        -PassThru -WindowStyle Normal
-
-    Write-Step "Waiting for frontend to start..."
-    $maxWaitFe = 60
-    $waitedFe = 0
-    while ($waitedFe -lt $maxWaitFe) {
-        Start-Sleep -Seconds 3
-        $running = netstat -ano | Select-String ":3001.*LISTENING"
-        if ($running) {
-            Write-Success "Frontend is ready!"
+    Write-Step "Waiting for Frontend dev server (http://localhost:3001)..."
+    $maxWait = 90
+    $waited  = 0
+    while ($waited -lt $maxWait) {
+        if (Test-HttpOk "http://localhost:3001") {
+            Write-Success "Frontend is UP and ready! (${waited}s)"
             return $true
         }
-        $waitedFe += 3
-        Write-Host "  Waiting for frontend... ($waitedFe/$maxWaitFe seconds)"
+        Start-Sleep -Seconds 3
+        $waited += 3
+        Write-Host "  Waiting for Frontend... (${waited}/${maxWait}s)" -ForegroundColor DarkGray
     }
-
-    Write-Warn "Frontend may still be starting. Check the frontend window."
+    Write-Warn "Frontend is still compiling; check the Frontend terminal window."
     return $false
 }
 
-# ============================================================
-# START ALL
-# ============================================================
 function Start-All {
     Write-Host ""
-    Write-Host "=============================================="
-    Write-Host "  ABC English - Starting Services"
-    Write-Host "=============================================="
+    Write-Host "======================================================" -ForegroundColor Cyan
+    Write-Host "  ABC ENGLISH - ONE-CLICK STARTUP" -ForegroundColor Cyan
+    Write-Host "======================================================" -ForegroundColor Cyan
     Write-Host ""
 
-    # Check prerequisites
-    if (-not (Check-Prerequisites)) {
-        Write-Host ""
-        Write-Fail "Prerequisites check failed. Please install required software."
+    if (-not (Check-Prerequisites)) { return }
+    Sync-Environment
+
+    if (-not (Ensure-Database -ForceImport:$ForceImportDb)) {
+        Write-Fail "Database initialization failed. Startup aborted."
         return
     }
 
-    # Setup environment
-    Setup-Environment
-
-    # Install dependencies if needed
     if (-not (Test-Path (Join-Path $FRONTEND_DIR "node_modules"))) {
         Install-Dependencies
     }
 
-    # Stop any existing processes - KILL PORTS FIRST
     Kill-Ports
 
-    # Start Backend
-    $backendReady = Start-Backend
-
-    # Start Frontend
-    Start-Frontend
+    $beReady = Start-Backend
+    $feReady = Start-Frontend
 
     Write-Host ""
-    Write-Host "=============================================="
-    Write-Success "All services started!"
-    Write-Host "=============================================="
-    Write-Host ""
-    Write-Host "  - Frontend: http://localhost:3001"
-    Write-Host "  - Backend:  http://localhost:8085/api"
-    Write-Host ""
-    Write-Host "Open http://localhost:3001 in your browser"
-    Write-Host ""
-    Write-Host "Press Ctrl+C in each window to stop services"
+    Write-Host "======================================================" -ForegroundColor Green
+    Write-Host "  ABC ENGLISH IS READY!" -ForegroundColor Green
+    Write-Host "======================================================" -ForegroundColor Green
+    Write-Host "  Frontend : http://localhost:3001"
+    Write-Host "  Backend  : http://localhost:8085/api"
+    Write-Host "  Demo Admin   : admin / admin123"
+    Write-Host "  Demo Student : student / student123"
+    Write-Host "======================================================" -ForegroundColor Green
     Write-Host ""
 
     Show-Status
+
+    if (-not $NoBrowser -and $feReady) {
+        Write-Step "Opening http://localhost:3001 in default browser..."
+        Start-Process "http://localhost:3001"
+    }
 }
 
 # ============================================================
-# MAIN
+# MAIN DISPATCH
 # ============================================================
 switch ($Action) {
-    "start"  { Start-All }
-    "stop"   { Stop-All }
-    "status" { Show-Status }
-    "setup"  {
+    "start"     { Start-All }
+    "stop"      { Stop-All }
+    "status"    { Show-Status }
+    "setup"     {
         if (-not (Check-Prerequisites)) { return }
-        Setup-Environment
-        Install-Dependencies
+        Sync-Environment
+        Ensure-Database -ForceImport:$ForceImportDb | Out-Null
+        if (-not (Test-Path (Join-Path $FRONTEND_DIR "node_modules"))) { Install-Dependencies }
     }
-    default  {
+    "import-db" {
+        Sync-Environment
+        Ensure-Database -ForceImport | Out-Null
+    }
+    default {
         Write-Host ""
-        Write-Host "Usage: .\run.ps1 [action]"
-        Write-Host ""
-        Write-Host "  start  - Start all services (default)"
-        Write-Host "  stop   - Stop all services"
-        Write-Host "  status - Check service status"
-        Write-Host "  setup  - Setup environment and install dependencies"
+        Write-Host "Usage: .\run.ps1 [start|stop|status|setup|import-db] [-ForceImportDb] [-NoBrowser]"
+        Write-Host "  start      - Setup env, auto-import DB if empty, start BE+FE, open browser"
+        Write-Host "  import-db  - Force restore full PostgreSQL snapshot (database\abcenglish_full.sql)"
+        Write-Host "  stop       - Stop Backend (8085) and Frontend (3001)"
+        Write-Host "  status     - Check Backend & Frontend health"
+        Write-Host "  setup      - Setup .env, DB, and npm dependencies without starting servers"
         Write-Host ""
     }
 }
