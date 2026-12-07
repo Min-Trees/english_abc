@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1264" height="704" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="640.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Lưu đồ Thuật toán SM-2 và Sơ đồ Trạng thái Phiên thi (TestSession)</text>
+  <line x1="40" y1="52" x2="1240" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="35" y="75" width="590" height="610" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="330" y="102" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. Lưu đồ Thuật toán Ôn tập Ngắt quãng (FlashcardService)</text>
+  <g filter="url(#shadow)">
+    <rect x="190" y="120" width="280" height="46" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="330.0" y="142" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Nhận Đánh giá (rating)</text>
+    <text x="330.0" y="160" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">currentInterval = max(1, intervalDays)</text>
+  </g>
+  <polygon points="330,190 450,225 330,260 210,225" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="330" y="229" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Mức độ nhớ?</text>
+  <g filter="url(#shadow)">
+    <rect x="50" y="295" width="120" height="68" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="110.0" y="317" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">AGAIN</text>
+    <text x="110.0" y="335" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">interval = 1</text>
+    <text x="110.0" y="351" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">correctCount = 0</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="190" y="295" width="130" height="68" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="255.0" y="317" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">HARD</text>
+    <text x="255.0" y="335" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">max(1, round(</text>
+    <text x="255.0" y="351" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">interval * 1.2))</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="340" y="295" width="120" height="68" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="400.0" y="317" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">GOOD</text>
+    <text x="400.0" y="335" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">max(1,</text>
+    <text x="400.0" y="351" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">interval * 2)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="480" y="295" width="125" height="68" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="542.5" y="317" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">EASY</text>
+    <text x="542.5" y="335" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">max(1, round(</text>
+    <text x="542.5" y="351" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">interval * 2.5))</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="120" y="405" width="420" height="56" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <text x="330.0" y="427" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cập nhật SavedWord</text>
+    <text x="330.0" y="445" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">nextReviewDate = today + newInterval; reviewCount++</text>
+    <text x="330.0" y="461" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Nếu rating != AGAIN thì correctCount++</text>
+  </g>
+  <polygon points="330,488 475,525 330,562 185,525" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="330" y="529" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">correctCount &gt;= 5 &amp;&amp; interval &gt;= 21?</text>
+  <g filter="url(#shadow)">
+    <rect x="195" y="595" width="270" height="52" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="330.0" y="617" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">learned = true (Đã thuộc)</text>
+    <text x="330.0" y="635" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Lưu trạng thái vào saved_words</text>
+  </g>
+  <line x1="330" y1="166" x2="330" y2="190" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="210,225 110,225 110,295" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="280,244 255,244 255,295" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="380,244 400,244 400,295" fill="none" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="450,225 542,225 542,295" fill="none" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="110" y1="363" x2="110" y2="405" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="255" y1="363" x2="255" y2="405" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="400" y1="363" x2="400" y2="405" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="542" y1="363" x2="542" y2="405" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="330" y1="461" x2="330" y2="488" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="330" y1="562" x2="330" y2="595" stroke="#16A34A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="332.8" y="569" width="34.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="350" y="580" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Đúng</text>
+  <rect x="655" y="75" width="590" height="610" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="950" y="102" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. Sơ đồ Vòng đời Trạng thái Phiên thi (TestSession.TestStatus)</text>
+  <circle cx="950" cy="135" r="10" fill="#0F172A"/>
+  <g filter="url(#shadow)">
+    <rect x="830" y="168" width="240" height="46" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+    <text x="950.0" y="190" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">NOT_STARTED</text>
+    <text x="950.0" y="208" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Khởi tạo phiên thi mới</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="820" y="258" width="260" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="950.0" y="280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">IN_PROGRESS</text>
+    <text x="950.0" y="298" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Đang làm bài / Đếm ngược</text>
+    <text x="950.0" y="314" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Auto-save answersJson &amp; resume</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="820" y="365" width="260" height="52" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="950.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SECTION_COMPLETED</text>
+    <text x="950.0" y="405" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hoàn tất từng phần thi (hasSections=true)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="685" y="480" width="165" height="56" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="767.5" y="502" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SUBMITTED</text>
+    <text x="767.5" y="520" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Học viên nộp bài</text>
+    <text x="767.5" y="536" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Sinh TestResult</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="870" y="480" width="165" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="952.5" y="502" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">TIMED_OUT</text>
+    <text x="952.5" y="520" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hết giờ làm bài</text>
+    <text x="952.5" y="536" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">autoSubmitted = true</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1055" y="480" width="165" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="1137.5" y="502" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ABANDONED</text>
+    <text x="1137.5" y="520" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Bỏ dở phiên thi</text>
+  </g>
+  <circle cx="950" cy="610" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="950" cy="610" r="7" fill="#0F172A"/>
+  <line x1="950" y1="145" x2="950" y2="168" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="950" y1="214" x2="950" y2="258" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="947.7" y="227" width="80.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="988" y="238" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">startTest()</text>
+  <line x1="950" y1="314" x2="950" y2="365" stroke="#7C3AED" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="947.9" y="331" width="120.19999999999999" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="1008" y="342" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">completeSection()</text>
+  <polyline points="820,391 775,391 775,286 820,286" fill="none" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="712.2" y="329" width="65.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="745" y="340" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Phần tiếp</text>
+  <polyline points="820,300 767,300 767,480" fill="none" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="682.6" y="434" width="84.80000000000001" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="725" y="445" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#334155">submitTest()</text>
+  <line x1="950" y1="417" x2="950" y2="480" stroke="#D97706" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="947.6" y="441" width="60.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="978" y="452" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">expire()</text>
+  <polyline points="1080,300 1137,300 1137,480" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="1141.4" y="379" width="27.200000000000003" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1155" y="390" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Hủy</text>
+  <polyline points="767,536 767,575 950,575 950,598" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="952,536 952,575 950,575 950,598" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="1137,536 1137,575 950,575 950,598" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

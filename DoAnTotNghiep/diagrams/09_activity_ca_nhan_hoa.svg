@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1184" height="684" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Hoạt động: Quy trình Chẩn đoán Trình độ, Kế hoạch ngày và Rửa hận Lỗi sai</text>
+  <line x1="40" y1="52" x2="1160" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="40" y="70" width="360" height="600" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="40" y="70" width="360" height="32" fill="#2563EB"/>
+  <text x="220.0" y="91" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Học viên (Frontend React)</text>
+  <rect x="400" y="70" width="420" height="600" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="400" y="70" width="420" height="32" fill="#334155"/>
+  <text x="610.0" y="91" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Hệ thống Backend (Spring Boot)</text>
+  <rect x="820" y="70" width="340" height="600" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="820" y="70" width="340" height="32" fill="#16A34A"/>
+  <text x="990.0" y="91" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Cơ sở dữ liệu PostgreSQL</text>
+  <circle cx="220" cy="128" r="11" fill="#0F172A"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="160" width="260" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="220.0" y="182" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Làm bài Placement Test (15 câu)</text>
+    <text x="220.0" y="200" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Chọn mục tiêu &amp; thời gian cam kết</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="450" y="160" width="320" height="58" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <text x="610.0" y="182" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Chấm điểm &amp; Tính năng lực 4 kỹ năng</text>
+    <text x="610.0" y="200" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">PlacementController.submitTest()</text>
+    <text x="610.0" y="216" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Suy luận cấp CEFR (A1–C1)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="855" y="160" width="270" height="66" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="990.0" y="182" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cập nhật hồ sơ &amp; Ghi lỗi sai</text>
+    <text x="990.0" y="200" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Lưu users.level, user_learning_profiles</text>
+    <text x="990.0" y="216" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Lưu câu sai vào user_mistakes (resolved=false)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="450" y="260" width="320" height="58" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <text x="610.0" y="282" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Sinh Kế hoạch học ngày (3 Micro-tasks)</text>
+    <text x="610.0" y="300" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">PersonalizationService.getDailyPlan()</text>
+    <text x="610.0" y="316" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Đếm SRS đến hạn + Mistake Bank + TargetGoal</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="265" width="260" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="220.0" y="287" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Xem Lộ trình AI (RecommendationPage)</text>
+    <text x="220.0" y="305" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hiển thị Tab Hôm nay / Sổ lỗi sai / Mục tiêu</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="365" width="260" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="220.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Nhấn &#x27;Làm bài tập Rửa hận&#x27;</text>
+    <text x="220.0" y="405" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Nhận danh sách câu sai chưa khắc phục</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="450" y="365" width="320" height="50" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <text x="610.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Sinh Mini-Quiz từ lỗi sai</text>
+    <text x="610.0" y="405" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">generateMistakeQuiz(userId)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="455" width="260" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="220.0" y="477" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Trả lời câu hỏi &amp; Kiểm tra đáp án</text>
+    <text x="220.0" y="495" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">So khớp đáp án đúng trên giao diện</text>
+  </g>
+  <polygon points="610,450 690,480 610,510 530,480" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="610" y="484" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Trả lời đúng?</text>
+  <g filter="url(#shadow)">
+    <rect x="855" y="455" width="270" height="55" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="990.0" y="477" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Đánh dấu đã khắc phục</text>
+    <text x="990.0" y="495" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">resolveMistake(): consecutiveCorrectCount++</text>
+    <text x="990.0" y="511" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">resolved = true, lastReviewedAt = now()</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="450" y="560" width="320" height="48" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="610.0" y="582" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Hiển thị giải thích AI chi tiết</text>
+    <text x="610.0" y="600" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Củng cố kiến thức, giữ resolved=false để ôn lại</text>
+  </g>
+  <circle cx="990" cy="585" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="990" cy="585" r="7" fill="#0F172A"/>
+  <line x1="220" y1="139" x2="220" y2="160" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="350" y1="185" x2="450" y2="185" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="770" y1="185" x2="855" y2="185" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="990,226 990,244 610,244 610,260" fill="none" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="290" x2="350" y2="290" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="220" y1="315" x2="220" y2="365" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="350" y1="390" x2="450" y2="390" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="610,415 610,432 220,432 220,455" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="350" y1="480" x2="530" y2="480" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="690" y1="480" x2="855" y2="480" stroke="#16A34A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="752.8" y="463" width="34.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="770" y="474" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Đúng</text>
+  <line x1="610" y1="510" x2="610" y2="560" stroke="#DC2626" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="614.1" y="525" width="27.799999999999997" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="628" y="536" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Sai</text>
+  <line x1="990" y1="510" x2="990" y2="573" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="450,584 220,584 220,505" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="283.6" y="567" width="52.800000000000004" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="310" y="578" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Làm lại</text>
+</svg>

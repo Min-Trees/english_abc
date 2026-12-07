@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1184" height="704" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Kiến trúc Phân lớp Backend (Spring Boot 3.2.5)</text>
+  <line x1="40" y1="52" x2="1160" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="90" width="1020" height="95" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <path d="M 90 98 Q 90 90 98 90 L 1102 90 Q 1110 90 1110 98 L 1110 118 L 90 118 Z" fill="#DC2626"/>
+    <line x1="90" y1="118" x2="1110" y2="118" stroke="#DC2626" stroke-width="1.2"/>
+    <text x="600.0" y="109" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1. TẦNG BẢO MẬT &amp; CỔNG VÀO (Security &amp; Filter Layer)</text>
+    <text x="600.0" y="136" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">ApplicationConfig (SecurityFilterChain, CORS localhost:3000/3001, Stateless Session)</text>
+    <text x="600.0" y="152" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">JwtAuthenticationFilter (Trích xuất Bearer JWT, xác thực UserDetails, nạp SecurityContextHolder)</text>
+    <text x="600.0" y="168" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">@EnableMethodSecurity(prePostEnabled = true) — Kiểm tra @PreAuthorize theo Role (ADMIN, TEACHER)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="210" width="1020" height="115" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <path d="M 90 218 Q 90 210 98 210 L 1102 210 Q 1110 210 1110 218 L 1110 238 L 90 238 Z" fill="#2563EB"/>
+    <line x1="90" y1="238" x2="1110" y2="238" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="600.0" y="229" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">2. TẦNG ĐIỀU PHỐI API (Presentation Layer — 41 REST Controllers / 270 Endpoints)</text>
+    <text x="600.0" y="256" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Xác thực &amp; Hồ sơ: AuthController, UserController, UserProfileController | Khóa học &amp; Bài học: Course/Lesson/Video/Story</text>
+    <text x="600.0" y="272" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Cá nhân hóa &amp; AI: PersonalizationController, PlacementController, AIExerciseController, AgentController, SpeechController</text>
+    <text x="600.0" y="288" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Thi, Thử thách &amp; Cộng đồng: Test/TestFlow/TestManagement, DailyChallenge, Gamification, Forum, Mentor, Chat, Admin</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="350" width="1020" height="125" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <path d="M 90 358 Q 90 350 98 350 L 1102 350 Q 1110 350 1110 358 L 1110 378 L 90 378 Z" fill="#16A34A"/>
+    <line x1="90" y1="378" x2="1110" y2="378" stroke="#16A34A" stroke-width="1.2"/>
+    <text x="600.0" y="369" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3. TẦNG XỬ LÝ NGHIỆP VỤ (Business Service Layer — 39 Services)</text>
+    <text x="600.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Xác thực &amp; Phân quyền: AuthService (BCrypt, OTP), JwtService, UserService</text>
+    <text x="600.0" y="412" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Học tập thích ứng: PersonalizationService, LearningPathService, FlashcardService &amp; VocabularyService (SM-2)</text>
+    <text x="600.0" y="428" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">AI &amp; Chấm thi: AIService, AIGradingService, AIExerciseService, SpeechService, TestAIGradingService (@Async)</text>
+    <text x="600.0" y="444" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Quản lý thi &amp; Thống kê: TestManagementService, TestFlowService, AnalyticsService, CertificateService, ForumService</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="500" width="1020" height="95" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <path d="M 90 508 Q 90 500 98 500 L 1102 500 Q 1110 500 1110 508 L 1110 528 L 90 528 Z" fill="#D97706"/>
+    <line x1="90" y1="528" x2="1110" y2="528" stroke="#D97706" stroke-width="1.2"/>
+    <text x="600.0" y="519" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">4. TẦNG TRUY CẬP DỮ LIỆU (Data Access Layer — 44 Spring Data JPA Repositories)</text>
+    <text x="600.0" y="546" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Kế thừa JpaRepository&lt;Entity, Long&gt; — Truy vấn Derived Query Methods và JPQL @Query tùy chỉnh</text>
+    <text x="600.0" y="562" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Quản lý giao dịch @Transactional, phân trang PageRequest (Forum, Notifications, Chat, Admin Users)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="620" width="1020" height="70" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <path d="M 90 628 Q 90 620 98 620 L 1102 620 Q 1110 620 1110 628 L 1110 648 L 90 648 Z" fill="#7C3AED"/>
+    <line x1="90" y1="648" x2="1110" y2="648" stroke="#7C3AED" stroke-width="1.2"/>
+    <text x="600.0" y="639" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">5. TẦNG THỰC THỂ &amp; CSDL (Domain Entities &amp; PostgreSQL — 44 Entities / 44 Tables)</text>
+    <text x="600.0" y="666" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hibernate ORM (PostgreSQLDialect, ddl-auto=update) + DatabaseMigrationRunner + SeedDataImporter (11.085 từ vựng)</text>
+  </g>
+  <line x1="600" y1="185" x2="600" y2="210" stroke="#334155" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <line x1="600" y1="325" x2="600" y2="350" stroke="#334155" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <line x1="600" y1="475" x2="600" y2="500" stroke="#334155" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <line x1="600" y1="595" x2="600" y2="620" stroke="#334155" stroke-width="2.0" marker-end="url(#arrow)"/>
+</svg>

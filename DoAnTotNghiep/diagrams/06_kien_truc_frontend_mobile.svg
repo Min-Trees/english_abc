@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="720" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="704" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="620.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Kiến trúc Frontend React 18 và Hệ thống Giao diện Đáp ứng</text>
+  <line x1="40" y1="52" x2="1200" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g filter="url(#shadow)">
+    <rect x="50" y="80" width="1140" height="100" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <path d="M 50 88 Q 50 80 58 80 L 1182 80 Q 1190 80 1190 88 L 1190 108 L 50 108 Z" fill="#2563EB"/>
+    <line x1="50" y1="108" x2="1190" y2="108" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="620.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">TẦNG GỐC ỨNG DỤNG (App.js &amp; Context Providers)</text>
+    <text x="620.0" y="126" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">ThemeProvider (ThemeContext.js: Light / Dark / System Auto, lưu localStorage)  →  AuthProvider (AuthContext.js: JWT token &amp; user state)</text>
+    <text x="620.0" y="142" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">BrowserRouter (react-router-dom v6)  +  CommandPalette Toàn cục (Ctrl+K / Cmd+K)  +  ToastContainer (react-toastify)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="50" y="210" width="550" height="195" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+    <path d="M 50 218 Q 50 210 58 210 L 592 210 Q 600 210 600 218 L 600 238 L 50 238 Z" fill="#334155"/>
+    <line x1="50" y1="238" x2="600" y2="238" stroke="#334155" stroke-width="1.2"/>
+    <text x="325.0" y="229" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">BỐ CỤC DESKTOP (&gt; 768px)</text>
+    <text x="325.0" y="256" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Sidebar.js (Collapsible: 260px Mở rộng / 72px Thu gọn)</text>
+    <text x="325.0" y="272" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Thanh tìm kiếm nhanh kích hoạt CommandPalette (Ctrl+K)</text>
+    <text x="325.0" y="288" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Chuyển đổi Dark/Light Mode tích hợp ngay trên Sidebar</text>
+    <text x="325.0" y="304" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Phân nhóm menu theo Role: STUDENT / TEACHER / ADMIN</text>
+    <text x="325.0" y="320" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Grid nhiều cột (.grid-2, .grid-3, .grid-auto) tối ưu màn hình rộng</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="640" y="210" width="550" height="195" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+    <path d="M 640 218 Q 640 210 648 210 L 1182 210 Q 1190 210 1190 218 L 1190 238 L 640 238 Z" fill="#0D9488"/>
+    <line x1="640" y1="238" x2="1190" y2="238" stroke="#0D9488" stroke-width="1.2"/>
+    <text x="915.0" y="229" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">BỐ CỤC MOBILE-FIRST APP SHELL (&lt;= 768px)</text>
+    <text x="915.0" y="256" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• MobileHeader.jsx: Sticky Top Bar (Menu trigger, Streak 🔥, XP ⚡, Theme)</text>
+    <text x="915.0" y="272" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• MobileDrawer.jsx: Menu trượt trái chứa đầy đủ 20+ chức năng theo nhóm</text>
+    <text x="915.0" y="288" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• MobileBottomNav.jsx: Thanh điều hướng vùng ngón cái (5 tab cố định)</text>
+    <text x="915.0" y="304" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• .mobile-pill-bar: Thanh Tab cuộn ngang chống bẻ dòng trên 360px</text>
+    <text x="915.0" y="320" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Cử chỉ chạm vuốt (Touch Swipe) FlashcardPage &amp; PWA Service Worker</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="50" y="435" width="730" height="245" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+    <path d="M 50 443 Q 50 435 58 435 L 772 435 Q 780 435 780 443 L 780 463 L 50 463 Z" fill="#475569"/>
+    <line x1="50" y1="463" x2="780" y2="463" stroke="#64748B" stroke-width="1.2"/>
+    <text x="415.0" y="454" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">35+ TRANG NGHIỆP VỤ (src/pages/*) &amp; THÀNH PHẦN DÙNG CHUNG</text>
+    <text x="415.0" y="481" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Công khai &amp; Xác thực: LandingPage, LoginPage, RegisterPage (2 bước), ForgotPasswordPage (OTP)</text>
+    <text x="415.0" y="497" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Cá nhân hóa &amp; Lộ trình: DashboardPage (AI Hub Widget), PlacementTestPage, RecommendationPage, LearningPathPage</text>
+    <text x="415.0" y="513" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Học liệu &amp; Từ vựng: CoursesPage, CourseDetailPage, LessonPage, VideoLearningPage, StoryModePage, VocabularyPage, FlashcardPage</text>
+    <text x="415.0" y="529" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Luyện tập &amp; Thi: ExercisesPage, SkillSelectionPage, AIExercisePage, SpeakingPage, ListeningPage, AgentPage, TestPage, CompleteTestPage</text>
+    <text x="415.0" y="545" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Thống kê &amp; Cộng đồng: LearningAnalyticsPage (Recharts), CertificatesPage, DailyChallengePage, GamificationPage, ForumPage, MentorPage</text>
+    <text x="415.0" y="561" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Giảng dạy &amp; Quản trị: TeacherDashboardPage, CreateEditLessonPage, AdminDashboardPage, ProfilePage, PublicProfilePage</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="810" y="435" width="380" height="245" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <path d="M 810 443 Q 810 435 818 435 L 1182 435 Q 1190 435 1190 443 L 1190 463 L 810 463 Z" fill="#D97706"/>
+    <line x1="810" y1="463" x2="1190" y2="463" stroke="#D97706" stroke-width="1.2"/>
+    <text x="1000.0" y="454" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">TẦNG API CLIENT &amp; HOOKS</text>
+    <text x="1000.0" y="481" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• src/api/api.js: Axios instance (:8085/api)</text>
+    <text x="1000.0" y="497" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  + Request Interceptor (gắn Bearer JWT)</text>
+    <text x="1000.0" y="513" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  + Response Interceptor (401 -&gt; /login)</text>
+    <text x="1000.0" y="529" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  + retryRequest (Exponential Backoff)</text>
+    <text x="1000.0" y="545" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• src/api/aiExerciseApi.js (timeout 60s)</text>
+    <text x="1000.0" y="561" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">• Custom Hooks (src/hooks/*):</text>
+    <text x="1000.0" y="577" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  useTest, useLessonFlow, useExercises,</text>
+    <text x="1000.0" y="593" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  useSpeechRecognition, useReactQuery</text>
+  </g>
+  <line x1="325" y1="180" x2="325" y2="210" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="915" y1="180" x2="915" y2="210" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="415" y1="405" x2="415" y2="435" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="915" y1="405" x2="915" y2="435" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="780" y1="560" x2="810" y2="560" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

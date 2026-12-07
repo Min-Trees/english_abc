@@ -1,0 +1,46 @@
+# MA TRẬN TRUY VẾT HỆ THỐNG (TRACEABILITY MATRIX)
+
+Tài liệu ánh xạ trực tiếp từ **nhóm chức năng nghiệp vụ** → **giao diện Frontend** → **Controller & Endpoint Backend** → **Service xử lý** → **Repository & Bảng cơ sở dữ liệu**.
+
+---
+
+## 1. Ma trận truy vết 12 phân hệ chính
+
+| Phân hệ / Chức năng | Frontend (Page / Component / API) | Backend Controller & Base Path | Service & Repository | Entity / Table PostgreSQL |
+|---|---|---|---|---|
+| **1. Xác thực & Bảo mật JWT** (`F01–F07`) | `LoginPage.js`, `RegisterPage.js`, `ForgotPasswordPage.js`, `ProfilePage.js`, `PublicProfilePage.js`, `AuthContext.js`, `api.js` (`authAPI`, `userAPI`, `passwordResetAPI`) | `AuthController` (`/api/auth/**`), `UserController` (`/api/users/**`), `UserProfileController` (`/api/user/**`) | `AuthService`, `JwtService`, `UserService`, `JwtAuthenticationFilter`, `AppConfig`, `ApplicationConfig` | `users`, `password_reset_tokens` |
+| **2. Kiểm tra đầu vào & Cá nhân hóa** (`F08–F12`) | `PlacementTestPage.js`, `RecommendationPage.js`, `LearningPathPage.js`, `SkillBar.jsx`, `api.js` (`placementAPI`, `personalizationAPI`, `learningPathAPI`, `recommendationAPI`) | `PlacementController` (`/api/placement/**`), `PersonalizationController` (`/api/personalization/**`), `LearningPathController` (`/api/learning-path/**`), `RecommendationController` (`/api/recommendations/**`) | `PersonalizationService`, `LearningPathService`, `RecommendationService` | `user_learning_profiles`, `user_mistakes`, `users`, `saved_words`, `user_progress` |
+| **3. Khóa học, Bài học & Tiến độ** (`F13–F18`) | `CoursesPage.js`, `CourseDetailPage.js`, `LessonPage.jsx`, `CreateEditLessonPage.jsx`, `ContentSection.jsx`, `api.js` (`courseAPI`, `lessonAPI`, `lessonFlowAPI`, `courseManagementAPI`, `lessonManagementAPI`) | `CourseController` (`/api/courses`), `CourseManagementController` (`/api/course-management`), `LessonController` (`/api/lessons`), `LessonFlowController` (`/api/lesson-flow`), `LessonManagementController` (`/api/lesson-management`), `ProgressController` (`/api/progress`) | `CourseService`, `CourseManagementService`, `LessonService`, `LessonContentService`, `LessonManagementService`, `LessonProgressService`, `SeedDataImporter` | `courses`, `lessons`, `lesson_contents`, `lesson_vocabulary`, `lesson_completion_settings`, `lesson_progress`, `user_progress` |
+| **4. Video & Story Mode** (`F16–F17`) | `VideoLearningPage.jsx`, `InteractiveSubtitle.jsx`, `StoryModePage.jsx`, `api.js` (`videoAPI`, `storyAPI`) | `VideoController` (`/api/video`), `StoryController` (`/api/stories`) | `VideoService`, `StoryService` | `video_subtitles`, `stories`, `story_steps`, `user_story_progress`, `vocabulary_words`, `saved_words` |
+| **5. Từ vựng & Flashcard SM-2** (`F19–F23`) | `VocabularyPage.js`, `FlashcardPage.jsx`, `api.js` (`vocabularyAPI`, `flashcardAPI`, `savedWordAPI`) | `VocabularyController` (`/api/vocabulary`), `FlashcardController` (`/api/flashcards`), `SavedWordController` (`/api/saved-words`) | `VocabularyService`, `FlashcardService`, `SavedWordService` | `vocabulary_words`, `saved_words` |
+| **6. Bài tập & Luyện 4 kỹ năng AI** (`F24–F29`) | `ExercisesPage.js`, `SkillSelectionPage.js`, `AIExercisePage.js`, `SpeakingPage.js`, `ListeningPage.js`, `Writing.jsx`, `Speaking.jsx`, `Reading.jsx`, `Listening.jsx`, `SpeakingRecorder.js`, `WritingEditor.js`, `aiExerciseApi.js`, `api.js` | `EnhancedExerciseController` (`/api/exercises`), `ExerciseController` (`/api/exercises/v2`), `AIExerciseController` (`/api/ai-exercises`), `SpeechController` (`/api/speech`) | `EnhancedExerciseService`, `ExerciseService`, `AIExerciseService`, `AIGradingService`, `SpeechService` | `exercises`, `exercise_questions`, `exercise_submissions`, `quiz_results` |
+| **7. Gia sư AI Tutor & Chấm viết** (`F26, F28`) | `AgentPage.js`, `Essay.jsx`, `api.js` (`agentAPI`, `aiChatAPI`, `writingAPI`) | `AgentController` (`/api/agent`), `AIController` (`/api/ai`) | `AIService`, `AIGradingService` | `ai_chat_history` |
+| **8. Thi trực tuyến & Phiên thi** (`F30–F33`) | `TestPage.js`, `CompleteTestPage.js`, `ExamResultsPage.js`, `CompleteResultPage.js`, `TestSection.jsx`, `Timer.js`, `QuestionNavigator.js`, `ResultDisplay.js`, `api.js` (`testAPI`, `testFlowAPI`, `testManagementAPI`) | `TestController` (`/api/tests`), `TestFlowController` (`/api/tests`), `TestManagementController` (`/api/test-management`) | `TestService`, `TestFlowService`, `TestManagementService`, `TestAIGradingService`, `DatabaseMigrationRunner` | `tests`, `test_sections`, `test_questions`, `test_sessions`, `test_answers`, `test_results`, `test_question_results`, `lesson_tests`, `lesson_test_results`, `mini_tests`, `mini_test_questions`, `mini_test_results` |
+| **9. Gamification, Thử thách & BXH** (`F34–F35`) | `DailyChallengePage.jsx`, `GamificationPage.js`, `RankingPage.js`, `api.js` (`dailyAPI`, `gamificationAPI`, `rankingAPI`) | `DailyChallengeController` (`/api/daily`), `GamificationController` (`/api/gamification`), `RankingController` (`/api/ranking`) | `DailyChallengeService`, `GamificationService`, `RankingService`, `LeaderboardService` | `daily_challenges`, `user_challenges`, `user_badges`, `quiz_results`, `test_results` |
+| **10. Chứng chỉ & Phân tích học tập** (`F36–F37`) | `CertificatesPage.js`, `DashboardPage.js`, `LearningAnalyticsPage.js`, `ProgressPage.js`, `StatCard.jsx`, `api.js` (`certificateAPI`, `dashboardAPI`, `analyticsAPI`) | `CertificateController` (`/api/certificate`), `DashboardController` (`/api/dashboard`), `AnalyticsController` (`/api/analytics`) | `CertificateService`, `DashboardService`, `AnalyticsService` | `certificates`, `user_progress`, `exercise_submissions`, `quiz_results`, `test_results`, `saved_words` |
+| **11. Cộng đồng Forum, Mentor & Thông báo** (`F38–F40`) | `ForumPage.js`, `MentorPage.js`, `NotificationBell.js`, `api.js` (`forumAPI`, `mentorAPI`, `chatAPI`, `notificationAPI`) | `ForumController` (`/api/forum`), `MentorController` (`/api/mentor`), `ChatController` (`/api/chat`), `NotificationController` (`/api/notifications`) | `ForumService`, `MentorService`, `ChatService`, `NotificationService` | `forum_posts`, `forum_comments`, `forum_upvotes`, `mentor_assignments`, `chat_messages`, `notifications` |
+| **12. Quản trị, Giáo viên & Giao diện đa nền tảng** (`F41–F44`) | `AdminDashboardPage.js`, `TeacherDashboardPage.js`, `LandingPage.js`, `Sidebar.js`, `Navbar.js`, `CommandPalette.jsx`, `MobileHeader.jsx`, `MobileDrawer.jsx`, `MobileBottomNav.jsx`, `ThemeContext.js`, `index.css`, `sw.js`, `manifest.json` | `AdminController` (`/api/admin`), `TeacherController` (`/api/teacher`), `ResetController` (`/api/admin/reset`), `HealthController` (`/api/health`) | `TeacherContentService`, `UserService`, `AnalyticsService`, `DataInitializer` | `users`, `courses`, `lessons`, `exercises`, `tests`, toàn bộ các bảng thống kê |
+
+---
+
+## 2. Ma trận truy vết Kiểm thử Tự động (Automated Test Traceability)
+
+| Bộ kiểm thử | File mã nguồn kiểm thử | Đối tượng kiểm chứng trực tiếp | Số Test Case thực thi |
+|---|---|---|---|
+| Backend Integration — Auth | `backend/src/test/java/com/abcenglish/controller/AuthControllerIntegrationTest.java` | `AuthController`, `AuthService`, `JwtService` | 12 |
+| Backend Integration — Course | `backend/src/test/java/com/abcenglish/controller/CourseControllerIntegrationTest.java` | `CourseController`, `CourseService` | 11 |
+| Backend Integration — Forum | `backend/src/test/java/com/abcenglish/controller/ForumControllerIntegrationTest.java` | `ForumController`, `ForumService` | 19 |
+| Backend Integration — Security/RBAC | `backend/src/test/java/com/abcenglish/controller/SecurityAuthorizationTest.java` | `ApplicationConfig`, `JwtAuthenticationFilter`, `@PreAuthorize` | 13 |
+| Backend Unit — Auth | `backend/src/test/java/com/abcenglish/service/AuthServiceTest.java` | `AuthService` | 9 |
+| Backend Unit — Course | `backend/src/test/java/com/abcenglish/service/CourseServiceTest.java` | `CourseService` | 8 |
+| Backend Unit — Dashboard | `backend/src/test/java/com/abcenglish/service/DashboardServiceTest.java` | `DashboardService` | 10 |
+| Backend Unit — Exercise | `backend/src/test/java/com/abcenglish/service/EnhancedExerciseServiceTest.java` | `EnhancedExerciseService` | 10 |
+| Backend Unit — Forum | `backend/src/test/java/com/abcenglish/service/ForumServiceTest.java` | `ForumService` | 24 |
+| Backend Unit — JWT | `backend/src/test/java/com/abcenglish/service/JwtServiceTest.java` | `JwtService` | 17 |
+| Backend Unit — Leaderboard | `backend/src/test/java/com/abcenglish/service/LeaderboardServiceTest.java` | `LeaderboardService` | 13 |
+| Backend Unit — Lesson | `backend/src/test/java/com/abcenglish/service/LessonServiceTest.java` | `LessonService` | 13 |
+| Backend Unit — SavedWord | `backend/src/test/java/com/abcenglish/service/SavedWordServiceTest.java` | `SavedWordService` | 13 |
+| Frontend Unit — Login | `frontend/src/pages/LoginPage.test.js` | `LoginPage.js` | 9 |
+| Frontend Unit — Register | `frontend/src/pages/RegisterPage.test.js` | `RegisterPage.js` | 10 |
+| Frontend Unit — Courses | `frontend/src/pages/CoursesPage.test.js` | `CoursesPage.js` | 8 |
+| Frontend Unit — Vocabulary | `frontend/src/pages/VocabularyPage.test.js` | `VocabularyPage.js` | 7 |

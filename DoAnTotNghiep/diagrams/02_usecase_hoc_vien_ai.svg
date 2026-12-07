@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1184" height="704" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Use Case phân rã: Học viên — Cá nhân hóa và Luyện tập AI</text>
+  <line x1="40" y1="52" x2="1160" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="240" y="75" width="710" height="610" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="595" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">Phân hệ Học tập Cá nhân hóa &amp; AI</text>
+  <g>
+    <circle cx="110" cy="344" r="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <line x1="110" y1="355" x2="110" y2="382" stroke="#2563EB" stroke-width="2"/>
+    <line x1="95" y1="366" x2="125" y2="366" stroke="#2563EB" stroke-width="2"/>
+    <line x1="110" y1="382" x2="98" y2="400" stroke="#2563EB" stroke-width="2"/>
+    <line x1="110" y1="382" x2="122" y2="400" stroke="#2563EB" stroke-width="2"/>
+    <text x="110" y="417" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Học viên (Student)</text>
+  </g>
+  <g>
+    <circle cx="1080" cy="344" r="11" fill="#EFF6FF" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="1080" y1="355" x2="1080" y2="382" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="1065" y1="366" x2="1095" y2="366" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="1080" y1="382" x2="1068" y2="400" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="1080" y1="382" x2="1092" y2="400" stroke="#7C3AED" stroke-width="2"/>
+    <text x="1080" y="417" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Groq AI API</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="150" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="146" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Làm bài Kiểm tra</text>
+    <text x="430" y="162" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">đầu vào (15 câu)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="150" rx="125" ry="27" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="770" y="146" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Ghi nhận Lỗi sai vào</text>
+    <text x="770" y="162" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Sổ tay (Mistake Bank)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="235" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="231" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Cài đặt Mục tiêu &amp;</text>
+    <text x="430" y="247" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Thời gian học/ngày</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="235" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="770" y="231" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Nhận Kế hoạch học</text>
+    <text x="770" y="247" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">vi mô hàng ngày (3 Task)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="325" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="321" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Làm bài tập Rửa hận</text>
+    <text x="430" y="337" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">(Re-Quiz lỗi sai)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="325" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="770" y="321" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Ôn Flashcard SM-2</text>
+    <text x="770" y="337" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">(Again/Hard/Good/Easy)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="420" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="416" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Sinh &amp; làm bài tập AI</text>
+    <text x="430" y="432" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">(4 kỹ năng A1–C1)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="420" rx="125" ry="27" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="770" y="416" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Chấm bài Writing &amp;</text>
+    <text x="770" y="432" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Speaking tự động</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="515" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="511" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Luyện nói &amp; nhận diện</text>
+    <text x="430" y="527" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">giọng nói Whisper STT</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="515" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="770" y="511" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Chat với Gia sư AI Tutor</text>
+    <text x="770" y="527" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">&amp; lưu lịch sử hội thoại</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="430" cy="610" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="430" y="606" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Làm bài thi chuẩn</text>
+    <text x="430" y="622" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">(Sectioned + Auto-save)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="770" cy="610" rx="125" ry="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="770" y="606" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Hoàn thành Daily Challenge</text>
+    <text x="770" y="622" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">&amp; nhận Chứng chỉ</text>
+  </g>
+  <line x1="135" y1="370" x2="305" y2="150" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="135" y1="370" x2="305" y2="235" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="135" y1="370" x2="305" y2="325" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="135" y1="370" x2="305" y2="420" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="135" y1="370" x2="305" y2="515" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="135" y1="370" x2="305" y2="610" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="555" y1="150" x2="645" y2="150" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <rect x="559.7" y="133.0" width="80.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="600.0" y="144.0" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+  <line x1="555" y1="235" x2="645" y2="235" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <rect x="563.0" y="218.0" width="74.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="600.0" y="229.0" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="555" y1="420" x2="645" y2="420" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <rect x="559.7" y="403.0" width="80.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="600.0" y="414.0" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+  <line x1="1055" y1="370" x2="895" y2="420" stroke="#7C3AED" stroke-width="1.4"/>
+  <line x1="1055" y1="370" x2="895" y2="515" stroke="#7C3AED" stroke-width="1.4"/>
+  <polyline points="1055,370 925,370 925,465 555,465 555,495" fill="none" stroke="#7C3AED" stroke-width="1.5"/>
+</svg>

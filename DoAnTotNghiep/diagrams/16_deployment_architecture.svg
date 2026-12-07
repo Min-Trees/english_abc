@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 680" width="1240" height="680">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="680" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="664" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="620.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Kiến trúc Triển khai Hệ thống (Local Dev &amp; Docker Compose)</text>
+  <line x1="40" y1="52" x2="1200" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g filter="url(#shadow)">
+    <rect x="50" y="80" width="540" height="560" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.6"/>
+    <path d="M 50 88 Q 50 80 58 80 L 582 80 Q 590 80 590 88 L 590 108 L 50 108 Z" fill="#2563EB"/>
+    <line x1="50" y1="108" x2="590" y2="108" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="320.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">MÔI TRƯỜNG PHÁT TRIỂN CỤC BỘ (run.ps1)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="130" width="470" height="95" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="320.0" y="152" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Frontend CRA Dev Server (Node.js 18+)</text>
+    <text x="320.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">http://localhost:3001 (setupProxy.js)</text>
+    <text x="320.0" y="186" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Chuyển tiếp /api/* -&gt; http://localhost:8085</text>
+    <text x="320.0" y="202" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hot Module Replacement + Service Worker (PWA)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="260" width="470" height="115" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="320.0" y="282" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Backend Spring Boot Maven (Java 17)</text>
+    <text x="320.0" y="300" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">http://localhost:8085/api (mvn spring-boot:run)</text>
+    <text x="320.0" y="316" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Tự động nạp .env qua dotenv / PowerShell</text>
+    <text x="320.0" y="332" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Health check: GET /api/health &amp; /actuator/health</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="410" width="225" height="100" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <text x="197.5" y="432" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PostgreSQL (:5432)</text>
+    <text x="197.5" y="450" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Database: abcenglish</text>
+    <text x="197.5" y="466" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">44 bảng + 11.085 từ vựng</text>
+    <text x="197.5" y="482" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Chạy DDL migration tự động</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="330" y="410" width="225" height="100" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="442.5" y="432" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">H2 In-Memory (Test)</text>
+    <text x="442.5" y="450" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">mvn test (@Profile=&#x27;test&#x27;)</text>
+    <text x="442.5" y="466" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">172 tests Pass trong 21.9s</text>
+    <text x="442.5" y="482" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Cô lập dữ liệu kiểm thử</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="535" width="470" height="80" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="320.0" y="557" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Groq Cloud AI API (External HTTPS)</text>
+    <text x="320.0" y="575" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">https://api.groq.com/openai/v1/ (qwen/qwen3.8-27b &amp; whisper)</text>
+  </g>
+  <line x1="320" y1="225" x2="320" y2="260" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="328.0" y="234" width="74.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="365" y="245" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">/api proxy</text>
+  <line x1="197" y1="375" x2="197" y2="410" stroke="#16A34A" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="442" y1="375" x2="442" y2="410" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <polyline points="555,315 575,315 575,575 555,575" fill="none" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="640" y="80" width="550" height="560" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+    <path d="M 640 88 Q 640 80 648 80 L 1182 80 Q 1190 80 1190 88 L 1190 108 L 640 108 Z" fill="#0F172A"/>
+    <line x1="640" y1="108" x2="1190" y2="108" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="915.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">MÔI TRƯỜNG CONTAINER DOCKER (docker-compose.yml)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="675" y="130" width="480" height="145" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="915.0" y="152" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Container: abc-english-frontend (nginx:alpine)</text>
+    <text x="915.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Stage 1 (node:18-alpine): npm ci &amp;&amp; npm run build</text>
+    <text x="915.0" y="186" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Stage 2 (nginx:alpine): Port 3000:80 trên bridge abc-network</text>
+    <text x="915.0" y="202" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">try_files $uri /index.html | proxy_pass /api -&gt; backend:8080</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="675" y="315" width="480" height="145" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="915.0" y="337" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Container: abc-english-backend (eclipse-temurin:17-jre)</text>
+    <text x="915.0" y="355" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Stage 1 (temurin:17-jdk): mvn package -DskipTests</text>
+    <text x="915.0" y="371" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Stage 2 (temurin:17-jre): Port 8080:8080, env_file: backend/.env</text>
+    <text x="915.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">ENTRYPOINT java -jar app.jar --groq.api.key=${GROQ_API_KEY}</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="675" y="500" width="480" height="115" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="915.0" y="522" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cơ sở dữ liệu ngoài &amp; Groq API</text>
+    <text x="915.0" y="540" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Kết nối DB_URL (PostgreSQL bên ngoài / Railway PostgreSQL)</text>
+    <text x="915.0" y="556" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Lưu ý: docker-compose.yml hiện chưa khai báo service postgres riêng</text>
+  </g>
+  <line x1="915" y1="275" x2="915" y2="315" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="918.3" y="287" width="133.39999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="985" y="298" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">http://backend:8080</text>
+  <line x1="915" y1="460" x2="915" y2="500" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

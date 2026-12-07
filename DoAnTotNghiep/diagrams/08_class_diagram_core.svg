@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 780" width="1320" height="780">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1320" height="780" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1304" height="764" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="660.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Lớp Miền Thực thể Cốt lõi (Core Domain Class Diagram)</text>
+  <line x1="40" y1="52" x2="1280" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g filter="url(#shadow)">
+    <rect x="40" y="80" width="235" height="162" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+    <rect x="40" y="80" width="235" height="28" rx="6" fill="#0F172A"/>
+    <rect x="40" y="100" width="235" height="8" fill="#0F172A"/>
+    <text x="157.5" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">User</text>
+    <text x="50" y="124" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="50" y="139" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- username: String (UK)</text>
+    <text x="50" y="154" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- email: String (UK)</text>
+    <text x="50" y="169" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- password: String</text>
+    <text x="50" y="184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- role: Role {STUDENT,TEACHER,ADMIN}</text>
+    <text x="50" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- level: Level {A1..C2}</text>
+    <text x="50" y="214" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- ageGroup: AgeGroup {KID,TEEN,ADULT}</text>
+    <line x1="40" y1="221" x2="275" y2="221" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="50" y="235" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">+ getLevel(): Level</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="40" y="290" width="235" height="143" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="40" y="290" width="235" height="28" rx="6" fill="#2563EB"/>
+    <rect x="40" y="310" width="235" height="8" fill="#2563EB"/>
+    <text x="157.5" y="309" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">UserLearningProfile</text>
+    <text x="50" y="334" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="50" y="349" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userId: Long (UK)</text>
+    <text x="50" y="364" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- targetGoal: String</text>
+    <text x="50" y="379" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- targetScore: Double</text>
+    <text x="50" y="394" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- dailyTimeCommitment: Integer</text>
+    <text x="50" y="409" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- listeningScore..speakingScore: Double</text>
+    <text x="50" y="424" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- currentCefrLevel: String</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="40" y="480" width="235" height="173" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+    <rect x="40" y="480" width="235" height="28" rx="6" fill="#DC2626"/>
+    <rect x="40" y="500" width="235" height="8" fill="#DC2626"/>
+    <text x="157.5" y="499" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">UserMistake</text>
+    <text x="50" y="524" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="50" y="539" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userId: Long</text>
+    <text x="50" y="554" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- questionType: String</text>
+    <text x="50" y="569" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- questionContent: String</text>
+    <text x="50" y="584" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userWrongAnswer / correctAnswer</text>
+    <text x="50" y="599" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- aiExplanation: String</text>
+    <text x="50" y="614" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- errorTag: String</text>
+    <text x="50" y="629" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- consecutiveCorrectCount: int</text>
+    <text x="50" y="644" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- resolved: boolean</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="350" y="80" width="240" height="158" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+    <rect x="350" y="80" width="240" height="28" rx="6" fill="#0D9488"/>
+    <rect x="350" y="100" width="240" height="8" fill="#0D9488"/>
+    <text x="470.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Course</text>
+    <text x="360" y="124" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="360" y="139" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- title: String</text>
+    <text x="360" y="154" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- level: User.Level</text>
+    <text x="360" y="169" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- totalLessons: int</text>
+    <text x="360" y="184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- enrolledCount: int</text>
+    <text x="360" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- rating: double</text>
+    <text x="360" y="214" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- featured: boolean</text>
+    <text x="360" y="229" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- active: Boolean</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="350" y="280" width="240" height="143" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+    <rect x="350" y="280" width="240" height="28" rx="6" fill="#0D9488"/>
+    <rect x="350" y="300" width="240" height="8" fill="#0D9488"/>
+    <text x="470.0" y="299" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Lesson</text>
+    <text x="360" y="324" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="360" y="339" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- courseId: Long</text>
+    <text x="360" y="354" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- title: String</text>
+    <text x="360" y="369" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- orderIndex: int</text>
+    <text x="360" y="384" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- durationMinutes: int</text>
+    <text x="360" y="399" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- level: User.Level</text>
+    <text x="360" y="414" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- active: boolean</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="350" y="470" width="240" height="113" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+    <rect x="350" y="470" width="240" height="28" rx="6" fill="#0D9488"/>
+    <rect x="350" y="490" width="240" height="8" fill="#0D9488"/>
+    <text x="470.0" y="489" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">UserProgress &amp; Certificate</text>
+    <text x="360" y="514" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userId: Long / courseId: Long</text>
+    <text x="360" y="529" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- lessonId: Long / completed: boolean</text>
+    <text x="360" y="544" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- score: int / timeSpentMinutes: int</text>
+    <text x="360" y="559" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- certificateCode: String (UK)</text>
+    <text x="360" y="574" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- finalScore: double</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="670" y="80" width="250" height="143" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+    <rect x="670" y="80" width="250" height="28" rx="6" fill="#7C3AED"/>
+    <rect x="670" y="100" width="250" height="8" fill="#7C3AED"/>
+    <text x="795.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">VocabularyWord</text>
+    <text x="680" y="124" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="680" y="139" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- word: String</text>
+    <text x="680" y="154" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- pronunciation: String</text>
+    <text x="680" y="169" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- translation: String</text>
+    <text x="680" y="184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- level: User.Level</text>
+    <text x="680" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- category: String</text>
+    <text x="680" y="214" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- example / audioUrl</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="670" y="280" width="250" height="143" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+    <rect x="670" y="280" width="250" height="28" rx="6" fill="#7C3AED"/>
+    <rect x="670" y="300" width="250" height="8" fill="#7C3AED"/>
+    <text x="795.0" y="299" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">SavedWord (SM-2)</text>
+    <text x="680" y="324" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="680" y="339" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userId: Long</text>
+    <text x="680" y="354" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- vocabularyId: Long</text>
+    <text x="680" y="369" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- intervalDays: int</text>
+    <text x="680" y="384" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- nextReviewDate: LocalDate</text>
+    <text x="680" y="399" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- reviewCount / correctCount: int</text>
+    <text x="680" y="414" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- learned: boolean</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="670" y="480" width="250" height="113" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+    <rect x="670" y="480" width="250" height="28" rx="6" fill="#D97706"/>
+    <rect x="670" y="500" width="250" height="8" fill="#D97706"/>
+    <text x="795.0" y="499" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Exercise &amp; ExerciseSubmission</text>
+    <text x="680" y="524" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="680" y="539" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- type: ExerciseType</text>
+    <text x="680" y="554" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- level: User.Level / topic: String</text>
+    <text x="680" y="569" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userAnswer / userEssayAnswer</text>
+    <text x="680" y="584" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- aiScore: Double / aiFeedback: String</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1000" y="80" width="275" height="143" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="1000" y="80" width="275" height="28" rx="6" fill="#2563EB"/>
+    <rect x="1000" y="100" width="275" height="8" fill="#2563EB"/>
+    <text x="1137.5" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Test &amp; TestSession</text>
+    <text x="1010" y="124" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- testId: Long (PK)</text>
+    <text x="1010" y="139" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- type: TestType (13 types)</text>
+    <text x="1010" y="154" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- durationMinutes / passingScore: int</text>
+    <text x="1010" y="169" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- sessionId: Long (PK)</text>
+    <text x="1010" y="184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- status: TestStatus {IN_PROGRESS..}</text>
+    <text x="1010" y="199" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- remainingSeconds: Integer</text>
+    <text x="1010" y="214" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- answersJson: String</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1000" y="300" width="275" height="113" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="1000" y="300" width="275" height="28" rx="6" fill="#2563EB"/>
+    <rect x="1000" y="320" width="275" height="8" fill="#2563EB"/>
+    <text x="1137.5" y="319" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">TestResult &amp; TestQuestionResult</text>
+    <text x="1010" y="344" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- id: Long (PK)</text>
+    <text x="1010" y="359" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- userId / testId / testSessionId</text>
+    <text x="1010" y="374" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- score: double / correctAnswers: int</text>
+    <text x="1010" y="389" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- aiScore: Double / aiFeedback: String</text>
+    <text x="1010" y="404" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- aiGraded: boolean</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1000" y="490" width="275" height="98" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+    <rect x="1000" y="490" width="275" height="28" rx="6" fill="#64748B"/>
+    <rect x="1000" y="510" width="275" height="8" fill="#64748B"/>
+    <text x="1137.5" y="509" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Story &amp; StoryStep (@ManyToOne)</text>
+    <text x="1010" y="534" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- story.id: Long (PK)</text>
+    <text x="1010" y="549" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- title / level / estimatedMinutes</text>
+    <text x="1010" y="564" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- step.story: Story (FK story_id)</text>
+    <text x="1010" y="579" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1E293B">- stepOrder: int / correctOption: String</text>
+  </g>
+  <line x1="157" y1="232" x2="157" y2="290" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="157.5" y="254" width="41.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="178" y="265" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">1 : 1</text>
+  <polyline points="40,150 20,150 20,560 40,560" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="2.0" y="339" width="40.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="22" y="350" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#334155">1 : N</text>
+  <line x1="470" y1="238" x2="470" y2="280" stroke="#0D9488" stroke-width="1.4"/>
+  <rect x="471.5" y="251" width="41.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="492" y="262" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">1 : N</text>
+  <line x1="470" y1="422" x2="470" y2="470" stroke="#0D9488" stroke-width="1.4"/>
+  <rect x="471.5" y="439" width="41.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="492" y="450" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">1 : N</text>
+  <line x1="795" y1="222" x2="795" y2="280" stroke="#7C3AED" stroke-width="1.4"/>
+  <rect x="794.5" y="244" width="41.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="815" y="255" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">1 : N</text>
+  <line x1="275" y1="160" x2="670" y2="340" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <rect x="448.0" y="239" width="74.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="485" y="250" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">userId 1:N</text>
+  <line x1="1137" y1="222" x2="1137" y2="300" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="1134.6" y="254" width="60.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="1165" y="265" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">1 : 1..N</text>
+  <line x1="275" y1="130" x2="1000" y2="130" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <rect x="593.0" y="111" width="74.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="630" y="122" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">userId 1:N</text>
+</svg>

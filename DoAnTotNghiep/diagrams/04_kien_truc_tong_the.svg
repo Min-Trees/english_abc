@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="740" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1264" height="724" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="640.0" y="38" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sơ đồ Ngữ cảnh và Kiến trúc Tổng thể Hệ thống ABC English</text>
+  <line x1="40" y1="52" x2="1240" y2="52" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g filter="url(#shadow)">
+    <rect x="50" y="80" width="320" height="610" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <path d="M 50 88 Q 50 80 58 80 L 362 80 Q 370 80 370 88 L 370 108 L 50 108 Z" fill="#2563EB"/>
+    <line x1="50" y1="108" x2="370" y2="108" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="210.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">TẦNG TRÌNH DIỄN (CLIENT / PWA)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="75" y="130" width="270" height="110" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="210.0" y="152" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Trình duyệt Desktop &amp; Mobile</text>
+    <text x="210.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">React 18.2.0 SPA + React Router 6</text>
+    <text x="210.0" y="186" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">35+ trang chức năng, Recharts</text>
+    <text x="210.0" y="202" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Design Tokens (Dark/Light Mode)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="75" y="265" width="270" height="100" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="210.0" y="287" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Mobile App Shell &amp; PWA</text>
+    <text x="210.0" y="305" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">MobileHeader, MobileDrawer, BottomNav</text>
+    <text x="210.0" y="321" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Touch Swipe Flashcards, Ctrl+K Palette</text>
+    <text x="210.0" y="337" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Service Worker (sw.js) + manifest.json</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="75" y="390" width="270" height="95" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="210.0" y="412" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Tầng Giao tiếp API &amp; State</text>
+    <text x="210.0" y="430" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Axios (JWT Bearer Interceptor, Retry)</text>
+    <text x="210.0" y="446" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">TanStack React Query 5.100.8</text>
+    <text x="210.0" y="462" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">AuthContext &amp; ThemeContext</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="75" y="510" width="270" height="150" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="210.0" y="532" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Web Browser APIs</text>
+    <text x="210.0" y="550" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Web Speech Synthesis (TTS đọc mẫu)</text>
+    <text x="210.0" y="566" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">MediaRecorder API (ghi âm .webm)</text>
+    <text x="210.0" y="582" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">LocalStorage (JWT token, theme, user)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="430" y="80" width="430" height="610" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+    <path d="M 430 88 Q 430 80 438 80 L 852 80 Q 860 80 860 88 L 860 108 L 430 108 Z" fill="#0F172A"/>
+    <line x1="430" y1="108" x2="860" y2="108" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="645.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">TẦNG ỨNG DỤNG (BACKEND SPRING BOOT 3.2.5)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="455" y="130" width="380" height="75" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+    <text x="645.0" y="152" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Proxy / Reverse Proxy</text>
+    <text x="645.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Dev: http-proxy-middleware (3001 -&gt; 8085)</text>
+    <text x="645.0" y="186" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Docker: Nginx alpine (80 -&gt; backend:8080/api)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="455" y="225" width="380" height="95" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+    <text x="645.0" y="247" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Chuỗi Bộ lọc Bảo mật (Spring Security)</text>
+    <text x="645.0" y="265" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">JwtAuthenticationFilter (OncePerRequestFilter)</text>
+    <text x="645.0" y="281" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">JJWT 0.12.5 + BCrypt PasswordEncoder</text>
+    <text x="645.0" y="297" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">CORS Policy &amp; @EnableMethodSecurity RBAC</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="455" y="340" width="380" height="175" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+    <text x="645.0" y="362" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Tầng Điều phối &amp; Nghiệp vụ</text>
+    <text x="645.0" y="380" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">41 REST Controllers (270 Endpoints /api/**)</text>
+    <text x="645.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">39 Service Classes: Auth, Course, Lesson, Test,</text>
+    <text x="645.0" y="412" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">AIExercise, AIGrading, Speech, Personalization,</text>
+    <text x="645.0" y="428" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Flashcard SM-2, Analytics, Forum, Certificate</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="455" y="535" width="380" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+    <text x="645.0" y="557" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Tích hợp Dữ liệu &amp; Khởi tạo</text>
+    <text x="645.0" y="575" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">44 Spring Data JPA Repositories + Hibernate ORM</text>
+    <text x="645.0" y="591" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">DatabaseMigrationRunner (schema-migration.sql)</text>
+    <text x="645.0" y="607" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">DataInitializer (@Order 1) + SeedDataImporter (@Order 2)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="80" width="310" height="610" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <path d="M 920 88 Q 920 80 928 80 L 1222 80 Q 1230 80 1230 88 L 1230 108 L 920 108 Z" fill="#7C3AED"/>
+    <line x1="920" y1="108" x2="1230" y2="108" stroke="#7C3AED" stroke-width="1.2"/>
+    <text x="1075.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">TẦNG DỮ LIỆU &amp; DỊCH VỤ NGOÀI</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="945" y="135" width="260" height="185" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="1075.0" y="157" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PostgreSQL (abcenglish :5432)</text>
+    <text x="1075.0" y="175" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">44 Bảng dữ liệu quan hệ (515 cột)</text>
+    <text x="1075.0" y="191" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">11.085 Từ vựng CEFR (vocabulary_words)</text>
+    <text x="1075.0" y="207" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">11 Khóa học, 113 Bài học, 1.079 Câu hỏi</text>
+    <text x="1075.0" y="223" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Hồ sơ cá nhân hóa &amp; Sổ lỗi sai</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="945" y="345" width="260" height="115" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="1075.0" y="367" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">H2 In-Memory (Profile test)</text>
+    <text x="1075.0" y="385" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">jdbc:h2:mem:testdb (create-drop)</text>
+    <text x="1075.0" y="401" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Thực thi 172 Unit &amp; Integration Tests</text>
+    <text x="1075.0" y="417" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Cô lập hoàn toàn khỏi PostgreSQL thật</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="945" y="485" width="260" height="180" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="1075.0" y="507" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Groq Cloud AI API (HTTPS)</text>
+    <text x="1075.0" y="525" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Chat/Grading/Gen: qwen/qwen3.8-27b</text>
+    <text x="1075.0" y="541" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Speech-to-Text: whisper-large-v3-turbo</text>
+    <text x="1075.0" y="557" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Giao tiếp qua Spring WebFlux WebClient</text>
+    <text x="1075.0" y="573" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Fallback cục bộ khi thiếu key/timeout</text>
+  </g>
+  <line x1="345" y1="435" x2="455" y2="165" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="366.3" y="279" width="67.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="400" y="290" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">REST/JSON</text>
+  <line x1="645" y1="205" x2="645" y2="225" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="645" y1="320" x2="645" y2="340" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="645" y1="515" x2="645" y2="535" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="835" y1="595" x2="945" y2="230" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="859.6" y="384" width="60.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="890" y="395" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">JDBC/SQL</text>
+  <line x1="835" y1="620" x2="945" y2="400" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-dashed)"/>
+  <rect x="846.4" y="504" width="87.19999999999999" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="890" y="515" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Test profile</text>
+  <line x1="835" y1="440" x2="945" y2="575" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="843.1" y="544" width="93.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="890" y="555" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#475569">WebClient TLS</text>
+</svg>
