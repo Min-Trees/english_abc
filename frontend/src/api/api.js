@@ -78,6 +78,8 @@ export const authAPI = {
   logout: () => api.post('/auth/logout'),
   refreshToken: (token) => api.post('/auth/refresh', { refreshToken: token }),
   socialLogin: (provider, token) => api.post(`/auth/social/${provider}`, { token }),
+  googleLogin: (credential) => api.post('/auth/google', { credential }),
+  googleConfig: () => api.get('/auth/google/config'),
   changePassword: (data) => api.post('/auth/change-password', data),
 };
 
@@ -197,6 +199,13 @@ export const placementAPI = {
   start: (level) => api.post('/placement/start', {}, { params: { level } }),
   submit: (data) => api.post('/placement/submit', data),
   getResult: () => api.get('/placement/result'),
+};
+
+// ═══════════ Onboarding API ═══════════
+export const onboardingAPI = {
+  getOptions: () => api.get('/onboarding/options'),
+  getStatus: () => api.get('/onboarding/status'),
+  submit: (data) => api.post('/onboarding/submit', data),
 };
 
 // ─── Learning Path API ─────────────────────────────────────────────────────────

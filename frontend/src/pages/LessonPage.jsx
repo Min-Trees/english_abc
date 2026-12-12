@@ -9,7 +9,8 @@ import {
   FileText, Lightbulb, Mic, Headphones, PenLine, Target, Trophy,
   Star, Award, Save, X, Plus, Volume2, Play, Pause, RefreshCw, MessageSquare,
   Zap, Edit, Eye as EyeIcon, List, BarChart2, ThumbsUp
-} from 'lucide-react';
+} from '../components/icons';
+import { IconArrowLeft, IconArrowRight, IconBarbell, IconBook2, IconBooks, IconCheck, IconCircleCheck, IconClipboardText, IconConfetti, IconHeadphones, IconMessage, IconMicrophone2, IconMoodEmpty, IconNotes, IconPencil, IconRobot, IconRuler2, IconStar, IconStopwatch, IconTarget, IconTestPipe, IconX } from '@tabler/icons-react';
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 function parseJsonField(val) {
@@ -258,7 +259,7 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
         background: '#2563eb',
         border: '1px solid #667eea30', display: 'flex', alignItems: 'center', gap: 10
       }}>
-        <span style={{ fontSize: '1.5rem' }}>📖</span>
+        <span style={{ fontSize: '1.5rem' }}><IconBook2 size={16} /></span>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800 }}>{lesson?.title}</h2>
           <div style={{ display: 'flex', gap: 16, fontSize: '0.85rem', color: '#64748b', marginTop: 4, flexWrap: 'wrap' }}>
@@ -300,7 +301,7 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
             return (
               <div key={i} style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: 12, padding: 14, marginBottom: 8 }}>
                 <div style={{ fontWeight: 700, color: '#7c3aed', fontSize: '0.95rem', marginBottom: 4 }}>
-                  📐 {title}
+                  <IconRuler2 size={16} /> {title}
                 </div>
                 {explanation && <div style={{ color: '#6b7280', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: example ? 6 : 0 }}>{explanation}</div>}
                 {example && <div style={{ background: '#ede9fe', borderRadius: 8, padding: '8px 12px', fontSize: '0.85rem', color: '#6d28d9', fontStyle: 'italic' }}>"{example}"</div>}
@@ -504,7 +505,7 @@ function WritingQuestion({ question, value, onChange, showResult, onGrade, gradi
       />
       {showResult && (
         <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 14 }}>
-          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#15803d', marginBottom: 8 }}>📝 Gợi ý đáp án:</div>
+          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#15803d', marginBottom: 8 }}><><IconNotes size={16} /> Gợi ý đáp án:</></div>
           <div style={{ color: '#166534', fontSize: '0.9rem' }}>{question.correctAnswer || 'Không có gợi ý'}</div>
         </div>
       )}
@@ -516,7 +517,7 @@ function WritingQuestion({ question, value, onChange, showResult, onGrade, gradi
             color: 'white', fontWeight: 700, cursor: grading ? 'not-allowed' : 'pointer',
             fontSize: '0.9rem',
           }}>
-          {grading ? '🤖 Đang chấm bằng AI...' : '🤖 Chấm bài bằng AI'}
+          {grading ? <><IconRobot size={16} /> Đang chấm bằng AI...</> : <><IconRobot size={16} /> Chấm bài bằng AI</>}
         </button>
       )}
     </div>
@@ -588,7 +589,7 @@ function ListeningQuestion({ question, value, onChange, showResult }) {
   return (
     <div>
       <div style={{ background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: 12, padding: '16px 20px', marginBottom: 16, textAlign: 'center' }}>
-        <div style={{ fontSize: '2.5rem', marginBottom: 8 }}>🎧</div>
+        <div style={{ fontSize: '2.5rem', marginBottom: 8 }}><IconHeadphones size={16} /></div>
         <div style={{ fontWeight: 700, color: '#1e40af', marginBottom: 8 }}>Bài nghe</div>
         <div style={{ color: '#1e40af', fontSize: '0.9rem', marginBottom: 12 }}>{question.content || 'Nghe và trả lời câu hỏi'}</div>
         <button onClick={toggleAudio} style={{
@@ -666,7 +667,7 @@ function SpeakingQuestion({ question, value, onChange, showResult }) {
   return (
     <div>
       <div style={{ background: '#fdf2f8', border: '1px solid #f9a8d4', borderRadius: 12, padding: '16px 20px', marginBottom: 16, textAlign: 'center' }}>
-        <div style={{ fontSize: '2.5rem', marginBottom: 8 }}>🎙️</div>
+        <div style={{ fontSize: '2.5rem', marginBottom: 8 }}><IconMicrophone2 size={16} /></div>
         <div style={{ fontWeight: 700, color: '#be185d', marginBottom: 8 }}>Bài nói</div>
         <div style={{ color: '#9d174d', fontSize: '0.9rem', marginBottom: 12 }}>{question.content || 'Hãy đọc to câu sau'}</div>
         <button onClick={startRecording} style={{
@@ -678,7 +679,7 @@ function SpeakingQuestion({ question, value, onChange, showResult }) {
           {recording ? <Pause size={18} /> : <Mic size={18} />}
           {recording ? 'Đang ghi âm...' : 'Bắt đầu ghi âm'}
         </button>
-        {recording && <div style={{ marginTop: 8, color: '#dc2626', fontSize: '0.85rem' }}>⏱ Đang ghi...</div>}
+        {recording && <div style={{ marginTop: 8, color: '#dc2626', fontSize: '0.85rem' }}><><IconStopwatch size={16} /> Đang ghi...</></div>}
       </div>
       <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
         {question.question}
@@ -751,12 +752,12 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
   if (exerciseList.length === 0) {
     return (
       <div style={{ textAlign: 'center', padding: 60, background: 'white', borderRadius: 16 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 12 }}>📝</div>
+        <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconNotes size={16} /></div>
         <p style={{ color: '#64748b', fontWeight: 600 }}>Chưa có bài tập cho bài học này.</p>
         <button onClick={onBack} style={{
           padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
           background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer', marginTop: 16
-        }}>← Quay lại nội dung</button>
+        }}><><IconArrowLeft size={16} /> Quay lại nội dung</></button>
       </div>
     );
   }
@@ -775,9 +776,9 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
                 color: currentIdx === i ? '#667eea' : '#64748b',
                 fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
               }}>
-              {ex.type === 'VOCAB_QUIZ' ? '📚' : ex.type === 'GRAMMAR' ? '📐' :
-                ex.type === 'LISTENING' ? '🎧' : ex.type === 'READING' ? '📖' :
-                  ex.type === 'WRITING' ? '📝' : ex.type === 'SPEAKING' ? '🎙️' : '📋'}
+              {ex.type === 'VOCAB_QUIZ' ? <IconBooks size={16} /> : ex.type === 'GRAMMAR' ? <IconRuler2 size={16} /> :
+                ex.type === 'LISTENING' ? <IconHeadphones size={16} /> : ex.type === 'READING' ? <IconBook2 size={16} /> :
+                  ex.type === 'WRITING' ? <IconNotes size={16} /> : ex.type === 'SPEAKING' ? <IconMicrophone2 size={16} /> : <IconClipboardText size={16} />}
               {' '}{ex.title || `Bài ${i + 1}`}
             </button>
           ))}
@@ -912,7 +913,7 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
         <button onClick={onBack} style={{
           padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
           background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
-        }}>← Nội dung</button>
+        }}><><IconArrowLeft size={16} /> Nội dung</></button>
         {!showResult ? (
           <button onClick={() => setShowResult(true)} disabled={!answerValue}
             style={{
@@ -929,7 +930,7 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
             background: '#2563eb',
             color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
           }}>
-            Tiếp tục Test →
+            <>Tiếp tục Test <IconArrowRight size={16} /></>
           </button>
         )}
       </div>
@@ -993,13 +994,13 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
   if (!test) {
     return (
       <div style={{ textAlign: 'center', padding: 60, background: 'white', borderRadius: 16 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 12 }}>📝</div>
+        <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconNotes size={16} /></div>
         <p style={{ color: '#64748b', fontWeight: 600 }}>Chưa có mini test cho bài học này.</p>
         <button onClick={onNext} style={{
           padding: '12px 32px', borderRadius: 10, border: 'none',
           background: '#2563eb',
           color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', marginTop: 12
-        }}>Xem kết quả →</button>
+        }}><>Xem kết quả <IconArrowRight size={16} /></></button>
       </div>
     );
   }
@@ -1013,7 +1014,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           background: result.passed ? '#2563eb' : '#2563eb',
           borderRadius: 24, color: 'white', padding: 40, maxWidth: 600, margin: '0 auto 20px',
         }}>
-          <div style={{ fontSize: '4rem', marginBottom: 12 }}>{result.passed ? '🎉' : '💪'}</div>
+          <div style={{ fontSize: '4rem', marginBottom: 12 }}>{result.passed ? <IconConfetti size={16} /> : <IconBarbell size={16} />}</div>
           <h2 style={{ margin: '0 0 8px', fontSize: '1.8rem', fontWeight: 900 }}>
             {result.passed ? 'Chúc mừng!' : 'Cố gắng hơn!'}
           </h2>
@@ -1022,9 +1023,9 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 32 }}>
             {[
-              { label: 'Điểm', value: `${result.score}%`, icon: '⭐' },
-              { label: 'Đúng', value: `${result.correctAnswers}/${result.totalQuestions}`, icon: '✓' },
-              { label: 'Thời gian', value: formatTime(result.timeSpentSeconds), icon: '⏱' },
+              { label: 'Điểm', value: `${result.score}%`, icon: <IconStar size={18} /> },
+              { label: 'Đúng', value: `${result.correctAnswers}/${result.totalQuestions}`, icon: <IconCheck size={18} /> },
+              { label: 'Thời gian', value: formatTime(result.timeSpentSeconds), icon: <IconStopwatch size={18} /> },
             ].map((s, i) => (
               <div key={i} style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: '2rem', marginBottom: 4 }}>{s.icon}</div>
@@ -1038,7 +1039,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
         {/* Question results */}
         {result.questionResults?.length > 0 && (
           <div style={{ background: 'white', borderRadius: 16, padding: 20, marginBottom: 16, textAlign: 'left', maxWidth: 600, margin: '0 auto' }}>
-            <h3 style={{ margin: '0 0 16px', fontWeight: 800 }}>📋 Chi tiết đáp án</h3>
+            <h3 style={{ margin: '0 0 16px', fontWeight: 800 }}><><IconClipboardText size={16} /> Chi tiết đáp án</></h3>
             {result.questionResults.map((qr, i) => (
               <div key={i} style={{
                 padding: 12, borderRadius: 12, marginBottom: 8,
@@ -1046,7 +1047,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
                 border: `1px solid ${qr.correct ? '#bbf7d0' : '#fecaca'}`
               }}>
                 <div style={{ fontWeight: 700, color: qr.correct ? '#15803d' : '#dc2626', marginBottom: 4 }}>
-                  {qr.correct ? '✓' : '✗'} Câu {i + 1}: {qr.question}
+                  {qr.correct ? <IconCheck size={16} /> : <IconX size={16} />} Câu {i + 1}: {qr.question}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
                   Đáp án của bạn: <strong>{qr.userAnswer || '(trống)'}</strong>
@@ -1061,7 +1062,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
           <button onClick={onBack} style={{
             padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
             background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer',
-          }}>← Quay lại</button>
+          }}><><IconArrowLeft size={16} /> Quay lại</></button>
           {!result.passed && (
             <button onClick={() => { setResult(null); setAnswers({}); setCurrentQ(0); setTimeLeft((test.durationMinutes || 15) * 60); }}
               style={{
@@ -1078,7 +1079,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
               background: '#2563eb',
               color: 'white', fontWeight: 700, cursor: 'pointer',
             }}>
-              Xem kết quả → 🎯
+              <>Xem kết quả <IconArrowRight size={16} /> <IconTarget size={16} /></>
             </button>
           )}
         </div>
@@ -1100,14 +1101,14 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
         marginBottom: 16, flexWrap: 'wrap', gap: 10
       }}>
         <h3 style={{ margin: 0, fontWeight: 800, color: '#1a202c', fontSize: '1.1rem' }}>
-          🧪 {test.title || 'Mini Test'}
+          <IconTestPipe size={16} /> {test.title || 'Mini Test'}
         </h3>
         <div style={{
           padding: '8px 16px', borderRadius: 10, fontWeight: 800,
           fontFamily: 'monospace', fontSize: '1.1rem', ...timerColor,
           display: 'flex', alignItems: 'center', gap: 6
         }}>
-          ⏱ {formatTime(timeLeft)}
+          <IconStopwatch size={16} /> {formatTime(timeLeft)}
         </div>
       </div>
 
@@ -1176,17 +1177,17 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
             padding: '8px 16px', borderRadius: 8, border: '2px solid #e2e8f0',
             background: 'white', color: '#64748b', fontWeight: 600, cursor: 'pointer',
             opacity: currentQ === 0 ? 0.5 : 1
-          }}>←</button>
+          }}><IconArrowLeft size={16} /></button>
 
         {currentQ < questions.length - 1 ? (
           <button onClick={() => setCurrentQ(prev => prev + 1)}
             style={{ padding: '8px 24px', borderRadius: 8, border: 'none', background: '#667eea', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
-            Tiếp →
+            <>Tiếp <IconArrowRight size={16} /></>
           </button>
         ) : (
           <button onClick={handleSubmit} disabled={submitting}
             style={{ padding: '8px 24px', borderRadius: 8, border: 'none', background: '#2563EB', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
-            {submitting ? 'Đang nộp...' : '✓ Nộp bài'}
+            {submitting ? 'Đang nộp...' : <><IconCheck size={16} /> Nộp bài</>}
           </button>
         )}
       </div>
@@ -1201,9 +1202,9 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
   const timeSpentMin = Math.round((progress?.timeSpentSeconds || 0) / 60);
 
   const sections = [
-    { label: 'Nội dung', done: progress?.contentViewed, icon: '📖', color: '#667eea' },
-    { label: 'Bài tập', done: progress?.exercisesCompleted, icon: '✏️', color: '#3b82f6' },
-    { label: 'Mini Test', done: progress?.testCompleted, icon: '🧪', color: '#06b6d4' },
+    { label: 'Nội dung', done: progress?.contentViewed, icon: <IconBook2 size={18} />, color: '#667eea' },
+    { label: 'Bài tập', done: progress?.exercisesCompleted, icon: <IconPencil size={18} />, color: '#3b82f6' },
+    { label: 'Mini Test', done: progress?.testCompleted, icon: <IconTestPipe size={18} />, color: '#06b6d4' },
   ];
 
   const completionPct = Math.round(
@@ -1216,7 +1217,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
         background: completed ? '#2563eb' : '#2563eb',
         borderRadius: 24, color: 'white', padding: 40, maxWidth: 600, margin: '0 auto 20px',
       }}>
-        <div style={{ fontSize: '4rem', marginBottom: 16 }}>{completed ? '🎉' : '💪'}</div>
+        <div style={{ fontSize: '4rem', marginBottom: 16 }}>{completed ? <IconConfetti size={16} /> : <IconBarbell size={16} />}</div>
         <h2 style={{ margin: '0 0 8px', fontSize: '1.8rem', fontWeight: 900 }}>
           {completed ? 'Chúc mừng bạn!' : 'Đã hoàn thành bài học!'}
         </h2>
@@ -1226,9 +1227,9 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginBottom: 24, flexWrap: 'wrap' }}>
           {[
-            { label: 'Điểm', value: totalScore || progress?.exerciseScore || 0, icon: '⭐' },
-            { label: 'Thời gian', value: `${timeSpentMin} phút`, icon: '⏱' },
-            { label: 'Hoàn thành', value: `${completionPct}%`, icon: '✅' },
+            { label: 'Điểm', value: totalScore || progress?.exerciseScore || 0, icon: <IconStar size={18} /> },
+            { label: 'Thời gian', value: `${timeSpentMin} phút`, icon: <IconStopwatch size={18} /> },
+            { label: 'Hoàn thành', value: `${completionPct}%`, icon: <IconCircleCheck size={18} /> },
           ].map((s, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '2rem', marginBottom: 4 }}>{s.icon}</div>
@@ -1245,7 +1246,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
               background: s.done ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.1)',
               fontSize: '0.85rem', fontWeight: 700,
             }}>
-              {s.done ? '✓' : '○'} {s.icon} {s.label}
+              {s.done ? <IconCheck size={16} /> : '○'} {s.icon} {s.label}
             </div>
           ))}
         </div>
@@ -1283,7 +1284,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
           background: '#fef3c7', borderRadius: 16, padding: '16px 20px', margin: '0 auto 20px',
           maxWidth: 600, color: '#92400e', fontWeight: 600, fontSize: '0.95rem'
         }}>
-          💬 {progress.completionMessage}
+          <IconMessage size={16} /> {progress.completionMessage}
         </div>
       )}
 
@@ -1292,7 +1293,7 @@ function ResultSection({ lesson, progress, onRetry, onBack }) {
           padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
           background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer',
           display: 'flex', alignItems: 'center', gap: 6
-        }}>← Quay lại</button>
+        }}><><IconArrowLeft size={16} /> Quay lại</></button>
         <button onClick={onRetry} style={{
           padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
           background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer',
@@ -1340,10 +1341,10 @@ export default function LessonPage() {
   const [exercises, setExercises] = useState([]);
 
   const STEPS = [
-    { id: 'content', label: '📖 Nội dung', icon: '📖' },
-    { id: 'exercise', label: '✏️ Luyện tập', icon: '✏️' },
-    { id: 'test', label: '🧪 Mini Test', icon: '🧪' },
-    { id: 'result', label: '🎯 Kết quả', icon: '🎯' },
+    { id: 'content', label: "Nội dung", icon: <IconBook2 size={18} /> },
+    { id: 'exercise', label: "Luyện tập", icon: <IconPencil size={18} /> },
+    { id: 'test', label: "Mini Test", icon: <IconTestPipe size={18} /> },
+    { id: 'result', label: "Kết quả", icon: <IconTarget size={18} /> },
   ];
 
   const loadLesson = useCallback(async () => {
@@ -1405,7 +1406,7 @@ export default function LessonPage() {
   if (loading) {
     return (
       <div style={{ textAlign: 'center', padding: 80 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>📚</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconBooks size={16} /></div>
         <p style={{ color: 'var(--text-secondary)', fontWeight: 600, fontSize: '1.1rem' }}>
           Đang tải bài học...
         </p>
@@ -1416,12 +1417,12 @@ export default function LessonPage() {
   if (error || !lesson) {
     return (
       <div style={{ textAlign: 'center', padding: 80 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>😕</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconMoodEmpty size={16} /></div>
         <p style={{ color: 'var(--danger)', fontWeight: 600 }}>{error || 'Không tìm thấy bài học'}</p>
         <button onClick={() => navigate(-1)} style={{
           padding: '10px 24px', borderRadius: 10, border: 'none',
           background: 'var(--primary)', color: 'white', fontWeight: 700, cursor: 'pointer', marginTop: 16
-        }}>← Quay lại</button>
+        }}><><IconArrowLeft size={16} /> Quay lại</></button>
       </div>
     );
   }
@@ -1455,7 +1456,7 @@ export default function LessonPage() {
           </h1>
           {progress?.lessonCompleted && (
             <span style={{ fontSize: '0.75rem', color: '#2563EB', fontWeight: 700 }}>
-              ✓ Hoàn thành
+              <><IconCheck size={16} /> Hoàn thành</>
             </span>
           )}
         </div>
@@ -1467,7 +1468,7 @@ export default function LessonPage() {
                 padding: '8px 12px', borderRadius: 8, border: '1px solid #e2e8f0',
                 background: 'white', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, color: '#64748b'
               }}>
-              ← {String(lesson.navigation.previousTitle || '').substring(0, 15)}
+              <IconArrowLeft size={16} /> {String(lesson.navigation.previousTitle || '').substring(0, 15)}
             </button>
           )}
           {lesson.navigation?.nextId && (
@@ -1477,7 +1478,7 @@ export default function LessonPage() {
                 background: '#667eea', color: 'white', cursor: 'pointer',
                 fontSize: '0.8rem', fontWeight: 700
               }}>
-              {String(lesson.navigation.nextTitle || '').substring(0, 15)} →
+              {String(lesson.navigation.nextTitle || '').substring(0, 15)} <IconArrowRight size={16} />
             </button>
           )}
         </div>

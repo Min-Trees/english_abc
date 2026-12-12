@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconArrowLeft, IconArrowRight, IconBarbell, IconBooks, IconChartBar, IconCircleCheck, IconCircleX, IconClipboardText, IconConfetti, IconMessage, IconRefresh, IconRobot, IconSparkles, IconThumbUp } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -42,11 +43,11 @@ function getScoreBg(score) {
 }
 
 function getEncouragement(score) {
-  if (score >= 9) return '🌟 Xuất sắc! Bạn nắm vững bài học này!';
-  if (score >= 8) return '🎉 Tốt lắm! Hãy tiếp tục phát huy!';
-  if (score >= 6) return '👍 Khá tốt! Cần ôn tập thêm một chút.';
-  if (score >= 5) return '💪 Cố gắng hơn nữa nhé!';
-  return '📚 Hãy học lại bài và thử lại nhé!';
+  if (score >= 9) return <><IconSparkles size={16} /> Xuất sắc! Bạn nắm vững bài học này!</>;
+  if (score >= 8) return <><IconConfetti size={16} /> Tốt lắm! Hãy tiếp tục phát huy!</>;
+  if (score >= 6) return <><IconThumbUp size={16} /> Khá tốt! Cần ôn tập thêm một chút.</>;
+  if (score >= 5) return <><IconBarbell size={16} /> Cố gắng hơn nữa nhé!</>;
+  return <><IconBooks size={16} /> Hãy học lại bài và thử lại nhé!</>;
 }
 
 export default function ResultSection({ result, isTest, onNext, onRetry, onBack }) {
@@ -54,7 +55,7 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
     return (
       <div style={S.container}>
         <div style={{ ...S.card, textAlign: 'center', padding: 60 }}>
-          <div style={{ fontSize: '3rem', marginBottom: 16 }}>📊</div>
+          <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconChartBar size={16} /></div>
           <p style={{ color: '#64748b' }}>Không có kết quả để hiển thị.</p>
         </div>
       </div>
@@ -86,7 +87,7 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
         </div>
 
         <div style={{ ...S.badge, ...(passed ? S.badgePass : S.badgeFail) }}>
-          {isTest ? (passed ? '✅ ĐẠT' : '❌ CHƯA ĐẠT') : '📊 KẾT QUẢ'}
+          {isTest ? (passed ? <><IconCircleCheck size={16} /> ĐẠT</> : <><IconCircleX size={16} /> CHƯA ĐẠT</>) : <><IconChartBar size={16} /> KẾT QUẢ</>}
         </div>
 
         <h2 style={S.title}>
@@ -122,7 +123,7 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
         {aiGrading && (
           <div style={S.aiBox}>
             <div style={S.aiTitle}>
-              🤖 Kết quả chấm bằng AI
+              <><IconRobot size={16} /> Kết quả chấm bằng AI</>
             </div>
             <div style={S.aiScore}>
               Điểm trung bình AI: {aiGrading.score}/10
@@ -133,7 +134,7 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
 
         {questionResults.length > 0 && (
           <div style={S.questionResults}>
-            <div style={S.qrTitle}>📋 Chi tiết từng câu</div>
+            <div style={S.qrTitle}><><IconClipboardText size={16} /> Chi tiết từng câu</></div>
             {questionResults.map((r, i) => (
               <div
                 key={i}
@@ -149,17 +150,17 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
                 <div style={S.qrAnswers}>
                   {r.correct !== null && (
                     <span>
-                      {r.correct ? '✅ Đúng' : `❌ Sai`} | Đáp án: {r.correctAnswer}
+                      {r.correct ? <><IconCircleCheck size={16} /> Đúng</> : `Sai`} | Đáp án: {r.correctAnswer}
                       {r.correct === false && ` | Bạn: ${r.userAnswer || '(trống)'}`}
                     </span>
                   )}
                   {r.aiScore !== undefined && (
-                    <span> | 🤖 AI: {r.aiScore}/10</span>
+                    <span> <>| <IconRobot size={16} /> AI:</> {r.aiScore}/10</span>
                   )}
                 </div>
                 {r.aiFeedback && (
                   <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: 4, fontStyle: 'italic' }}>
-                    💬 {r.aiFeedback}
+                    <IconMessage size={16} /> {r.aiFeedback}
                   </div>
                 )}
               </div>
@@ -168,9 +169,9 @@ export default function ResultSection({ result, isTest, onNext, onRetry, onBack 
         )}
 
         <div style={S.navBtns}>
-          {onBack && <button style={S.btnSecondary} onClick={onBack}>← Quay lại</button>}
-          {onRetry && <button style={S.btnSecondary} onClick={onRetry}>🔄 Làm lại</button>}
-          {onNext && <button style={{ ...S.btnPrimary, ...S.btnSuccess }} onClick={onNext}>→ Tiếp tục</button>}
+          {onBack && <button style={S.btnSecondary} onClick={onBack}><><IconArrowLeft size={16} /> Quay lại</></button>}
+          {onRetry && <button style={S.btnSecondary} onClick={onRetry}><><IconRefresh size={16} /> Làm lại</></button>}
+          {onNext && <button style={{ ...S.btnPrimary, ...S.btnSuccess }} onClick={onNext}><><IconArrowRight size={16} /> Tiếp tục</></button>}
         </div>
       </div>
     </div>

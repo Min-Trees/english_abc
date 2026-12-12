@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, LogOut, User } from 'lucide-react';
+import { BookOpen, LogOut, User } from './icons';
 import NotificationBell from './NotificationBell';
 
 export default function Navbar() {

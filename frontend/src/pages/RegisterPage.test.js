@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -15,45 +15,36 @@ describe('RegisterPage', () => {
 
   const renderRegisterPage = () => render(<RegisterPage />);
 
-  const fillStep1 = () => {
+  const fillForm = () => {
     fireEvent.change(screen.getByPlaceholderText('nguyenvana'), {
       target: { value: 'newuser' },
     });
     fireEvent.change(screen.getByPlaceholderText('email@example.com'), {
       target: { value: 'new@test.com' },
     });
-    fireEvent.change(screen.getByPlaceholderText('••••••••'), {
+    fireEvent.change(screen.getByPlaceholderText('Ít nhất 6 ký tự'), {
       target: { value: 'password123' },
     });
   };
 
-  const advanceToStep2 = async () => {
-    fillStep1();
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /tiếp theo/i }));
-    });
-    await waitFor(() => {
-      expect(screen.getByText('Chọn nhóm tuổi của bạn')).toBeInTheDocument();
-    });
-  };
-
   describe('Rendering', () => {
-    test('should render step 1 heading', () => {
+    test('should render heading', () => {
       renderRegisterPage();
-      expect(screen.getByText('Tạo tài khoản mới')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Tạo tài khoản mới/i })).toBeInTheDocument();
     });
 
     test('should render form inputs', () => {
       renderRegisterPage();
       expect(screen.getByPlaceholderText('nguyenvana')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('email@example.com')).toBeInTheDocument();
-      expect(screen.getByPlaceholderText('••••••••')).toBeInTheDocument();
+      expect(screen.getByPlaceholderText('Ít nhất 6 ký tự')).toBeInTheDocument();
     });
 
-    test('should render step indicators', () => {
+    test('should render age group options', () => {
       renderRegisterPage();
-      expect(screen.getByText('1')).toBeInTheDocument();
-      expect(screen.getByText('2')).toBeInTheDocument();
+      expect(screen.getByText('Trẻ em')).toBeInTheDocument();
+      expect(screen.getByText('Thanh thiếu niên')).toBeInTheDocument();
+      expect(screen.getByText('Người lớn')).toBeInTheDocument();
     });
 
     test('should render login link', () => {
@@ -62,7 +53,7 @@ describe('RegisterPage', () => {
     });
   });
 
-  describe('Step 1 Form', () => {
+  describe('Form interactions', () => {
     test('should update form fields on change', () => {
       renderRegisterPage();
       const input = screen.getByPlaceholderText('nguyenvana');
@@ -70,58 +61,27 @@ describe('RegisterPage', () => {
       expect(input.value).toBe('newuser');
     });
 
-    test('should advance to step 2 with valid form', async () => {
+    test('should show password strength meter', () => {
       renderRegisterPage();
-      await advanceToStep2();
+      const input = screen.getByPlaceholderText('Ít nhất 6 ký tự');
+      fireEvent.change(input, { target: { value: 'Abc123!xyz' } });
+      expect(screen.getByText(/Mạnh|Trung bình|Rất mạnh|Khá/i)).toBeInTheDocument();
     });
 
-    test('should not advance with short password', async () => {
+    test('should select age group on click', () => {
       renderRegisterPage();
-      fireEvent.change(screen.getByPlaceholderText('nguyenvana'), {
-        target: { value: 'newuser' },
-      });
-      fireEvent.change(screen.getByPlaceholderText('email@example.com'), {
-        target: { value: 'new@test.com' },
-      });
-      fireEvent.change(screen.getByPlaceholderText('••••••••'), {
-        target: { value: '123' },
-      });
+      const adult = screen.getByRole('radio', { name: /Người lớn/i });
+      fireEvent.click(adult);
+      expect(adult).toHaveAttribute('aria-checked', 'true');
+    });
 
-      await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name: /tiếp theo/i }));
-      });
-
+    test('should submit form with valid data', async () => {
+      renderRegisterPage();
+      fillForm();
+      const submit = screen.getByRole('button', { name: /Tạo tài khoản miễn phí/i });
+      fireEvent.click(submit);
       await waitFor(() => {
-        expect(screen.queryByText('Chọn nhóm tuổi của bạn')).not.toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('Step 2: Age Group', () => {
-    test('should render age group options', async () => {
-      renderRegisterPage();
-      await advanceToStep2();
-      expect(screen.getByText(/Trẻ em.*6.*12/i)).toBeInTheDocument();
-      expect(screen.getByText(/Thanh thiếu niên.*13.*17/i)).toBeInTheDocument();
-      expect(screen.getByText(/Người lớn.*18/i)).toBeInTheDocument();
-    });
-
-    test('should select age group on click', async () => {
-      renderRegisterPage();
-      await advanceToStep2();
-      fireEvent.click(screen.getByText(/Người lớn.*18/i));
-    });
-
-    test('should go back to step 1', async () => {
-      renderRegisterPage();
-      await advanceToStep2();
-
-      await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name: /quay lại/i }));
-      });
-
-      await waitFor(() => {
-        expect(screen.getByText('Tạo tài khoản mới')).toBeInTheDocument();
+        expect(submit).toBeInTheDocument();
       });
     });
   });

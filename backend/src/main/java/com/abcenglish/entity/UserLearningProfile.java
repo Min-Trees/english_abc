@@ -25,6 +25,20 @@ public class UserLearningProfile {
 
     private String currentCefrLevel = "B1";
 
+    // ===== Onboarding survey (khảo sát trước khi kiểm tra đầu vào) =====
+    private String selfAssessedLevel;        // A1..C2 - tự đánh giá
+    private String targetLevel;              // A2..C2 - mong muốn đạt
+    private String studyPurpose;             // WORK, EXAM, TRAVEL, STUDY, OTHER
+    private String interests;                // CSV: TECHNOLOGY, BUSINESS, TRAVEL,...
+    private Boolean onboardingCompleted = false;
+
+    // ===== Placement test (TOEIC-style) =====
+    private Boolean placementCompleted = false;
+    private Integer placementScore;          // 10 - 990
+    private Integer placementListeningScore; // 5 - 495
+    private Integer placementReadingScore;   // 5 - 495
+    private LocalDateTime placementCompletedAt;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -67,6 +81,26 @@ public class UserLearningProfile {
     public void setSpeakingScore(Double speakingScore) { this.speakingScore = speakingScore; }
     public String getCurrentCefrLevel() { return currentCefrLevel; }
     public void setCurrentCefrLevel(String currentCefrLevel) { this.currentCefrLevel = currentCefrLevel; }
+    public String getSelfAssessedLevel() { return selfAssessedLevel; }
+    public void setSelfAssessedLevel(String selfAssessedLevel) { this.selfAssessedLevel = selfAssessedLevel; }
+    public String getTargetLevel() { return targetLevel; }
+    public void setTargetLevel(String targetLevel) { this.targetLevel = targetLevel; }
+    public String getStudyPurpose() { return studyPurpose; }
+    public void setStudyPurpose(String studyPurpose) { this.studyPurpose = studyPurpose; }
+    public String getInterests() { return interests; }
+    public void setInterests(String interests) { this.interests = interests; }
+    public Boolean getOnboardingCompleted() { return onboardingCompleted; }
+    public void setOnboardingCompleted(Boolean onboardingCompleted) { this.onboardingCompleted = onboardingCompleted; }
+    public Boolean getPlacementCompleted() { return placementCompleted; }
+    public void setPlacementCompleted(Boolean placementCompleted) { this.placementCompleted = placementCompleted; }
+    public Integer getPlacementScore() { return placementScore; }
+    public void setPlacementScore(Integer placementScore) { this.placementScore = placementScore; }
+    public Integer getPlacementListeningScore() { return placementListeningScore; }
+    public void setPlacementListeningScore(Integer placementListeningScore) { this.placementListeningScore = placementListeningScore; }
+    public Integer getPlacementReadingScore() { return placementReadingScore; }
+    public void setPlacementReadingScore(Integer placementReadingScore) { this.placementReadingScore = placementReadingScore; }
+    public LocalDateTime getPlacementCompletedAt() { return placementCompletedAt; }
+    public void setPlacementCompletedAt(LocalDateTime placementCompletedAt) { this.placementCompletedAt = placementCompletedAt; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Mic, Square, Play, Pause, Trash2, Upload, CheckCircle, AlertCircle, RefreshCw } from 'lucide-react';
+import { Mic, Square, Play, Pause, Trash2, Upload, CheckCircle, AlertCircle, RefreshCw } from '../icons';
 
 const SpeakingRecorder = ({
   question = '',

@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # ABC English - Quick Start & Full Database Restore Script
 # Compatible with Windows PowerShell 5.1+ and PowerShell 7+
 # ============================================================
@@ -53,7 +53,7 @@ function Sync-Environment {
         $frontendEnvContent = @"
 REACT_APP_API_URL=http://localhost:8085/api
 REACT_APP_WS_URL=http://localhost:8085
-PORT=3001
+PORT=3000
 "@
         Set-Content -Path $frontendEnvPath -Value $frontendEnvContent -Encoding UTF8
         Write-Success "Created $frontendEnvPath"
@@ -105,7 +105,7 @@ MAIL_USERNAME=noreply@example.com
 MAIL_PASSWORD=your_email_password
 REDIS_HOST=localhost
 REDIS_PORT=6379
-APP_BASE_URL=http://localhost:3001
+APP_BASE_URL=http://localhost:3000
 "@
         Set-Content -Path $backendEnvPath -Value $backendEnvContent -Encoding UTF8
         Write-Success "Created $backendEnvPath"
@@ -314,8 +314,8 @@ function Install-Dependencies {
 }
 
 function Kill-Ports {
-    Write-Step "Clearing ports 8085 (Backend) and 3001 (Frontend)..."
-    foreach ($port in @(8085, 3001)) {
+    Write-Step "Clearing ports 8085 (Backend) and 3000 (Frontend)..."
+    foreach ($port in @(8085, 3000)) {
         $pids = @()
         try {
             $pids = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
@@ -370,14 +370,14 @@ function Test-HttpOk {
 
 function Show-Status {
     $beUp = Test-HttpOk "http://localhost:8085/api/health"
-    $fePort = netstat -ano 2>$null | Select-String ":3001\s+.*LISTENING"
+    $fePort = netstat -ano 2>$null | Select-String ":3000\s+.*LISTENING"
 
     Write-Host ""
     if ($beUp) { Write-Success "Backend  (http://localhost:8085/api): RUNNING" }
     else       { Write-Warn    "Backend  (http://localhost:8085/api): STOPPED / STARTING" }
 
-    if ($fePort) { Write-Success "Frontend (http://localhost:3001):     RUNNING" }
-    else         { Write-Warn    "Frontend (http://localhost:3001):     STOPPED / STARTING" }
+    if ($fePort) { Write-Success "Frontend (http://localhost:3000):     RUNNING" }
+    else         { Write-Warn    "Frontend (http://localhost:3000):     STOPPED / STARTING" }
     Write-Host ""
 }
 
@@ -413,15 +413,15 @@ function Start-Backend {
 }
 
 function Start-Frontend {
-    Write-Step "Starting Frontend (React on port 3001)..."
-    $feCmd = "Set-Location '$FRONTEND_DIR'; `$env:PORT='3001'; `$env:BROWSER='none'; npm start"
+    Write-Step "Starting Frontend (React on port 3000)..."
+    $feCmd = "Set-Location '$FRONTEND_DIR'; `$env:PORT='3000'; `$env:BROWSER='none'; npm start"
     $null = Start-Process powershell.exe -WorkingDirectory $FRONTEND_DIR -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $feCmd -PassThru -WindowStyle Normal
 
-    Write-Step "Waiting for Frontend dev server (http://localhost:3001)..."
+    Write-Step "Waiting for Frontend dev server (http://localhost:3000)..."
     $maxWait = 90
     $waited  = 0
     while ($waited -lt $maxWait) {
-        if (Test-HttpOk "http://localhost:3001") {
+        if (Test-HttpOk "http://localhost:3000") {
             Write-Success "Frontend is UP and ready! (${waited}s)"
             return $true
         }
@@ -461,7 +461,7 @@ function Start-All {
     Write-Host "======================================================" -ForegroundColor Green
     Write-Host "  ABC ENGLISH IS READY!" -ForegroundColor Green
     Write-Host "======================================================" -ForegroundColor Green
-    Write-Host "  Frontend : http://localhost:3001"
+    Write-Host "  Frontend : http://localhost:3000"
     Write-Host "  Backend  : http://localhost:8085/api"
     Write-Host "  Demo Admin   : admin / admin123"
     Write-Host "  Demo Student : student / student123"
@@ -471,8 +471,8 @@ function Start-All {
     Show-Status
 
     if (-not $NoBrowser -and $feReady) {
-        Write-Step "Opening http://localhost:3001 in default browser..."
-        Start-Process "http://localhost:3001"
+        Write-Step "Opening http://localhost:3000 in default browser..."
+        Start-Process "http://localhost:3000"
     }
 }
 
@@ -498,7 +498,7 @@ switch ($Action) {
         Write-Host "Usage: .\run.ps1 [start|stop|status|setup|import-db] [-ForceImportDb] [-NoBrowser]"
         Write-Host "  start      - Setup env, auto-import DB if empty, start BE+FE, open browser"
         Write-Host "  import-db  - Force restore full PostgreSQL snapshot (database\abcenglish_full.sql)"
-        Write-Host "  stop       - Stop Backend (8085) and Frontend (3001)"
+        Write-Host "  stop       - Stop Backend (8085) and Frontend (3000)"
         Write-Host "  status     - Check Backend & Frontend health"
         Write-Host "  setup      - Setup .env, DB, and npm dependencies without starting servers"
         Write-Host ""

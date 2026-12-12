@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
-import { Menu, BookOpen, Sun, Moon, Flame, Zap, Search } from 'lucide-react';
+import { Menu, BookOpen, Sun, Moon, Flame, Zap, Search } from '../icons';
 
 export default function MobileHeader({ onOpenDrawer }) {
   const { user } = useAuth();

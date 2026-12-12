@@ -3,6 +3,7 @@ package com.abcenglish.controller;
 import com.abcenglish.dto.AuthRequest;
 import com.abcenglish.dto.RegisterRequest;
 import com.abcenglish.service.AuthService;
+import com.abcenglish.service.GoogleAuthService;
 import com.abcenglish.service.JwtService;
 import com.abcenglish.service.NotificationService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,12 +21,15 @@ public class AuthController {
     private final AuthService authService;
     private final JwtService jwtService;
     private final NotificationService notificationService;
+    private final GoogleAuthService googleAuthService;
 
     public AuthController(AuthService authService, JwtService jwtService,
-                          NotificationService notificationService) {
+                          NotificationService notificationService,
+                          GoogleAuthService googleAuthService) {
         this.authService = authService;
         this.jwtService = jwtService;
         this.notificationService = notificationService;
+        this.googleAuthService = googleAuthService;
     }
 
     @PostMapping("/register")
@@ -159,14 +163,63 @@ public class AuthController {
     }
 
     /**
-     * Đăng nhập bằng mạng xã hội. Hiện chưa tích hợp nhà cung cấp OAuth,
-     * endpoint trả lỗi có kiểm soát thay vì 500.
+     * Đăng nhập bằng mạng xã hội khác (ngoài Google).
+     * Google có endpoint riêng: POST /api/auth/google.
      */
     @PostMapping("/social/{provider}")
     public ResponseEntity<Map<String, Object>> socialLogin(@PathVariable String provider,
                                                             @RequestBody(required = false) Map<String, Object> body) {
+        if ("google".equalsIgnoreCase(provider)) {
+            return googleLogin(body == null ? new LinkedHashMap<>() : body);
+        }
         return ResponseEntity.status(501).body(error(
-                "Đăng nhập qua " + provider + " chưa được cấu hình trên máy chủ này"));
+                "Đăng nhập qua " + provider + " chưa được hỗ trợ trên máy chủ này"));
+    }
+
+    /**
+     * Đăng nhập bằng Google (Google Sign-In / Google Identity Services).
+     *
+     * Frontend gửi `credential` (ID token do Google phát hành).
+     * Server xác minh token với Google rồi tạo/đăng nhập tài khoản tương ứng.
+     */
+    @PostMapping("/google")
+    public ResponseEntity<Map<String, Object>> googleLogin(@RequestBody Map<String, Object> body) {
+        Object credential = body.get("credential");
+        if (credential == null) credential = body.get("idToken");
+        if (credential == null || credential.toString().isBlank()) {
+            return ResponseEntity.badRequest().body(error("Thiếu Google credential"));
+        }
+
+        GoogleAuthService.GoogleProfile profile;
+        try {
+            profile = googleAuthService.verify(credential.toString());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(401).body(error(e.getMessage()));
+        }
+
+        Map<String, Object> result = authService.loginWithGoogle(profile.email, profile.name, profile.picture);
+        if ((Boolean) result.get("success")) {
+            try {
+                Object dataObj = result.get("data");
+                if (dataObj instanceof com.abcenglish.dto.AuthResponse authResponse
+                        && Boolean.TRUE.equals(result.get("newUser"))) {
+                    notificationService.sendWelcome(authResponse.getUserId(), authResponse.getUsername());
+                }
+            } catch (Exception ignored) { }
+            return ResponseEntity.ok(result);
+        }
+        return ResponseEntity.status(401).body(result);
+    }
+
+    /** Cho frontend biết Google Sign-In đã được cấu hình hay chưa. */
+    @GetMapping("/google/config")
+    public ResponseEntity<Map<String, Object>> googleConfig() {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", true);
+        body.put("enabled", googleAuthService.isConfigured());
+        // Client ID là thông tin công khai, an toàn để trả về cho browser.
+        body.put("clientId", googleAuthService.getClientId());
+        return ResponseEntity.ok(body);
     }
 
     private Map<String, Object> error(String message) {

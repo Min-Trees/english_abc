@@ -6,11 +6,12 @@ import {
   Clock, AlertCircle, CheckCircle, XCircle, ChevronLeft, ChevronRight,
   Send, BookOpen, Brain, Target, Award, Eye, Mic, FileText, List,
   ArrowLeft, Lock, Play, Pause
-} from 'lucide-react';
+} from '../components/icons';
 import Timer from '../components/exercises/Timer';
 import QuestionNavigator from '../components/exercises/QuestionNavigator';
 import WritingEditor from '../components/exercises/WritingEditor';
 import SpeakingRecorder from '../components/exercises/SpeakingRecorder';
+import { IconNotes } from '@tabler/icons-react';
 
 const SKILL_COLORS = {
   GRAMMAR: '#2563EB', VOCABULARY: '#3b82f6',
@@ -639,7 +640,7 @@ export default function CompleteTestPage() {
         </div>
       ) : tests.length === 0 ? (
         <div className="clay-card" style={{ padding: 60, textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>📝</div>
+          <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconNotes size={16} /></div>
           <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Không tìm thấy bài kiểm tra</div>
           <p style={{ color: '#718096', fontWeight: 600 }}>Thử thay đổi bộ lọc hoặc quay lại sau</p>
         </div>

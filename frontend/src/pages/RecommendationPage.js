@@ -6,9 +6,10 @@ import {
   Brain, Sparkles, Target, CheckCircle, Clock,
   RefreshCw, ArrowRight, Check, Settings,
   RotateCcw, ShieldAlert, Zap, TrendingUp
-} from 'lucide-react';
+} from '../components/icons';
 import { toast } from 'react-toastify';
 import { SkillBar, LoadingState } from '../components/ui';
+import { IconArrowRight, IconBrain, IconBulb, IconCheck, IconTarget, IconX } from '@tabler/icons-react';
 
 export default function RecommendationPage() {
   const { user } = useAuth();
@@ -127,7 +128,7 @@ export default function RecommendationPage() {
       setSelectedAnswer('');
       setQuizResult(null);
     } else {
-      toast.success('🎉 Chúc mừng bạn đã hoàn thành bài ôn tập Sổ tay lỗi sai!');
+      toast.success("Chúc mừng bạn đã hoàn thành bài ôn tập Sổ tay lỗi sai!");
       setQuizMode(false);
     }
   };
@@ -136,7 +137,7 @@ export default function RecommendationPage() {
     return (
       <div className="page-wrap">
         <LoadingState
-          icon="🧠"
+          icon={<IconBrain size={20} />}
           title="AI đang phân tích tiến trình học tập của bạn..."
           subtitle="Đánh giá điểm số 4 kỹ năng và tối ưu hóa lộ trình cá nhân hóa"
         />
@@ -314,7 +315,7 @@ export default function RecommendationPage() {
             <div className="clay-card" style={{ padding: 28, maxWidth: 700, margin: '0 auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                 <span style={{ fontWeight: 800, color: 'var(--brand-blue)', fontSize: '0.88rem' }}>
-                  🎯 BÀI TẬP RỬA HẬN ({quizIndex + 1}/{quizQuestions.length})
+                  <><IconTarget size={16} /> BÀI TẬP RỬA HẬN (</>{quizIndex + 1}/{quizQuestions.length})
                 </span>
                 <button
                   type="button"
@@ -372,10 +373,10 @@ export default function RecommendationPage() {
                   }}
                 >
                   <div style={{ fontWeight: 800, color: quizResult ? 'var(--brand-emerald)' : 'var(--brand-rose)', marginBottom: 6 }}>
-                    {quizResult ? '✓ Chính xác! Bạn đã ghi nhớ thành công.' : '✗ Chưa đúng! Đáp án đúng là: ' + quizQuestions[quizIndex]?.correctAnswer}
+                    {quizResult ? <><IconCheck size={16} /> Chính xác! Bạn đã ghi nhớ thành công.</> : "Chưa đúng! Đáp án đúng là:" + quizQuestions[quizIndex]?.correctAnswer}
                   </div>
                   <div style={{ fontSize: '0.88rem', color: 'var(--text)', lineHeight: 1.5 }}>
-                    💡 <b>Giải thích:</b> {quizQuestions[quizIndex]?.explanation}
+                    <IconBulb size={16} /> <b>Giải thích:</b> {quizQuestions[quizIndex]?.explanation}
                   </div>
                 </div>
               )}
@@ -388,7 +389,7 @@ export default function RecommendationPage() {
                     className="clay-btn clay-btn-primary"
                     style={{ padding: '10px 24px' }}
                   >
-                    {quizIndex < quizQuestions.length - 1 ? 'Câu tiếp theo →' : 'Hoàn thành bài tập ✓'}
+                    {quizIndex < quizQuestions.length - 1 ? <>Câu tiếp theo <IconArrowRight size={16} /></> : <>Hoàn thành bài tập <IconCheck size={16} /></>}
                   </button>
                 </div>
               )}
@@ -474,7 +475,7 @@ export default function RecommendationPage() {
                           background: 'var(--brand-rose-light)',
                           border: '1px solid var(--brand-rose-border, rgba(239, 68, 68, 0.2))'
                         }}>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--brand-rose)', fontWeight: 800, textTransform: 'uppercase' }}>✗ Bạn đã chọn:</div>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--brand-rose)', fontWeight: 800, textTransform: 'uppercase' }}><><IconX size={16} /> Bạn đã chọn:</></div>
                           <div style={{ fontWeight: 800, color: 'var(--brand-rose)', textDecoration: 'line-through', fontSize: '0.92rem', marginTop: 2 }}>{m.userWrongAnswer}</div>
                         </div>
                         <div style={{
@@ -483,7 +484,7 @@ export default function RecommendationPage() {
                           background: 'var(--brand-emerald-light)',
                           border: '1px solid var(--brand-emerald-border, rgba(16, 185, 129, 0.2))'
                         }}>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--brand-emerald)', fontWeight: 800, textTransform: 'uppercase' }}>✓ Đáp án đúng:</div>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--brand-emerald)', fontWeight: 800, textTransform: 'uppercase' }}><><IconCheck size={16} /> Đáp án đúng:</></div>
                           <div style={{ fontWeight: 800, color: 'var(--brand-emerald)', fontSize: '0.92rem', marginTop: 2 }}>{m.correctAnswer}</div>
                         </div>
                       </div>
@@ -496,7 +497,7 @@ export default function RecommendationPage() {
                         color: 'var(--text-secondary)',
                         lineHeight: 1.55,
                       }}>
-                        💡 <b>Giải thích chi tiết:</b> {m.aiExplanation}
+                        <IconBulb size={16} /> <b>Giải thích chi tiết:</b> {m.aiExplanation}
                       </div>
                     </div>
                   ))}

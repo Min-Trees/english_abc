@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { analyticsAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
-import { BarChart2, TrendingUp, Target, Zap, AlertTriangle, CheckCircle } from 'lucide-react';
+import { BarChart2, TrendingUp, Target, Zap, AlertTriangle, CheckCircle } from '../components/icons';
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { PageHeader, StatCard, SkillBar, LoadingState, EmptyState } from '../components/ui';
+import { IconAlertTriangle, IconArrowRight, IconBooks, IconCalendar, IconChartBar, IconNotes, IconStar, IconTrendingUp, IconTrophy } from '@tabler/icons-react';
 
 const SKILL_COLORS = {
   WRITING: '#DBEAFE', SPEAKING: '#2563eb',
@@ -28,7 +29,7 @@ export default function LearningAnalyticsPage() {
   if (loading) {
     return (
       <div className="page-wrap">
-        <LoadingState icon="📊" title="Đang tải dữ liệu..." subtitle="Phân tích tiến độ và điểm mạnh/yếu của bạn" />
+        <LoadingState icon={<IconChartBar size={20} />} title="Đang tải dữ liệu..." subtitle="Phân tích tiến độ và điểm mạnh/yếu của bạn" />
       </div>
     );
   }
@@ -37,7 +38,7 @@ export default function LearningAnalyticsPage() {
     return (
       <div className="page-wrap" style={{ maxWidth: 700 }}>
         <EmptyState
-          icon="📈"
+          icon={<IconTrendingUp size={20} />}
           title="Chưa có dữ liệu"
           subtitle="Hãy hoàn thành ít nhất một bài tập để hệ thống phân tích quá trình học tập của bạn!"
         />
@@ -54,7 +55,7 @@ export default function LearningAnalyticsPage() {
   return (
     <div className="page-wrap">
       <PageHeader
-        icon="📊"
+        icon={<IconChartBar size={20} />}
         title="Thống Kê Học Tập"
         subtitle="Phân tích tiến độ và điểm mạnh/yếu của bạn"
       />
@@ -62,11 +63,11 @@ export default function LearningAnalyticsPage() {
       {/* Summary cards */}
       <div className="grid-auto" style={{ marginBottom: 28 }}>
         {[
-          { icon: '📝', label: 'Bài đã làm', value: data.totalExercises, color: '#2563EB' },
-          { icon: '⭐', label: 'Điểm TB', value: `${data.overallAverage}/10`, color: '#2563eb' },
-          { icon: '📅', label: 'Ngày học', value: data.activeDays, color: '#3b82f6' },
-          { icon: '🏆', label: 'Tổng điểm', value: user?.totalPoints || 0, color: '#DBEAFE' },
-          { icon: '📚', label: 'Level hiện tại', value: data.currentLevel, color: '#3b82f6' },
+          { icon: <IconNotes size={18} />, label: 'Bài đã làm', value: data.totalExercises, color: '#2563EB' },
+          { icon: <IconStar size={18} />, label: 'Điểm TB', value: `${data.overallAverage}/10`, color: '#2563eb' },
+          { icon: <IconCalendar size={18} />, label: 'Ngày học', value: data.activeDays, color: '#3b82f6' },
+          { icon: <IconTrophy size={18} />, label: 'Tổng điểm', value: user?.totalPoints || 0, color: '#DBEAFE' },
+          { icon: <IconBooks size={18} />, label: 'Level hiện tại', value: data.currentLevel, color: '#3b82f6' },
         ].map((stat, i) => (
           <StatCard key={i} icon={stat.icon} label={stat.label} value={stat.value} color={stat.color} />
         ))}
@@ -133,7 +134,7 @@ export default function LearningAnalyticsPage() {
           {data.weakSkills?.length > 0 ? (
             data.weakSkills.map((s, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 12, background: 'rgba(239,68,68,0.06)', border: '2px solid rgba(239,68,68,0.12)', marginBottom: 8 }}>
-                <span style={{ fontSize: '1rem' }}>⚠️</span>
+                <span style={{ fontSize: '1rem' }}><IconAlertTriangle size={16} /></span>
                 <span style={{ fontWeight: 700, color: '#dc2626' }}>{s}</span>
               </div>
             ))
@@ -150,7 +151,7 @@ export default function LearningAnalyticsPage() {
           </h3>
           {data.recommendations?.map((rec, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '10px 14px', borderRadius: 12, background: 'rgba(37, 99, 235,0.06)', border: '2px solid rgba(37, 99, 235,0.12)', marginBottom: 8 }}>
-              <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}>→</span>
+              <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}><IconArrowRight size={16} /></span>
               <span style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>{rec}</span>
             </div>
           ))}

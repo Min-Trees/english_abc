@@ -1,5 +1,6 @@
 import React from 'react';
 import { useToast } from './useReactQuery';
+import { IconMoodEmpty } from '@tabler/icons-react';
 
 export const useApiError = () => {
   const { showToast } = useToast();
@@ -69,7 +70,7 @@ export class ErrorBoundary extends React.Component {
       return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
           <div className="text-center p-8 bg-white rounded-xl shadow-lg max-w-md">
-            <div className="text-6xl mb-4">😕</div>
+            <div className="text-6xl mb-4"><IconMoodEmpty size={16} /></div>
             <h2 className="text-xl font-bold text-gray-800 mb-2">Đã xảy ra lỗi</h2>
             <p className="text-gray-600 mb-4">
               Rất tiếc, đã có lỗi xảy ra. Vui lòng tải lại trang.

@@ -2,40 +2,41 @@ import React, { useState, useRef, useEffect } from 'react';
 import { agentAPI, aiChatAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { Send, BookOpen, MessageCircle, Target, Volume2, Mic, MicOff, RefreshCw, CheckCircle, Sparkles, Award } from 'lucide-react';
+import { Send, BookOpen, MessageCircle, Target, Volume2, Mic, MicOff, RefreshCw, CheckCircle, Sparkles, Award } from '../components/icons';
+import { IconBooks, IconBriefcase, IconBulb, IconCheck, IconCircleCheck, IconHeartHandshake, IconHourglass, IconNotes, IconRobot, IconRuler2, IconSchool, IconTrophy } from '@tabler/icons-react';
 
 const TABS = [
-  { id: 'chat', label: '💬 AI Tutor & Luyện nói', icon: <MessageCircle size={16} /> },
-  { id: 'score', label: '📊 Chấm điểm thông minh', icon: <Target size={16} /> },
-  { id: 'exercise', label: '📝 Tạo bài tập tự động', icon: <BookOpen size={16} /> },
+  { id: 'chat', label: "AI Tutor & Luyện nói", icon: <MessageCircle size={16} /> },
+  { id: 'score', label: "Chấm điểm thông minh", icon: <Target size={16} /> },
+  { id: 'exercise', label: "Tạo bài tập tự động", icon: <BookOpen size={16} /> },
 ];
 
 const PERSONAS = [
   {
     id: 'FRIENDLY',
     name: 'Friendly Partner',
-    icon: '🤝',
+    icon: <IconHeartHandshake size={18} />,
     desc: 'Bạn đồng hành thân thiện luyện giao tiếp hằng ngày',
     prompt: 'You are a friendly, encouraging English conversation partner. Chat naturally, gently correct mistakes, and ask engaging follow-up questions.',
   },
   {
     id: 'IELTS',
     name: 'IELTS Examiner',
-    icon: '👨‍🏫',
+    icon: <IconSchool size={18} />,
     desc: 'Giám khảo IELTS chấm & phỏng vấn phong cách IELTS',
     prompt: 'You are an experienced IELTS examiner. Ask Part 1, 2, or 3 questions, evaluate answers according to Fluency, Lexical Resource, Grammatical Range, and Pronunciation, and give estimated band scores with constructive feedback.',
   },
   {
     id: 'GRAMMAR',
     name: 'Grammar Coach',
-    icon: '📚',
+    icon: <IconBooks size={18} />,
     desc: 'Chuyên gia soi lỗi ngữ pháp và viết câu tự nhiên',
     prompt: 'You are an expert English grammar coach. Analyze the user’s sentences, highlight grammatical errors, explain the rules clearly with examples, and suggest natural native-like alternatives.',
   },
   {
     id: 'BUSINESS',
     name: 'Business English',
-    icon: '💼',
+    icon: <IconBriefcase size={18} />,
     desc: 'Tiếng Anh thương mại, phỏng vấn và viết email',
     prompt: 'You are an executive Business English trainer. Help the user with professional vocabulary, formal email writing, meeting discussions, and interview preparation.',
   },
@@ -54,7 +55,7 @@ export default function AgentPage() {
     <div style={{ maxWidth: 1050, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 28 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-          <span style={{ fontSize: '2.4rem' }}>🤖</span>
+          <span style={{ fontSize: '2.4rem' }}><IconRobot size={16} /></span>
           <div>
             <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', margin: 0 }}>
               AI English Tutor
@@ -110,7 +111,7 @@ function ChatTab() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: 'Xin chào! Tôi là AI Tutor của ABC English. Bạn có thể luyện giao tiếp, hỏi về ngữ pháp, luyện phỏng vấn IELTS hoặc yêu cầu tôi sửa lỗi viết. Hãy bắt đầu câu chuyện nhé! 😊',
+      content: "Xin chào! Tôi là AI Tutor của ABC English. Bạn có thể luyện giao tiếp, hỏi về ngữ pháp, luyện phỏng vấn IELTS hoặc yêu cầu tôi sửa lỗi viết. Hãy bắt đầu câu chuyện nhé!",
       type: 'chatbot',
     },
   ]);
@@ -232,7 +233,7 @@ function ChatTab() {
         const c = data?.content || data;
         content = c.message || c.response || (typeof c === 'string' ? c : null);
         if (c.examples?.length) content += '\n\n**Ví dụ:**\n' + c.examples.map((e) => `• ${e}`).join('\n');
-        if (c.tip) content += '\n\n💡 **Tip:** ' + c.tip;
+        if (c.tip) content += "**Tip:**" + c.tip;
       } catch (agentErr) {
         console.warn('agentAPI.chat failed, falling back to /api/ai/chat', agentErr);
         // Fallback: endpoint AI chat cơ bản
@@ -285,7 +286,7 @@ function ChatTab() {
                     ...prev,
                     {
                       role: 'assistant',
-                      content: `✨ Đã chuyển sang chế độ **${p.name}** (${p.desc}). Bạn muốn luyện tập nội dung gì tiếp theo?`,
+                      content: `Đã chuyển sang chế độ **${p.name}** (${p.desc}). Bạn muốn luyện tập nội dung gì tiếp theo?`,
                       type: 'chatbot',
                     },
                   ]);
@@ -335,7 +336,7 @@ function ChatTab() {
         }}>
           {historyLoading ? (
             <div style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', padding: 10 }}>
-              ⏳ Đang tải lịch sử...
+              <><IconHourglass size={16} /> Đang tải lịch sử...</>
             </div>
           ) : history.length === 0 ? (
             <div style={{ color: '#718096', fontWeight: 600, fontSize: '0.85rem', padding: 10 }}>
@@ -656,7 +657,7 @@ function ScoreTab() {
           {result.feedback && (
             <div style={{ marginBottom: 18, background: '#f8fafc', padding: 16, borderRadius: 14, border: '1px solid #e2e8f0' }}>
               <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 6, fontSize: '0.88rem' }}>
-                📝 Nhận xét chi tiết:
+                <><IconNotes size={16} /> Nhận xét chi tiết:</>
               </div>
               <p style={{ color: '#334155', fontWeight: 500, lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
                 {result.feedback}
@@ -668,7 +669,7 @@ function ScoreTab() {
           {result.suggestions && (
             <div style={{ marginBottom: 18, background: '#eff6ff', padding: 16, borderRadius: 14, border: '1px solid #bfdbfe' }}>
               <div style={{ fontWeight: 800, color: '#1e40af', marginBottom: 6, fontSize: '0.88rem' }}>
-                💡 Gợi ý cải thiện:
+                <><IconBulb size={16} /> Gợi ý cải thiện:</>
               </div>
               <p style={{ color: '#1e3a8a', fontWeight: 500, lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
                 {result.suggestions}
@@ -689,7 +690,7 @@ function ScoreTab() {
                 fontWeight: 700,
               }}
             >
-              📏 Tiêu chuẩn đánh giá: {result.rubric}
+              <><IconRuler2 size={16} /> Tiêu chuẩn đánh giá:</> {result.rubric}
             </div>
           )}
         </div>
@@ -819,7 +820,7 @@ function ExerciseTab() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
             <div>
               <h3 style={{ fontWeight: 800, color: '#1a202c', margin: '0 0 4px 0' }}>
-                📚 {result.skill || form.skill} - {result.level || form.level}
+                <IconBooks size={16} /> {result.skill || form.skill} - {result.level || form.level}
               </h3>
               <div style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 600 }}>
                 Chủ đề: {result.topic || form.topic || 'General'}
@@ -841,7 +842,7 @@ function ExerciseTab() {
                   gap: 8,
                 }}
               >
-                🏆 {score}/{questionsList.length} câu đúng ({(score / questionsList.length * 100).toFixed(0)}%)
+                <IconTrophy size={16} /> {score}/{questionsList.length} câu đúng ({(score / questionsList.length * 100).toFixed(0)}%)
               </div>
             )}
           </div>
@@ -920,7 +921,7 @@ function ExerciseTab() {
                         />
                         {opt}
                         {checked && isCorrect && (
-                          <span style={{ color: '#1d4ed8', fontWeight: 800, marginLeft: 'auto' }}>✓ Đáp án đúng</span>
+                          <span style={{ color: '#1d4ed8', fontWeight: 800, marginLeft: 'auto' }}><><IconCheck size={16} /> Đáp án đúng</></span>
                         )}
                       </label>
                     );
@@ -941,7 +942,7 @@ function ExerciseTab() {
                     fontWeight: 600,
                   }}
                 >
-                  💡 {q.explanation}
+                  <IconBulb size={16} /> {q.explanation}
                 </div>
               )}
             </div>
@@ -958,7 +959,7 @@ function ExerciseTab() {
                 opacity: Object.keys(answers).length < questionsList.length ? 0.6 : 1,
               }}
             >
-              ✅ Kiểm tra đáp án
+              <><IconCircleCheck size={16} /> Kiểm tra đáp án</>
             </button>
           ) : (
             <button

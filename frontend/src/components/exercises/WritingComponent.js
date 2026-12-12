@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle, Send } from 'lucide-react';
+import { CheckCircle, Send } from '../icons';
+import { IconArrowRight, IconCheck, IconHourglass, IconNotes } from '@tabler/icons-react';
 
 export default function WritingComponent({ question, value, onChange, showResult, result, onAIGrade }) {
   const [localValue, setLocalValue] = useState(value || '');
@@ -95,7 +96,7 @@ export default function WritingComponent({ question, value, onChange, showResult
                   <div>
                     <div style={{ fontWeight: 700, color: '#2563EB', fontSize: '0.82rem', marginBottom: 4 }}>Điểm mạnh</div>
                     {result.strengths.map((s, i) => (
-                      <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}>✓ {s}</div>
+                      <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}><IconCheck size={16} /> {s}</div>
                     ))}
                   </div>
                 )}
@@ -103,7 +104,7 @@ export default function WritingComponent({ question, value, onChange, showResult
                   <div>
                     <div style={{ fontWeight: 700, color: '#2563eb', fontSize: '0.82rem', marginBottom: 4 }}>Cần cải thiện</div>
                     {(result.areasForImprovement || result.suggestions || []).map((a, i) => (
-                      <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}>→ {a}</div>
+                      <div key={i} style={{ fontSize: '0.78rem', color: '#4a5568' }}><IconArrowRight size={16} /> {a}</div>
                     ))}
                   </div>
                 )}
@@ -130,7 +131,7 @@ export default function WritingComponent({ question, value, onChange, showResult
         fontSize: '0.82rem', color: '#92400e', fontWeight: 500,
         marginBottom: 0,
       }}>
-        📝 Yêu cầu: Viết ít nhất <strong>{minWords} từ</strong>. Bài viết sẽ được AI đánh giá chi tiết về ngữ pháp, từ vựng, và cấu trúc.
+        <><IconNotes size={16} /> Yêu cầu: Viết ít nhất</> <strong>{minWords} từ</strong>. Bài viết sẽ được AI đánh giá chi tiết về ngữ pháp, từ vựng, và cấu trúc.
       </div>
       <textarea
         value={localValue}
@@ -154,7 +155,7 @@ export default function WritingComponent({ question, value, onChange, showResult
             fontSize: '0.82rem', color: isShort ? '#dc2626' : '#2563EB',
             fontWeight: 600,
           }}>
-            {wordCount} / {minWords} từ {isShort ? '(chưa đủ)' : '✓'}
+            {wordCount} / {minWords} từ {isShort ? '(chưa đủ)' : <IconCheck size={16} />}
           </span>
           <span style={{ fontSize: '0.75rem', color: '#a0aec0' }}>
             Tối thiểu: {minWords} từ
@@ -173,7 +174,7 @@ export default function WritingComponent({ question, value, onChange, showResult
               }}
             >
               {aiLoading ? (
-                <>⏳ AI đang phân tích...</>
+                <><><IconHourglass size={16} /> AI đang phân tích...</></>
               ) : (
                 <><Send size={13} /> Phân tích AI</>
               )}

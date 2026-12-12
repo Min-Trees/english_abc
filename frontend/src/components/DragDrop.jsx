@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { IconArrowRight, IconBarbell, IconConfetti, IconPuzzle } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -91,7 +92,7 @@ export default function DragDrop({ question, answer, onAnswer, showResult, resul
   return (
     <div style={S.container}>
       <div style={S.header}>
-        <span style={{ fontSize: '1.5rem' }}>🧩</span>
+        <span style={{ fontSize: '1.5rem' }}><IconPuzzle size={16} /></span>
         <h2 style={S.title}>Kéo thả ghép đôi</h2>
       </div>
 
@@ -108,7 +109,7 @@ export default function DragDrop({ question, answer, onAnswer, showResult, resul
                 <span>{key}</span>
                 {getSlotValue(key) && (
                   <span style={{ color: '#3b82f6', fontWeight: 700 }}>
-                    → {getSlotValue(key)}
+                    <IconArrowRight size={16} /> {getSlotValue(key)}
                   </span>
                 )}
               </div>
@@ -151,7 +152,7 @@ export default function DragDrop({ question, answer, onAnswer, showResult, resul
           </div>
           {result?.correctPlacements !== undefined && (
             <div style={{ marginTop: 4 }}>
-              {correctCount === totalCount ? '🎉 Tuyệt vời!' : '💪 Cố gắng hơn nhé!'}
+              {correctCount === totalCount ? <><IconConfetti size={16} /> Tuyệt vời!</> : <><IconBarbell size={16} /> Cố gắng hơn nhé!</>}
             </div>
           )}
         </div>

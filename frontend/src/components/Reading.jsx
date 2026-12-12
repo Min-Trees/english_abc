@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconBook2, IconCheck, IconCircleCheck, IconFileText, IconX } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -38,13 +39,13 @@ export default function Reading({ question, answer, onAnswer, showResult, result
   return (
     <div style={S.container}>
       <div style={S.header}>
-        <span style={{ fontSize: '1.5rem' }}>📖</span>
+        <span style={{ fontSize: '1.5rem' }}><IconBook2 size={16} /></span>
         <h2 style={S.title}>Luyện đọc</h2>
       </div>
 
       {passage && (
         <div style={S.passage}>
-          <div style={S.passageTitle}>📄 Bài đọc</div>
+          <div style={S.passageTitle}><><IconFileText size={16} /> Bài đọc</></div>
           {passage}
         </div>
       )}
@@ -65,8 +66,8 @@ export default function Reading({ question, answer, onAnswer, showResult, result
               >
                 <span style={{ marginRight: 8, fontWeight: 700 }}>{String.fromCharCode(65 + i)}. </span>
                 {optText}
-                {showResult && correct === optText.toLowerCase().trim() && ' ✓'}
-                {showResult && userAns === optText.toLowerCase().trim() && correct !== optText.toLowerCase().trim() && ' ✗'}
+                {showResult && correct === optText.toLowerCase().trim() && <IconCheck size={16} />}
+                {showResult && userAns === optText.toLowerCase().trim() && correct !== optText.toLowerCase().trim() && <IconX size={16} />}
               </button>
             );
           })}
@@ -77,7 +78,7 @@ export default function Reading({ question, answer, onAnswer, showResult, result
             ...S.feedbackBox,
             ...(result?.correct ? S.feedbackCorrect : S.feedbackWrong)
           }}>
-            {result?.correct ? '✅ Chính xác!' : `❌ Chưa đúng. Đáp án đúng: ${result?.correctAnswer}`}
+            {result?.correct ? <><IconCircleCheck size={16} /> Chính xác!</> : `Chưa đúng. Đáp án đúng:${result?.correctAnswer}`}
             {result?.explanation && <div style={{ marginTop: 4, fontStyle: 'italic' }}>{result.explanation}</div>}
           </div>
         )}

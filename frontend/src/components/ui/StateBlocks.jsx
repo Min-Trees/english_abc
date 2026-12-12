@@ -1,6 +1,7 @@
 import React from 'react';
+import { IconAlertTriangle } from '@tabler/icons-react';
 
-export function LoadingState({ icon = '⏳', title = 'Đang tải...', subtitle }) {
+export function LoadingState({ icon = "", title = 'Đang tải...', subtitle }) {
   return (
     <div
       role="status"
@@ -18,7 +19,7 @@ export function LoadingState({ icon = '⏳', title = 'Đang tải...', subtitle 
   );
 }
 
-export function EmptyState({ icon = '📭', title = 'Chưa có dữ liệu', subtitle, action }) {
+export function EmptyState({ icon = "", title = 'Chưa có dữ liệu', subtitle, action }) {
   return (
     <div className="clay-card" style={{ padding: 32, textAlign: 'center' }}>
       <div style={{ fontSize: '2.2rem', marginBottom: 10 }} aria-hidden="true">
@@ -53,7 +54,7 @@ export function ErrorState({ message = 'Có lỗi xảy ra. Vui lòng thử lạ
         gap: 12,
       }}
     >
-      <span>⚠️ {message}</span>
+      <span><IconAlertTriangle size={16} /> {message}</span>
       {onRetry && (
         <button
           type="button"

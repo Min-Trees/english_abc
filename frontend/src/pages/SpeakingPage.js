@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Mic, Square, Volume2, RefreshCw, CheckCircle, AlertCircle, Sparkles, Award } from 'lucide-react';
+import { Mic, Square, Volume2, RefreshCw, CheckCircle, AlertCircle, Sparkles, Award } from '../components/icons';
 import { speechAPI, agentAPI } from '../api/api';
 import { aiExerciseAPI } from '../api/aiExerciseApi';
 import { toast } from 'react-toastify';
+import { IconBulb, IconCheck, IconHourglass, IconMicrophone, IconMicrophone2, IconNotes, IconRobot, IconSearch } from '@tabler/icons-react';
 
 const TOPICS = ['Daily Life', 'Travel', 'Business', 'Academic', 'Interview', 'Free Talk'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -244,7 +245,7 @@ export default function SpeakingPage() {
     <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 4 }}>
-          🎤 Luyện Nói & Đánh Giá Phát Âm AI
+          <><IconMicrophone size={16} /> Luyện Nói & Đánh Giá Phát Âm AI</>
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
           Ghi âm giọng nói thực tế, công nghệ Groq Whisper bóc băng và AI chấm điểm theo chuẩn quốc tế
@@ -254,8 +255,8 @@ export default function SpeakingPage() {
       {/* Mode selector */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
         {[
-          { id: 'compare', label: '🔊 Luyện đọc theo mẫu (Shadowing)' },
-          { id: 'record', label: '🎤 Tự do nói theo chủ đề (Free Talk)' }
+          { id: 'compare', label: "Luyện đọc theo mẫu (Shadowing)" },
+          { id: 'record', label: "Tự do nói theo chủ đề (Free Talk)" }
         ].map(m => (
           <button key={m.id} onClick={() => { setMode(m.id); reset(); }}
             className="clay-btn"
@@ -353,7 +354,7 @@ export default function SpeakingPage() {
               </button>
               <button className="clay-btn clay-btn-primary" onClick={analyzeSpeech}
                 disabled={loading} style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, padding: '10px 24px' }}>
-                {loading ? '⏳ AI đang bóc băng & chấm điểm...' : '🤖 Phân tích phát âm AI'}
+                {loading ? <><IconHourglass size={16} /> AI đang bóc băng & chấm điểm...</> : <><IconRobot size={16} /> Phân tích phát âm AI</>}
               </button>
             </div>
           </div>
@@ -393,7 +394,7 @@ export default function SpeakingPage() {
           {transcript && (
             <div style={{ padding: 16, borderRadius: 14, background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: 20 }}>
               <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#64748b', marginBottom: 4 }}>
-                🎙️ Văn bản AI nhận diện được (Groq Whisper):
+                <><IconMicrophone2 size={16} /> Văn bản AI nhận diện được (Groq Whisper):</>
               </div>
               <div style={{ fontSize: '1rem', color: '#1e293b', fontWeight: 600, fontStyle: 'italic' }}>
                 "{transcript}"
@@ -426,7 +427,7 @@ export default function SpeakingPage() {
 
           {/* Feedback */}
           <div style={{ marginBottom: 16 }}>
-            <h4 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>📝 Nhận xét tổng thể:</h4>
+            <h4 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}><><IconNotes size={16} /> Nhận xét tổng thể:</></h4>
             <p style={{ color: '#334155', lineHeight: 1.8, fontWeight: 600, margin: 0 }}>
               {scoring.feedback}
             </p>
@@ -435,7 +436,7 @@ export default function SpeakingPage() {
           {/* Corrections */}
           {scoring.corrections?.length > 0 && (
             <div style={{ marginBottom: 16 }}>
-              <h4 style={{ fontWeight: 800, color: '#dc2626', marginBottom: 8 }}>🔍 Lỗi phát âm / ngữ pháp cần chú ý:</h4>
+              <h4 style={{ fontWeight: 800, color: '#dc2626', marginBottom: 8 }}><><IconSearch size={16} /> Lỗi phát âm / ngữ pháp cần chú ý:</></h4>
               {scoring.corrections.map((corr, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'rgba(239,68,68,0.06)', marginBottom: 6, fontSize: '0.9rem', color: '#b91c1c', fontWeight: 600 }}>
                   <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
@@ -448,7 +449,7 @@ export default function SpeakingPage() {
           {/* Suggestions */}
           {scoring.suggestions?.length > 0 && (
             <div>
-              <h4 style={{ fontWeight: 800, color: '#2563EB', marginBottom: 8 }}>💡 Gợi ý cải thiện từ chuyên gia AI:</h4>
+              <h4 style={{ fontWeight: 800, color: '#2563EB', marginBottom: 8 }}><><IconBulb size={16} /> Gợi ý cải thiện từ chuyên gia AI:</></h4>
               {scoring.suggestions.map((tip, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'rgba(37, 99, 235,0.06)', marginBottom: 6, fontSize: '0.9rem', color: '#15803d', fontWeight: 600 }}>
                   <CheckCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
@@ -462,7 +463,7 @@ export default function SpeakingPage() {
 
       {/* Tips */}
       <div className="clay-card" style={{ padding: 24 }}>
-        <h3 style={{ fontWeight: 800, marginBottom: 12, color: '#1a202c' }}>💡 Lời khuyên giúp phát âm chuẩn xác</h3>
+        <h3 style={{ fontWeight: 800, marginBottom: 12, color: '#1a202c' }}><><IconBulb size={16} /> Lời khuyên giúp phát âm chuẩn xác</></h3>
         {[
           'Nghe giọng mẫu từ 2-3 lần trước khi ghi âm để bắt nhịp ngữ điệu (Intonation)',
           'Đảm bảo phát âm rõ âm đuôi (Ending sounds như /s/, /t/, /d/, /ed/)',
@@ -470,7 +471,7 @@ export default function SpeakingPage() {
           'Tập ngắt nghỉ đúng cụm nghĩa (Chunking) thay vì ngắt từng từ rời rạc'
         ].map((tip, i) => (
           <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 8, fontSize: '0.9rem', color: '#4a5568', fontWeight: 600 }}>
-            <span style={{ color: '#2563EB', fontWeight: 900 }}>✓</span>
+            <span style={{ color: '#2563EB', fontWeight: 900 }}><IconCheck size={16} /></span>
             {tip}
           </div>
         ))}

@@ -68,6 +68,7 @@ public class ApplicationConfig {
                 .requestMatchers("/api/personalization/**").permitAll()
                 .requestMatchers("/api/flashcards/**").permitAll()
                 .requestMatchers("/api/placement/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/onboarding/options").permitAll()
                 // Analytics / learning path / certificate / chat / notifications
                 // yêu cầu đăng nhập (được bảo vệ bởi anyRequest().authenticated())
                 .requestMatchers("/api/analytics/**").authenticated()

@@ -5,7 +5,8 @@ import { toast } from 'react-toastify';
 import {
   Clock, AlertCircle, CheckCircle, XCircle, ChevronLeft, ChevronRight,
   Send, BookOpen, Brain, Target, Award, Eye
-} from 'lucide-react';
+} from '../components/icons';
+import { IconNotes } from '@tabler/icons-react';
 
 const SKILL_COLORS = {
   GRAMMAR: '#2563EB', VOCAB_QUIZ: '#3b82f6',
@@ -348,7 +349,7 @@ export default function TestPage() {
         </div>
       ) : tests.length === 0 ? (
         <div className="clay-card" style={{ padding: 60, textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>📝</div>
+          <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconNotes size={16} /></div>
           <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Không tìm thấy bài kiểm tra</div>
           <p style={{ color: '#718096', fontWeight: 600 }}>Thử thay đổi bộ lọc hoặc quay lại sau</p>
         </div>

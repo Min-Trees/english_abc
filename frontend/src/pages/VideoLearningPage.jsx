@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { videoAPI } from '../api/api';
 import { savedWordAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
+import { IconArrowLeft, IconBooks, IconBulb, IconCheck, IconCircleCheck, IconMovie, IconSearch } from '@tabler/icons-react';
 
 const STYLES = {
   container: {
@@ -229,7 +230,7 @@ export default function VideoLearningPage() {
   if (loading) {
     return (
       <div style={{ ...STYLES.container, textAlign: 'center', paddingTop: 80 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>🎬</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconMovie size={16} /></div>
         <div style={{ color: '#64748b', fontSize: '1.1rem', fontWeight: 600 }}>Loading video...</div>
       </div>
     );
@@ -238,7 +239,7 @@ export default function VideoLearningPage() {
   if (error || !lesson) {
     return (
       <div style={{ ...STYLES.container, textAlign: 'center', paddingTop: 80 }}>
-        <div style={{ fontSize: '4rem', marginBottom: 16 }}>🎬</div>
+        <div style={{ fontSize: '4rem', marginBottom: 16 }}><IconMovie size={16} /></div>
         <h2 style={{ color: '#1a202c', marginBottom: 8 }}>Cannot load video</h2>
         <p style={{ color: '#64748b', marginBottom: 20 }}>{error}</p>
         <button onClick={() => navigate(-1)} style={STYLES.btn}>
@@ -260,7 +261,7 @@ export default function VideoLearningPage() {
           </p>
         </div>
         <button onClick={() => navigate(-1)} style={{ padding: '8px 20px', borderRadius: 10, border: '2px solid #e2e8f0', background: 'white', cursor: 'pointer', fontWeight: 600 }}>
-          ← Back
+          <><IconArrowLeft size={16} /> Back</>
         </button>
       </div>
 
@@ -287,7 +288,7 @@ export default function VideoLearningPage() {
           {formatTime(currentTime)} / {formatTime(duration)}
         </div>
         <div style={{ fontSize: '0.8rem', color: '#94a3b8', flex: 1 }}>
-          💡 Tip: Click any word in the subtitle to look up its meaning
+          <><IconBulb size={16} /> Tip: Click any word in the subtitle to look up its meaning</>
         </div>
       </div>
 
@@ -338,7 +339,7 @@ export default function VideoLearningPage() {
 
             {wordLoading ? (
               <div style={{ textAlign: 'center', padding: '20px 0' }}>
-                <div style={{ fontSize: '2rem' }}>🔍</div>
+                <div style={{ fontSize: '2rem' }}><IconSearch size={16} /></div>
                 <p style={{ color: '#64748b', marginTop: 8 }}>Looking up "{selectedWord}"...</p>
               </div>
             ) : wordData?.notFound ? (
@@ -354,7 +355,7 @@ export default function VideoLearningPage() {
                   <h2 style={{ margin: 0, color: '#1a202c', fontSize: '1.5rem' }}>
                     {wordData.word}
                     {savedWords.has(wordData.word?.toLowerCase()) && (
-                      <span style={{ marginLeft: 8, color: '#10b981', fontSize: '0.9rem' }}>✓ Saved</span>
+                      <span style={{ marginLeft: 8, color: '#10b981', fontSize: '0.9rem' }}><><IconCheck size={16} /> Saved</></span>
                     )}
                   </h2>
                   {wordData.pronunciation && (
@@ -391,7 +392,7 @@ export default function VideoLearningPage() {
                     onClick={handleSaveWord}
                     style={{ width: '100%', padding: '12px', borderRadius: 12, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 4px 12px #10b98140' }}
                   >
-                    📚 Save to Flashcards
+                    <><IconBooks size={16} /> Save to Flashcards</>
                   </button>
                 )}
               </div>
@@ -402,7 +403,7 @@ export default function VideoLearningPage() {
 
       {showSaveSuccess && (
         <div style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', background: '#10b981', color: 'white', padding: '12px 24px', borderRadius: 12, fontWeight: 700, boxShadow: '0 4px 16px #10b98140', zIndex: 1001 }}>
-          ✅ Word saved to flashcards!
+          <><IconCircleCheck size={16} /> Word saved to flashcards!</>
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Circle, Lock, Clock } from 'lucide-react';
+import { Check, Circle, Lock, Clock } from '../icons';
 
 const QuestionNavigator = ({
   questions = [],

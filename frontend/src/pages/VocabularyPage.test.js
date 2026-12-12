@@ -112,11 +112,10 @@ describe('VocabularyPage', () => {
       render(<VocabularyPage />);
 
       await screen.findByText('Hello');
-      // Click theo ten nut, khong dua vao index (vi cac nut khac dung o trang
-      // cung la role="button" nen index khong on dinh).
-      // "💾 Đã lưu" la tab; các nut "Đã lưu" tren the tu van cung trung ten nen
-      // phai dung chinh xac (exact) de tranh nhieu khop.
-      fireEvent.click(screen.getByRole('button', { name: '💾 Đã lưu' }));
+      // Click tab "Đã lưu" (nút đầu tiên mang tên này trên thanh tab; các nút
+      // "Đã lưu" trên thẻ từ vựng cũng trùng tên nên chọn theo vị trí đầu).
+      const savedTab = screen.getAllByRole('button', { name: /^Đã lưu$/ })[0];
+      fireEvent.click(savedTab);
 
       // Tab "Đã lưu" phai hien thi danh sach tu da luu
       expect(await screen.findByText(/Từ đã lưu \(1\)/)).toBeInTheDocument();

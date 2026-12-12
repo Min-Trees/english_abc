@@ -5,7 +5,8 @@ import { toast } from 'react-toastify';
 import {
   Trophy, Crown, Medal, TrendingUp, Flame, Star, ChevronUp, ChevronDown,
   Zap, Award, Target, BarChart2, Filter, Calendar
-} from 'lucide-react';
+} from '../components/icons';
+import { IconMedal, IconMedal2, IconRefresh, IconTrophy } from '@tabler/icons-react';
 
 const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
 
@@ -121,7 +122,7 @@ export default function RankingPage() {
         </select>
 
         <button className="clay-btn" onClick={refreshRanking} style={{ marginLeft: 'auto' }}>
-          ↻ Làm mới
+          <><IconRefresh size={16} /> Làm mới</>
         </button>
       </div>
 
@@ -145,7 +146,7 @@ export default function RankingPage() {
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   margin: '0 auto 12px', fontWeight: 900, fontSize: '1.3rem', color: style.color,
                 }}>
-                  {rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉'}
+                  {rank === 1 ? <IconMedal size={16} /> : rank === 2 ? <IconMedal2 size={16} /> : <IconMedal size={16} />}
                 </div>
                 <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#1a202c', marginBottom: 4 }}>
                   {entry.fullName}
@@ -177,7 +178,7 @@ export default function RankingPage() {
         </div>
       ) : ranking.length === 0 ? (
         <div className="clay-card" style={{ padding: 60, textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>🏆</div>
+          <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconTrophy size={16} /></div>
           <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Chưa có dữ liệu</div>
           <p style={{ color: '#718096', fontWeight: 600 }}>Hãy làm bài kiểm tra để tham gia xếp hạng!</p>
         </div>
@@ -210,7 +211,7 @@ export default function RankingPage() {
                           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                           fontWeight: 900, fontSize: '0.85rem', color: style.color,
                         }}>
-                          {entry.rank <= 3 ? ['🥇', '🥈', '🥉'][entry.rank - 1] : entry.rank}
+                          {entry.rank <= 3 ? <IconMedal size={20} color={entry.rank === 1 ? '#eab308' : entry.rank === 2 ? '#94a3b8' : '#d97706'} /> : entry.rank}
                         </div>
                       </td>
                       <td style={{ padding: '12px 16px' }}>

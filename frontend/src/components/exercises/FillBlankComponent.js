@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { IconArrowRight, IconBulb, IconCheck, IconX } from '@tabler/icons-react';
 
 export default function FillBlankComponent({ question, value, onChange, showResult, result }) {
   const [localValue, setLocalValue] = useState(value || '');
@@ -29,7 +30,7 @@ export default function FillBlankComponent({ question, value, onChange, showResu
       return (
         <>
           <span style={{ textDecoration: 'line-through', color: '#dc2626' }}>{user}</span>
-          {' → '}
+          {<IconArrowRight size={16} />}
           <span style={{ color: '#2563EB', fontWeight: 700 }}>{correct}</span>
         </>
       );
@@ -46,7 +47,7 @@ export default function FillBlankComponent({ question, value, onChange, showResu
               fontSize: '0.82rem', fontWeight: 700,
               color: isCorrect ? '#2563EB' : '#dc2626',
             }}>
-              {isCorrect ? '✓ Đúng!' : '✗ Chưa đúng'}
+              {isCorrect ? <><IconCheck size={16} /> Đúng!</> : <><IconX size={16} /> Chưa đúng</>}
             </span>
           </div>
           <div style={{ fontSize: '0.9rem', color: '#4a5568', lineHeight: 1.7 }}>
@@ -60,7 +61,7 @@ export default function FillBlankComponent({ question, value, onChange, showResu
             marginTop: 8, padding: 12, borderRadius: 10,
             background: '#3b82f611', border: '1px solid #3b82f633',
           }}>
-            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}><><IconBulb size={16} /> Gợi ý:</> </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}

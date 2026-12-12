@@ -4,10 +4,11 @@ import {
   CheckCircle, BookOpen, Video, FileText, ChevronLeft, ChevronRight,
   BarChart2, Edit, Settings, GraduationCap, Target, Zap,
   Clock, Star, Users, ArrowLeft, PlayCircle, Lock, Award
-} from 'lucide-react';
+} from '../components/icons';
 import { courseManagementAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
+import { IconBooks, IconCheck, IconHourglass, IconLock, IconMoodEmpty, IconStar } from '@tabler/icons-react';
 
 export default function CourseDetailPage() {
   const { id } = useParams();
@@ -60,7 +61,7 @@ export default function CourseDetailPage() {
   if (loading) {
     return (
       <div style={{ textAlign: 'center', padding: 80 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>⏳</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconHourglass size={16} /></div>
         <p style={{ color: 'var(--text-secondary)', fontWeight: 600, fontSize: '1.1rem' }}>
           Đang tải khóa học...
         </p>
@@ -71,7 +72,7 @@ export default function CourseDetailPage() {
   if (error || !course) {
     return (
       <div style={{ textAlign: 'center', padding: 80 }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>😕</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconMoodEmpty size={16} /></div>
         <p style={{ color: 'var(--danger)', fontWeight: 600 }}>{error || 'Không tìm thấy khóa học'}</p>
         <button className="btn btn-primary" onClick={fetchCourseData} style={{ marginTop: 16 }}>Thử lại</button>
       </div>
@@ -98,12 +99,12 @@ export default function CourseDetailPage() {
   const getStatusBadge = (lesson) => {
     if (lesson.completed) return (
       <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700, background: '#2563EB', color: 'white' }}>
-        ✓ Hoàn thành
+        <><IconCheck size={16} /> Hoàn thành</>
       </span>
     );
     if (lesson.locked) return (
       <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700, background: '#e2e8f0', color: '#94a3b8' }}>
-        🔒 Khóa
+        <><IconLock size={16} /> Khóa</>
       </span>
     );
     if (lesson.inProgress) return (
@@ -153,7 +154,7 @@ export default function CourseDetailPage() {
               )}
               {course.featured && (
                 <span style={{ padding: '3px 12px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700, background: '#fef3c7', color: '#92400e' }}>
-                  ⭐ Nổi bật
+                  <><IconStar size={16} /> Nổi bật</>
                 </span>
               )}
             </div>
@@ -245,7 +246,7 @@ export default function CourseDetailPage() {
               { icon: <Award size={18} />, label: 'Bài hoàn thành', value: `${progress.completedLessons}/${progress.totalLessons}`, color: '#2563EB' },
               { icon: <Clock size={18} />, label: 'Thời gian học', value: `${Math.round(progress.totalTimeSpent / 60)} phút`, color: '#3b82f6' },
               { icon: <Target size={18} />, label: 'Điểm TB', value: `${progress.averageScore.toFixed(0)}%`, color: '#2563eb' },
-              { icon: <BarChart2 size={18} />, label: 'Trạng thái', value: course.enrolled ? '✓ Đã đăng ký' : '○ Chưa đăng ký', color: course.enrolled ? '#2563EB' : '#94a3b8' },
+              { icon: <BarChart2 size={18} />, label: 'Trạng thái', value: course.enrolled ? "Đã đăng ký" : '○ Chưa đăng ký', color: course.enrolled ? '#2563EB' : '#94a3b8' },
             ].map((stat, i) => (
               <div key={i} style={{
                 background: `${stat.color}10`, border: `1px solid ${stat.color}30`,
@@ -266,7 +267,7 @@ export default function CourseDetailPage() {
       {/* Lesson List */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
         <h2 style={{ margin: 0, fontWeight: 800, fontSize: '1.2rem', color: '#1a202c' }}>
-          📚 Danh sách bài học ({lessons.length})
+          <><IconBooks size={16} /> Danh sách bài học (</>{lessons.length})
         </h2>
         <div style={{ display: 'flex', gap: 8 }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>

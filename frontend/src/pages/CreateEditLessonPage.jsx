@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import {
   BookOpen, Video, FileText, ListChecks, HelpCircle, Save, ArrowLeft,
   Plus, Trash2, GripVertical, ChevronDown, Star, MessageSquare
-} from 'lucide-react';
+} from '../components/icons';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const EXERCISE_TYPES = [

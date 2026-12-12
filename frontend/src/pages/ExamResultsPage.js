@@ -5,7 +5,8 @@ import { toast } from 'react-toastify';
 import {
   CheckCircle, XCircle, Clock, Award, Zap, ArrowLeft, RotateCcw,
   TrendingUp, Target, BookOpen, BarChart2
-} from 'lucide-react';
+} from '../components/icons';
+import { IconMoodEmpty } from '@tabler/icons-react';
 
 function loadStoredResult(resultId) {
   try {
@@ -55,7 +56,7 @@ export default function ExamResultsPage() {
   if (!result) {
     return (
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '60px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>😕</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconMoodEmpty size={16} /></div>
         <h2 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Không tìm thấy kết quả</h2>
         <Link to="/tests"><button className="clay-btn clay-btn-primary" style={{ marginTop: 12 }}>Quay lại bài kiểm tra</button></Link>
       </div>

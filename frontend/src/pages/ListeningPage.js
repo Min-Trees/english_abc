@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Play, Pause, Subtitles, Mic, RefreshCw, Loader2, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
+import { Play, Pause, Subtitles, Mic, RefreshCw, Loader2, CheckCircle, XCircle, Lightbulb } from '../components/icons';
 import { aiExerciseAPI } from '../api/aiExerciseApi';
 import { toast } from 'react-toastify';
+import { IconFileText, IconHeadphones, IconHelp, IconRadio } from '@tabler/icons-react';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -109,7 +110,7 @@ export default function ListeningPage() {
     <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 24 }}>
         <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 4 }}>
-          🎧 Luyện nghe
+          <><IconHeadphones size={16} /> Luyện nghe</>
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>
           Nghe và trả lời câu hỏi — bài được AI sinh theo trình độ và chủ đề của bạn
@@ -149,7 +150,7 @@ export default function ListeningPage() {
           {/* Audio Player */}
           <div className="clay-card" style={{ padding: 28, marginBottom: 20 }}>
             <h3 style={{ fontWeight: 800, marginBottom: 16, color: '#1a202c' }}>
-              📻 {exercise.title || 'Bài luyện nghe'}
+              <IconRadio size={16} /> {exercise.title || 'Bài luyện nghe'}
               <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2563EB', marginLeft: 10 }}>
                 {exercise.level} · {exercise.questionCount || questions.length} câu hỏi
               </span>
@@ -207,7 +208,7 @@ export default function ListeningPage() {
 
               <button onClick={() => setShowTranscript(!showTranscript)} className="clay-btn"
                 style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                📜 {showTranscript ? 'Ẩn transcript' : 'Xem transcript'}
+                <IconFileText size={16} /> {showTranscript ? 'Ẩn transcript' : 'Xem transcript'}
               </button>
             </div>
 
@@ -221,7 +222,7 @@ export default function ListeningPage() {
           {/* Câu hỏi */}
           {questions.length > 0 && (
             <div className="clay-card" style={{ padding: 28, marginBottom: 20 }}>
-              <h3 style={{ fontWeight: 800, marginBottom: 18, color: '#1a202c' }}>❓ Câu hỏi</h3>
+              <h3 style={{ fontWeight: 800, marginBottom: 18, color: '#1a202c' }}><><IconHelp size={16} /> Câu hỏi</></h3>
 
               {questions.map((q, qi) => (
                 <div key={q.id || qi} style={{ marginBottom: 20, paddingBottom: 20, borderBottom: qi < questions.length - 1 ? '1px solid #e2e8f0' : 'none' }}>

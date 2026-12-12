@@ -1,4 +1,4 @@
-# ABC English - English Learning Platform
+﻿# ABC English - English Learning Platform
 
 An English learning platform built with React (frontend) and Spring Boot (backend), featuring AI-powered tutoring, vocabulary building, daily challenges, and gamification.
 
@@ -58,7 +58,7 @@ npm start
 
 After starting, open your browser:
 
-- **Frontend**: http://localhost:3001
+- **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:8080/api
 - **Health Check**: http://localhost:8080/api/health
 
@@ -147,7 +147,7 @@ If you see CORS errors, make sure:
 
 ```powershell
 # Find and kill process on port 3001
-netstat -ano | findstr :3001
+netstat -ano | findstr :3000
 taskkill /PID <pid> /F
 
 # Find and kill process on port 8080

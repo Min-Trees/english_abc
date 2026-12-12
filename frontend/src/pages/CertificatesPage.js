@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 import { certificateAPI, courseAPI } from '../api/api';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Award, Download, ExternalLink, Loader2, Sparkles, Lock } from 'lucide-react';
+import { Award, Download, ExternalLink, Loader2, Sparkles, Lock } from '../components/icons';
 import { PageHeader, LoadingState, EmptyState } from '../components/ui';
+import { IconSchool, IconTrophy } from '@tabler/icons-react';
 
 const CertificatesPage = () => {
   const [certificates, setCertificates] = useState([]);
@@ -142,7 +143,7 @@ const CertificatesPage = () => {
   if (loading) {
     return (
       <div className="page-wrap">
-        <LoadingState icon="🏆" title="Đang tải chứng chỉ..." subtitle="Khoảnh khắc!" />
+        <LoadingState icon={<IconTrophy size={20} />} title="Đang tải chứng chỉ..." subtitle="Khoảnh khắc!" />
       </div>
     );
   }
@@ -201,7 +202,7 @@ const CertificatesPage = () => {
 
       {certificates.length === 0 ? (
         <EmptyState
-          icon="🏆"
+          icon={<IconTrophy size={20} />}
           title={pending.length > 0 ? 'Chưa có chứng chỉ nào được cấp' : 'Chưa có chứng chỉ nào'}
           subtitle={pending.length > 0
             ? 'Bạn đã hoàn thành khóa học — hãy cấp chứng chỉ ở phần bên trên.'
@@ -225,7 +226,7 @@ const CertificatesPage = () => {
                 textAlign: 'center',
                 color: '#ffffff',
               }}>
-                <div style={{ fontSize: '2.2rem', marginBottom: 6 }}>🎓</div>
+                <div style={{ fontSize: '2.2rem', marginBottom: 6 }}><IconSchool size={16} /></div>
                 <div style={{ fontWeight: 800, letterSpacing: 1.5, fontSize: '0.8rem', opacity: 0.9 }}>
                   ABC ENGLISH
                 </div>

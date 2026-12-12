@@ -6,6 +6,7 @@ import Speaking from './Speaking';
 import Listening from './Listening';
 import Reading from './Reading';
 import DragDrop from './DragDrop';
+import { IconArrowLeft, IconArrowRight, IconBook2, IconCheckbox, IconClipboardText, IconHeadphones, IconLink, IconMicrophone2, IconNotes, IconPencil, IconPuzzle, IconStopwatch, IconWriting } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -50,11 +51,11 @@ function getTimerStyle(seconds) {
 
 function getTypeIcon(type) {
   const icons = {
-    MULTIPLE_CHOICE: '☑️', FILL_BLANK: '✏️', ESSAY: '✍️',
-    WRITING: '📝', SPEAKING: '🎙️', LISTENING_CONTENT: '🎧',
-    READING_PASSAGE: '📖', DRAG_DROP: '🧩', MATCHING: '🔗',
+    MULTIPLE_CHOICE: <IconCheckbox size={18} />, FILL_BLANK: <IconPencil size={18} />, ESSAY: <IconWriting size={18} />,
+    WRITING: <IconNotes size={18} />, SPEAKING: <IconMicrophone2 size={18} />, LISTENING_CONTENT: <IconHeadphones size={18} />,
+    READING_PASSAGE: <IconBook2 size={18} />, DRAG_DROP: <IconPuzzle size={18} />, MATCHING: <IconLink size={18} />,
   };
-  return icons[type] || '📋';
+  return icons[type] || <IconClipboardText size={16} />;
 }
 
 export default function TestSection({ test, questions, session, timeLeft, onStart, onSubmit, onSetAnswer }) {
@@ -161,7 +162,7 @@ export default function TestSection({ test, questions, session, timeLeft, onStar
           {test?.title || 'Bài kiểm tra'}
         </h2>
         <div style={S.timerBox}>
-          <span style={getTimerStyle(timeLeft)}>⏱ {formatTime(timeLeft)}</span>
+          <span style={getTimerStyle(timeLeft)}><IconStopwatch size={16} /> {formatTime(timeLeft)}</span>
         </div>
       </div>
 
@@ -207,12 +208,12 @@ export default function TestSection({ test, questions, session, timeLeft, onStar
       <div style={S.navBtns}>
         {currentQ > 0 && (
           <button style={S.btnSecondary} onClick={() => setCurrentQ(currentQ - 1)}>
-            ← Câu trước
+            <><IconArrowLeft size={16} /> Câu trước</>
           </button>
         )}
         {currentQ < totalQuestions - 1 ? (
           <button style={S.btnPrimary} onClick={() => setCurrentQ(currentQ + 1)}>
-            Câu tiếp theo →
+            <>Câu tiếp theo <IconArrowRight size={16} /></>
           </button>
         ) : (
           <button
@@ -227,7 +228,7 @@ export default function TestSection({ test, questions, session, timeLeft, onStar
       {showConfirm && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
           <div style={{ background: 'white', borderRadius: 20, padding: 32, maxWidth: 400, textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-            <div style={{ fontSize: '3rem', marginBottom: 16 }}>📝</div>
+            <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconNotes size={16} /></div>
             <h3 style={{ margin: '0 0 12px', color: '#1a202c' }}>Nộp bài kiểm tra?</h3>
             <p style={{ color: '#64748b', marginBottom: 8 }}>
               Bạn đã trả lời <strong>{answeredCount}/{totalQuestions}</strong> câu.

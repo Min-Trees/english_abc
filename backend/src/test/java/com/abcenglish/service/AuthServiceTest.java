@@ -4,6 +4,7 @@ import com.abcenglish.dto.AuthRequest;
 import com.abcenglish.dto.RegisterRequest;
 import com.abcenglish.entity.User;
 import com.abcenglish.repository.PasswordResetTokenRepository;
+import com.abcenglish.repository.UserLearningProfileRepository;
 import com.abcenglish.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,9 @@ class AuthServiceTest {
     @Mock
     private PasswordResetTokenRepository passwordResetTokenRepository;
 
+    @Mock
+    private UserLearningProfileRepository profileRepository;
+
     private JwtService jwtService;
     private PasswordEncoder passwordEncoder;
     private AuthService authService;
@@ -41,7 +45,8 @@ class AuthServiceTest {
             "testSecretKeyForUnitTestingPurposeOnly123456789012345678901234567890");
         ReflectionTestUtils.setField(jwtService, "jwtExpirationMs", 86400000L);
         passwordEncoder = new BCryptPasswordEncoder();
-        authService = new AuthService(userRepository, passwordEncoder, jwtService, passwordResetTokenRepository);
+        authService = new AuthService(userRepository, profileRepository, passwordEncoder, jwtService,
+                passwordResetTokenRepository);
     }
 
     @Test
@@ -181,7 +186,7 @@ class AuthServiceTest {
         Map<String, Object> result = authService.login(request);
 
         assertFalse((Boolean) result.get("success"));
-        assertEquals("Invalid username or password", result.get("message"));
+        assertEquals("Tên đăng nhập/email hoặc mật khẩu không đúng", result.get("message"));
     }
 
     @Test
@@ -200,7 +205,7 @@ class AuthServiceTest {
         Map<String, Object> result = authService.login(request);
 
         assertFalse((Boolean) result.get("success"));
-        assertEquals("Invalid username or password", result.get("message"));
+        assertEquals("Tên đăng nhập/email hoặc mật khẩu không đúng", result.get("message"));
     }
 
     @Test

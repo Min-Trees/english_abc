@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle, XCircle, Sparkles, RotateCcw, Home, ChevronDown } from 'lucide-react';
+import { CheckCircle, XCircle, Sparkles, RotateCcw, Home, ChevronDown } from '../icons';
+import { IconArrowRight, IconBarbell, IconBulb, IconConfetti, IconMessage, IconNotes, IconRobot, IconThumbUp } from '@tabler/icons-react';
 
 const SKILL_COLORS = {
   READING: '#3b82f6',
@@ -17,7 +18,7 @@ const SKILL_LABELS = {
 
 function ScoreCircle({ score }) {
   const color = score >= 8 ? '#2563EB' : score >= 5 ? '#2563eb' : '#dc2626';
-  const emoji = score >= 8 ? '🎉' : score >= 5 ? '👍' : '💪';
+  const emoji = score >= 8 ? "" : score >= 5 ? "" : "";
 
   return (
     <div style={{ position: 'relative', width: 120, height: 120, margin: '0 auto' }}>
@@ -134,7 +135,7 @@ function QuestionResultCard({ qr, idx, skill }) {
           {/* AI Feedback */}
           {qr.aiFeedback && (
             <div style={{ fontSize: '0.82rem', color: '#4a5568', marginBottom: 6 }}>
-              💬 {qr.aiFeedback}
+              <IconMessage size={16} /> {qr.aiFeedback}
             </div>
           )}
 
@@ -162,7 +163,7 @@ function QuestionResultCard({ qr, idx, skill }) {
               </div>
               {qr.pronunciationTips.map((tip, i) => (
                 <div key={i} style={{ fontSize: '0.8rem', color: '#4a5568', marginBottom: 2 }}>
-                  💡 {tip}
+                  <IconBulb size={16} /> {tip}
                 </div>
               ))}
             </div>
@@ -174,7 +175,7 @@ function QuestionResultCard({ qr, idx, skill }) {
               marginTop: 8, padding: '8px 12px', borderRadius: 8,
               background: '#3b82f611', fontSize: '0.82rem', color: '#6b21a8',
             }}>
-              💡 {qr.explanation}
+              <IconBulb size={16} /> {qr.explanation}
             </div>
           )}
         </div>
@@ -196,7 +197,7 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
       {/* Score Card */}
       <div className="clay-card" style={{ padding: 32, marginBottom: 24, textAlign: 'center' }}>
         <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>
-          {score >= 8 ? '🎉' : score >= 5 ? '👍' : '💪'}
+          {score >= 8 ? <IconConfetti size={16} /> : score >= 5 ? <IconThumbUp size={16} /> : <IconBarbell size={16} />}
         </div>
 
         <ScoreCircle score={score} />
@@ -244,12 +245,12 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
       {result?.suggestions?.length > 0 && (
         <div className="clay-card" style={{ padding: 20, marginBottom: 24, background: '#fef3c7', border: '2px solid #fcd34d' }}>
           <h3 style={{ fontWeight: 800, color: '#92400e', marginBottom: 12, fontSize: '0.95rem' }}>
-            💡 Gợi ý cải thiện
+            <><IconBulb size={16} /> Gợi ý cải thiện</>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {result.suggestions.map((s, i) => (
               <div key={i} style={{ fontSize: '0.88rem', color: '#92400e', lineHeight: 1.5 }}>
-                → {s}
+                <IconArrowRight size={16} /> {s}
               </div>
             ))}
           </div>
@@ -264,7 +265,7 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
           border: '2px solid #3b82f633',
         }}>
           <h3 style={{ fontWeight: 800, color: '#3b82f6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-            🤖 Đánh giá chi tiết từ AI
+            <><IconRobot size={16} /> Đánh giá chi tiết từ AI</>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {result.details.map((d, i) => (
@@ -294,7 +295,7 @@ export default function ResultDisplay({ result, skill, topic, level, onBack, onR
       {result?.questionResults?.length > 0 && (
         <div>
           <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}>
-            📝 Chi tiết kết quả
+            <><IconNotes size={16} /> Chi tiết kết quả</>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {result.questionResults.map((qr, idx) => (

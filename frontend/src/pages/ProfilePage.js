@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import {
   User, Lock, Camera, Save, Mail, Shield, Award, Target,
   Loader2, Eye, EyeOff
-} from 'lucide-react';
+} from '../components/icons';
 
 const AGE_GROUPS = [
   { value: 'KID', label: 'Trẻ em' },

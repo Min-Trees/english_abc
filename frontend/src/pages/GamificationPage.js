@@ -4,6 +4,7 @@ import { gamificationAPI } from '../api/api';
 import PageHeader from '../components/ui/PageHeader';
 import StatCard from '../components/ui/StatCard';
 import { LoadingState, EmptyState } from '../components/ui/StateBlocks';
+import { IconAward, IconCalendar, IconCheck, IconFlame, IconMedal, IconTrophy } from '@tabler/icons-react';
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -124,10 +125,10 @@ export default function GamificationPage() {
           )}
 
           <div className="grid-auto">
-            <StatCard icon="🔥" label="Streak hiện tại" value={`${streak?.currentStreak || 0} ngày`} />
-            <StatCard icon="🏆" label="Streak dài nhất" value={`${streak?.longestStreak || 0} ngày`} />
-            <StatCard icon="🎖️" label="Huy hiệu" value={badges.filter((b) => b.earned).length || badges.length} />
-            <StatCard icon="📅" label="Ngày học" value={streak?.totalActiveDays ?? streak?.totalDays ?? 0} />
+            <StatCard icon={<IconFlame size={20} />} label="Streak hiện tại" value={`${streak?.currentStreak || 0} ngày`} />
+            <StatCard icon={<IconTrophy size={20} />} label="Streak dài nhất" value={`${streak?.longestStreak || 0} ngày`} />
+            <StatCard icon={<IconAward size={20} />} label="Huy hiệu" value={badges.filter((b) => b.earned).length || badges.length} />
+            <StatCard icon={<IconCalendar size={20} />} label="Ngày học" value={streak?.totalActiveDays ?? streak?.totalDays ?? 0} />
           </div>
         </div>
       )}
@@ -167,7 +168,7 @@ export default function GamificationPage() {
                     fontWeight: 700, fontSize: '0.8rem',
                     color: done ? '#fff' : '#94a3b8',
                   }}>
-                    {done ? '✓' : day}
+                    {done ? <IconCheck size={16} /> : day}
                   </div>
                 );
               })}
@@ -179,12 +180,12 @@ export default function GamificationPage() {
       {tab === 'badges' && (
         <div>
           {badges.length === 0 ? (
-            <EmptyState icon="🎖️" title="Chưa có huy hiệu" subtitle="Hoàn thành bài tập và streak để nhận huy hiệu." />
+            <EmptyState icon={<IconAward size={20} />} title="Chưa có huy hiệu" subtitle="Hoàn thành bài tập và streak để nhận huy hiệu." />
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }}>
               {badges.map((ub, i) => (
                 <div key={ub.id || i} className="clay-card" style={{ padding: 16, textAlign: 'center', opacity: ub.earned === false ? 0.7 : 1 }}>
-                  <div style={{ fontSize: '2.2rem', marginBottom: 6 }}>{ub.icon || '🏅'}</div>
+                  <div style={{ fontSize: '2.2rem', marginBottom: 6 }}>{ub.icon || <IconMedal size={16} />}</div>
                   <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a', marginBottom: 2 }}>
                     {ub.name}
                   </div>
@@ -204,7 +205,7 @@ export default function GamificationPage() {
       {tab === 'leaderboard' && (
         <div>
           {leaderboard.length === 0 ? (
-            <EmptyState icon="🏅" title="Chưa có dữ liệu xếp hạng" subtitle="Hãy hoàn thành bài tập để lên bảng xếp hạng." />
+            <EmptyState icon={<IconMedal size={20} />} title="Chưa có dữ liệu xếp hạng" subtitle="Hãy hoàn thành bài tập để lên bảng xếp hạng." />
           ) : leaderboard.map((entry, i) => (
             <div key={entry.userId || i} className="clay-card" style={{ padding: '14px 18px', marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

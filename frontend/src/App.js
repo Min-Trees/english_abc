@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from './components/icons';
 import './App.css';
 import './index.css';
 
@@ -23,6 +23,7 @@ import SpeakingPage from './pages/SpeakingPage';
 import MentorPage from './pages/MentorPage';
 import ProgressPage from './pages/ProgressPage';
 import PlacementTestPage from './pages/PlacementTestPage';
+import OnboardingPage from './pages/OnboardingPage';
 import TeacherDashboardPage from './pages/TeacherDashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import LearningPathPage from './pages/LearningPathPage';
@@ -159,10 +160,10 @@ function App() {
         <Router>
           <CommandPalette />
           <Routes>
-            {/* Auth pages: NO sidebar */}
-            <Route path="/login" element={<><Navbar /><div className="main-content"><LoginPage /></div><Footer /></>} />
-            <Route path="/register" element={<><Navbar /><div className="main-content"><RegisterPage /></div><Footer /></>} />
-            <Route path="/forgot-password" element={<><Navbar /><div className="main-content"><ForgotPasswordPage /></div><Footer /></>} />
+            {/* Auth pages: full-screen, NO navbar/sidebar */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
             {/* All other pages: WITH sidebar */}
             <Route path="/*" element={
@@ -182,6 +183,7 @@ function App() {
                 <Route path="/mentor" element={<MentorPage />} />
                 <Route path="/progress" element={<ProgressPage />} />
                 <Route path="/placement-test" element={<PlacementTestPage />} />
+                <Route path="/onboarding" element={<OnboardingPage />} />
                 <Route path="/teacher" element={<TeacherDashboardPage />} />
                 <Route path="/admin" element={<AdminDashboardPage />} />
                 <Route path="/admin/users" element={<AdminDashboardPage tab="users" />} />

@@ -6,6 +6,7 @@ import Speaking from './Speaking';
 import Listening from './Listening';
 import Reading from './Reading';
 import DragDrop from './DragDrop';
+import { IconArrowLeft, IconArrowRight, IconBook2, IconCheckbox, IconCircleCheck, IconCircleX, IconClipboardText, IconHeadphones, IconMicrophone2, IconNotes, IconPencil, IconPuzzle, IconRobot, IconWriting } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -55,15 +56,15 @@ function getScoreBg(score) {
 
 function getTypeIcon(type) {
   switch (type) {
-    case 'MULTIPLE_CHOICE': return '☑️';
-    case 'FILL_BLANK': return '✏️';
-    case 'ESSAY': return '✍️';
-    case 'WRITING': return '📝';
-    case 'SPEAKING': return '🎙️';
-    case 'LISTENING': return '🎧';
-    case 'READING': return '📖';
-    case 'DRAG_DROP': return '🧩';
-    default: return '📋';
+    case 'MULTIPLE_CHOICE': return <IconCheckbox size={16} />;
+    case 'FILL_BLANK': return <IconPencil size={16} />;
+    case 'ESSAY': return <IconWriting size={16} />;
+    case 'WRITING': return <IconNotes size={16} />;
+    case 'SPEAKING': return <IconMicrophone2 size={16} />;
+    case 'LISTENING': return <IconHeadphones size={16} />;
+    case 'READING': return <IconBook2 size={16} />;
+    case 'DRAG_DROP': return <IconPuzzle size={16} />;
+    default: return <IconClipboardText size={16} />;
   }
 }
 
@@ -129,7 +130,7 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
     return (
       <div style={S.container}>
         <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>📝</div>
+          <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconNotes size={16} /></div>
           <p>Không có bài tập nào cho phần này.</p>
         </div>
       </div>
@@ -228,7 +229,7 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
           />
           {showResult && currentResult && (
             <div style={{ marginTop: 12, padding: '8px 12px', borderRadius: 8, background: currentResult.correct ? '#f0fdf4' : '#fef2f2', color: currentResult.correct ? '#15803d' : '#dc2626', fontWeight: 600 }}>
-              {currentResult.correct ? '✅ Đúng!' : `❌ Sai. Đáp án: ${currentResult.correctAnswer}`}
+              {currentResult.correct ? <><IconCircleCheck size={16} /> Đúng!</> : `Sai. Đáp án:${currentResult.correctAnswer}`}
             </div>
           )}
         </div>
@@ -256,7 +257,7 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
               <div style={S.detailLabel}>Điểm thưởng</div>
             </div>
             <div style={S.detailItem}>
-              <div style={S.detailValue}>{results.completed ? '✅' : '❌'}</div>
+              <div style={S.detailValue}>{results.completed ? <IconCircleCheck size={16} /> : <IconCircleX size={16} />}</div>
               <div style={S.detailLabel}>Hoàn thành</div>
             </div>
           </div>
@@ -265,25 +266,25 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
 
       {results?.aiGrading && (
         <div style={S.aiBox}>
-          <div style={S.aiBoxTitle}>🤖 Kết quả chấm bằng AI</div>
+          <div style={S.aiBoxTitle}><><IconRobot size={16} /> Kết quả chấm bằng AI</></div>
           <div style={S.aiScore}>Điểm trung bình: {results.aiGrading.score}/10</div>
           <div style={S.aiFeedback}>{results.aiGrading.summary}</div>
         </div>
       )}
 
       <div style={S.navBtns}>
-        {currentQ > 0 && <button style={S.btnSecondary} onClick={handlePrev}>← Câu trước</button>}
+        {currentQ > 0 && <button style={S.btnSecondary} onClick={handlePrev}><><IconArrowLeft size={16} /> Câu trước</></button>}
         {!showResult && currentQ === totalQuestions - 1 && (
           <button style={S.btnSubmit} onClick={handleSubmit} disabled={!answers[q?.id]}>
             Nộp bài
           </button>
         )}
         {showResult && currentQ < totalQuestions - 1 && (
-          <button style={S.btnPrimary} onClick={handleNext}>Câu tiếp theo →</button>
+          <button style={S.btnPrimary} onClick={handleNext}><>Câu tiếp theo <IconArrowRight size={16} /></></button>
         )}
         {showResult && currentQ === totalQuestions - 1 && onComplete && (
           <button style={S.btnPrimary} onClick={onComplete}>
-            Hoàn thành & Tiếp tục →
+            <>Hoàn thành & Tiếp tục <IconArrowRight size={16} /></>
           </button>
         )}
       </div>

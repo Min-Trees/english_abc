@@ -1,26 +1,22 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Compass, BookOpen, Flame, Menu } from 'lucide-react';
+import { Menu } from '../icons';
+import { BOTTOM_NAV_ITEMS, resolveActivePath } from '../../navigation';
 
 /**
- * Native-style Mobile Bottom Navigation Bar (Visible on <= 768px).
- * Gives users 1-thumb fast access to core learning hubs.
+ * Native-style Mobile Bottom Navigation Bar (visible on <= 768px).
+ * 4 lối vào chính + nút Menu mở full drawer.
+ * Danh sách lấy từ `src/navigation.js` để không lệch với sidebar.
  */
 export default function MobileBottomNav({ onOpenDrawer }) {
   const location = useLocation();
-
-  const navItems = [
-    { to: '/dashboard', label: 'Trang chủ', icon: Home },
-    { to: '/recommendations', label: 'Lộ trình AI', icon: Compass },
-    { to: '/courses', label: 'Khóa học', icon: BookOpen },
-    { to: '/daily-challenge', label: 'Thử thách', icon: Flame },
-  ];
+  const activeItem = resolveActivePath(location.pathname, BOTTOM_NAV_ITEMS);
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Điều hướng chính dưới màn hình">
-      {navItems.map((item) => {
+      {BOTTOM_NAV_ITEMS.map((item) => {
         const Icon = item.icon;
-        const isActive = location.pathname === item.to;
+        const isActive = activeItem === item;
         return (
           <NavLink
             key={item.to}
@@ -36,7 +32,7 @@ export default function MobileBottomNav({ onOpenDrawer }) {
         );
       })}
 
-      {/* 5th Button: Open Full Drawer Menu */}
+      {/* Nút thứ 5: mở toàn bộ chức năng */}
       <button
         type="button"
         onClick={onOpenDrawer}

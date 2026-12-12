@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { MessageCircle, Eye, Plus, ArrowUp, ArrowDown, X, BookOpen, Search, Filter, CheckCircle, Star, TrendingUp, Loader, Wand2, Trash2 } from 'lucide-react';
+import { MessageCircle, Eye, Plus, ArrowUp, ArrowDown, X, BookOpen, Search, Filter, CheckCircle, Star, TrendingUp, Loader, Wand2, Trash2 } from '../components/icons';
+import { IconArrowLeft, IconCheck, IconClock, IconFlame, IconUser } from '@tabler/icons-react';
 
 const PER_PAGE = 15;
 
@@ -369,7 +370,7 @@ export default function ForumPage() {
             <span style={{ fontWeight: 600 }}>
               {post.authorAvatar
                 ? <img src={post.authorAvatar} alt="" style={{ width: 18, height: 18, borderRadius: '50%', marginRight: 4, verticalAlign: 'middle' }} />
-                : '👤'} {post.authorName || 'Ẩn danh'}
+                : <IconUser size={16} />} {post.authorName || 'Ẩn danh'}
             </span>
             <ReputationBadge rep={post.authorReputation} />
             <span>{formatDate(post.createdAt)}</span>
@@ -474,7 +475,7 @@ export default function ForumPage() {
                   background: activeTab === tab.id ? '#2563eb' : 'white',
                   color: activeTab === tab.id ? 'white' : '#718096',
                 }}>
-                {tab.id === 'newest' ? '🕐' : '🔥'} {tab.label}
+                {tab.id === 'newest' ? <IconClock size={16} /> : <IconFlame size={16} />} {tab.label}
               </button>
             ))}
             {searchQuery && (
@@ -587,7 +588,7 @@ export default function ForumPage() {
         /* Post Detail */
         <div>
           <button className="clay-btn" onClick={() => { setSelectedPost(null); fetchPosts(); }} style={{ marginBottom: 14 }}>
-            ← Quay lại
+            <><IconArrowLeft size={16} /> Quay lại</>
           </button>
 
           <div className="clay-card" style={{ padding: 26, marginBottom: 18 }}>
@@ -603,7 +604,7 @@ export default function ForumPage() {
               <span style={{ fontWeight: 700 }}>
                 {selectedPost.authorAvatar
                   ? <img src={selectedPost.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: '50%', marginRight: 5, verticalAlign: 'middle' }} />
-                  : '👤'} {selectedPost.authorName || 'Ẩn danh'}
+                  : <IconUser size={16} />} {selectedPost.authorName || 'Ẩn danh'}
               </span>
               <ReputationBadge rep={selectedPost.authorReputation} />
               <span>{formatDate(selectedPost.createdAt)}</span>
@@ -656,13 +657,13 @@ export default function ForumPage() {
                     <span style={{ fontWeight: 700, color: '#1a202c', fontSize: '0.86rem' }}>
                       {comment.authorAvatar
                         ? <img src={comment.authorAvatar} alt="" style={{ width: 18, height: 18, borderRadius: '50%', marginRight: 5, verticalAlign: 'middle' }} />
-                        : '👤'} {comment.authorName || 'Ẩn danh'}
+                        : <IconUser size={16} />} {comment.authorName || 'Ẩn danh'}
                     </span>
                     <ReputationBadge rep={comment.authorReputation} />
                     <span style={{ fontSize: '0.73rem', color: '#a0aec0' }}>{formatDate(comment.createdAt)}</span>
                     {comment.accepted && (
                       <span style={{ background: '#2563EB22', color: '#2563EB', padding: '2px 7px', borderRadius: 6, fontSize: '0.7rem', fontWeight: 800 }}>
-                        ✓ Đáp án được chấp nhận
+                        <><IconCheck size={16} /> Đáp án được chấp nhận</>
                       </span>
                     )}
                   </div>

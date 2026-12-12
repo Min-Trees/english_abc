@@ -8,7 +8,8 @@ import {
   Clock, Shield, ArrowRight, Trash2, Edit, ChevronDown, ChevronUp,
   GraduationCap, Video, BarChart2, Users, Award, Settings, Search, X,
   UserCheck, MessageCircle
-} from 'lucide-react';
+} from '../components/icons';
+import { IconArrowRight, IconCheck, IconClipboardText, IconHourglass, IconLock, IconStar, IconStopwatch, IconTarget } from '@tabler/icons-react';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const EXERCISE_TYPES = [
@@ -308,7 +309,7 @@ export default function TeacherDashboardPage() {
           Chỉ Giáo viên mới có quyền truy cập trang này.
         </p>
         <a href="/admin" style={{ padding: '12px 24px', background: '#dc2626', color: 'white', borderRadius: 10, textDecoration: 'none', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          → Trang Quản trị
+          <><IconArrowRight size={16} /> Trang Quản trị</>
         </a>
       </div>
     );
@@ -319,13 +320,13 @@ export default function TeacherDashboardPage() {
   );
 
   const TABS = [
-    { id: 'dashboard', label: '📊 Dashboard', icon: <BarChart2 size={16} /> },
-    { id: 'courses', label: '📚 Courses', icon: <GraduationCap size={16} /> },
-    { id: 'lessons', label: '📖 Lessons', icon: <BookOpen size={16} /> },
-    { id: 'exercises', label: '✏️ Exercises', icon: <FileText size={16} /> },
-    { id: 'ai', label: '🤖 AI Generator', icon: <Wand2 size={16} /> },
-    { id: 'mentor', label: '👥 Mentor', icon: <UserCheck size={16} /> },
-    { id: 'pending', label: `⏳ Created (${myExercises.length})`, icon: <Settings size={16} /> },
+    { id: 'dashboard', label: "Dashboard", icon: <BarChart2 size={16} /> },
+    { id: 'courses', label: "Courses", icon: <GraduationCap size={16} /> },
+    { id: 'lessons', label: "Lessons", icon: <BookOpen size={16} /> },
+    { id: 'exercises', label: "Exercises", icon: <FileText size={16} /> },
+    { id: 'ai', label: "AI Generator", icon: <Wand2 size={16} /> },
+    { id: 'mentor', label: "Mentor", icon: <UserCheck size={16} /> },
+    { id: 'pending', label: `Created (${myExercises.length})`, icon: <Settings size={16} /> },
   ];
 
   return (
@@ -530,7 +531,7 @@ export default function TeacherDashboardPage() {
                           <span>{c.category || 'General'}</span>
                           <span>•</span>
                           <span>{c.enrolledCount || 0} enrolled</span>
-                          {c.featured && <span style={{ color: '#2563eb' }}>⭐ Featured</span>}
+                          {c.featured && <span style={{ color: '#2563eb' }}><><IconStar size={16} /> Featured</></span>}
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: 4 }}>
@@ -622,12 +623,12 @@ export default function TeacherDashboardPage() {
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontWeight: 900, fontSize: '0.875rem', flexShrink: 0
                         }}>
-                          {lesson.active === false ? '🔒' : idx + 1}
+                          {lesson.active === false ? <IconLock size={16} /> : idx + 1}
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontWeight: 700, color: '#1a202c', marginBottom: 2 }}>{lesson.title}</div>
                           <div style={{ display: 'flex', gap: 12, fontSize: '0.78rem', color: '#94a3b8', flexWrap: 'wrap' }}>
-                            {lesson.durationMinutes > 0 && <span>⏱ {lesson.durationMinutes} phút</span>}
+                            {lesson.durationMinutes > 0 && <span><IconStopwatch size={16} /> {lesson.durationMinutes} phút</span>}
                             {lesson.orderIndex >= 0 && <span>#{lesson.orderIndex}</span>}
                             <span>{lesson.level || selectedCourse.level || 'A1'}</span>
                           </div>
@@ -748,7 +749,7 @@ export default function TeacherDashboardPage() {
           {generatedQuestions.length > 0 && (
             <div className="clay-card" style={{ padding: 24 }}>
               <h4 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}>
-                📋 Preview ({generatedQuestions.length} câu hỏi)
+                <><IconClipboardText size={16} /> Preview (</>{generatedQuestions.length} câu hỏi)
               </h4>
               {generatedQuestions.map((q, i) => (
                 <div key={i} style={{
@@ -765,7 +766,7 @@ export default function TeacherDashboardPage() {
                   ))}
                   {q.correctAnswer !== undefined && (
                     <div style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 700, marginTop: 6 }}>
-                      ✓ Đáp án: {q.options?.[parseInt(q.correctAnswer)] || q.correctAnswer}
+                      <><IconCheck size={16} /> Đáp án:</> {q.options?.[parseInt(q.correctAnswer)] || q.correctAnswer}
                     </div>
                   )}
                 </div>
@@ -900,7 +901,7 @@ export default function TeacherDashboardPage() {
                   </div>
                   {s.learningGoal && (
                     <div style={{ fontSize: '0.78rem', color: '#1d4ed8', fontWeight: 600, marginTop: 8 }}>
-                      🎯 {s.learningGoal}
+                      <IconTarget size={16} /> {s.learningGoal}
                     </div>
                   )}
                 </div>
@@ -943,7 +944,7 @@ export default function TeacherDashboardPage() {
                     background: ex.active ? '#2563EB22' : '#fef3c7',
                     color: ex.active ? '#15803d' : '#92400e',
                   }}>
-                    {ex.active ? '✓ Đã duyệt' : '⏳ Chờ duyệt'}
+                    {ex.active ? <><IconCheck size={16} /> Đã duyệt</> : <><IconHourglass size={16} /> Chờ duyệt</>}
                   </span>
                 </div>
               ))}

@@ -109,7 +109,7 @@ describe('CoursesPage', () => {
 
       expect(await screen.findByText('English for Beginners')).toBeInTheDocument();
 
-      const a1Button = screen.getByRole('button', { name: /🌱 A1/i });
+      const a1Button = screen.getByRole('button', { name: /A1/i });
       fireEvent.click(a1Button);
 
       expect(await screen.findByText('English for Beginners')).toBeInTheDocument();

@@ -32,10 +32,40 @@ export const AuthProvider = ({ children }) => {
     setUserState(authData);
   };
 
+  /**
+   * Đăng nhập bằng Google.
+   * @param {string} credential - Google ID token (JWT)
+   * @returns {{auth: object, newUser: boolean, onboardingCompleted: boolean}}
+   */
+  const loginWithGoogle = async (credential) => {
+    setLoading(true);
+    try {
+      const { data: responseData } = await authAPI.googleLogin(credential);
+      const authData = responseData.data;
+      localStorage.setItem('token', authData.token);
+      localStorage.setItem('user', JSON.stringify(authData));
+      setUserState(authData);
+      return {
+        auth: authData,
+        newUser: !!responseData.newUser,
+        onboardingCompleted: !!responseData.onboardingCompleted,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const register = async (userData) => {
     setLoading(true);
     try {
       const { data } = await authAPI.register(userData);
+      // Tự động đăng nhập ngay sau khi đăng ký để vào onboarding + placement test
+      if (data?.success && data?.data?.token) {
+        const authData = data.data;
+        localStorage.setItem('token', authData.token);
+        localStorage.setItem('user', JSON.stringify(authData));
+        setUserState(authData);
+      }
       return data;
     } finally {
       setLoading(false);
@@ -57,7 +87,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, login, register, logout, loading, handleSocialLogin }}>
+    <AuthContext.Provider value={{ user, setUser, login, register, logout, loading, handleSocialLogin, loginWithGoogle }}>
       {children}
     </AuthContext.Provider>
   );

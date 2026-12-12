@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bell, CheckCheck } from 'lucide-react';
+import { Bell, CheckCheck } from './icons';
 import { notificationAPI } from '../api/api';
+import { IconArrowUp, IconBell, IconBook2, IconBooks, IconClipboardText, IconMessage, IconSchool, IconSettings, IconTrophy } from '@tabler/icons-react';
 
 export default function NotificationBell() {
   const [notifications, setNotifications] = useState([]);
@@ -81,11 +82,11 @@ export default function NotificationBell() {
 
   const getTypeIcon = (type) => {
     const icons = {
-      STUDY_REMINDER: '📚', BADGE_EARNED: '🏆', LEVEL_UP: '⬆️',
-      COURSE_ENROLLMENT: '📖', FORUM_REPLY: '💬', MENTOR_MESSAGE: '👨‍🏫',
-      SYSTEM: '⚙️', ASSIGNMENT_DUE: '📋'
+      STUDY_REMINDER: <IconBooks size={18} />, BADGE_EARNED: <IconTrophy size={18} />, LEVEL_UP: <IconArrowUp size={18} />,
+      COURSE_ENROLLMENT: <IconBook2 size={18} />, FORUM_REPLY: <IconMessage size={18} />, MENTOR_MESSAGE: <IconSchool size={18} />,
+      SYSTEM: <IconSettings size={18} />, ASSIGNMENT_DUE: <IconClipboardText size={18} />
     };
-    return icons[type] || '🔔';
+    return icons[type] || <IconBell size={16} />;
   };
 
   return (

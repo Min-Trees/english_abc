@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, Check, X, Save, Shuffle, RotateCcw, Plus, Edit3 } from 'lucide-react';
+import { BookOpen, Check, X, Save, Shuffle, RotateCcw, Plus, Edit3 } from '../components/icons';
+import { IconArrowLeft, IconBarbell, IconBooks, IconCheck, IconConfetti, IconX } from '@tabler/icons-react';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const DEFAULT_CATEGORIES = ['Travel', 'Business', 'Daily', 'Academic', 'Food', 'Technology', 'Health', 'Sports'];
@@ -311,16 +312,16 @@ export default function VocabularyPage() {
   };
 
   const tabs = [
-    { id: 'learn', label: '📖 Học từ vựng' },
-    { id: 'flashcard', label: '🃏 Flashcard' },
-    { id: 'saved', label: '💾 Đã lưu' },
+    { id: 'learn', label: "Học từ vựng" },
+    { id: 'flashcard', label: "Flashcard" },
+    { id: 'saved', label: "Đã lưu" },
   ];
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <h1 style={{ fontWeight: 900, fontSize: '1.6rem', color: '#1a202c', margin: 0 }}>
-          📚 Từ vựng & Flashcard
+          <><IconBooks size={16} /> Từ vựng & Flashcard</>
         </h1>
         <button
           className="clay-btn"
@@ -509,9 +510,9 @@ export default function VocabularyPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '0.85rem', color: '#718096', marginBottom: 6 }}>
               <span>Thẻ {currentCard + 1} / {flashcards.length}</span>
               <span>
-                <span style={{ color: '#2563EB' }}>✓ {sessionStats.correct}</span>
+                <span style={{ color: '#2563EB' }}><IconCheck size={16} /> {sessionStats.correct}</span>
                 {' '}
-                <span style={{ color: '#dc2626' }}>✗ {sessionStats.incorrect}</span>
+                <span style={{ color: '#dc2626' }}><IconX size={16} /> {sessionStats.incorrect}</span>
               </span>
             </div>
             <div style={{ background: 'rgba(0,0,0,0.06)', borderRadius: 8, height: 6, overflow: 'hidden' }}>
@@ -643,7 +644,7 @@ export default function VocabularyPage() {
               className="clay-btn"
               style={{ padding: '12px 24px', fontSize: '1rem' }}
             >
-              {flipped ? '← Quay lại' : 'Xem đáp án'}
+              {flipped ? <><IconArrowLeft size={16} /> Quay lại</> : 'Xem đáp án'}
             </button>
             <button
               onClick={() => markReview(true)}
@@ -660,7 +661,7 @@ export default function VocabularyPage() {
       {activeTab === 'flashcard-result' && (
         <div style={{ textAlign: 'center', padding: 40 }}>
           <div style={{ fontSize: '3rem', marginBottom: 16 }}>
-            {sessionStats.correct >= sessionStats.total / 2 ? '🎉' : '💪'}
+            {sessionStats.correct >= sessionStats.total / 2 ? <IconConfetti size={16} /> : <IconBarbell size={16} />}
           </div>
           <h2 style={{ fontWeight: 900, fontSize: '1.4rem', color: '#1a202c', marginBottom: 16 }}>
             {sessionStats.correct >= sessionStats.total / 2 ? 'Tuyệt vời!' : 'Cố gắng hơn nữa!'}
@@ -702,7 +703,7 @@ export default function VocabularyPage() {
                 <div key={word.id} className="clay-card" style={{ padding: 16 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
                     <div style={{ fontWeight: 800, color: '#1a202c' }}>{word.word}</div>
-                    {word.learned && <span style={{ color: '#2563EB', fontSize: '0.75rem', fontWeight: 700 }}>✓ Đã học</span>}
+                    {word.learned && <span style={{ color: '#2563EB', fontSize: '0.75rem', fontWeight: 700 }}><><IconCheck size={16} /> Đã học</></span>}
                   </div>
                   <div style={{ fontSize: '0.85rem', color: '#718096', marginBottom: 4 }}>{word.translation}</div>
                   {word.pronunciation && (

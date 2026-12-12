@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Mail, ArrowLeft } from 'lucide-react';
+import { Mail, ArrowLeft } from '../components/icons';
 import { passwordResetAPI } from '../api/api';
+import { IconHourglass, IconKey, IconMail } from '@tabler/icons-react';
 
 export default function ForgotPasswordPage() {
   const [step, setStep] = useState('request'); // request, verify
@@ -110,7 +111,7 @@ export default function ForgotPasswordPage() {
               style={{ width: '100%', fontSize: '1rem', opacity: loading ? 0.7 : 1 }}
               disabled={loading}
             >
-              {loading ? '⏳ Đang gửi...' : '📧 Gửi mã OTP'}
+              {loading ? <><IconHourglass size={16} /> Đang gửi...</> : <><IconMail size={16} /> Gửi mã OTP</>}
             </button>
           </form>
         ) : (
@@ -149,7 +150,7 @@ export default function ForgotPasswordPage() {
               style={{ width: '100%', fontSize: '1rem', opacity: loading ? 0.7 : 1 }}
               disabled={loading}
             >
-              {loading ? '⏳ Đang xử lý...' : '🔑 Đặt lại mật khẩu'}
+              {loading ? <><IconHourglass size={16} /> Đang xử lý...</> : <><IconKey size={16} /> Đặt lại mật khẩu</>}
             </button>
             <button
               type="button"

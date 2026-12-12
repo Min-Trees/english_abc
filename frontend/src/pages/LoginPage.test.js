@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -19,35 +19,30 @@ describe('LoginPage', () => {
   describe('Rendering', () => {
     test('should render login heading', () => {
       renderLoginPage();
-      expect(screen.getByText('Chào mừng trở lại!')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Chào mừng trở lại/i })).toBeInTheDocument();
     });
 
     test('should render form inputs', () => {
       renderLoginPage();
-      expect(screen.getByPlaceholderText('username')).toBeInTheDocument();
+      expect(screen.getByPlaceholderText('Tên đăng nhập hoặc email')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('••••••••')).toBeInTheDocument();
     });
 
     test('should render submit button', () => {
       renderLoginPage();
-      expect(screen.getByRole('button', { name: /đăng nhập/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^Đăng nhập$/i })).toBeInTheDocument();
     });
 
     test('should render register link', () => {
       renderLoginPage();
       expect(screen.getByText('Đăng ký miễn phí')).toBeInTheDocument();
     });
-
-    test('should render demo credentials', () => {
-      renderLoginPage();
-      expect(screen.getByText(/Demo:/)).toBeInTheDocument();
-    });
   });
 
   describe('Form Interactions', () => {
     test('should update username on change', () => {
       renderLoginPage();
-      const input = screen.getByPlaceholderText('username');
+      const input = screen.getByPlaceholderText('Tên đăng nhập hoặc email');
       fireEvent.change(input, { target: { value: 'testuser' } });
       expect(input.value).toBe('testuser');
     });
@@ -64,19 +59,19 @@ describe('LoginPage', () => {
       const input = screen.getByPlaceholderText('••••••••');
       expect(input.type).toBe('password');
 
-      const buttons = screen.getAllByRole('button');
-      const toggleBtn = buttons.find(btn => !btn.textContent && btn.querySelector('svg'));
-      if (toggleBtn) {
-        fireEvent.click(toggleBtn);
-        expect(input.type).toBe('text');
-      }
+      const toggle = screen.getByRole('button', { name: /hiện mật khẩu/i });
+      fireEvent.click(toggle);
+      expect(input.type).toBe('text');
+
+      fireEvent.click(screen.getByRole('button', { name: /ẩn mật khẩu/i }));
+      expect(input.type).toBe('password');
     });
   });
 
   describe('Navigation', () => {
     test('should link to register page', () => {
       renderLoginPage();
-      const link = screen.getByText('Đăng ký miễn phí');
+      const link = screen.getByText('Đăng ký miễn phí').closest('a');
       expect(link.getAttribute('href')).toBe('/register');
     });
   });

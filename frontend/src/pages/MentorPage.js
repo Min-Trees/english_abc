@@ -2,8 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { mentorAPI, agentAPI, chatAPI } from '../api/api';
-import { MessageCircle, Send, User, Bot, Sparkles, Volume2, Clock, CheckCircle, Search, Users } from 'lucide-react';
+import { MessageCircle, Send, User, Bot, Sparkles, Volume2, Clock, CheckCircle, Search, Users } from '../components/icons';
 import { toast } from 'react-toastify';
+import { IconMessage, IconSchool, IconTarget } from '@tabler/icons-react';
 
 export default function MentorPage() {
   const { user } = useAuth();
@@ -28,7 +29,7 @@ export default function MentorPage() {
   const [aiMessages, setAiMessages] = useState([
     {
       role: 'assistant',
-      content: 'Xin chào! Tôi là AI Mentor 24/7 của bạn tại ABC English. Tôi luôn ở đây để giúp bạn giải đáp ngữ pháp, định hướng lộ trình học tập, chữa bài tập hoặc luyện giao tiếp phản xạ. Hôm nay bạn muốn được hướng dẫn điều gì? 😊',
+      content: "Xin chào! Tôi là AI Mentor 24/7 của bạn tại ABC English. Tôi luôn ở đây để giúp bạn giải đáp ngữ pháp, định hướng lộ trình học tập, chữa bài tập hoặc luyện giao tiếp phản xạ. Hôm nay bạn muốn được hướng dẫn điều gì?",
       time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -229,7 +230,7 @@ export default function MentorPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 16 }}>
         <div>
           <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', margin: '0 0 6px 0' }}>
-            👨‍🏫 {isMentor ? 'Học viên của tôi' : 'Cố vấn học tập (Mentor)'}
+            <IconSchool size={16} /> {isMentor ? 'Học viên của tôi' : 'Cố vấn học tập (Mentor)'}
           </h1>
           <p style={{ color: '#64748b', fontWeight: 600, margin: 0 }}>
             {isMentor ? 'Theo dõi, giải đáp và định hướng cho học viên' : 'Trao đổi 1:1 với Mentor và nhận hỗ trợ 24/7 từ AI Mentor'}
@@ -494,7 +495,7 @@ export default function MentorPage() {
                     <div style={{ fontSize: '0.82rem', color: '#64748b' }}>Mentor cá nhân của bạn</div>
                     {myMentor.learningGoal && (
                       <div style={{ fontSize: '0.8rem', color: '#1d4ed8', fontWeight: 600, marginTop: 3 }}>
-                        🎯 Mục tiêu: {myMentor.learningGoal}
+                        <><IconTarget size={16} /> Mục tiêu:</> {myMentor.learningGoal}
                       </div>
                     )}
                   </div>
@@ -563,7 +564,7 @@ export default function MentorPage() {
             ) : (
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
                 <div style={{ textAlign: 'center', maxWidth: 450 }}>
-                  <div style={{ fontSize: '3rem', marginBottom: 16 }}>👨‍🏫</div>
+                  <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconSchool size={16} /></div>
                   <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>
                     {isMentor ? 'Chọn một học viên để nhắn tin' : 'Bạn chưa được phân công Mentor giảng viên'}
                   </h3>
@@ -747,7 +748,7 @@ export default function MentorPage() {
             ) : (
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
                 <div style={{ textAlign: 'center', maxWidth: 400 }}>
-                  <div style={{ fontSize: '3rem', marginBottom: 16 }}>💬</div>
+                  <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconMessage size={16} /></div>
                   <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>
                     Chọn một người để bắt đầu chat
                   </h3>

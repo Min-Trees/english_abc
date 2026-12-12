@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { speechAPI, agentAPI } from '../api/api';
-import { Mic, Square, Volume2, Sparkles, RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mic, Square, Volume2, Sparkles, RefreshCw, CheckCircle2, AlertCircle } from './icons';
+import { IconBulb, IconCheck, IconCircleCheck, IconMicrophone2, IconNotes, IconPlayerRecord, IconRobot } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -304,7 +305,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
     <div style={S.container}>
       <div style={S.header}>
         <div style={S.titleBox}>
-          <span style={{ fontSize: '1.5rem' }}>🎙️</span>
+          <span style={{ fontSize: '1.5rem' }}><IconMicrophone2 size={16} /></span>
           <h2 style={S.title}>Luyện nói cùng AI</h2>
         </div>
         <span style={{ fontSize: '0.8rem', background: '#fbcfe8', color: '#9d174d', padding: '4px 10px', borderRadius: 12, fontWeight: 700 }}>
@@ -345,11 +346,11 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
 
           <div style={S.recordStatus}>
             {isRecording ? (
-              <span style={{ color: '#dc2626' }}>⏺️ Đang ghi âm... {formatTime(recordingTime)}</span>
+              <span style={{ color: '#dc2626' }}><><IconPlayerRecord size={16} /> Đang ghi âm...</> {formatTime(recordingTime)}</span>
             ) : transcribing ? (
-              <span style={{ color: '#3b82f6' }}>🤖 AI đang nhận diện giọng nói qua Groq Whisper...</span>
+              <span style={{ color: '#3b82f6' }}><><IconRobot size={16} /> AI đang nhận diện giọng nói qua Groq Whisper...</></span>
             ) : transcript ? (
-              <span style={{ color: '#1d4ed8' }}>✅ Đã ghi âm xong ({formatTime(recordingTime)})</span>
+              <span style={{ color: '#1d4ed8' }}><><IconCircleCheck size={16} /> Đã ghi âm xong (</>{formatTime(recordingTime)})</span>
             ) : (
               <span>Nhấn nút mic để bắt đầu nói</span>
             )}
@@ -365,7 +366,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
             <div style={S.transcriptBox}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                 <span style={{ fontWeight: 800, color: '#1e293b', fontSize: '0.85rem' }}>
-                  📝 Bản ghi âm nhận diện:
+                  <><IconNotes size={16} /> Bản ghi âm nhận diện:</>
                 </span>
                 <button
                   type="button"
@@ -389,7 +390,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
               type="button"
             >
               <Sparkles size={18} />
-              {isGradingNow ? '🤖 Đang chấm điểm...' : '🤖 Chấm điểm bằng AI'}
+              {isGradingNow ? <><IconRobot size={16} /> Đang chấm điểm...</> : <><IconRobot size={16} /> Chấm điểm bằng AI</>}
             </button>
           )}
         </div>
@@ -397,7 +398,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
 
       {isGradingNow && (
         <div style={{ ...S.gradingBox, opacity: 0.85, textAlign: 'center', padding: 40 }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: 12, animation: 'pulse 1.5s infinite' }}>🤖</div>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12, animation: 'pulse 1.5s infinite' }}><IconRobot size={16} /></div>
           <div style={{ color: '#1e293b', fontWeight: 700, fontSize: '1.05rem', marginBottom: 6 }}>
             AI đang phân tích độ chuẩn xác phát âm...
           </div>
@@ -418,7 +419,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
               <div style={{ color: '#64748b', fontSize: '0.85rem' }}>Thang điểm: 0 - 10 (Chuẩn CEFR)</div>
               {accuracy && (
                 <div style={{ marginTop: 4, fontSize: '0.82rem', color: '#059669', fontWeight: 600 }}>
-                  ✓ Độ khớp bản ghi: {accuracy}
+                  <><IconCheck size={16} /> Độ khớp bản ghi:</> {accuracy}
                 </div>
               )}
             </div>
@@ -448,7 +449,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
 
           {tips.length > 0 && (
             <div style={S.tipsBox}>
-              <div style={S.listTitle}>💡 Mẹo cải thiện phát âm</div>
+              <div style={S.listTitle}><><IconBulb size={16} /> Mẹo cải thiện phát âm</></div>
               {tips.map((t, i) => (
                 <div key={i} style={S.listItem}>• {typeof t === 'string' ? t : JSON.stringify(t)}</div>
               ))}

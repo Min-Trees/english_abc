@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { learningPathAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
-import { Map, CheckCircle, Circle, ChevronRight, Target, Zap } from 'lucide-react';
+import { Map, CheckCircle, Circle, ChevronRight, Target, Zap } from '../components/icons';
 import { PageHeader, LoadingState, EmptyState } from '../components/ui';
+import { IconMap, IconStopwatch } from '@tabler/icons-react';
 
 const PRIORITY_COLOR = { HIGH: '#dc2626', MEDIUM: '#2563eb', LOW: '#2563EB' };
 
@@ -25,7 +26,7 @@ export default function LearningPathPage() {
   if (loading) {
     return (
       <div className="page-wrap">
-        <LoadingState icon="🗺️" title="Đang tạo lộ trình..." subtitle="Cá nhân hóa dựa trên trình độ của bạn" />
+        <LoadingState icon={<IconMap size={20} />} title="Đang tạo lộ trình..." subtitle="Cá nhân hóa dựa trên trình độ của bạn" />
       </div>
     );
   }
@@ -55,7 +56,7 @@ export default function LearningPathPage() {
           )}
           {path?.estimatedWeeks && (
             <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', marginTop: 8 }}>
-              ⏱️ Ước tính {path.estimatedWeeks} tuần để lên level
+              <><IconStopwatch size={16} /> Ước tính</> {path.estimatedWeeks} tuần để lên level
             </div>
           )}
         </div>
@@ -100,7 +101,7 @@ export default function LearningPathPage() {
                     {m.title}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>
-                    {m.completed ? `✅ Hoàn thành (${m.score}/10)` : `⏳ Chưa hoàn thành`}
+                    {m.completed ? `Hoàn thành (${m.score}/10)` : `Chưa hoàn thành`}
                   </div>
                 </div>
               </div>
@@ -143,7 +144,7 @@ export default function LearningPathPage() {
       {/* No data fallback */}
       {!path && (
         <EmptyState
-          icon="🗺️"
+          icon={<IconMap size={20} />}
           title="Lộ trình đang được tạo"
           subtitle="Hãy hoàn thành một số bài tập để nhận lộ trình học tập cá nhân hóa!"
           action={

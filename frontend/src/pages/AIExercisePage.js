@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { CheckCircle, XCircle, Clock, Sparkles, ArrowLeft, ArrowRight, Volume2 } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, Sparkles, ArrowLeft, ArrowRight, Volume2 } from '../components/icons';
 import { aiExerciseAPI } from '../api/aiExerciseApi';
 import { speechAPI } from '../api/api';
 import ResultDisplay from '../components/exercises/ResultDisplay';
+import { IconArrowLeft, IconBook2, IconBulb, IconCheck, IconFileText, IconHeadphones, IconMessage, IconMicrophone, IconNotes, IconPlayerStop, IconStopwatch, IconWriting, IconX } from '@tabler/icons-react';
 
 const SKILL_COLORS = {
   READING: '#3b82f6',
@@ -28,7 +29,7 @@ function ReadingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
       {/* Passage */}
       <div className="clay-card" style={{ padding: 24, background: '#faf5ff', border: '2px solid #3b82f633' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <span style={{ fontSize: '1.2rem' }}>📖</span>
+          <span style={{ fontSize: '1.2rem' }}><IconBook2 size={16} /></span>
           <h3 style={{ fontWeight: 800, color: '#3b82f6', margin: 0, fontSize: '0.95rem' }}>
             Đoạn văn đọc hiểu
           </h3>
@@ -98,7 +99,7 @@ function ListeningExercise({ exercise, answers, onAnswer, onAIGrade, gradingResu
       {/* Audio Player Simulation */}
       <div className="clay-card" style={{ padding: 24, background: '#eff6ff', border: '2px solid #3b82f633' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <span style={{ fontSize: '1.2rem' }}>🎧</span>
+          <span style={{ fontSize: '1.2rem' }}><IconHeadphones size={16} /></span>
           <h3 style={{ fontWeight: 800, color: '#3b82f6', margin: 0, fontSize: '0.95rem' }}>
             Nghe đoạn hội thoại
           </h3>
@@ -126,7 +127,7 @@ function ListeningExercise({ exercise, answers, onAnswer, onAIGrade, gradingResu
             }}
           >
             {playing ? (
-              <span style={{ fontSize: '1.2rem' }}>⏹</span>
+              <span style={{ fontSize: '1.2rem' }}><IconPlayerStop size={16} /></span>
             ) : (
               <span style={{ fontSize: '1.4rem' }}>▶</span>
             )}
@@ -163,7 +164,7 @@ function ListeningExercise({ exercise, answers, onAnswer, onAIGrade, gradingResu
           <summary style={{
             fontSize: '0.8rem', color: '#718096', cursor: 'pointer', fontWeight: 600,
           }}>
-            📄 Xem script
+            <><IconFileText size={16} /> Xem script</>
           </summary>
           <div style={{
             marginTop: 8, padding: 12, borderRadius: 10,
@@ -226,7 +227,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
       {/* Writing Prompt */}
       <div className="clay-card" style={{ padding: 24, background: '#fffbeb', border: '2px solid #2563eb33' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <span style={{ fontSize: '1.2rem' }}>✍️</span>
+          <span style={{ fontSize: '1.2rem' }}><IconWriting size={16} /></span>
           <h3 style={{ fontWeight: 800, color: '#2563eb', margin: 0, fontSize: '0.95rem' }}>
             Đề bài viết
           </h3>
@@ -244,7 +245,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
             background: '#fef3c7', padding: '8px 12px', borderRadius: 8,
             border: '1px solid #fcd34d',
           }}>
-            💡 Yêu cầu: {q.explanation}
+            <><IconBulb size={16} /> Yêu cầu:</> {q.explanation}
           </div>
         )}
       </div>
@@ -257,7 +258,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
           borderBottom: 'none',
           fontSize: '0.82rem', color: '#92400e', fontWeight: 500,
         }}>
-          📝 Viết ít nhất <strong>{minWords} từ</strong>. Bài viết sẽ được AI đánh giá chi tiết.
+          <><IconNotes size={16} /> Viết ít nhất</> <strong>{minWords} từ</strong>. Bài viết sẽ được AI đánh giá chi tiết.
         </div>
         <textarea
           value={localAnswers[`q_${q?.id}`] || ''}
@@ -283,7 +284,7 @@ function WritingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResult
             fontSize: '0.82rem', color: wordCount >= minWords ? '#2563EB' : '#dc2626',
             fontWeight: 600,
           }}>
-            {wordCount} / {minWords} từ {wordCount >= minWords ? '✓' : '(tối thiểu)'}
+            {wordCount} / {minWords} từ {wordCount >= minWords ? <IconCheck size={16} /> : '(tối thiểu)'}
           </span>
           <button
             onClick={() => handleGrade(q?.id, localAnswers[`q_${q?.id}`])}
@@ -459,7 +460,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
               }}
             >
               Câu {i + 1}
-              {transcripts[q.id] && ' ✓'}
+              {transcripts[q.id] && <IconCheck size={16} />}
             </button>
           ))}
         </div>
@@ -468,7 +469,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
       {/* Current Question */}
       <div className="clay-card" style={{ padding: 24, background: '#f0fdf4', border: '2px solid #2563EB33' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <span style={{ fontSize: '1.2rem' }}>🎤</span>
+          <span style={{ fontSize: '1.2rem' }}><IconMicrophone size={16} /></span>
           <h3 style={{ fontWeight: 800, color: '#2563EB', margin: 0, fontSize: '0.95rem' }}>
             Câu hỏi {currentIdx + 1}/{questions.length}
           </h3>
@@ -516,7 +517,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
             margin: '0 auto 16px', fontSize: '2rem', cursor: 'pointer',
           }}
         >
-          {recording ? '⏹' : '🎤'}
+          {recording ? <IconPlayerStop size={16} /> : <IconMicrophone size={16} />}
         </button>
 
         <div style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 600, marginBottom: 16 }}>
@@ -537,7 +538,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
             border: '1px solid #bbf7d0', textAlign: 'left', marginBottom: 12,
           }}>
             <div style={{ fontWeight: 700, color: '#166534', fontSize: '0.82rem', marginBottom: 4 }}>
-              📝 Bản ghi:
+              <><IconNotes size={16} /> Bản ghi:</>
             </div>
             <div style={{ color: '#4a5568', fontSize: '0.88rem', fontStyle: 'italic' }}>
               "{currentTranscript}"
@@ -721,7 +722,7 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
                 fontSize: '0.78rem', fontWeight: 800, flexShrink: 0,
               }}>
                 {showResult ? (
-                  opt === question.correctAnswer ? '✓' : isSelected ? '✗' : letter
+                  opt === question.correctAnswer ? <IconCheck size={16} /> : isSelected ? <IconX size={16} /> : letter
                 ) : letter}
               </span>
               {opt}
@@ -737,7 +738,7 @@ function QuestionCard({ question, index, answers, onAnswer, gradingResults }) {
           background: '#3b82f611', border: '1px solid #3b82f633',
           fontSize: '0.82rem', color: '#6b21a8',
         }}>
-          💬 {grading.aiFeedback}
+          <IconMessage size={16} /> {grading.aiFeedback}
         </div>
       )}
     </div>
@@ -888,7 +889,7 @@ export default function AIExercisePage() {
             Không tìm thấy bài tập
           </p>
           <button className="clay-btn clay-btn-primary" onClick={() => navigate('/ai-exercises')}>
-            ← Quay lại chọn bài
+            <><IconArrowLeft size={16} /> Quay lại chọn bài</>
           </button>
         </div>
       </div>
@@ -926,7 +927,7 @@ export default function AIExercisePage() {
           className="clay-btn"
           style={{ fontSize: '0.82rem', padding: '6px 12px' }}
         >
-          ← Quay lại
+          <><IconArrowLeft size={16} /> Quay lại</>
         </button>
       </div>
 
@@ -948,7 +949,7 @@ export default function AIExercisePage() {
               color: timeLeft < 60 ? '#dc2626' : '#2563eb',
               fontWeight: 900, fontSize: '1.1rem',
             }}>
-              ⏱ {formatTime(timeLeft)}
+              <IconStopwatch size={16} /> {formatTime(timeLeft)}
             </div>
           )}
         </div>
@@ -1023,7 +1024,7 @@ export default function AIExercisePage() {
               }} />
               Đang nộp bài...
             </>
-          ) : '✓ Nộp bài'}
+          ) : <><IconCheck size={16} /> Nộp bài</>}
         </button>
       </div>
 

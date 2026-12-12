@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { agentAPI, resultAPI } from '../api/api';
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-import { Trophy, Target, TrendingUp } from 'lucide-react';
+import { Trophy, Target, TrendingUp } from '../components/icons';
+import { IconAlertTriangle, IconArrowRight, IconBook2, IconChartBar, IconCircleCheck, IconHeadphones, IconHourglass, IconMicrophone, IconWriting } from '@tabler/icons-react';
 
 const SKILL_COLORS = { WRITING: '#2563EB', SPEAKING: '#DBEAFE', READING: '#DBEAFE', LISTENING: '#c084fc' };
 
@@ -51,14 +52,14 @@ export default function ProgressPage() {
   });
 
   if (loading) return (
-    <div style={{ textAlign: 'center', padding: '80px', color: '#718096', fontWeight: 700 }}>⏳ Đang tải...</div>
+    <div style={{ textAlign: 'center', padding: '80px', color: '#718096', fontWeight: 700 }}><><IconHourglass size={16} /> Đang tải...</></div>
   );
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 8 }}>
-          📊 Tiến độ học tập
+          <><IconChartBar size={16} /> Tiến độ học tập</>
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>Theo dõi sự tiến bộ của bạn theo từng kỹ năng</p>
       </div>
@@ -73,7 +74,7 @@ export default function ProgressPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 12px', fontSize: '1.5rem',
             }}>
-              {s.skill === 'WRITING' ? '✍️' : s.skill === 'SPEAKING' ? '🎤' : s.skill === 'READING' ? '📖' : '🎧'}
+              {s.skill === 'WRITING' ? <IconWriting size={16} /> : s.skill === 'SPEAKING' ? <IconMicrophone size={16} /> : s.skill === 'READING' ? <IconBook2 size={16} /> : <IconHeadphones size={16} />}
             </div>
             <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 4 }}>{s.skill}</div>
             <div style={{ fontWeight: 900, fontSize: '1.5rem', color: SKILL_COLORS[s.skill] }}>
@@ -136,7 +137,7 @@ export default function ProgressPage() {
 
           {guidance.content?.weaknesses?.length > 0 && (
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 12 }}>⚠️ Điểm cần cải thiện:</div>
+              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 12 }}><><IconAlertTriangle size={16} /> Điểm cần cải thiện:</></div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {guidance.content.weaknesses.map((w, i) => (
                   <span key={i} style={{
@@ -151,14 +152,14 @@ export default function ProgressPage() {
 
           {guidance.content?.recommendations?.length > 0 && (
             <div>
-              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 12 }}>✅ Khuyến nghị:</div>
+              <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 12 }}><><IconCircleCheck size={16} /> Khuyến nghị:</></div>
               {guidance.content.recommendations.map((rec, i) => (
                 <div key={i} style={{
                   display: 'flex', gap: 10, padding: '10px 16px', borderRadius: 12,
                   background: 'rgba(37, 99, 235,0.05)', border: '2px solid rgba(37, 99, 235,0.12)',
                   marginBottom: 8,
                 }}>
-                  <span style={{ color: '#2563EB', fontWeight: 900 }}>→</span>
+                  <span style={{ color: '#2563EB', fontWeight: 900 }}><IconArrowRight size={16} /></span>
                   <span style={{ fontWeight: 600, color: '#4a5568', fontSize: '0.9rem' }}>{rec}</span>
                 </div>
               ))}

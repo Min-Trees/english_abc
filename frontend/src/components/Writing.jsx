@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { agentAPI, writingAPI } from '../api/api';
-import { Sparkles, CheckCircle2, AlertTriangle, Lightbulb, RefreshCw, PenTool } from 'lucide-react';
+import { Sparkles, CheckCircle2, AlertTriangle, Lightbulb, RefreshCw, PenTool } from './icons';
+import { IconCheck, IconClipboardText, IconRobot, IconWriting } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 850, margin: '0 auto' },
@@ -168,7 +169,7 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
         // corrections → areasForImprovement
         const corrections = Array.isArray(w.corrections) ? w.corrections : [];
         const improvements = corrections.map(c =>
-          `${c.original ? `"${c.original}" → ` : ''}${c.corrected || ''}${c.explanation ? ` (${c.explanation})` : ''}`
+          `${c.original ? `"${c.original}"` : ''}${c.corrected || ''}${c.explanation ? ` (${c.explanation})` : ''}`
         );
 
         setLocalResult({
@@ -208,7 +209,7 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
     <div style={S.container}>
       <div style={S.header}>
         <div style={S.titleBox}>
-          <span style={{ fontSize: '1.5rem' }}>✍️</span>
+          <span style={{ fontSize: '1.5rem' }}><IconWriting size={16} /></span>
           <h2 style={S.title}>Luyện viết tiếng Anh</h2>
         </div>
         <span style={S.badge}>AI Writing Assessment</span>
@@ -216,7 +217,7 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
 
       {question?.content && (
         <div style={S.instructions}>
-          <strong>📋 Yêu cầu đề bài:</strong> {question.content}
+          <strong><><IconClipboardText size={16} /> Yêu cầu đề bài:</></strong> {question.content}
         </div>
       )}
 
@@ -240,7 +241,7 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
 
       <div style={S.wordCountBar}>
         <span style={{ color: wordCount >= minWords ? '#1d4ed8' : '#dc2626' }}>
-          {wordCount} từ {wordCount >= minWords ? '✓ Đạt yêu cầu' : `(tối thiểu ${minWords} từ)`}
+          {wordCount} từ {wordCount >= minWords ? <><IconCheck size={16} /> Đạt yêu cầu</> : `(tối thiểu ${minWords} từ)`}
         </span>
         {effectiveResult && (
           <button
@@ -264,13 +265,13 @@ export default function Writing({ question, answer, onAnswer, result, grading, o
           type="button"
         >
           <Sparkles size={18} />
-          {isGradingNow ? '🤖 AI đang phân tích bài viết...' : '🤖 Chấm bài bằng AI'}
+          {isGradingNow ? <><IconRobot size={16} /> AI đang phân tích bài viết...</> : <><IconRobot size={16} /> Chấm bài bằng AI</>}
         </button>
       )}
 
       {isGradingNow && (
         <div style={{ ...S.gradingBox, opacity: 0.85, textAlign: 'center', padding: 40 }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>🤖</div>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}><IconRobot size={16} /></div>
           <div style={{ color: '#1e293b', fontWeight: 700, fontSize: '1.05rem', marginBottom: 6 }}>
             AI đang phân tích bài viết của bạn...
           </div>

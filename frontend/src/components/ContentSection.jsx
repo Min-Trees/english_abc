@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { IconArrowRight, IconBook2, IconBooks, IconNotes, IconRuler2, IconStar } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -82,7 +83,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
   return (
     <div style={S.container}>
       <div style={S.header}>
-        <span style={S.icon}>📖</span>
+        <span style={S.icon}><IconBook2 size={16} /></span>
         <h2 style={S.title}>Nội dung bài học</h2>
       </div>
 
@@ -102,7 +103,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
       {content?.textContent && (
         <div style={S.section}>
           <h3 style={S.sectionTitle}>
-            <span>📝</span> Bài đọc
+            <span><IconNotes size={16} /></span> Bài đọc
           </h3>
           <p style={S.textContent}>{content.textContent}</p>
         </div>
@@ -111,7 +112,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
       {grammarList.length > 0 && (
         <div style={S.section}>
           <h3 style={S.sectionTitle}>
-            <span>📐</span> Ngữ pháp
+            <span><IconRuler2 size={16} /></span> Ngữ pháp
           </h3>
           {grammarList.map((g, i) => (
             <div key={i} style={S.grammarCard}>
@@ -129,7 +130,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
       {vocabList.length > 0 && (
         <div style={S.section}>
           <h3 style={S.sectionTitle}>
-            <span>📚</span> Từ vựng ({vocabList.length})
+            <span><IconBooks size={16} /></span> Từ vựng ({vocabList.length})
           </h3>
           <ul style={S.vocabList}>
             {vocabList.map((v, i) => {
@@ -154,7 +155,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
       {keyPoints.length > 0 && (
         <div style={S.section}>
           <h3 style={S.sectionTitle}>
-            <span>⭐</span> Điểm quan trọng
+            <span><IconStar size={16} /></span> Điểm quan trọng
           </h3>
           {keyPoints.map((k, i) => (
             <div key={i} style={S.keyPoint}>
@@ -168,7 +169,7 @@ export default function ContentSection({ content, lesson, videoRef, onNext }) {
       {onNext && (
         <div style={S.navBtns}>
           <button style={S.btnPrimary} onClick={onNext}>
-            Tiếp tục Bài tập →
+            <>Tiếp tục Bài tập <IconArrowRight size={16} /></>
           </button>
         </div>
       )}

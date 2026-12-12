@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { dailyAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
+import { IconArrowLeft, IconArrowRight, IconBarbell, IconBook2, IconBooks, IconBulb, IconCalendar, IconChartBar, IconCheck, IconCircleCheck, IconConfetti, IconFileText, IconFlame, IconHeadphones, IconHourglass, IconMedal, IconMicrophone, IconMicrophone2, IconNotes, IconPlayerStop, IconRobot, IconRocket, IconSparkles, IconStar, IconTarget, IconThumbUp, IconTrophy, IconWriting, IconX } from '@tabler/icons-react';
 
 const STYLES = {
   container: {
@@ -293,8 +294,8 @@ export default function DailyChallengePage() {
   };
 
   const getSectionIcon = (type) => {
-    const icons = { reading: '📖', listening: '🎧', vocabulary: '📚', writing: '✍️' };
-    return icons[type] || '📝';
+    const icons = { reading: <IconBook2 size={18} />, listening: <IconHeadphones size={18} />, vocabulary: <IconBooks size={18} />, writing: <IconWriting size={18} /> };
+    return icons[type] || <IconNotes size={16} />;
   };
 
   const getSectionColor = (type) => COLORS[type] || COLORS.default;
@@ -303,7 +304,7 @@ export default function DailyChallengePage() {
     return (
       <div style={STYLES.container}>
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 16, animation: 'bounce 1s infinite' }}>🎯</div>
+          <div style={{ fontSize: '3rem', marginBottom: 16, animation: 'bounce 1s infinite' }}><IconTarget size={16} /></div>
           <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#64748b' }}>Đang tải thử thách...</div>
         </div>
       </div>
@@ -318,7 +319,7 @@ export default function DailyChallengePage() {
     return (
       <div style={STYLES.container}>
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
-          <div style={{ fontSize: '4rem', marginBottom: 16 }}>🎯</div>
+          <div style={{ fontSize: '4rem', marginBottom: 16 }}><IconTarget size={16} /></div>
           <h2 style={{ color: '#1a202c', marginBottom: 8 }}>Không có thử thách hôm nay</h2>
           <p style={{ color: '#64748b' }}>Hãy quay lại vào ngày mai!</p>
         </div>
@@ -344,7 +345,7 @@ export default function DailyChallengePage() {
       <div style={STYLES.header}>
         <div>
           <h1 style={STYLES.title}>
-            <span style={{ marginRight: 12 }}>🎯</span>
+            <span style={{ marginRight: 12 }}><IconTarget size={16} /></span>
             Daily Challenge
           </h1>
           <p style={{ color: '#64748b', margin: '4px 0 0', fontSize: '0.95rem', fontWeight: 600 }}>
@@ -356,7 +357,7 @@ export default function DailyChallengePage() {
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           {/* Streak Badge */}
           <div style={STYLES.streakBadge}>
-            <span>🔥</span>
+            <span><IconFlame size={16} /></span>
             <span>{streak.currentStreak || 0} ngày</span>
             {streak.nextMilestone && (
               <span style={{ fontSize: '0.8rem', opacity: 0.9 }}>
@@ -367,7 +368,7 @@ export default function DailyChallengePage() {
 
           {/* XP Reward */}
           <div style={STYLES.badge('#2563eb')}>
-            ⭐ +{challenge.xpReward || 50} XP
+            <><IconStar size={16} /> +</>{challenge.xpReward || 50} XP
           </div>
 
           {/* Difficulty */}
@@ -429,7 +430,7 @@ export default function DailyChallengePage() {
             >
               <span style={{ fontSize: '1.1rem' }}>{getSectionIcon(sectionKey)}</span>
               <span>{section.title}</span>
-              {isDone && <span style={{ color: '#2563EB', fontWeight: 900 }}>✓</span>}
+              {isDone && <span style={{ color: '#2563EB', fontWeight: 900 }}><IconCheck size={16} /></span>}
             </button>
           );
         })}
@@ -438,7 +439,7 @@ export default function DailyChallengePage() {
       {/* Already Completed State */}
       {challenge.alreadyCompleted && (
         <div style={{ ...STYLES.card, textAlign: 'center', background: '#2563eb', border: '2px solid #2563EB30' }}>
-          <div style={{ fontSize: '3rem', marginBottom: 12 }}>🎉</div>
+          <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconConfetti size={16} /></div>
           <h3 style={{ color: '#166534', marginBottom: 8 }}>Bạn đã hoàn thành thử thách hôm nay!</h3>
           <p style={{ color: '#15803d', marginBottom: 16 }}>
             Điểm số: <strong>{challenge.progress?.score || 0}/10</strong> • XP: <strong>+{challenge.progress?.xpEarned || 0}</strong>
@@ -482,7 +483,7 @@ export default function DailyChallengePage() {
               padding: '16px 48px',
             }}
           >
-            {submitting ? '⏳ Đang chấm điểm...' : '🚀 Nộp bài & Xem kết quả'}
+            {submitting ? <><IconHourglass size={16} /> Đang chấm điểm...</> : <><IconRocket size={16} /> Nộp bài & Xem kết quả</>}
           </button>
         </div>
       )}
@@ -490,7 +491,7 @@ export default function DailyChallengePage() {
       {/* Weekly Progress */}
       <div style={STYLES.card}>
         <h3 style={{ fontWeight: 800, fontSize: '1.1rem', color: '#1a202c', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-          📅 Tiến độ tuần này
+          <><IconCalendar size={16} /> Tiến độ tuần này</>
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 8 }}>
           {weeklyProgress.map((day, idx) => {
@@ -518,7 +519,7 @@ export default function DailyChallengePage() {
                     boxShadow: isToday ? '0 0 0 3px #3b82f620' : 'none',
                   }}
                 >
-                  {isCompleted ? '✓' : idx + 1}
+                  {isCompleted ? <IconCheck size={16} /> : idx + 1}
                 </div>
                 <div style={{ fontSize: '0.7rem', fontWeight: 700, color: isToday ? '#3b82f6' : '#94a3b8' }}>
                   {dayLabels[idx]}
@@ -575,7 +576,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
       <div style={STYLES.sectionCard(true, colors.main)}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{ width: 48, height: 48, borderRadius: 14, background: colors.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
-            📖
+            <IconBook2 size={16} />
           </div>
           <div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1a202c', margin: 0 }}>{section.title}</h2>
@@ -587,7 +588,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
         {section.questions?.[0]?.passage && (
           <div style={{ ...STYLES.questionBox, background: colors.bg, border: `1px solid ${colors.main}30`, marginBottom: 20 }}>
             <div style={{ fontSize: '0.8rem', fontWeight: 700, color: colors.main, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }}>
-              📄 Bài đọc
+              <><IconFileText size={16} /> Bài đọc</>
             </div>
             <p style={{ fontSize: '0.95rem', lineHeight: 1.8, color: '#334155', margin: 0, fontStyle: 'italic' }}>
               "{section.questions[0].passage}"
@@ -622,7 +623,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
       <div style={STYLES.sectionCard(true, colors.main)}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{ width: 48, height: 48, borderRadius: 14, background: colors.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
-            🎧
+            <IconHeadphones size={16} />
           </div>
           <div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1a202c', margin: 0 }}>{section.title}</h2>
@@ -634,7 +635,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
         {section.audioScript && (
           <div style={{ ...STYLES.questionBox, background: colors.bg, border: `1px solid ${colors.main}30`, marginBottom: 20 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: colors.main, textTransform: 'uppercase', letterSpacing: 1 }}>🎙️ Nội dung nghe</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: colors.main, textTransform: 'uppercase', letterSpacing: 1 }}><><IconMicrophone2 size={16} /> Nội dung nghe</></span>
             </div>
             <p style={{ fontSize: '0.95rem', lineHeight: 1.8, color: '#334155', margin: 0 }}>
               {section.audioScript}
@@ -669,7 +670,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
       <div style={STYLES.sectionCard(true, colors.main)}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{ width: 48, height: 48, borderRadius: 14, background: colors.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
-            📚
+            <IconBooks size={16} />
           </div>
           <div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1a202c', margin: 0 }}>{section.title}</h2>
@@ -729,7 +730,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
       <div style={STYLES.sectionCard(true, colors.main)}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{ width: 48, height: 48, borderRadius: 14, background: colors.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
-            {isSpeaking ? '🎤' : '✍️'}
+            {isSpeaking ? <IconMicrophone size={16} /> : <IconWriting size={16} />}
           </div>
           <div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1a202c', margin: 0 }}>{section.title}</h2>
@@ -740,7 +741,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
         {/* Prompt */}
         <div style={{ ...STYLES.questionBox, background: colors.bg, border: `1px solid ${colors.main}30`, marginBottom: 20 }}>
           <div style={{ fontSize: '0.8rem', fontWeight: 700, color: colors.main, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }}>
-            📝 Chủ đề
+            <><IconNotes size={16} /> Chủ đề</>
           </div>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e293b', marginBottom: 8 }}>{prompt.title}</h3>
           <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>{prompt.instruction}</p>
@@ -767,7 +768,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
                   boxShadow: recording ? '0 4px 16px #dc262640' : '0 4px 16px #2563EB40',
                 }}
               >
-                {recording ? '⏹️ Dừng' : '🎤 Bắt đầu nói'}
+                {recording ? <><IconPlayerStop size={16} /> Dừng</> : <><IconMicrophone size={16} /> Bắt đầu nói</>}
               </button>
               {recording && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -780,7 +781,7 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
             {(transcribed || recording) && (
               <div style={{ ...STYLES.questionBox, background: '#f0fdf4', border: '1px solid #2563EB30' }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1d4ed8', marginBottom: 8 }}>
-                  📝 Văn bản được nhận diện:
+                  <><IconNotes size={16} /> Văn bản được nhận diện:</>
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#166534', margin: 0, lineHeight: 1.7 }}>
                   {transcribed || '...'}
@@ -838,13 +839,13 @@ function SectionContent({ section, sectionKey, answers, onAnswer, onNext, onPrev
             onClick={onPrev}
             style={{ ...STYLES.btn(false, false, colors.main), flex: 1 }}
           >
-            ← Quay lại
+            <><IconArrowLeft size={16} /> Quay lại</>
           </button>
           <button
             onClick={onNext}
             style={{ ...STYLES.btn(true, false, colors.main), flex: 2 }}
           >
-            Xong ✓
+            <>Xong <IconCheck size={16} /></>
           </button>
         </div>
       </div>
@@ -908,12 +909,12 @@ function QuestionCard({ q, idx, sectionKey, answer, onAnswer, colors, disabled, 
             fontWeight: 600, background: '#f1f5f9', color: '#64748b',
           }}
         >
-          💡 Gợi ý
+          <><IconBulb size={16} /> Gợi ý</>
         </button>
       )}
       {showHint[hintKey] && (
         <div style={{ marginTop: 10, padding: '10px 14px', borderRadius: 10, background: '#fef3c7', border: '1px solid #fbbf24', fontSize: '0.85rem', color: '#92400e' }}>
-          💡 {q.explanation || 'Hãy đọc kỹ lại bài đọc để tìm câu trả lời đúng.'}
+          <IconBulb size={16} /> {q.explanation || 'Hãy đọc kỹ lại bài đọc để tìm câu trả lời đúng.'}
         </div>
       )}
     </div>
@@ -927,10 +928,10 @@ function SectionNav({ onPrev, onNext }) {
   return (
     <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
       <button onClick={onPrev} style={{ ...STYLES.btn(false, false, '#3b82f6'), flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-        ← Quay lại
+        <><IconArrowLeft size={16} /> Quay lại</>
       </button>
       <button onClick={onNext} style={{ ...STYLES.btn(true, false, '#3b82f6'), flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-        Tiếp theo →
+        <>Tiếp theo <IconArrowRight size={16} /></>
       </button>
     </div>
   );
@@ -955,11 +956,11 @@ function ResultPage({ result, challenge, onBack }) {
   };
 
   const getScoreEmoji = (score) => {
-    if (score >= 9) return '🏆';
-    if (score >= 8) return '🌟';
-    if (score >= 6) return '👍';
-    if (score >= 4) return '💪';
-    return '📚';
+    if (score >= 9) return <IconTrophy size={16} />;
+    if (score >= 8) return <IconSparkles size={16} />;
+    if (score >= 6) return <IconThumbUp size={16} />;
+    if (score >= 4) return <IconBarbell size={16} />;
+    return <IconBooks size={16} />;
   };
 
   return (
@@ -977,17 +978,17 @@ function ResultPage({ result, challenge, onBack }) {
           {totalScore.toFixed(1)}/10
         </div>
         <div style={{ fontSize: '1.1rem', fontWeight: 700, opacity: 0.9, marginBottom: 4 }}>
-          {passed ? '🎉 Hoàn thành!' : 'Cố gắng hơn!'}
+          {passed ? <><IconConfetti size={16} /> Hoàn thành!</> : 'Cố gắng hơn!'}
         </div>
         <div style={{ fontSize: '0.9rem', opacity: 0.8 }}>
           {feedback.overall}
         </div>
         <div style={{ marginTop: 16, display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
           <div style={{ background: 'rgba(255,255,255,0.2)', padding: '8px 20px', borderRadius: 100, fontWeight: 800 }}>
-            ⭐ +{rewards.xp || 0} XP
+            <><IconStar size={16} /> +</>{rewards.xp || 0} XP
           </div>
           <div style={{ background: 'rgba(255,255,255,0.2)', padding: '8px 20px', borderRadius: 100, fontWeight: 800 }}>
-            🔥 {rewards.streak || 0} ngày streak
+            <IconFlame size={16} /> {rewards.streak || 0} ngày streak
           </div>
         </div>
       </div>
@@ -996,7 +997,7 @@ function ResultPage({ result, challenge, onBack }) {
       {newBadges.length > 0 && (
         <div style={{ ...STYLES.card, background: '#2563eb', border: '2px solid #3b82f630', marginBottom: 20 }}>
           <h3 style={{ fontWeight: 800, color: '#6d28d9', marginBottom: 12, fontSize: '1rem' }}>
-            🏅 Huy hiệu mới!
+            <><IconMedal size={16} /> Huy hiệu mới!</>
           </h3>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             {newBadges.map((badge, idx) => (
@@ -1020,7 +1021,7 @@ function ResultPage({ result, challenge, onBack }) {
 
       {/* Section Breakdown */}
       <h3 style={{ fontWeight: 800, fontSize: '1.1rem', color: '#1a202c', marginBottom: 16 }}>
-        📊 Chi tiết từng phần
+        <><IconChartBar size={16} /> Chi tiết từng phần</>
       </h3>
 
       {['reading', 'listening', 'vocabulary', 'writing'].map(sectionKey => {
@@ -1028,7 +1029,7 @@ function ResultPage({ result, challenge, onBack }) {
         const sectionResult = breakdown[sectionKey] || {};
         const score = sectionResult.score || 0;
         const color = COLORS[sectionKey]?.main || '#3b82f6';
-        const icon = { reading: '📖', listening: '🎧', vocabulary: '📚', writing: '✍️' }[sectionKey];
+        const icon = { reading: <IconBook2 size={18} />, listening: <IconHeadphones size={18} />, vocabulary: <IconBooks size={18} />, writing: <IconWriting size={18} /> }[sectionKey];
 
         if (!section) return null;
 
@@ -1069,9 +1070,9 @@ function ResultPage({ result, challenge, onBack }) {
                     fontSize: '0.85rem',
                     color: d.correct ? '#2563EB' : '#dc2626',
                   }}>
-                    <span>{d.correct ? '✓' : '✗'}</span>
+                    <span>{d.correct ? <IconCheck size={16} /> : <IconX size={16} />}</span>
                     <span style={{ fontWeight: 600 }}>{d.userAnswer}</span>
-                    {!d.correct && <span style={{ color: '#94a3b8' }}>→ {d.correctAnswer}</span>}
+                    {!d.correct && <span style={{ color: '#94a3b8' }}><IconArrowRight size={16} /> {d.correctAnswer}</span>}
                   </div>
                 ))}
               </div>
@@ -1089,7 +1090,7 @@ function ResultPage({ result, challenge, onBack }) {
       {breakdown.writing?.aiDetails?.length > 0 && (
         <div style={{ ...STYLES.card, marginBottom: 20 }}>
           <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16, fontSize: '1rem' }}>
-            🤖 Phản hồi từ AI
+            <><IconRobot size={16} /> Phản hồi từ AI</>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {breakdown.writing.aiDetails.map((detail, idx) => (
@@ -1105,7 +1106,7 @@ function ResultPage({ result, challenge, onBack }) {
           </div>
           {breakdown.writing.strengths?.length > 0 && (
             <div style={{ marginTop: 16 }}>
-              <div style={{ fontWeight: 700, color: '#2563EB', marginBottom: 8 }}>✅ Điểm mạnh:</div>
+              <div style={{ fontWeight: 700, color: '#2563EB', marginBottom: 8 }}><><IconCircleCheck size={16} /> Điểm mạnh:</></div>
               {breakdown.writing.strengths.map((s, idx) => (
                 <div key={idx} style={{ fontSize: '0.9rem', color: '#166534', paddingLeft: 16, marginBottom: 4 }}>
                   • {s}
@@ -1115,7 +1116,7 @@ function ResultPage({ result, challenge, onBack }) {
           )}
           {breakdown.writing.areasForImprovement?.length > 0 && (
             <div style={{ marginTop: 16 }}>
-              <div style={{ fontWeight: 700, color: '#2563eb', marginBottom: 8 }}>📝 Cần cải thiện:</div>
+              <div style={{ fontWeight: 700, color: '#2563eb', marginBottom: 8 }}><><IconNotes size={16} /> Cần cải thiện:</></div>
               {breakdown.writing.areasForImprovement.map((a, idx) => (
                 <div key={idx} style={{ fontSize: '0.9rem', color: '#92400e', paddingLeft: 16, marginBottom: 4 }}>
                   • {a}
@@ -1132,7 +1133,7 @@ function ResultPage({ result, challenge, onBack }) {
           onClick={onBack}
           style={{ ...STYLES.btn(true, false, '#3b82f6'), flex: 1 }}
         >
-          ← Quay về Daily Challenge
+          <><IconArrowLeft size={16} /> Quay về Daily Challenge</>
         </button>
       </div>
     </div>

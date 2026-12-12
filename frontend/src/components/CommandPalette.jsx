@@ -1,11 +1,24 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import {
-  Search, BookOpen, Flame, Award,
-  Sparkles, Zap, Moon, Sun, ArrowRight,
-  Brain, Home, FileText, X
-} from 'lucide-react';
+  Search, Moon, Sun, ArrowRight, X,
+} from './icons';
+import { IconArrowDown, IconArrowUp } from '@tabler/icons-react';
+import { getNavGroups } from '../navigation';
+
+const CATEGORY_LABEL = {
+  study: 'Học tập',
+  practice: 'Luyện tập',
+  vocab: 'Từ vựng',
+  assess: 'Kiểm tra & Thi',
+  progress: 'Tiến độ',
+  community: 'Cộng đồng & Trợ lý',
+  account: 'Tài khoản',
+  teacher: 'Giáo viên',
+  admin: 'Quản trị',
+};
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,26 +26,34 @@ export default function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
+  const { user } = useAuth();
   const inputRef = useRef(null);
 
-  const ACTIONS = [
-    { id: 'dashboard', title: 'Trang chủ (Dashboard)', category: 'Điều hướng', icon: Home, route: '/dashboard' },
-    { id: 'recommendations', title: 'Lộ trình Cá nhân hóa (AI Hub)', category: 'Học tập AI', icon: Brain, route: '/recommendations' },
-    { id: 'placement', title: 'Kiểm tra xếp lớp thích ứng (CAT)', category: 'Học tập AI', icon: Award, route: '/placement-test' },
-    { id: 'flashcards', title: 'Ôn tập Thẻ từ vựng (SRS SM-2)', category: 'Từ vựng', icon: Zap, route: '/flashcards' },
-    { id: 'courses', title: 'Khám phá tất cả Khóa học', category: 'Khóa học', icon: BookOpen, route: '/courses' },
-    { id: 'daily-challenge', title: 'Thử thách hàng ngày (Daily Challenge)', category: 'Luyện tập', icon: Flame, route: '/daily-challenge' },
-    { id: 'exercises', title: 'Kho Bài tập 4 Kỹ năng', category: 'Luyện tập', icon: FileText, route: '/exercises' },
-    { id: 'agent', title: 'Trò chuyện cùng Gia sư AI', category: 'AI Tutor', icon: Sparkles, route: '/agent' },
-    { id: 'ranking', title: 'Bảng xếp hạng Học viên', category: 'Cộng đồng', icon: Award, route: '/ranking' },
-    {
-      id: 'theme',
-      title: isDark ? 'Chuyển sang Giao diện Sáng (Light Mode)' : 'Chuyển sang Giao diện Tối (Dark Mode)',
-      category: 'Giao diện',
-      icon: isDark ? Sun : Moon,
-      action: () => toggleTheme(),
-    },
-  ];
+  // Sinh danh sách lệnh từ navigation config -> luôn khớp với sidebar
+  const ACTIONS = useMemo(() => {
+    const role = user?.role || 'STUDENT';
+
+    const navActions = getNavGroups(role).flatMap((group) =>
+      group.items.map((item) => ({
+        id: item.to,
+        title: item.label,
+        category: CATEGORY_LABEL[group.id] || group.label,
+        icon: item.icon,
+        route: item.to,
+      }))
+    );
+
+    return [
+      ...navActions,
+      {
+        id: 'theme',
+        title: isDark ? 'Chuyển sang Giao diện Sáng' : 'Chuyển sang Giao diện Tối',
+        category: 'Giao diện',
+        icon: isDark ? Sun : Moon,
+        action: () => toggleTheme(),
+      },
+    ];
+  }, [isDark, toggleTheme, user?.role]);
 
   // Listen for Ctrl+K or Cmd+K
   useEffect(() => {
@@ -249,7 +270,7 @@ export default function CommandPalette() {
             alignItems: 'center',
           }}
         >
-          <span>Dùng <b>↑</b> <b>↓</b> để chọn, <b>Enter</b> để điều hướng</span>
+          <span>Dùng <b><IconArrowUp size={16} /></b> <b><IconArrowDown size={16} /></b> để chọn, <b>Enter</b> để điều hướng</span>
           <span><b>ESC</b> để thoát</span>
         </div>
       </div>

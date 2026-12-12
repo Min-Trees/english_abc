@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { CheckCircle, XCircle, Send } from 'lucide-react';
+import { CheckCircle, XCircle, Send } from '../icons';
+import { IconHourglass } from '@tabler/icons-react';
 
 export default function EssayComponent({ question, value, onChange, showResult, result, onAIGrade }) {
   const [localValue, setLocalValue] = useState(value || '');
@@ -117,7 +118,7 @@ export default function EssayComponent({ question, value, onChange, showResult, 
           fontSize: '0.8rem', color: isShort ? '#dc2626' : '#718096',
           fontWeight: isShort ? 600 : 500,
         }}>
-          {isShort ? `${wordCount}/${minWords} từ (tối thiểu)` : `${wordCount} từ ✓`}
+          {isShort ? `${wordCount}/${minWords} từ (tối thiểu)` : `${wordCount}từ`}
         </span>
         <div style={{ display: 'flex', gap: 8 }}>
           {onAIGrade && (
@@ -132,7 +133,7 @@ export default function EssayComponent({ question, value, onChange, showResult, 
               }}
             >
               {aiLoading ? (
-                <>⏳ AI đang chấm...</>
+                <><><IconHourglass size={16} /> AI đang chấm...</></>
               ) : (
                 <><Send size={13} /> Chấm điểm AI</>
               )}

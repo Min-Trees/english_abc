@@ -1,12 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { flashcardAPI } from '../api/api';
+import {
+  IconArrowBackUp, IconBrain, IconCards, IconConfetti, IconHandFinger,
+  IconMoodSad, IconPointer, IconThumbUp, IconMoodWink,
+} from '@tabler/icons-react';
 
 const RATINGS = [
-  { key: 'again', label: 'Quên', sub: '< 1 ngày', color: 'var(--brand-rose)', bg: 'var(--brand-rose-light)', icon: '↩', keyNum: '1' },
-  { key: 'hard', label: 'Khó', sub: '~2 ngày', color: 'var(--brand-amber)', bg: 'var(--brand-amber-light)', icon: '😓', keyNum: '2' },
-  { key: 'good', label: 'Nhớ tốt', sub: '~4 ngày', color: 'var(--brand-blue)', bg: 'var(--brand-blue-light)', icon: '👍', keyNum: '3' },
-  { key: 'easy', label: 'Rất dễ', sub: '~7 ngày', color: 'var(--brand-emerald)', bg: 'var(--brand-emerald-light)', icon: '😎', keyNum: '4' },
+  { key: 'again', label: 'Quên', sub: '< 1 ngày', color: 'var(--brand-rose)', bg: 'var(--brand-rose-light)', icon: <IconArrowBackUp size={20} />, keyNum: '1' },
+  { key: 'hard', label: 'Khó', sub: '~2 ngày', color: 'var(--brand-amber)', bg: 'var(--brand-amber-light)', icon: <IconMoodSad size={20} />, keyNum: '2' },
+  { key: 'good', label: 'Nhớ tốt', sub: '~4 ngày', color: 'var(--brand-blue)', bg: 'var(--brand-blue-light)', icon: <IconThumbUp size={20} />, keyNum: '3' },
+  { key: 'easy', label: 'Rất dễ', sub: '~7 ngày', color: 'var(--brand-emerald)', bg: 'var(--brand-emerald-light)', icon: <IconMoodWink size={20} />, keyNum: '4' },
 ];
 
 export default function FlashcardPage() {
@@ -125,7 +129,7 @@ export default function FlashcardPage() {
   if (loading) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: 16 }}>🧠</div>
+        <div style={{ fontSize: '3rem', marginBottom: 16 }}><IconBrain size={48} color="var(--brand-blue)" /></div>
         <div style={{ color: '#64748b', fontSize: '1.1rem', fontWeight: 600 }}>Loading flashcards...</div>
       </div>
     );
@@ -136,7 +140,7 @@ export default function FlashcardPage() {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '24px' }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1a202c', margin: '0 0 8px' }}>🧠 Spaced Repetition</h1>
+          <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1a202c', margin: '0 0 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}><IconBrain size={32} /> Spaced Repetition</h1>
           <p style={{ color: '#64748b', margin: 0 }}>Smart vocabulary review</p>
         </div>
 
@@ -156,7 +160,7 @@ export default function FlashcardPage() {
         )}
 
         <div style={{ textAlign: 'center', padding: '60px 0', background: 'white', borderRadius: 20, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-          <div style={{ fontSize: '5rem', marginBottom: 16 }}>🎉</div>
+          <div style={{ fontSize: '5rem', marginBottom: 16 }}><IconConfetti size={72} color="var(--brand-blue)" /></div>
           <h2 style={{ color: '#1a202c', marginBottom: 8 }}>You're all done!</h2>
           <p style={{ color: '#64748b', marginBottom: 24 }}>
             {stats?.dueToday === 0 ? "No cards due for review today." : "You've reviewed all cards due today."}
@@ -247,7 +251,7 @@ export default function FlashcardPage() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#1a202c', margin: 0 }}>🧠 Flashcards</h1>
+          <h1 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#1a202c', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}><IconCards size={26} /> Flashcards</h1>
           <p style={{ color: '#64748b', margin: '4px 0 0', fontSize: '0.85rem' }}>
             {currentIndex + 1} / {cards.length} cards remaining
           </p>
@@ -318,7 +322,9 @@ export default function FlashcardPage() {
                 animation: 'fadeIn 0.15s ease',
               }}
             >
-              👉 NHỚ TỐT (+4 ngày)
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <IconPointer size={18} /> NHỚ TỐT (+4 ngày)
+              </span>
             </div>
           )}
           {touchDeltaX < -35 && (
@@ -338,7 +344,9 @@ export default function FlashcardPage() {
                 animation: 'fadeIn 0.15s ease',
               }}
             >
-              👈 CHƯA NHỚ (&lt; 1 ngày)
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <IconPointer size={18} /> CHƯA NHỚ (&lt; 1 ngày)
+              </span>
             </div>
           )}
 
@@ -379,7 +387,7 @@ export default function FlashcardPage() {
                 </div>
               )}
               <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', marginTop: 16 }}>
-                Chạm để lật xem nghĩa (hoặc nhấn phím Space) 👆
+                Chạm để lật xem nghĩa (hoặc nhấn phím Space) <IconHandFinger size={16} />
               </div>
               {currentCard.level && (
                 <div style={{ position: 'absolute', top: 16, right: 16, padding: '4px 10px', borderRadius: 99, background: 'rgba(255,255,255,0.25)', color: 'white', fontSize: '0.75rem', fontWeight: 800 }}>
@@ -455,7 +463,7 @@ export default function FlashcardPage() {
       {/* Flip hint */}
       {!flipped && currentCard && (
         <div style={{ textAlign: 'center', marginBottom: 18, color: 'var(--text-secondary)', fontSize: '0.88rem', fontWeight: 600 }}>
-          👆 Chạm thẻ để lật xem nghĩa · 👈 Vuốt trái (Quên) · 👉 Vuốt phải (Nhớ)
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><IconHandFinger size={16} /> Chạm thẻ để lật xem nghĩa · <IconPointer size={14} /> Vuốt trái (Quên) · <IconPointer size={14} /> Vuốt phải (Nhớ)</span>
         </div>
       )}
 

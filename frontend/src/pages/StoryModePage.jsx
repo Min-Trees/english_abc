@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { storyAPI } from '../api/api';
 import PageHeader from '../components/ui/PageHeader';
 import { LoadingState, EmptyState } from '../components/ui/StateBlocks';
+import { IconArrowLeft, IconArrowRight, IconBarbell, IconBook2, IconBooks, IconCheck, IconCircleCheck, IconCircleX, IconHandClick, IconTrophy, IconX } from '@tabler/icons-react';
 
 function ProgressBar({ value, max }) {
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
@@ -136,7 +137,7 @@ export default function StoryModePage() {
   if (error) {
     return (
       <div className="page-wrap" style={{ textAlign: 'center' }}>
-        <EmptyState icon="📖" title="Có lỗi" subtitle={error} action={<button type="button" className="clay-btn clay-btn-primary" onClick={() => navigate('/stories')}>Về danh sách</button>} />
+        <EmptyState icon={<IconBook2 size={20} />} title="Có lỗi" subtitle={error} action={<button type="button" className="clay-btn clay-btn-primary" onClick={() => navigate('/stories')}>Về danh sách</button>} />
       </div>
     );
   }
@@ -146,13 +147,13 @@ export default function StoryModePage() {
       <div className="page-wrap">
         <PageHeader title="Story Mode" subtitle="Học tiếng Anh qua truyện tương tác" />
         {stories.length === 0 ? (
-          <EmptyState icon="📚" title="Chưa có truyện" subtitle="Quay lại sau nhé." />
+          <EmptyState icon={<IconBooks size={20} />} title="Chưa có truyện" subtitle="Quay lại sau nhé." />
         ) : (
           <div className="grid-auto">
             {stories.map((story) => (
               <div key={story.id} className="clay-card" style={{ padding: 0, overflow: 'hidden' }}>
                 <div style={{ height: 90, background: '#eff6ff', borderBottom: '1px solid #dbeafe', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem' }}>
-                  📖
+                  <IconBook2 size={16} />
                 </div>
                 <div style={{ padding: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
@@ -167,7 +168,7 @@ export default function StoryModePage() {
                     to={`/stories/${story.id}`}
                     style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 10, background: '#2563eb', color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: '0.88rem' }}
                   >
-                    Đọc tiếp →
+                    <>Đọc tiếp <IconArrowRight size={16} /></>
                   </Link>
                 </div>
               </div>
@@ -182,7 +183,7 @@ export default function StoryModePage() {
     return (
       <div className="page-wrap" style={{ maxWidth: 640, textAlign: 'center' }}>
         <div style={{ fontSize: '3.5rem', marginBottom: 12 }}>
-          {score >= 80 ? '🏆' : score >= 50 ? '👏' : '💪'}
+          {score >= 80 ? <IconTrophy size={16} /> : score >= 50 ? <IconHandClick size={16} /> : <IconBarbell size={16} />}
         </div>
         <h1 style={{ color: '#0f172a', fontSize: '1.6rem', marginBottom: 4, fontWeight: 800 }}>
           {score >= 80 ? 'Xuất sắc!' : score >= 50 ? 'Tốt lắm!' : 'Cố gắng thêm nhé!'}
@@ -219,7 +220,7 @@ export default function StoryModePage() {
       <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <Link to="/stories" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 600 }}>
-            ← Tất cả truyện
+            <><IconArrowLeft size={16} /> Tất cả truyện</>
           </Link>
           <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
             {currentStory?.title}
@@ -283,8 +284,8 @@ export default function StoryModePage() {
                         {label}
                       </span>
                       {opt}
-                      {isCorrect && <span style={{ marginLeft: 'auto', color: '#2563eb' }}>✓</span>}
-                      {isWrong && <span style={{ marginLeft: 'auto', color: '#dc2626' }}>✗</span>}
+                      {isCorrect && <span style={{ marginLeft: 'auto', color: '#2563eb' }}><IconCheck size={16} /></span>}
+                      {isWrong && <span style={{ marginLeft: 'auto', color: '#dc2626' }}><IconX size={16} /></span>}
                     </button>
                   );
                 })}
@@ -297,7 +298,7 @@ export default function StoryModePage() {
       {feedback && (
         <div className="clay-card" style={{ padding: 18, marginBottom: 16, borderColor: feedback.correct ? '#bfdbfe' : '#fecaca' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-            <span style={{ fontSize: '1.3rem' }}>{feedback.correct ? '✅' : '❌'}</span>
+            <span style={{ fontSize: '1.3rem' }}>{feedback.correct ? <IconCircleCheck size={16} /> : <IconCircleX size={16} />}</span>
             <span style={{ fontWeight: 700, color: feedback.correct ? '#1d4ed8' : '#dc2626', fontSize: '0.95rem' }}>
               {feedback.correct ? 'Đúng rồi!' : 'Chưa đúng'}
             </span>
@@ -318,7 +319,7 @@ export default function StoryModePage() {
             className="clay-btn clay-btn-primary"
             style={{ marginTop: 12 }}
           >
-            {feedback.isLastStep ? 'Xem kết quả' : 'Tiếp →'}
+            {feedback.isLastStep ? 'Xem kết quả' : <>Tiếp <IconArrowRight size={16} /></>}
           </button>
         </div>
       )}

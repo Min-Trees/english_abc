@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
+import { IconBulb, IconCheck, IconHeadphones, IconPlayerPause, IconPlayerPlay, IconX } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 800, margin: '0 auto' },
@@ -93,7 +94,7 @@ export default function Listening({ question, answer, onAnswer, showResult, resu
   return (
     <div style={S.container}>
       <div style={S.header}>
-        <span style={{ fontSize: '1.5rem' }}>🎧</span>
+        <span style={{ fontSize: '1.5rem' }}><IconHeadphones size={16} /></span>
         <h2 style={S.title}>Luyện nghe</h2>
       </div>
 
@@ -101,7 +102,7 @@ export default function Listening({ question, answer, onAnswer, showResult, resu
         <div style={S.audioPlayer}>
           <audio ref={audioRef} src={audioUrl} />
           <button style={S.playBtn} onClick={togglePlay}>
-            {isPlaying ? '⏸️' : '▶️'}
+            {isPlaying ? <IconPlayerPause size={16} /> : <IconPlayerPlay size={16} />}
           </button>
           <div style={S.progressWrapper}>
             <div style={S.progressBar} onClick={handleSeek}>
@@ -135,8 +136,8 @@ export default function Listening({ question, answer, onAnswer, showResult, resu
             >
               <span style={{ marginRight: 8, fontWeight: 700 }}>{String.fromCharCode(65 + i)}. </span>
               {optText}
-              {showResult && isCorrectOpt && ' ✓'}
-              {showResult && isSelected && !isCorrectOpt && ' ✗'}
+              {showResult && isCorrectOpt && <IconCheck size={16} />}
+              {showResult && isSelected && !isCorrectOpt && <IconX size={16} />}
             </button>
           );
         })}
@@ -144,7 +145,7 @@ export default function Listening({ question, answer, onAnswer, showResult, resu
 
       {showResult && result?.explanation && (
         <div style={{ marginTop: 12, fontSize: '0.9rem', color: '#64748b', padding: '12px', background: '#f8fafc', borderRadius: 8 }}>
-          💡 {result.explanation}
+          <IconBulb size={16} /> {result.explanation}
         </div>
       )}
 

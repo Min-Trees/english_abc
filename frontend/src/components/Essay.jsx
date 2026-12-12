@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { agentAPI } from '../api/api';
-import { Sparkles, CheckCircle2, AlertTriangle, Lightbulb, RefreshCw, BookOpen } from 'lucide-react';
+import { Sparkles, CheckCircle2, AlertTriangle, Lightbulb, RefreshCw, BookOpen } from './icons';
+import { IconBookmarks, IconCheck, IconClipboardText, IconRobot } from '@tabler/icons-react';
 
 const S = {
   container: { padding: '24px', maxWidth: 850, margin: '0 auto' },
@@ -167,7 +168,7 @@ export default function Essay({ question, answer, onAnswer, result, grading, onG
     <div style={S.container}>
       <div style={S.header}>
         <div style={S.titleBox}>
-          <span style={{ fontSize: '1.5rem' }}>📑</span>
+          <span style={{ fontSize: '1.5rem' }}><IconBookmarks size={16} /></span>
           <h2 style={S.title}>Viết bài luận (Essay)</h2>
         </div>
         <span style={S.badge}>AI Essay Grading</span>
@@ -175,7 +176,7 @@ export default function Essay({ question, answer, onAnswer, result, grading, onG
 
       {question?.content && (
         <div style={S.instructions}>
-          <strong>📋 Yêu cầu bài luận:</strong> {question.content}
+          <strong><><IconClipboardText size={16} /> Yêu cầu bài luận:</></strong> {question.content}
         </div>
       )}
 
@@ -199,7 +200,7 @@ export default function Essay({ question, answer, onAnswer, result, grading, onG
 
       <div style={S.wordCountBar}>
         <span style={{ color: wordCount >= minWords ? '#7c3aed' : '#dc2626' }}>
-          {wordCount} từ {wordCount >= minWords ? '✓ Đạt yêu cầu số lượng từ' : `(tối thiểu ${minWords} từ)`}
+          {wordCount} từ {wordCount >= minWords ? <><IconCheck size={16} /> Đạt yêu cầu số lượng từ</> : `(tối thiểu ${minWords} từ)`}
         </span>
         {effectiveResult && (
           <button
@@ -223,13 +224,13 @@ export default function Essay({ question, answer, onAnswer, result, grading, onG
           type="button"
         >
           <Sparkles size={18} />
-          {isGradingNow ? '🤖 AI đang phân tích bài luận...' : '🤖 Chấm bài luận bằng AI'}
+          {isGradingNow ? <><IconRobot size={16} /> AI đang phân tích bài luận...</> : <><IconRobot size={16} /> Chấm bài luận bằng AI</>}
         </button>
       )}
 
       {isGradingNow && (
         <div style={{ ...S.gradingBox, opacity: 0.85, textAlign: 'center', padding: 40 }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>🤖</div>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}><IconRobot size={16} /></div>
           <div style={{ color: '#1e293b', fontWeight: 700, fontSize: '1.05rem', marginBottom: 6 }}>
             AI đang chấm bài luận theo tiêu chuẩn học thuật...
           </div>

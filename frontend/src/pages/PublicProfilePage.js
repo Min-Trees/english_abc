@@ -4,7 +4,8 @@ import { userAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import {
   User, Award, MessageCircle, ArrowLeft, Loader2, Mail, Shield, GraduationCap, Target
-} from 'lucide-react';
+} from '../components/icons';
+import { IconUser } from '@tabler/icons-react';
 
 const ROLE_LABEL = {
   STUDENT: 'Học viên',
@@ -61,7 +62,7 @@ export default function PublicProfilePage() {
     return (
       <div className="page-wrap">
         <div className="clay-card" style={{ padding: 48, textAlign: 'center', maxWidth: 480, margin: '0 auto' }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>👤</div>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}><IconUser size={16} /></div>
           <p style={{ color: '#4a5568', fontWeight: 700, marginBottom: 20 }}>{error}</p>
           <button className="clay-btn clay-btn-primary" onClick={() => navigate(-1)}>
             <ArrowLeft size={16} /> Quay lại

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Mic, Square, RefreshCw, Volume2, CheckCircle } from 'lucide-react';
+import { Mic, Square, RefreshCw, Volume2, CheckCircle } from '../icons';
+import { IconBulb, IconHourglass, IconMicrophone } from '@tabler/icons-react';
 
 export default function SpeakingComponent({ question, value, onChange, showResult, result, onAIGrade }) {
   const [recording, setRecording] = useState(false);
@@ -185,7 +186,7 @@ export default function SpeakingComponent({ question, value, onChange, showResul
                 <div style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem', marginBottom: 6 }}>Mẹo phát âm</div>
                 {result.pronunciationTips.map((tip, i) => (
                   <div key={i} style={{ fontSize: '0.8rem', color: '#4a5568', marginBottom: 2 }}>
-                    💡 {tip}
+                    <IconBulb size={16} /> {tip}
                   </div>
                 ))}
               </div>
@@ -212,7 +213,7 @@ export default function SpeakingComponent({ question, value, onChange, showResul
         fontSize: '0.82rem', color: '#1e40af', fontWeight: 500,
         marginBottom: 0,
       }}>
-        🎤 Nhấn <strong>Bắt đầu ghi</strong>, đọc câu hỏi bằng tiếng Anh, sau đó nhấn <strong>Dừng ghi</strong>.
+        <><IconMicrophone size={16} /> Nhấn</> <strong>Bắt đầu ghi</strong>, đọc câu hỏi bằng tiếng Anh, sau đó nhấn <strong>Dừng ghi</strong>.
       </div>
 
       {/* Recording area */}
@@ -253,7 +254,7 @@ export default function SpeakingComponent({ question, value, onChange, showResul
 
         {isProcessing && (
           <div style={{ marginTop: 12, color: '#718096', fontSize: '0.82rem' }}>
-            ⏳ Đang xử lý...
+            <><IconHourglass size={16} /> Đang xử lý...</>
           </div>
         )}
 

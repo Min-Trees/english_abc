@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Save, FileText, AlertCircle, CheckCircle, RefreshCw } from 'lucide-react';
+import { Save, FileText, AlertCircle, CheckCircle, RefreshCw } from '../icons';
 
 const WritingEditor = ({
   question = '',

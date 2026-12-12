@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle, XCircle } from 'lucide-react';
+import { CheckCircle, XCircle } from '../icons';
 
 export default function MultipleChoiceComponent({ question, value, onChange, showResult, result }) {
   const [selected, setSelected] = useState(value || null);

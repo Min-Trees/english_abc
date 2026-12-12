@@ -5,7 +5,8 @@ import { toast } from 'react-toastify';
 import {
   Users, BarChart2, BookOpen,   Shield, Trash2, Edit3, Search, ChevronLeft, ChevronRight,
   TrendingUp, Award, Target, TestTube, Trophy, BarChart, Plus, Eye, EyeOff, Save, CheckCircle, XCircle
-} from 'lucide-react';
+} from '../components/icons';
+import { IconAlertTriangle, IconArrowRight, IconCheck, IconCircleCheck, IconHourglass, IconMedal, IconMedal2, IconTrash, IconTrophy, IconX } from '@tabler/icons-react';
 
 const ROLE_COLORS = { ADMIN: '#dc2626', TEACHER: '#3b82f6', STUDENT: '#2563EB' };
 const LEVEL_COLORS = { A1: '#2563eb', A2: '#3b82f6', B1: '#60a5fa', B2: '#1d4ed8', C1: '#1e40af', C2: '#1e3a8a' };
@@ -227,7 +228,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
         <h2 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Truy cập bị từ chối</h2>
         <p style={{ color: '#718096', fontWeight: 600, marginBottom: 20 }}>Chỉ Quản trị viên mới có quyền truy cập trang này.</p>
         <a href="/teacher" style={{ padding: '12px 24px', background: '#3b82f6', color: 'white', borderRadius: 10, textDecoration: 'none', fontWeight: 700, display: 'inline-block' }}>
-          → Trang Giáo viên
+          <><IconArrowRight size={16} /> Trang Giáo viên</>
         </a>
       </div>
     );
@@ -267,7 +268,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
       {tab === 'stats' && (
         <div>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}>⏳ Đang tải...</div>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}><><IconHourglass size={16} /> Đang tải...</></div>
           ) : stats ? (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 16, marginBottom: 28 }}>
@@ -342,7 +343,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}>⏳ Đang tải...</div>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}><><IconHourglass size={16} /> Đang tải...</></div>
           ) : (
             <div className="clay-card" style={{ padding: 0, overflow: 'hidden' }}>
               <div style={{ overflowX: 'auto' }}>
@@ -378,8 +379,8 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                                 <option value="TEACHER">TEACHER</option>
                                 <option value="ADMIN">ADMIN</option>
                               </select>
-                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem', background: '#2563EB', color: 'white', border: 'none' }} onClick={() => handleRoleUpdate(u.id)}>✓</button>
-                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem' }} onClick={() => setEditUser(null)}>✗</button>
+                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem', background: '#2563EB', color: 'white', border: 'none' }} onClick={() => handleRoleUpdate(u.id)}><IconCheck size={16} /></button>
+                              <button className="clay-btn" style={{ padding: '4px 8px', fontSize: '0.75rem' }} onClick={() => setEditUser(null)}><IconX size={16} /></button>
                             </div>
                           ) : (
                             <span style={{ padding: '3px 10px', borderRadius: 8, background: (ROLE_COLORS[u.role] || '#2563EB') + '22', color: ROLE_COLORS[u.role] || '#2563EB', fontWeight: 800, fontSize: '0.75rem' }}>{u.role || '—'}</span>
@@ -451,7 +452,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}>⏳ Đang tải...</div>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}><><IconHourglass size={16} /> Đang tải...</></div>
           ) : (
             <div className="clay-card" style={{ padding: 0, overflow: 'hidden' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -515,10 +516,10 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
       {tab === 'ranking' && (
         <div>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}>⏳ Đang tải...</div>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: '#718096', fontWeight: 700 }}><><IconHourglass size={16} /> Đang tải...</></div>
           ) : ranking.length === 0 ? (
             <div className="clay-card" style={{ padding: 60, textAlign: 'center' }}>
-              <div style={{ fontSize: '3rem', marginBottom: 12 }}>🏆</div>
+              <div style={{ fontSize: '3rem', marginBottom: 12 }}><IconTrophy size={16} /></div>
               <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}>Chưa có dữ liệu ranking</div>
               <p style={{ color: '#718096', fontWeight: 600 }}>Khi có kết quả test, bảng xếp hạng sẽ hiển thị tại đây</p>
             </div>
@@ -545,7 +546,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
                             fontWeight: 900, fontSize: '1rem',
                             color: entry.rank === 1 ? '#2563eb' : entry.rank === 2 ? '#93c5fd' : entry.rank === 3 ? '#1d4ed8' : '#718096',
                           }}>
-                            {entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : entry.rank}
+                            {entry.rank === 1 ? <IconMedal size={16} /> : entry.rank === 2 ? <IconMedal2 size={16} /> : entry.rank === 3 ? <IconMedal size={16} /> : entry.rank}
                           </span>
                         </td>
                         <td style={{ padding: '12px 16px' }}>
@@ -591,7 +592,7 @@ export default function AdminDashboardPage({ tab: initialTab = 'stats' }) {
               <h2 style={{ fontWeight: 900, color: '#1a202c', margin: 0 }}>
                 {editTest ? 'Sửa Test' : 'Tạo Test mới'}
               </h2>
-              <button className="clay-btn" onClick={() => { setCreatingTest(false); setEditTest(null); resetForm(); }}>✕ Đóng</button>
+              <button className="clay-btn" onClick={() => { setCreatingTest(false); setEditTest(null); resetForm(); }}><><IconX size={16} /> Đóng</></button>
             </div>
 
             {/* Basic info */}
@@ -743,7 +744,7 @@ function MaintenancePanel() {
       </p>
 
       <div style={{ padding: 16, borderRadius: 12, background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', marginBottom: 18 }}>
-        <div style={{ fontWeight: 800, color: '#dc2626', fontSize: '0.85rem', marginBottom: 8 }}>⚠️ Xác nhận</div>
+        <div style={{ fontWeight: 800, color: '#dc2626', fontSize: '0.85rem', marginBottom: 8 }}><><IconAlertTriangle size={16} /> Xác nhận</></div>
         <p style={{ color: '#4a5568', fontWeight: 600, fontSize: '0.85rem', marginBottom: 12 }}>
           Nhập <code style={{ background: 'rgba(0,0,0,0.06)', padding: '2px 8px', borderRadius: 6, fontWeight: 800 }}>{RESET_CODE}</code> để xác nhận xóa dữ liệu.
         </p>
@@ -764,13 +765,13 @@ function MaintenancePanel() {
             cursor: loading || confirmText.trim().toUpperCase() !== RESET_CODE ? 'not-allowed' : 'pointer',
           }}
         >
-          {loading ? '⏳ Đang xóa...' : '🗑️ Xóa toàn bộ dữ liệu'}
+          {loading ? <><IconHourglass size={16} /> Đang xóa...</> : <><IconTrash size={16} /> Xóa toàn bộ dữ liệu</>}
         </button>
       </div>
 
       {done && (
         <div className="clay-card" style={{ padding: 16, background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.25)' }}>
-          <div style={{ fontWeight: 800, color: '#15803d', fontSize: '0.9rem', marginBottom: 6 }}>✅ Đã xóa thành công</div>
+          <div style={{ fontWeight: 800, color: '#15803d', fontSize: '0.9rem', marginBottom: 6 }}><><IconCircleCheck size={16} /> Đã xóa thành công</></div>
           <p style={{ color: '#4a5568', fontWeight: 600, fontSize: '0.85rem' }}>
             Restart backend (hoặc chạy lại seed script) để nạp lại dữ liệu mẫu. Thông tin đăng nhập mặc định:
             admin / admin123
@@ -858,7 +859,7 @@ function ModerationPanel() {
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: 40, color: '#718096', fontWeight: 600 }}>
-          ⏳ Đang tải...
+          <><IconHourglass size={16} /> Đang tải...</>
         </div>
       ) : activeTab === 'lessons' ? (
         pendingLessons.length === 0 ? (

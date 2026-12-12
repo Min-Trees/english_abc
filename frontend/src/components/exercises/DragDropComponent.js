@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { GripVertical, RefreshCw } from 'lucide-react';
+import { GripVertical, RefreshCw } from '../icons';
+import { IconBulb, IconCheck, IconClipboardText, IconTarget } from '@tabler/icons-react';
 
 export default function DragDropComponent({ question, value, onChange, showResult, result }) {
   // value format: JSON string "{\"item_0\":\"slot_1\",\"item_1\":\"slot_0\"}"
@@ -153,7 +154,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
               fontSize: '1.2rem', fontWeight: 900,
               color: isCorrect ? '#2563EB' : correctRatio > 0 ? '#2563eb' : '#dc2626',
             }}>
-              {isCorrect ? '✓' : `${result.correctPlacements || 0}/${result.totalPlacements || 0}`}
+              {isCorrect ? <IconCheck size={16} /> : `${result.correctPlacements || 0}/${result.totalPlacements || 0}`}
             </span>
             <span style={{ color: '#4a5568', fontSize: '0.85rem', fontWeight: 600 }}>
               {isCorrect ? 'Chính xác!' : `${Math.round(correctRatio * 100)}% đúng`}
@@ -238,7 +239,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
 
         {result.explanation && (
           <div style={{ padding: 12, borderRadius: 10, background: '#3b82f611', border: '1px solid #3b82f633' }}>
-            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>💡 Gợi ý: </span>
+            <span style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}><><IconBulb size={16} /> Gợi ý:</> </span>
             <span style={{ color: '#6b7280', fontSize: '0.82rem' }}>{result.explanation}</span>
           </div>
         )}
@@ -265,7 +266,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
       {/* Available items */}
       <div style={{ marginBottom: 20 }}>
         <div style={{ fontWeight: 700, color: '#4a5568', fontSize: '0.82rem', marginBottom: 8 }}>
-          📋 Danh sách (kéo vào vị trí bên dưới):
+          <><IconClipboardText size={16} /> Danh sách (kéo vào vị trí bên dưới):</>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {items.map((item, i) => {
@@ -303,7 +304,7 @@ export default function DragDropComponent({ question, value, onChange, showResul
       {/* Drop zones */}
       <div>
         <div style={{ fontWeight: 700, color: '#4a5568', fontSize: '0.82rem', marginBottom: 8 }}>
-          🎯 Vị trí:
+          <><IconTarget size={16} /> Vị trí:</>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {slots.map((slot, si) => {

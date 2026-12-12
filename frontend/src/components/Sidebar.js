@@ -1,61 +1,18 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import {
-  BookOpen, Dumbbell, Bot, BarChart2, Map,
-  LayoutDashboard,
-  Users, Shield, MessageCircle,
-  Sparkles, Trophy, Mic, Headphones,
-  Target, Award, Calendar, ChevronLeft, ChevronRight, GraduationCap,
-  LogOut, Sun, Moon, Brain, Search, User
-} from 'lucide-react';
+  BookOpen, Bot, ChevronLeft, ChevronRight, ChevronDown,
+  Search, Sun, Moon, LogOut,
+} from './icons';
+import { IconArrowRight } from '@tabler/icons-react';
+import {
+  getNavGroups, findActiveGroupId, resolveActivePath,
+} from '../navigation';
 
-const STUDENT_ITEMS = [
-  { to: '/dashboard', icon: <LayoutDashboard size={20} />, label: 'Học tiếp', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/recommendations', icon: <Brain size={20} />, label: 'Cá nhân hóa AI', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/learning-path', icon: <Map size={20} />, label: 'Lộ trình học', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/ai-exercises', icon: <Sparkles size={20} />, label: 'Luyện tập AI', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/vocabulary', icon: <BookOpen size={20} />, label: 'Từ vựng', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/daily-challenge', icon: <Calendar size={20} />, label: 'Thử thách', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  { to: '/analytics', icon: <BarChart2 size={20} />, label: 'Tiến độ', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-];
-
-const MORE_STUDENT_ITEMS = [
-  { to: '/placement-test', icon: <Target size={20} />, label: 'Kiểm tra đầu vào' },
-  { to: '/courses', icon: <BookOpen size={20} />, label: 'Khóa học' },
-  { to: '/flashcards', icon: <Sparkles size={20} />, label: 'Flashcards (SRS)' },
-  { to: '/stories', icon: <BookOpen size={20} />, label: 'Story Mode' },
-  { to: '/speaking', icon: <Mic size={20} />, label: 'Luyện nói' },
-  { to: '/listening', icon: <Headphones size={20} />, label: 'Luyện nghe' },
-  { to: '/exercises', icon: <Dumbbell size={20} />, label: 'Bài tập' },
-  { to: '/complete-test', icon: <Target size={20} />, label: 'Hệ thống thi' },
-  { to: '/forum', icon: <MessageCircle size={20} />, label: 'Diễn đàn' },
-  { to: '/agent', icon: <Bot size={20} />, label: 'AI Tutor' },
-  { to: '/certificates', icon: <Award size={20} />, label: 'Chứng chỉ' },
-  { to: '/gamification', icon: <Trophy size={20} />, label: 'Thành tựu & BXH' },
-  { to: '/profile', icon: <User size={20} />, label: 'Hồ sơ & Cài đặt' },
-];
-
-const BOTTOM_NAV_ITEMS = [
-  { to: '/dashboard', icon: <LayoutDashboard size={20} />, label: 'Học tiếp' },
-  { to: '/learning-path', icon: <Map size={20} />, label: 'Lộ trình' },
-  { to: '/ai-exercises', icon: <Sparkles size={20} />, label: 'Luyện AI' },
-  { to: '/daily-challenge', icon: <Calendar size={20} />, label: 'Thử thách' },
-  { to: '/gamification', icon: <Trophy size={20} />, label: 'Hồ sơ' },
-];
-
-const NAV_ITEMS = [
-  ...STUDENT_ITEMS,
-  { divider: true, label: 'Khám phá thêm', roles: ['STUDENT', 'TEACHER', 'ADMIN'] },
-  ...MORE_STUDENT_ITEMS.map((i) => ({ ...i, roles: ['STUDENT', 'TEACHER', 'ADMIN'] })),
-  { divider: true, label: 'Giáo viên', roles: ['TEACHER', 'ADMIN'] },
-  { to: '/teacher', icon: <GraduationCap size={20} />, label: 'Tạo nội dung', roles: ['TEACHER', 'ADMIN'] },
-  { to: '/lesson-create', icon: <BookOpen size={20} />, label: 'Tạo bài học', roles: ['TEACHER', 'ADMIN'] },
-  { divider: true, label: 'Quản trị', roles: ['ADMIN'] },
-  { to: '/admin', icon: <Shield size={20} />, label: 'Dashboard', roles: ['ADMIN'] },
-  { to: '/admin/users', icon: <Users size={20} />, label: 'Quản lý Users', roles: ['ADMIN'] },
-];
+const SIDEBAR_WIDTH = 268;
+const SIDEBAR_COLLAPSED = 76;
 
 export default function Sidebar({ open, onToggle }) {
   const { user, logout } = useAuth();
@@ -64,19 +21,49 @@ export default function Sidebar({ open, onToggle }) {
   const navigate = useNavigate();
   const role = user?.role || 'STUDENT';
 
+  const groups = useMemo(() => getNavGroups(role), [role]);
+
+  // Chỉ một mục được active (khớp path dài nhất) -> tránh /admin + /admin/users cùng sáng
+  const activeItem = useMemo(
+    () => resolveActivePath(location.pathname, groups.flatMap((g) => g.items || [])),
+    [location.pathname, groups]
+  );
+
+  // Nhóm nào đang mở (accordion). Mặc định mở nhóm chứa route hiện tại.
+  const [openGroups, setOpenGroups] = useState(() => {
+    const activeId = findActiveGroupId(location.pathname, groups);
+    return activeId ? { [activeId]: true } : {};
+  });
+
+  // Khi đổi route: luôn mở nhóm tương ứng, đóng các nhóm khác cho gọn.
+  useEffect(() => {
+    const activeId = findActiveGroupId(location.pathname, groups);
+    if (!activeId) return;
+    setOpenGroups((prev) => (prev[activeId] ? prev : { [activeId]: true }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
-  const visibleItems = NAV_ITEMS.filter(item => item.roles?.includes(role));
+  const toggleGroup = (id) => {
+    // Ở chế độ thu gọn: bấm vào nhóm sẽ mở rộng sidebar thay vì bung menu con
+    if (!open && onToggle) {
+      onToggle();
+      setOpenGroups({ [id]: true });
+      return;
+    }
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const sidebarStyle = {
     position: 'fixed',
     top: 0,
     left: 0,
     height: '100vh',
-    width: open ? 260 : 72,
+    width: open ? SIDEBAR_WIDTH : SIDEBAR_COLLAPSED,
     background: 'var(--card-bg)',
     borderRight: '1px solid var(--border)',
     zIndex: 200,
@@ -86,31 +73,203 @@ export default function Sidebar({ open, onToggle }) {
     transition: 'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease',
   };
 
+  // ---------- Render 1 mục menu ----------
+  const renderItem = (item, { nested = false } = {}) => {
+    const Icon = item.icon;
+    const active = activeItem === item;
+
+    return (
+      <Link
+        key={item.to}
+        to={item.to}
+        style={{ textDecoration: 'none' }}
+        aria-current={active ? 'page' : undefined}
+        title={!open ? item.label : undefined}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: open ? (nested ? 10 : 12) : 0,
+            justifyContent: open ? 'flex-start' : 'center',
+            padding: open ? (nested ? '8px 12px' : '9px 12px') : '10px',
+            marginLeft: open && nested ? 14 : 0,
+            marginBottom: 2,
+            borderRadius: 10,
+            background: active ? 'var(--brand-blue-light)' : 'transparent',
+            color: active ? 'var(--brand-blue)' : 'var(--text-secondary)',
+            fontWeight: active ? 700 : 500,
+            fontSize: nested ? '0.885rem' : '0.92rem',
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            position: 'relative',
+            transition: 'background-color 0.15s ease, color 0.15s ease',
+          }}
+        >
+          {active && (
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: 3,
+                height: nested ? 16 : 20,
+                borderRadius: 3,
+                background: 'var(--brand-blue)',
+              }}
+            />
+          )}
+          <span
+            style={{
+              flexShrink: 0,
+              display: 'flex',
+              color: active ? 'var(--brand-blue)' : 'var(--text-muted)',
+            }}
+          >
+            <Icon size={nested ? 17 : 19} />
+          </span>
+          {open && (
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</span>
+          )}
+        </div>
+      </Link>
+    );
+  };
+
+  // ---------- Render 1 nhóm ----------
+  const renderGroup = (group) => {
+    const expanded = !!openGroups[group.id];
+    const hasActiveChild = group.items.includes(activeItem);
+
+    // Nhóm phẳng (Học tập, Tài khoản): hiện trực tiếp từng mục
+    if (!group.collapsible) {
+      return (
+        <div key={group.id} style={{ marginBottom: 6 }}>
+          {open && (
+            <div
+              aria-hidden="true"
+              style={{
+                padding: '10px 12px 4px',
+                fontSize: '0.68rem',
+                fontWeight: 800,
+                color: 'var(--text-muted)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.7px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {group.label}
+            </div>
+          )}
+          {group.items.map((item) => renderItem(item))}
+        </div>
+      );
+    }
+
+    // Nhóm accordion
+    const GroupIcon = group.icon;
+    return (
+      <div key={group.id} style={{ marginBottom: 2 }}>
+        <button
+          type="button"
+          onClick={() => toggleGroup(group.id)}
+          aria-expanded={open && expanded}
+          title={!open ? group.label : undefined}
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: open ? 12 : 0,
+            justifyContent: open ? 'flex-start' : 'center',
+            padding: open ? '9px 12px' : '10px',
+            marginBottom: 2,
+            borderRadius: 10,
+            border: 'none',
+            background: hasActiveChild && !expanded ? 'var(--bg-soft)' : 'transparent',
+            color: hasActiveChild ? 'var(--brand-blue)' : 'var(--text-secondary)',
+            fontWeight: hasActiveChild ? 700 : 600,
+            fontSize: '0.92rem',
+            fontFamily: 'inherit',
+            cursor: 'pointer',
+            textAlign: 'left',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            transition: 'background-color 0.15s ease, color 0.15s ease',
+          }}
+        >
+          <span
+            style={{
+              flexShrink: 0,
+              display: 'flex',
+              color: hasActiveChild ? 'var(--brand-blue)' : 'var(--text-muted)',
+            }}
+          >
+            <GroupIcon size={19} />
+          </span>
+          {open && (
+            <>
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {group.label}
+              </span>
+              <span style={{ flexShrink: 0, display: 'flex', color: 'var(--text-muted)' }}>
+                <ChevronDown
+                  size={15}
+                  style={{
+                    transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)',
+                    transition: 'transform 0.2s ease',
+                  }}
+                />
+              </span>
+            </>
+          )}
+        </button>
+
+        {open && expanded && (
+          <div style={{ marginBottom: 4 }}>
+            {group.items.map((item) => renderItem(item, { nested: true }))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <>
       <aside style={sidebarStyle} className="app-sidebar" aria-label="Thanh điều hướng chính">
-        {/* Header */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: open ? 'space-between' : 'center',
-          padding: open ? '16px 14px' : '16px 0',
-          borderBottom: '1px solid var(--border)',
-          minHeight: 64,
-          flexShrink: 0,
-        }}>
+        {/* Header: logo + nút thu gọn */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: open ? 'space-between' : 'center',
+            padding: open ? '16px 14px' : '16px 0',
+            borderBottom: '1px solid var(--border)',
+            minHeight: 64,
+            flexShrink: 0,
+          }}
+        >
           {open && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden' }}>
-              <div style={{
-                width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)',
-              }}>
+            <Link
+              to="/dashboard"
+              style={{ display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden', textDecoration: 'none' }}
+            >
+              <div
+                style={{
+                  width: 36, height: 36, borderRadius: 10, flexShrink: 0,
+                  background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)',
+                }}
+              >
                 <BookOpen size={18} color="white" />
               </div>
               <span style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--text)', whiteSpace: 'nowrap' }}>
                 ABC<span style={{ color: 'var(--brand-blue)' }}> English</span>
               </span>
-            </div>
+            </Link>
           )}
           <button
             onClick={onToggle}
@@ -128,11 +287,12 @@ export default function Sidebar({ open, onToggle }) {
           </button>
         </div>
 
-        {/* Quick Search Command Palette Trigger */}
-        <div style={{ padding: '0 8px 6px' }}>
+        {/* Tìm kiếm nhanh (Ctrl+K) */}
+        <div style={{ padding: '10px 8px 4px', flexShrink: 0 }}>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
+            title="Tìm kiếm nhanh (Ctrl+K)"
             style={{
               width: '100%',
               display: 'flex',
@@ -147,103 +307,85 @@ export default function Sidebar({ open, onToggle }) {
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
-            title="Tìm kiếm nhanh (Ctrl+K)"
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Search size={16} color="var(--brand-blue)" />
               {open && <span>Tìm kiếm...</span>}
             </span>
             {open && (
-              <kbd style={{
-                fontSize: '0.68rem', padding: '2px 5px', borderRadius: 4,
-                background: 'var(--card-bg)', border: '1px solid var(--border)',
-                fontWeight: 700,
-              }}>
+              <kbd
+                style={{
+                  fontSize: '0.68rem', padding: '2px 5px', borderRadius: 4,
+                  background: 'var(--card-bg)', border: '1px solid var(--border)',
+                  fontWeight: 700,
+                }}
+              >
                 Ctrl+K
               </kbd>
             )}
           </button>
         </div>
 
-        {/* Nav items */}
-        <nav aria-label="Điều hướng chính" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '12px 8px' }}>
-          {visibleItems.map((item, i) => {
-            if (item.divider) {
-              return open ? (
-                <div key={`div-${i}`} aria-hidden="true" style={{
-                  padding: '14px 10px 6px',
-                  fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)',
-                  textTransform: 'uppercase', whiteSpace: 'nowrap', letterSpacing: '0.5px',
-                }}>
-                  {item.label}
-                </div>
-              ) : (
-                <div key={`div-${i}`} aria-hidden="true" style={{ margin: '10px 0', borderTop: '1px solid var(--border)' }} />
-              );
-            }
-
-            const active = location.pathname === item.to;
-            return (
-              <Link key={item.to} to={item.to} style={{ textDecoration: 'none' }} aria-current={active ? 'page' : undefined}>
-                <div style={{
-                  display: 'flex', alignItems: 'center',
-                  gap: open ? 12 : 0,
-                  justifyContent: open ? 'flex-start' : 'center',
-                  padding: open ? '10px 14px' : '10px',
-                  borderRadius: 12, marginBottom: 3,
-                  background: active ? 'var(--brand-blue-light)' : 'transparent',
-                  color: active ? 'var(--brand-blue)' : 'var(--text-secondary)',
-                  fontWeight: active ? 700 : 500,
-                  fontSize: '0.92rem',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  transition: 'background-color 0.15s ease, color 0.15s ease',
-                }}
-                  title={!open ? item.label : undefined}
-                >
-                  <span style={{ flexShrink: 0, color: active ? 'var(--brand-blue)' : 'var(--text-muted)' }}>{item.icon}</span>
-                  {open && <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</span>}
-                </div>
-              </Link>
-            );
-          })}
+        {/* Danh sách nhóm chức năng */}
+        <nav
+          aria-label="Điều hướng chính"
+          style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 8px 12px' }}
+        >
+          {groups.map(renderGroup)}
         </nav>
 
-        {/* User footer & Theme toggle */}
-        <div style={{
-          padding: open ? '14px 12px' : '12px 8px',
-          borderTop: '1px solid var(--border)',
-          flexShrink: 0,
-          background: 'var(--card-bg)',
-        }}>
+        {/* Footer: user + theme + logout */}
+        <div
+          style={{
+            padding: open ? '12px' : '12px 8px',
+            borderTop: '1px solid var(--border)',
+            flexShrink: 0,
+            background: 'var(--card-bg)',
+          }}
+        >
           {user ? (
             <>
-              <div style={{
-                display: 'flex', alignItems: 'center',
-                gap: open ? 10 : 0,
-                justifyContent: open ? 'flex-start' : 'center',
-                marginBottom: 10,
-              }}>
-                <div style={{
-                  width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
-                  background: 'var(--brand-blue-light)', border: '1px solid var(--brand-blue-border)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontWeight: 800, fontSize: '0.9rem', color: 'var(--brand-blue)',
-                }} aria-hidden="true">
-                  {(user.username || 'U')[0].toUpperCase()}
-                </div>
-                {open && (
-                  <div style={{ overflow: 'hidden', flex: 1 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {user.fullName || user.username}
-                    </div>
-                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{user.role} · {user.level || 'B1'}</div>
+              <Link to="/profile" style={{ textDecoration: 'none' }}>
+                <div
+                  style={{
+                    display: 'flex', alignItems: 'center',
+                    gap: open ? 10 : 0,
+                    justifyContent: open ? 'flex-start' : 'center',
+                    marginBottom: 10,
+                    padding: open ? 6 : 0,
+                    borderRadius: 10,
+                  }}
+                  title={!open ? (user.fullName || user.username) : undefined}
+                >
+                  <div
+                    style={{
+                      width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
+                      background: 'var(--brand-blue-light)', border: '1px solid var(--brand-blue-border)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontWeight: 800, fontSize: '0.9rem', color: 'var(--brand-blue)',
+                    }}
+                    aria-hidden="true"
+                  >
+                    {(user.username || 'U')[0].toUpperCase()}
                   </div>
-                )}
-              </div>
+                  {open && (
+                    <div style={{ overflow: 'hidden', flex: 1 }}>
+                      <div
+                        style={{
+                          fontWeight: 700, fontSize: '0.88rem', color: 'var(--text)',
+                          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {user.fullName || user.username}
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                        {user.role} · {user.level || 'B1'}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </Link>
 
-              {/* Action Buttons: Theme Toggle & Logout */}
               <div style={{ display: 'flex', gap: 6 }}>
                 <button
                   type="button"
@@ -296,6 +438,7 @@ export default function Sidebar({ open, onToggle }) {
                 type="button"
                 onClick={toggleTheme}
                 title={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                aria-label="Đổi giao diện sáng/tối"
                 style={{
                   width: '100%', height: 36,
                   borderRadius: 10, border: '1px solid var(--border)',
@@ -314,7 +457,7 @@ export default function Sidebar({ open, onToggle }) {
                     borderRadius: 10, fontWeight: 700, fontSize: '0.85rem',
                   }}
                 >
-                  {open ? 'Đăng nhập' : '→'}
+                  {open ? 'Đăng nhập' : <IconArrowRight size={16} />}
                 </button>
               </Link>
             </div>
@@ -322,23 +465,10 @@ export default function Sidebar({ open, onToggle }) {
         </div>
       </aside>
 
-      {/* Floating Action Button (Mobile Voice / AI Tutor) */}
-      <Link to="/agent" className="mobile-fab" aria-label="Hỏi gia sư AI Tutor">
+      {/* FAB: Gia sư AI (chỉ mobile) */}
+      <Link to="/agent" className="mobile-fab" aria-label="Hỏi gia sư AI">
         <Bot size={24} />
       </Link>
-
-      {/* Bottom Thumb Navigation for Mobile */}
-      <nav className="bottom-nav" aria-label="Điều hướng nhanh mobile">
-        {BOTTOM_NAV_ITEMS.map((item) => {
-          const active = location.pathname === item.to;
-          return (
-            <Link key={item.to} to={item.to} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
-              <span aria-hidden="true">{item.icon}</span>
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
     </>
   );
 }

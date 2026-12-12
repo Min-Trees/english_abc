@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { agentAPI, resultAPI, adminAPI, dailyAPI, personalizationAPI, dashboardAPI } from '../api/api';
-import { Trophy, Target, ChevronRight, Shield, Settings, Brain, ShieldAlert, Flame, CalendarCheck, Crosshair } from 'lucide-react';
+import { Trophy, Target, ChevronRight, Shield, Settings, Brain, ShieldAlert, Flame, CalendarCheck, Crosshair } from '../components/icons';
 import { PageHeader, StatCard } from '../components/ui';
+import { IconArrowRight, IconBolt, IconBooks, IconBrain, IconCards, IconChartBar, IconCheck, IconCircleCheck, IconClipboardText, IconConfetti, IconFlame, IconHandStop, IconNotes, IconRobot, IconStar, IconStopwatch, IconTarget, IconTrophy, IconUsers } from '@tabler/icons-react';
 
 function AdminSummary() {
   const [stats, setStats] = useState(null);
@@ -13,10 +14,10 @@ function AdminSummary() {
       {stats && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { label: 'Tổng users', value: stats.totalUsers, icon: '👥', color: '#3b82f6' },
-            { label: 'Khóa học', value: stats.totalCourses, icon: '📚', color: '#2563EB' },
-            { label: 'Bài tập', value: stats.totalExercises, icon: '📝', color: '#2563eb' },
-            { label: 'Kết quả', value: stats.totalResults, icon: '✅', color: '#3b82f6' },
+            { label: 'Tổng users', value: stats.totalUsers, icon: <IconUsers size={18} />, color: '#3b82f6' },
+            { label: 'Khóa học', value: stats.totalCourses, icon: <IconBooks size={18} />, color: '#2563EB' },
+            { label: 'Bài tập', value: stats.totalExercises, icon: <IconNotes size={18} />, color: '#2563eb' },
+            { label: 'Kết quả', value: stats.totalResults, icon: <IconCircleCheck size={18} />, color: '#3b82f6' },
           ].map((s, i) => (
             <div key={i} className="clay-card" style={{ padding: 18, textAlign: 'center' }}>
               <div style={{ fontSize: '1.5rem', marginBottom: 6 }}>{s.icon}</div>
@@ -36,7 +37,7 @@ function AdminSummary() {
         </Link>
         <Link to="/exercises" style={{ textDecoration: 'none' }}>
           <div className="clay-card" style={{ padding: 24, textAlign: 'center', cursor: 'pointer' }}>
-            <span style={{ fontSize: '2rem', display: 'block', marginBottom: 8 }}>📚</span>
+            <span style={{ fontSize: '2rem', display: 'block', marginBottom: 8 }}><IconBooks size={16} /></span>
             <div style={{ fontWeight: 800, color: '#1a202c' }}>Bài tập</div>
             <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Xem và quản lý bài tập</div>
           </div>
@@ -58,7 +59,7 @@ function TeacherSummary() {
       </Link>
       <Link to="/exercises" style={{ textDecoration: 'none' }}>
         <div className="clay-card" style={{ padding: 24, textAlign: 'center', cursor: 'pointer' }}>
-          <span style={{ fontSize: '2rem', display: 'block', marginBottom: 8 }}>📋</span>
+          <span style={{ fontSize: '2rem', display: 'block', marginBottom: 8 }}><IconClipboardText size={16} /></span>
           <div style={{ fontWeight: 800, color: '#1a202c' }}>Xem bài tập</div>
           <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Duyệt và chỉnh sửa</div>
         </div>
@@ -123,20 +124,20 @@ export default function DashboardPage() {
     : '—';
 
   const quickActions = [
-    { to: '/recommendations', icon: '🧠', label: 'Lộ trình AI', desc: 'Thích ứng cá nhân', color: 'var(--brand-blue)' },
-    { to: '/flashcards', icon: '🃏', label: 'Flashcards', desc: 'Lặp lại ngắt quãng SRS', color: 'var(--brand-purple)' },
-    { to: '/placement-test', icon: '🎯', label: 'Thi xếp lớp', desc: 'Kiểm tra trình độ CAT', color: 'var(--brand-amber)' },
-    { to: '/agent', icon: '🤖', label: 'AI Tutor', desc: 'Gia sư trò chuyện', color: 'var(--brand-blue)' },
-    { to: '/exercises', icon: '📝', label: 'Bài tập', desc: 'Luyện 4 kỹ năng', color: 'var(--brand-emerald)' },
-    { to: '/ranking', icon: '🏆', label: 'Bảng xếp hạng', desc: 'Thi đua bạn bè', color: 'var(--brand-rose)' },
+    { to: '/recommendations', icon: <IconBrain size={18} />, label: 'Lộ trình AI', desc: 'Thích ứng cá nhân', color: 'var(--brand-blue)' },
+    { to: '/flashcards', icon: <IconCards size={18} />, label: 'Flashcards', desc: 'Lặp lại ngắt quãng SRS', color: 'var(--brand-purple)' },
+    { to: '/placement-test', icon: <IconTarget size={18} />, label: 'Thi xếp lớp', desc: 'Kiểm tra trình độ CAT', color: 'var(--brand-amber)' },
+    { to: '/agent', icon: <IconRobot size={18} />, label: 'AI Tutor', desc: 'Gia sư trò chuyện', color: 'var(--brand-blue)' },
+    { to: '/exercises', icon: <IconNotes size={18} />, label: 'Bài tập', desc: 'Luyện 4 kỹ năng', color: 'var(--brand-emerald)' },
+    { to: '/ranking', icon: <IconTrophy size={18} />, label: 'Bảng xếp hạng', desc: 'Thi đua bạn bè', color: 'var(--brand-rose)' },
   ];
 
   return (
     <div className="page-wrap">
       <PageHeader
-        icon="👋"
+        icon={<IconHandStop size={20} />}
         title={`Chào mừng trở lại, ${user?.fullName || user?.username}!`}
-        subtitle="Tiếp tục hành trình học tiếng Anh của bạn hôm nay 🚀"
+        subtitle="Tiếp tục hành trình học tiếng Anh của bạn hôm nay"
       />
 
       {/* Welcome summary */}
@@ -146,8 +147,8 @@ export default function DashboardPage() {
       }}>
         <div className="grid-auto">
           <StatCard label="Level" value={user?.level || 'B1'} color="var(--brand-blue)" />
-          <StatCard icon="⭐" label="Điểm XP" value={user?.totalPoints || 0} color="var(--brand-amber)" />
-          <StatCard icon="📊" label="Điểm TB" value={avgScore} color="var(--brand-emerald)" />
+          <StatCard icon={<IconStar size={20} />} label="Điểm XP" value={user?.totalPoints || 0} color="var(--brand-amber)" />
+          <StatCard icon={<IconChartBar size={20} />} label="Điểm TB" value={avgScore} color="var(--brand-emerald)" />
         </div>
       </div>
 
@@ -312,7 +313,7 @@ export default function DashboardPage() {
                       Nhiệm vụ #{i + 1}
                     </span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                      ⏱️ {task.duration}
+                      <IconStopwatch size={16} /> {task.duration}
                     </span>
                   </div>
                   <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text)', marginBottom: 4 }}>
@@ -340,7 +341,7 @@ export default function DashboardPage() {
             </div>
             <Link to="/recommendations" style={{ textDecoration: 'none' }}>
               <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--brand-rose)' }}>
-                Luyện tập ngay →
+                <>Luyện tập ngay <IconArrowRight size={16} /></>
               </span>
             </Link>
           </div>
@@ -348,7 +349,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Actions */}
-      <h2 style={{ fontWeight: 800, fontSize: '1.25rem', color: 'var(--text)', marginBottom: 16 }}>⚡ Hành động nhanh</h2>
+      <h2 style={{ fontWeight: 800, fontSize: '1.25rem', color: 'var(--text)', marginBottom: 16 }}><><IconBolt size={16} /> Hành động nhanh</></h2>
       <div className="grid-auto" style={{ marginBottom: 32 }}>
         {quickActions.map((action, i) => (
           <Link key={i} to={action.to} style={{ textDecoration: 'none' }}>
@@ -372,7 +373,7 @@ export default function DashboardPage() {
       {dailyChallenge && (
         <div style={{ marginBottom: 32 }}>
           <h2 style={{ fontWeight: 800, fontSize: '1.3rem', color: '#1a202c', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-            🎯 Daily Challenge
+            <><IconTarget size={16} /> Daily Challenge</>
             {dailyChallenge.streak?.currentStreak > 0 && (
               <span style={{
                 display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -381,7 +382,7 @@ export default function DashboardPage() {
                 background: '#2563eb',
                 color: 'white',
               }}>
-                🔥 {dailyChallenge.streak.currentStreak} ngày
+                <IconFlame size={16} /> {dailyChallenge.streak.currentStreak} ngày
               </span>
             )}
           </h2>
@@ -424,7 +425,7 @@ export default function DashboardPage() {
                   </div>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '2.5rem', marginBottom: 4 }}>
-                      {dailyChallenge.alreadyCompleted ? '🎉' : '🎯'}
+                      {dailyChallenge.alreadyCompleted ? <IconConfetti size={16} /> : <IconTarget size={16} />}
                     </div>
                     {dailyChallenge.alreadyCompleted ? (
                       <div style={{ fontSize: '0.8rem', fontWeight: 700, background: 'rgba(255,255,255,0.2)', padding: '4px 12px', borderRadius: 100 }}>
@@ -432,7 +433,7 @@ export default function DashboardPage() {
                       </div>
                     ) : (
                       <div style={{ fontSize: '0.8rem', fontWeight: 700, background: 'rgba(255,255,255,0.25)', padding: '4px 12px', borderRadius: 100 }}>
-                        ⭐ +{dailyChallenge.xpReward} XP
+                        <><IconStar size={16} /> +</>{dailyChallenge.xpReward} XP
                       </div>
                     )}
                   </div>
@@ -440,7 +441,7 @@ export default function DashboardPage() {
 
                 {/* Challenge Sections Preview */}
                 <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
-                  {['📖 Reading', '🎧 Listening', '📚 Vocabulary', '✍️ Writing'].map((sec, i) => (
+                  {["Reading", "Listening", "Vocabulary", "Writing"].map((sec, i) => (
                     <div key={i} style={{
                       padding: '6px 14px',
                       background: 'rgba(255,255,255,0.15)',
@@ -484,7 +485,7 @@ export default function DashboardPage() {
                         fontSize: '0.65rem', fontWeight: 900,
                         color: day.completed ? '#2563EB' : 'white',
                       }}>
-                        {day.completed ? '✓' : i + 1}
+                        {day.completed ? <IconCheck size={16} /> : i + 1}
                       </div>
                     ))}
                   </div>
@@ -493,7 +494,7 @@ export default function DashboardPage() {
                     fontSize: '0.85rem', fontWeight: 700,
                     color: 'white',
                   }}>
-                    {dailyChallenge.alreadyCompleted ? 'Ngày mai nhé →' : 'Bắt đầu ngay →'}
+                    {dailyChallenge.alreadyCompleted ? <>Ngày mai nhé <IconArrowRight size={16} /></> : <>Bắt đầu ngay <IconArrowRight size={16} /></>}
                   </div>
                 </div>
               </div>
@@ -530,7 +531,7 @@ export default function DashboardPage() {
                   background: 'rgba(37, 99, 235,0.06)', marginBottom: 8,
                   border: '2px solid rgba(37, 99, 235,0.12)',
                 }}>
-                  <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}>→</span>
+                  <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}><IconArrowRight size={16} /></span>
                   <span style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>{rec}</span>
                 </div>
               ))}
@@ -547,7 +548,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div style={{ color: '#718096', fontWeight: 600, textAlign: 'center', padding: '24px 0' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 8 }}>🎯</div>
+              <div style={{ fontSize: '2rem', marginBottom: 8 }}><IconTarget size={16} /></div>
               Hoàn thành một bài để nhận gợi ý từ AI!
             </div>
           )}
@@ -584,7 +585,7 @@ export default function DashboardPage() {
             ))
           ) : (
             <div style={{ color: '#718096', fontWeight: 600, textAlign: 'center', padding: '24px 0' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 8 }}>📝</div>
+              <div style={{ fontSize: '2rem', marginBottom: 8 }}><IconNotes size={16} /></div>
               Chưa có kết quả nào. Hãy bắt đầu làm bài!
             </div>
           )}

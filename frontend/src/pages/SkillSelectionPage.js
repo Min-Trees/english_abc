@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, Headphones, PenTool, Mic, ChevronRight, ChevronLeft,
-  CheckCircle, Sparkles, Clock, Target, ArrowRight } from 'lucide-react';
+  CheckCircle, Sparkles, Clock, Target, ArrowRight } from '../components/icons';
 import { aiExerciseAPI } from '../api/aiExerciseApi';
+import { IconAlertTriangle, IconBallFootball, IconBriefcase, IconBuildingHospital, IconBulb, IconClipboardText, IconDeviceLaptop, IconFileText, IconHandStop, IconHeadphones, IconHome, IconMail, IconMessage, IconMessageCircle, IconMicrophone, IconMicroscope, IconMovie, IconNews, IconNotes, IconPlane, IconSchool, IconTheater, IconWorld, IconX } from '@tabler/icons-react';
 
 const SKILL_ICONS = {
   READING: <BookOpen size={28} />,
@@ -208,40 +209,40 @@ const MOCK_LEVELS = [
 
 const MOCK_TOPICS = {
   READING: [
-    { id: 'travel', label: 'Du lịch', icon: '✈️' },
-    { id: 'business', label: 'Kinh doanh', icon: '💼' },
-    { id: 'daily-life', label: 'Đời thường', icon: '🏠' },
-    { id: 'technology', label: 'Công nghệ', icon: '💻' },
-    { id: 'health', label: 'Sức khỏe', icon: '🏥' },
-    { id: 'education', label: 'Giáo dục', icon: '🎓' },
-    { id: 'environment', label: 'Môi trường', icon: '🌍' },
-    { id: 'entertainment', label: 'Giải trí', icon: '🎬' },
-    { id: 'science', label: 'Khoa học', icon: '🔬' },
-    { id: 'sports', label: 'Thể thao', icon: '⚽' },
+    { id: 'travel', label: 'Du lịch', icon: <IconPlane size={18} /> },
+    { id: 'business', label: 'Kinh doanh', icon: <IconBriefcase size={18} /> },
+    { id: 'daily-life', label: 'Đời thường', icon: <IconHome size={18} /> },
+    { id: 'technology', label: 'Công nghệ', icon: <IconDeviceLaptop size={18} /> },
+    { id: 'health', label: 'Sức khỏe', icon: <IconBuildingHospital size={18} /> },
+    { id: 'education', label: 'Giáo dục', icon: <IconSchool size={18} /> },
+    { id: 'environment', label: 'Môi trường', icon: <IconWorld size={18} /> },
+    { id: 'entertainment', label: 'Giải trí', icon: <IconMovie size={18} /> },
+    { id: 'science', label: 'Khoa học', icon: <IconMicroscope size={18} /> },
+    { id: 'sports', label: 'Thể thao', icon: <IconBallFootball size={18} /> },
   ],
   LISTENING: [
-    { id: 'travel', label: 'Du lịch', icon: '✈️' },
-    { id: 'business', label: 'Kinh doanh', icon: '💼' },
-    { id: 'daily-life', label: 'Đời thường', icon: '🏠' },
-    { id: 'technology', label: 'Công nghệ', icon: '💻' },
-    { id: 'news', label: 'Tin tức', icon: '📰' },
-    { id: 'interview', label: 'Phỏng vấn', icon: '🎤' },
-    { id: 'lecture', label: 'Bài giảng', icon: '🎓' },
-    { id: 'podcast', label: 'Podcast', icon: '🎧' },
+    { id: 'travel', label: 'Du lịch', icon: <IconPlane size={18} /> },
+    { id: 'business', label: 'Kinh doanh', icon: <IconBriefcase size={18} /> },
+    { id: 'daily-life', label: 'Đời thường', icon: <IconHome size={18} /> },
+    { id: 'technology', label: 'Công nghệ', icon: <IconDeviceLaptop size={18} /> },
+    { id: 'news', label: 'Tin tức', icon: <IconNews size={18} /> },
+    { id: 'interview', label: 'Phỏng vấn', icon: <IconMicrophone size={18} /> },
+    { id: 'lecture', label: 'Bài giảng', icon: <IconSchool size={18} /> },
+    { id: 'podcast', label: 'Podcast', icon: <IconHeadphones size={18} /> },
   ],
   WRITING: [
-    { id: 'opinion', label: 'Trình bày ý kiến', icon: '💡' },
-    { id: 'descriptive', label: 'Miêu tả', icon: '📝' },
-    { id: 'formal-letter', label: 'Thư formal', icon: '✉️' },
-    { id: 'essay', label: 'Essay', icon: '📄' },
-    { id: 'email', label: 'Email', icon: '📧' },
+    { id: 'opinion', label: 'Trình bày ý kiến', icon: <IconBulb size={18} /> },
+    { id: 'descriptive', label: 'Miêu tả', icon: <IconNotes size={18} /> },
+    { id: 'formal-letter', label: 'Thư formal', icon: <IconMail size={18} /> },
+    { id: 'essay', label: 'Essay', icon: <IconFileText size={18} /> },
+    { id: 'email', label: 'Email', icon: <IconMail size={18} /> },
   ],
   SPEAKING: [
-    { id: 'introduction', label: 'Giới thiệu bản thân', icon: '👋' },
-    { id: 'opinion', label: 'Trình bày ý kiến', icon: '💬' },
-    { id: 'describe-situation', label: 'Mô tả tình huống', icon: '🗣️' },
-    { id: 'roleplay', label: 'Đóng vai', icon: '🎭' },
-    { id: 'summarize', label: 'Tóm tắt', icon: '📋' },
+    { id: 'introduction', label: 'Giới thiệu bản thân', icon: <IconHandStop size={18} /> },
+    { id: 'opinion', label: 'Trình bày ý kiến', icon: <IconMessage size={18} /> },
+    { id: 'describe-situation', label: 'Mô tả tình huống', icon: <IconMessageCircle size={18} /> },
+    { id: 'roleplay', label: 'Đóng vai', icon: <IconTheater size={18} /> },
+    { id: 'summarize', label: 'Tóm tắt', icon: <IconClipboardText size={18} /> },
   ],
 };
 
@@ -418,12 +419,12 @@ export default function SkillSelectionPage() {
           color: '#dc2626', fontWeight: 600, fontSize: '0.88rem',
           textAlign: 'center',
         }}>
-          ⚠️ {error}
+          <IconAlertTriangle size={16} /> {error}
           <button
             onClick={() => setError(null)}
             style={{ marginLeft: 12, background: 'none', border: 'none', cursor: 'pointer', color: '#dc2626', fontWeight: 700 }}
           >
-            ✕
+            <IconX size={16} />
           </button>
         </div>
       )}

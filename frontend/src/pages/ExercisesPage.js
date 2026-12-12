@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { CheckCircle, XCircle, BookOpen, Play, Clock, Target, Book,
-  FileText, Mic, PenTool, Grid3X3, ChevronDown, Filter } from 'lucide-react';
+  FileText, Mic, PenTool, Grid3X3, ChevronDown, Filter } from '../components/icons';
 
 import MultipleChoiceComponent from '../components/exercises/MultipleChoiceComponent';
 import FillBlankComponent from '../components/exercises/FillBlankComponent';
@@ -9,6 +9,7 @@ import EssayComponent from '../components/exercises/EssayComponent';
 import WritingComponent from '../components/exercises/WritingComponent';
 import SpeakingComponent from '../components/exercises/SpeakingComponent';
 import DragDropComponent from '../components/exercises/DragDropComponent';
+import { IconArrowLeft, IconBarbell, IconBulb, IconCheck, IconConfetti, IconHourglass, IconMessage, IconNotes, IconRobot, IconStopwatch, IconThumbUp } from '@tabler/icons-react';
 
 const QUESTION_TYPE_LABELS = {
   MULTIPLE_CHOICE: 'Trắc nghiệm',
@@ -105,7 +106,7 @@ function ExerciseListing({ onStartExercise }) {
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontWeight: 900, fontSize: '1.5rem', color: '#1a202c', marginBottom: 4 }}>
-          📝 Bài tập
+          <><IconNotes size={16} /> Bài tập</>
         </h1>
         <p style={{ color: '#718096', fontSize: '0.88rem', fontWeight: 500 }}>
           Chọn loại bài tập để luyện tập
@@ -383,7 +384,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         <div className="clay-card" style={{ padding: 40 }}>
           <p style={{ color: '#dc2626', fontWeight: 600 }}>Không tìm thấy bài tập</p>
           <button className="clay-btn clay-btn-primary" style={{ marginTop: 16 }}
-            onClick={navigateBack}>← Quay lại danh sách</button>
+            onClick={navigateBack}><><IconArrowLeft size={16} /> Quay lại danh sách</></button>
         </div>
       </div>
     );
@@ -398,7 +399,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         <div className="clay-card" style={{ padding: 32, marginBottom: 24, textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 12,
             color: (result.score || 0) >= 8 ? '#2563EB' : (result.score || 0) >= 5 ? '#2563eb' : '#dc2626' }}>
-            {(result.score || 0) >= 8 ? '🎉' : (result.score || 0) >= 5 ? '👍' : '💪'}
+            {(result.score || 0) >= 8 ? <IconConfetti size={16} /> : (result.score || 0) >= 5 ? <IconThumbUp size={16} /> : <IconBarbell size={16} />}
           </div>
           <h2 style={{ fontWeight: 900, fontSize: '1.4rem', color: '#1a202c', marginBottom: 8 }}>
             Điểm số: {result.score}/10
@@ -408,7 +409,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 16 }}>
             <button className="clay-btn clay-btn-primary" onClick={navigateBack}>
-              ← Danh sách bài tập
+              <><IconArrowLeft size={16} /> Danh sách bài tập</>
             </button>
           </div>
         </div>
@@ -418,7 +419,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
           <div className="clay-card" style={{ padding: 24, marginBottom: 24, border: '2px solid #3b82f633',
             background: '#2563eb' }}>
             <h3 style={{ fontWeight: 800, color: '#3b82f6', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-              🤖 Đánh giá từ AI
+              <><IconRobot size={16} /> Đánh giá từ AI</>
             </h3>
             {aiGrading.summary && (
               <p style={{ color: '#4a5568', fontWeight: 600, marginBottom: 10 }}>{aiGrading.summary}</p>
@@ -445,7 +446,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
         )}
 
         {/* Question Results */}
-        <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}>📝 Chi tiết kết quả</h3>
+        <h3 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 16 }}><><IconNotes size={16} /> Chi tiết kết quả</></h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {(result.questionResults || []).map((qr, idx) => (
             <div key={idx} className="clay-card" style={{ padding: 20,
@@ -453,7 +454,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                 {qr.correct === true ? <CheckCircle size={20} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} />
                   : qr.correct === false ? <XCircle size={20} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />
-                    : <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>🤖</span>}
+                    : <span style={{ fontSize: '1.2rem', flexShrink: 0 }}><IconRobot size={16} /></span>}
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: 800, color: '#1a202c', fontSize: '0.92rem' }}>
@@ -499,7 +500,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                         </div>
                       )}
                       {qr.aiFeedback && (
-                        <div style={{ fontSize: '0.82rem', color: '#4a5568', marginTop: 4 }}>💬 {qr.aiFeedback}</div>
+                        <div style={{ fontSize: '0.82rem', color: '#4a5568', marginTop: 4 }}><IconMessage size={16} /> {qr.aiFeedback}</div>
                       )}
                     </>
                   )}
@@ -517,7 +518,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                   )}
                   {qr.explanation && (
                     <div style={{ marginTop: 8, padding: '8px 12px', borderRadius: 8, background: '#3b82f611', fontSize: '0.82rem', color: '#6b21a8' }}>
-                      💡 {qr.explanation}
+                      <IconBulb size={16} /> {qr.explanation}
                     </div>
                   )}
                 </div>
@@ -535,7 +536,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
       {/* Header */}
       <div style={{ marginBottom: 8 }}>
         <button onClick={navigateBack} className="clay-btn" style={{ fontSize: '0.82rem', padding: '6px 12px' }}>
-          ← Quay lại
+          <><IconArrowLeft size={16} /> Quay lại</>
         </button>
       </div>
 
@@ -553,7 +554,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
               background: timeLeft < 60 ? '#dc262622' : '#2563eb22',
               color: timeLeft < 60 ? '#dc2626' : '#2563eb',
               fontWeight: 900, fontSize: '1.1rem' }}>
-              ⏱ {formatTime(timeLeft)}
+              <IconStopwatch size={16} /> {formatTime(timeLeft)}
             </div>
           )}
         </div>
@@ -637,7 +638,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
       <div style={{ textAlign: 'center', marginTop: 28, marginBottom: 40 }}>
         <button className="clay-btn clay-btn-primary" onClick={handleSubmit}
           disabled={submitting} style={{ padding: '14px 40px', fontSize: '1rem' }}>
-          {submitting ? '⏳ Đang nộp bài...' : '✓ Nộp bài'}
+          {submitting ? <><IconHourglass size={16} /> Đang nộp bài...</> : <><IconCheck size={16} /> Nộp bài</>}
         </button>
       </div>
     </div>

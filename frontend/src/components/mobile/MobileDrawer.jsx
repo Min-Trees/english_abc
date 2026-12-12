@@ -1,14 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import {
-  X, BookOpen, Dumbbell, Bot, BarChart2, Map,
-  LayoutDashboard, Users, Shield, MessageCircle,
-  Sparkles, Trophy, Mic, Headphones,
-  Target, Award, Calendar, GraduationCap,
-  LogOut, Sun, Moon, Brain, ChevronRight
-} from 'lucide-react';
+  X, BookOpen, LogOut, Sun, Moon, ChevronDown,
+} from '../icons';
+import { getNavGroups, resolveActivePath, findActiveGroupId } from '../../navigation';
 
 export default function MobileDrawer({ isOpen, onClose }) {
   const { user, logout } = useAuth();
@@ -17,6 +14,30 @@ export default function MobileDrawer({ isOpen, onClose }) {
   const navigate = useNavigate();
   const role = user?.role || 'STUDENT';
 
+  const navGroups = getNavGroups(role);
+  const activeItem = resolveActivePath(location.pathname, navGroups.flatMap((g) => g.items || []));
+
+  // Accordion: nhóm đang bung. Mặc định mở nhóm chứa route hiện tại.
+  const [openGroups, setOpenGroups] = useState({});
+
+  // Đổi route -> tự mở nhóm tương ứng (giữ các nhóm người dùng đã mở)
+  useEffect(() => {
+    const activeId = findActiveGroupId(location.pathname, navGroups);
+    if (!activeId) return;
+    setOpenGroups((prev) => (prev[activeId] ? prev : { ...prev, [activeId]: true }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  // Mỗi lần mở drawer -> đảm bảo nhóm active đang bung
+  useEffect(() => {
+    if (!isOpen) return;
+    const activeId = findActiveGroupId(location.pathname, navGroups);
+    if (activeId) setOpenGroups({ [activeId]: true });
+    else setOpenGroups({ study: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  // Early return phải đứng SAU tất cả hook để không vi phạm Rules of Hooks
   if (!isOpen) return null;
 
   const handleLogout = () => {
@@ -25,67 +46,60 @@ export default function MobileDrawer({ isOpen, onClose }) {
     navigate('/');
   };
 
-  const navGroups = [
-    {
-      title: 'Học tập & Tiến độ',
-      items: [
-        { to: '/dashboard', icon: <LayoutDashboard size={18} />, label: 'Học tiếp' },
-        { to: '/recommendations', icon: <Brain size={18} />, label: 'Cá nhân hóa AI (Hub)' },
-        { to: '/learning-path', icon: <Map size={18} />, label: 'Lộ trình học' },
-        { to: '/daily-challenge', icon: <Calendar size={18} />, label: 'Thử thách hàng ngày' },
-        { to: '/vocabulary', icon: <BookOpen size={18} />, label: 'Kho từ vựng' },
-        { to: '/flashcards', icon: <Sparkles size={18} />, label: 'Flashcards (SRS)' },
-        { to: '/analytics', icon: <BarChart2 size={18} />, label: 'Phân tích tiến độ' },
-      ],
-    },
-    {
-      title: 'Luyện 4 Kỹ năng',
-      items: [
-        { to: '/speaking', icon: <Mic size={18} />, label: 'Luyện nói AI (Speaking)' },
-        { to: '/listening', icon: <Headphones size={18} />, label: 'Luyện nghe (Listening)' },
-        { to: '/ai-exercises', icon: <Sparkles size={18} />, label: 'Luyện tập AI' },
-        { to: '/exercises', icon: <Dumbbell size={18} />, label: 'Kho bài tập' },
-        { to: '/stories', icon: <BookOpen size={18} />, label: 'Story Mode' },
-      ],
-    },
-    {
-      title: 'Đánh giá & Thành tựu',
-      items: [
-        { to: '/placement-test', icon: <Target size={18} />, label: 'Kiểm tra đầu vào (CAT)' },
-        { to: '/complete-test', icon: <Award size={18} />, label: 'Hệ thống thi chuẩn' },
-        { to: '/courses', icon: <BookOpen size={18} />, label: 'Tất cả khóa học' },
-        { to: '/gamification', icon: <Trophy size={18} />, label: 'Thành tựu & Xếp hạng' },
-        { to: '/certificates', icon: <Award size={18} />, label: 'Chứng chỉ tốt nghiệp' },
-      ],
-    },
-    {
-      title: 'Cộng đồng & Trợ lý',
-      items: [
-        { to: '/agent', icon: <Bot size={18} />, label: 'Gia sư AI Tutor' },
-        { to: '/forum', icon: <MessageCircle size={18} />, label: 'Diễn đàn trao đổi' },
-      ],
-    },
-  ];
+  const toggleGroup = (id) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
-  if (role === 'TEACHER' || role === 'ADMIN') {
-    navGroups.push({
-      title: 'Giáo viên',
-      items: [
-        { to: '/teacher', icon: <GraduationCap size={18} />, label: 'Tạo nội dung' },
-        { to: '/lesson-create', icon: <BookOpen size={18} />, label: 'Tạo bài học' },
-      ],
-    });
-  }
-
-  if (role === 'ADMIN') {
-    navGroups.push({
-      title: 'Quản trị hệ thống',
-      items: [
-        { to: '/admin', icon: <Shield size={18} />, label: 'Admin Dashboard' },
-        { to: '/admin/users', icon: <Users size={18} />, label: 'Quản lý Users' },
-      ],
-    });
-  }
+  // Render 1 link lá
+  const renderItem = (item) => {
+    const Icon = item.icon;
+    const active = activeItem === item;
+    return (
+      <Link
+        key={item.to}
+        to={item.to}
+        onClick={onClose}
+        style={{ textDecoration: 'none' }}
+        aria-current={active ? 'page' : undefined}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            padding: '10px 12px 10px 6px',
+            borderRadius: 10,
+            background: active ? 'var(--brand-blue-light)' : 'transparent',
+            color: active ? 'var(--brand-blue)' : 'var(--text-secondary)',
+            fontWeight: active ? 700 : 500,
+            fontSize: '0.9rem',
+            position: 'relative',
+            transition: 'background-color 0.15s ease',
+          }}
+        >
+          {active && (
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: 3,
+                height: 18,
+                borderRadius: 3,
+                background: 'var(--brand-blue)',
+              }}
+            />
+          )}
+          <span style={{ display: 'flex', color: active ? 'var(--brand-blue)' : 'var(--text-muted)' }}>
+            <Icon size={18} />
+          </span>
+          <span style={{ flex: 1 }}>{item.label}</span>
+        </div>
+      </Link>
+    );
+  };
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 500 }}>
@@ -102,42 +116,44 @@ export default function MobileDrawer({ isOpen, onClose }) {
         }}
       />
 
-      {/* Drawer Container */}
+      {/* Drawer */}
       <aside
         style={{
           position: 'absolute',
           top: 0,
           left: 0,
           bottom: 0,
-          width: '82%',
-          maxWidth: 320,
+          width: '84%',
+          maxWidth: 330,
           background: 'var(--card-bg)',
           display: 'flex',
           flexDirection: 'column',
           boxShadow: 'var(--shadow-lg)',
           animation: 'slideInLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-          overflowY: 'auto',
-          WebkitOverflowScrolling: 'touch',
+          overflow: 'hidden',
         }}
       >
-        {/* Drawer Header with User Card */}
-        <div style={{
-          padding: '20px 16px 16px',
-          borderBottom: '1px solid var(--border)',
-          background: 'var(--bg-soft)',
-        }}>
+        {/* Header + user card */}
+        <div
+          style={{
+            padding: '18px 16px 14px',
+            borderBottom: '1px solid var(--border)',
+            background: 'var(--bg-soft)',
+            flexShrink: 0,
+          }}
+        >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Link
+              to="/dashboard"
+              onClick={onClose}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}
+            >
               <div
                 style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: 8,
-                  background: 'var(--brand-blue)',
+                  width: 28, height: 28, borderRadius: 8,
+                  background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
                   color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
                 <BookOpen size={15} />
@@ -145,21 +161,17 @@ export default function MobileDrawer({ isOpen, onClose }) {
               <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text)' }}>
                 ABC English
               </span>
-            </div>
+            </Link>
             <button
               type="button"
               onClick={onClose}
               aria-label="Đóng menu"
               style={{
-                width: 32,
-                height: 32,
-                borderRadius: 8,
+                width: 32, height: 32, borderRadius: 8,
                 border: '1px solid var(--border)',
                 background: 'var(--card-bg)',
                 color: 'var(--text-secondary)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
                 cursor: 'pointer',
               }}
             >
@@ -168,34 +180,37 @@ export default function MobileDrawer({ isOpen, onClose }) {
           </div>
 
           {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Link
+              to="/profile"
+              onClick={onClose}
+              style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}
+            >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '50%',
+                  width: 44, height: 44, borderRadius: '50%',
                   background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
                   color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 900,
-                  fontSize: '1.1rem',
-                  flexShrink: 0,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontWeight: 900, fontSize: '1.1rem', flexShrink: 0,
                   boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)',
                 }}
               >
                 {(user.username || 'U')[0].toUpperCase()}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, color: 'var(--text)', fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div
+                  style={{
+                    fontWeight: 800, color: 'var(--text)', fontSize: '0.95rem',
+                    overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                  }}
+                >
                   {user.fullName || user.username}
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  Trình độ: <b style={{ color: 'var(--brand-blue)' }}>{user.level || 'B1'}</b> · {user.totalPoints || 0} pts
+                  Trình độ: <b style={{ color: 'var(--brand-blue)' }}>{user.level || 'B1'}</b> · {user.totalPoints || 0} XP
                 </div>
               </div>
-            </div>
+            </Link>
           ) : (
             <div style={{ display: 'flex', gap: 8 }}>
               <Link to="/login" onClick={onClose} style={{ flex: 1, textDecoration: 'none' }}>
@@ -212,63 +227,120 @@ export default function MobileDrawer({ isOpen, onClose }) {
           )}
         </div>
 
-        {/* Navigation Item Groups */}
-        <div style={{ flex: 1, padding: '12px 10px', overflowY: 'auto' }}>
-          {navGroups.map((group, gIdx) => (
-            <div key={gIdx} style={{ marginBottom: 16 }}>
-              <div
-                style={{
-                  padding: '8px 10px 4px',
-                  fontSize: '0.72rem',
-                  fontWeight: 800,
-                  color: 'var(--text-muted)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.6px',
-                }}
-              >
-                {group.title}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                {group.items.map((item) => {
-                  const active = location.pathname === item.to;
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={onClose}
-                      style={{ textDecoration: 'none' }}
+        {/* Navigation groups (accordion) */}
+        <div style={{ flex: 1, padding: '8px 10px 16px', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
+          {navGroups.map((group) => {
+            const GroupIcon = group.icon;
+            const hasActiveChild = group.items.includes(activeItem);
+            const expanded = !!openGroups[group.id];
+
+            // Nhóm phẳng: hiện tiêu đề + các mục
+            if (!group.collapsible) {
+              return (
+                <div key={group.id} style={{ marginBottom: 10 }}>
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      padding: '8px 10px 4px',
+                      fontSize: '0.7rem',
+                      fontWeight: 800,
+                      color: 'var(--text-muted)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.6px',
+                    }}
+                  >
+                    {group.label}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    {group.items.map(renderItem)}
+                  </div>
+                </div>
+              );
+            }
+
+            // Nhóm accordion: header bấm được + mục con khi mở
+            return (
+              <div key={group.id} style={{ marginBottom: 4 }}>
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(group.id)}
+                  aria-expanded={expanded}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '11px 12px',
+                    borderRadius: 10,
+                    border: 'none',
+                    background: hasActiveChild && !expanded ? 'var(--bg-soft)' : 'transparent',
+                    color: hasActiveChild ? 'var(--brand-blue)' : 'var(--text-secondary)',
+                    fontWeight: hasActiveChild ? 700 : 600,
+                    fontSize: '0.92rem',
+                    fontFamily: 'inherit',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.15s ease, color 0.15s ease',
+                    WebkitTapHighlightColor: 'transparent',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'flex',
+                      color: hasActiveChild ? 'var(--brand-blue)' : 'var(--text-muted)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <GroupIcon size={18} />
+                  </span>
+                  <span style={{ flex: 1 }}>{group.label}</span>
+                  <span
+                    style={{
+                      display: 'flex',
+                      color: 'var(--text-muted)',
+                      flexShrink: 0,
+                      transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                  >
+                    <ChevronDown size={16} />
+                  </span>
+                </button>
+
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateRows: expanded ? '1fr' : '0fr',
+                    transition: 'grid-template-rows 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                >
+                  <div
+                    style={{ overflow: 'hidden', minHeight: 0 }}
+                    aria-hidden={!expanded}
+                    {...(!expanded ? { inert: '' } : {})}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 2,
+                        marginLeft: 12,
+                        paddingLeft: 10,
+                        borderLeft: '1px solid var(--border)',
+                        paddingTop: expanded ? 4 : 0,
+                        paddingBottom: expanded ? 6 : 0,
+                      }}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '10px 12px',
-                          borderRadius: 10,
-                          background: active ? 'var(--brand-blue-light)' : 'transparent',
-                          color: active ? 'var(--brand-blue)' : 'var(--text-secondary)',
-                          fontWeight: active ? 700 : 500,
-                          fontSize: '0.88rem',
-                          transition: 'background-color 0.15s ease',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <span style={{ color: active ? 'var(--brand-blue)' : 'var(--text-muted)' }}>
-                            {item.icon}
-                          </span>
-                          <span>{item.label}</span>
-                        </div>
-                        <ChevronRight size={14} style={{ opacity: active ? 1 : 0.4 }} />
-                      </div>
-                    </Link>
-                  );
-                })}
+                      {group.items.map(renderItem)}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Drawer Footer Actions */}
+        {/* Footer */}
         <div
           style={{
             padding: 14,
@@ -276,6 +348,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
             background: 'var(--bg-soft)',
             display: 'flex',
             gap: 8,
+            flexShrink: 0,
           }}
         >
           <button
