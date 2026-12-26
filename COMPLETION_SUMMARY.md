@@ -152,7 +152,7 @@ cd d:\Job\DNM\abc-english
 docker-compose up -d
 
 # Sau 2-3 phút, truy cập:
-# Frontend: http://localhost:3000
+# Frontend: http://localhost:3008
 # Backend: http://localhost:8080/api
 # MySQL: localhost:3306
 ```
@@ -340,7 +340,7 @@ Chi tiết: [SETUP_GUIDE.md - Troubleshooting](SETUP_GUIDE.md#troubleshooting)
 1. Đọc [README.md](README.md) (2-3 phút)
 2. Đọc [SETUP_GUIDE.md](SETUP_GUIDE.md) (10-15 phút)
 3. Chạy `docker-compose up -d` (2-3 phút)
-4. Truy cập http://localhost:3000 (Frontend)
+4. Truy cập http://localhost:3008 (Frontend)
 5. Truy cập http://localhost:8080/api/swagger-ui.html (API Docs)
 6. Đăng ký tài khoản & bắt đầu học!
 

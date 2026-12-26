@@ -293,7 +293,7 @@ frontend/src/
 - Set Spring Security context
 
 ### Configuration ([config/ApplicationConfig.java](../backend/src/main/java/com/abcenglish/config/ApplicationConfig.java)):
-- **CORS**: Cho phép localhost:3000, localhost:3001
+- **CORS**: Cho phép localhost:3008, localhost:3001
 - **CSRF**: Disable (vì sử dụng JWT)
 - **Endpoints**: Tất cả allow (xác thực qua JWT)
 - Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD
@@ -364,7 +364,7 @@ networks:
 - **Port**: 8080:8080
 
 ### URLs Sau Deploy:
-- **Frontend**: `http://localhost:3000`
+- **Frontend**: `http://localhost:3008`
 - **Backend API**: `http://localhost:8080/api`
 - **Health Check**: `http://localhost:8080/api/health`
 

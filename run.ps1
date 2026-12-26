@@ -1,4 +1,4 @@
-﻿# ============================================================
+# ============================================================
 # ABC English - Quick Start & Full Database Restore Script
 # Compatible with Windows PowerShell 5.1+ and PowerShell 7+
 # ============================================================
@@ -55,7 +55,7 @@ function Sync-Environment {
         $frontendEnvContent = @"
 REACT_APP_API_URL=http://localhost:8085/api
 REACT_APP_WS_URL=http://localhost:8085
-PORT=3000
+PORT=$FrontendPort
 "@
         Set-Content -Path $frontendEnvPath -Value $frontendEnvContent -Encoding UTF8
         Write-Success "Created $frontendEnvPath"
@@ -107,7 +107,7 @@ MAIL_USERNAME=noreply@example.com
 MAIL_PASSWORD=your_email_password
 REDIS_HOST=localhost
 REDIS_PORT=6379
-APP_BASE_URL=http://localhost:3000
+APP_BASE_URL=http://localhost:3008
 "@
         Set-Content -Path $backendEnvPath -Value $backendEnvContent -Encoding UTF8
         Write-Success "Created $backendEnvPath"
@@ -500,7 +500,7 @@ switch ($Action) {
         Write-Host "Usage: .\run.ps1 [start|stop|status|setup|import-db] [-ForceImportDb] [-NoBrowser] [-FrontendPort 3008]"
         Write-Host "  start      - Setup env, auto-import DB if empty, start BE+FE, open browser"
         Write-Host "  import-db  - Force restore full PostgreSQL snapshot (database\abcenglish_full.sql)"
-        Write-Host "  stop       - Stop Backend (8085) and Frontend (3000)"
+        Write-Host "  stop       - Stop Backend (8085) and Frontend ($FrontendPort)"
         Write-Host "  status     - Check Backend & Frontend health"
         Write-Host "  setup      - Setup .env, DB, and npm dependencies without starting servers"
         Write-Host ""

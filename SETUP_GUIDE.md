@@ -213,7 +213,7 @@ npm install
 npm start
 
 # Frontend sẽ tự động mở tại:
-# http://localhost:3000
+# http://localhost:3008
 
 # Hoặc build production
 npm run build
@@ -430,7 +430,7 @@ function Start-System {
     
     Write-Host "System started successfully!" -ForegroundColor Green
     Write-Host "Access at:" -ForegroundColor Cyan
-    Write-Host "  Frontend: http://localhost:3000" -ForegroundColor Yellow
+    Write-Host "  Frontend: http://localhost:3008" -ForegroundColor Yellow
     Write-Host "  Backend:  http://localhost:8080/api" -ForegroundColor Yellow
     Write-Host "  MySQL:    localhost:3306" -ForegroundColor Yellow
 }
@@ -526,7 +526,7 @@ VALUES
 ### 9.1. Kiểm tra Frontend
 
 ```bash
-# Truy cập http://localhost:3000
+# Truy cập http://localhost:3008
 # Hoặc http://localhost (nếu dùng Nginx)
 
 # Kiểm tra:
