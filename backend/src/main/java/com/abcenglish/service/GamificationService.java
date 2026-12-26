@@ -153,15 +153,13 @@ public class GamificationService {
     }
 
     public Map<String, Object> getStreak(Long userId) {
-        int currentStreak = calculateStreak(userId);
-        int longestStreak = currentStreak; // simplified
-        int totalDays = userBadgeRepository.findByUserId(userId).size();
+        StreakInfo info = computeStreak(userId);
 
         Map<String, Object> streak = new LinkedHashMap<>();
-        streak.put("currentStreak", currentStreak);
-        streak.put("longestStreak", longestStreak);
-        streak.put("totalDays", totalDays);
-        streak.put("lastActivityDate", LocalDate.now().toString());
+        streak.put("currentStreak", info.current());
+        streak.put("longestStreak", info.longest());
+        streak.put("totalDays", info.totalDays());
+        streak.put("lastActivityDate", info.lastActivityDate() != null ? info.lastActivityDate().toString() : null);
         streak.put("todayCompleted", isTodayCompleted(userId));
 
         return streak;
@@ -213,23 +211,58 @@ public class GamificationService {
     }
 
     private int calculateStreak(Long userId) {
-        // This would normally check daily challenge completions
-        // For now, return based on recent activity
-        List<QuizResult> results = quizResultRepository.findByUserId(userId);
-        if (results.isEmpty()) return 0;
+        return computeStreak(userId).current();
+    }
 
-        LocalDateTime lastActivity = results.stream()
+    private record StreakInfo(int current, int longest, int totalDays, LocalDate lastActivityDate) {}
+
+    /**
+     * Tính chuỗi ngày học liên tiếp dựa trên các ngày có hoạt động (làm quiz).
+     * currentStreak: chuỗi tính đến hôm nay (hoặc hôm qua nếu hôm nay chưa học).
+     * longestStreak: chuỗi dài nhất từng đạt được.
+     */
+    private StreakInfo computeStreak(Long userId) {
+        List<LocalDate> days = quizResultRepository.findByUserId(userId).stream()
                 .map(QuizResult::getCompletedAt)
                 .filter(Objects::nonNull)
-                .max(LocalDateTime::compareTo)
-                .orElse(null);
+                .map(LocalDateTime::toLocalDate)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
 
-        if (lastActivity == null) return 0;
+        if (days.isEmpty()) {
+            return new StreakInfo(0, 0, 0, null);
+        }
 
-        long daysSince = java.time.temporal.ChronoUnit.DAYS.between(lastActivity.toLocalDate(), LocalDate.now());
-        if (daysSince > 1) return 0;
+        int longest = 1;
+        int run = 1;
+        for (int i = 1; i < days.size(); i++) {
+            if (days.get(i - 1).plusDays(1).equals(days.get(i))) {
+                run++;
+            } else {
+                run = 1;
+            }
+            longest = Math.max(longest, run);
+        }
 
-        return (int) Math.min(7, results.size());
+        LocalDate today = LocalDate.now();
+        LocalDate last = days.get(days.size() - 1);
+        long gap = java.time.temporal.ChronoUnit.DAYS.between(last, today);
+
+        int current = 0;
+        if (gap <= 1) {
+            // Đếm ngược từ ngày hoạt động gần nhất
+            current = 1;
+            for (int i = days.size() - 1; i > 0; i--) {
+                if (days.get(i - 1).plusDays(1).equals(days.get(i))) {
+                    current++;
+                } else {
+                    break;
+                }
+            }
+        }
+
+        return new StreakInfo(current, longest, days.size(), last);
     }
 
     private boolean isTodayCompleted(Long userId) {

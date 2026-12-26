@@ -6,6 +6,7 @@ import Speaking from './Speaking';
 import Listening from './Listening';
 import Reading from './Reading';
 import DragDrop from './DragDrop';
+import { exerciseFlowAPI } from '../api/api';
 import { IconArrowLeft, IconArrowRight, IconBook2, IconCheckbox, IconCircleCheck, IconCircleX, IconClipboardText, IconHeadphones, IconMicrophone2, IconNotes, IconPencil, IconPuzzle, IconRobot, IconWriting } from '@tabler/icons-react';
 
 const S = {
@@ -74,6 +75,8 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
   const [showResult, setShowResult] = useState(false);
   const [result, setResult] = useState(null);
   const [singleGradeQ, setSingleGradeQ] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
   const startTimeRef = useRef(Date.now());
 
   useEffect(() => {
@@ -83,6 +86,7 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
       setShowResult(false);
       setResult(null);
       setSingleGradeQ(null);
+      setSubmitError(null);
       startTimeRef.current = Date.now();
     }
   }, [exercise?.id]);
@@ -100,16 +104,51 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
   const handleGradeSingle = async () => {
     if (!q || grading) return;
     setSingleGradeQ(q.id);
-    await onGradeSingle(q.id, answers[q.id] || '');
+    if (onGradeSingle) {
+      await onGradeSingle(q.id, answers[q.id] || '');
+    }
   };
 
-  const handleSubmit = () => {
+  /**
+   * Nộp bài lên backend để chấm điểm thật (trước đây chỉ tạo kết quả giả ở client).
+   * exercise.id là id của Exercise trong DB; ExerciseController /api/exercises/v2/{id}/submit
+   * mong đợi payload dạng { q_<questionId>: answer }.
+   */
+  const handleSubmit = async () => {
+    const questionResults = questions.map((question) => ({
+      questionId: question.id,
+      userAnswer: answers[question.id],
+    }));
+
+    // Đánh dấu đã hiển thị kết quả, sau đó thay bằng kết quả thật từ server
     setShowResult(true);
-    const questionResults = questions.map((question, i) => {
-      const answer = answers[question.id];
-      return { questionId: question.id, userAnswer: answer };
-    });
     setResult({ questionResults });
+
+    if (!exercise?.id || submitting) return;
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const payload = {};
+      questions.forEach((question) => {
+        const a = answers[question.id];
+        if (a !== undefined && a !== null && String(a).trim() !== '') {
+          payload[`q_${question.id}`] = a;
+        }
+      });
+      const timeSpentSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
+      const res = await exerciseFlowAPI.submit(exercise.id, payload, timeSpentSeconds);
+      const data = res?.data?.data || res?.data;
+      if (data) {
+        setResult(data);
+        if (typeof onComplete === 'function') onComplete(data);
+      }
+    } catch (err) {
+      setSubmitError(
+        err?.response?.data?.message || 'Không thể nộp bài lên máy chủ. Vui lòng thử lại.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleNext = () => {
@@ -139,12 +178,14 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
 
   const qType = q?.type;
   const showGradeBtn = qType === 'ESSAY' || qType === 'WRITING' || qType === 'SPEAKING';
-  const currentResult = results?.questionResults?.find(r => r.questionId === q?.id);
+  // Ưu tiên kết quả do parent truyền vào, nếu không có thì dùng kết quả tự nộp
+  const effectiveResults = results || result;
+  const currentResult = effectiveResults?.questionResults?.find(r => r.questionId === q?.id);
   const currentAnswer = answers[q?.id];
 
   const getQuestionComponent = () => {
     const showForAll = showResult || singleGradeQ === q?.id;
-    const r = showForAll ? (results?.questionResults?.find(x => x.questionId === q?.id) || singleGradeQ === q?.id ? results?.questionResults?.[0] : null) : null;
+    const r = showForAll ? (effectiveResults?.questionResults?.find(x => x.questionId === q?.id) || singleGradeQ === q?.id ? effectiveResults?.questionResults?.[0] : null) : null;
     const mergedResult = r || (singleGradeQ === q?.id ? currentResult : null);
 
     switch (qType) {
@@ -237,38 +278,44 @@ export default function ExerciseSection({ exercise, onNext, onComplete, results,
 
       {getQuestionComponent()}
 
-      {results && showResult && !results.aiGrading && (
+      {submitError && (
+        <div style={{ marginTop: 12, padding: '10px 14px', borderRadius: 10, background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', fontWeight: 600 }}>
+          {submitError}
+        </div>
+      )}
+
+      {effectiveResults && showResult && !effectiveResults.aiGrading && (
         <div style={S.resultCard}>
           <div style={S.resultHeader}>
-            <div style={{ ...S.scoreCircle, background: getScoreBg(results.score) }}>
-              {results.score.toFixed(1)}
+            <div style={{ ...S.scoreCircle, background: getScoreBg(effectiveResults.score) }}>
+              {Number(effectiveResults.score || 0).toFixed(1)}
               <span style={{ fontSize: '0.7rem', fontWeight: 600 }}>/10</span>
             </div>
-            <div style={S.resultLabel}>Kết quả bài tập</div>
+            <div style={S.resultLabel}>{submitting ? 'Đang chấm điểm...' : 'Kết quả bài tập'}</div>
           </div>
 
           <div style={S.resultDetail}>
             <div style={S.detailItem}>
-              <div style={S.detailValue}>{results.correctAnswers}/{results.totalQuestions}</div>
+              <div style={S.detailValue}>{effectiveResults.correctAnswers ?? 0}/{effectiveResults.totalQuestions ?? totalQuestions}</div>
               <div style={S.detailLabel}>Đúng</div>
             </div>
             <div style={S.detailItem}>
-              <div style={S.detailValue}>{results.xpEarned} XP</div>
+              <div style={S.detailValue}>{effectiveResults.xpEarned ?? 0} XP</div>
               <div style={S.detailLabel}>Điểm thưởng</div>
             </div>
             <div style={S.detailItem}>
-              <div style={S.detailValue}>{results.completed ? <IconCircleCheck size={16} /> : <IconCircleX size={16} />}</div>
+              <div style={S.detailValue}>{effectiveResults.completed ?? (effectiveResults.score >= 5) ? <IconCircleCheck size={16} /> : <IconCircleX size={16} />}</div>
               <div style={S.detailLabel}>Hoàn thành</div>
             </div>
           </div>
         </div>
       )}
 
-      {results?.aiGrading && (
+      {effectiveResults?.aiGrading && (
         <div style={S.aiBox}>
           <div style={S.aiBoxTitle}><><IconRobot size={16} /> Kết quả chấm bằng AI</></div>
-          <div style={S.aiScore}>Điểm trung bình: {results.aiGrading.score}/10</div>
-          <div style={S.aiFeedback}>{results.aiGrading.summary}</div>
+          <div style={S.aiScore}>Điểm trung bình: {effectiveResults.aiGrading.score}/10</div>
+          <div style={S.aiFeedback}>{effectiveResults.aiGrading.summary}</div>
         </div>
       )}
 

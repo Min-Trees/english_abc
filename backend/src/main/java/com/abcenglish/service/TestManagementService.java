@@ -270,7 +270,13 @@ public class TestManagementService {
             String key = "q_" + i;
             String userAnswer = answers.containsKey(key) ? String.valueOf(answers.get(key)) : "";
             String correctAnswer = q.get("correctAnswer") != null ? String.valueOf(q.get("correctAnswer")) : "";
-            boolean isCorrect = userAnswer.trim().equalsIgnoreCase(correctAnswer.trim());
+            Object optionsObj = q.get("options");
+            List<String> options = new ArrayList<>();
+            if (optionsObj instanceof List<?> rawList) {
+                for (Object o : rawList) options.add(String.valueOf(o));
+            }
+            // Chuẩn hoá chỉ số / chữ cái / nội dung option trước khi so sánh.
+            boolean isCorrect = com.abcenglish.util.AnswerMatcher.matches(userAnswer, correctAnswer, options);
 
             if (isCorrect) correctAnswers++;
 
@@ -397,7 +403,7 @@ public class TestManagementService {
         response.setCorrectAnswers(result.getCorrectAnswers());
         response.setTotalQuestions(result.getTotalQuestions());
         response.setTimeSpentSeconds(result.getTimeSpentSeconds());
-        response.setXpEarned((int) result.getScore() * 10);
+        response.setXpEarned((int) (result.getScore() * 10));
         response.setMaxScore(test != null ? test.getMaxScore() : 10);
         response.setPassingScore(test != null ? test.getPassingScore() : 6);
         response.setPassed(result.getScore() >= (test != null ? test.getPassingScore() : 6));

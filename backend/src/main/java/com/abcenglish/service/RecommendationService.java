@@ -3,7 +3,6 @@ package com.abcenglish.service;
 import com.abcenglish.entity.Course;
 import com.abcenglish.entity.User;
 import com.abcenglish.repository.CourseRepository;
-import com.abcenglish.repository.TestResultRepository;
 import com.abcenglish.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,33 +13,75 @@ public class RecommendationService {
 
     private final UserRepository userRepository;
     private final CourseRepository courseRepository;
-    private final TestResultRepository testResultRepository;
+    private final AnalyticsService analyticsService;
 
     public RecommendationService(UserRepository userRepository,
                                  CourseRepository courseRepository,
-                                 TestResultRepository testResultRepository) {
+                                 AnalyticsService analyticsService) {
         this.userRepository = userRepository;
         this.courseRepository = courseRepository;
-        this.testResultRepository = testResultRepository;
+        this.analyticsService = analyticsService;
     }
 
     public Map<String, Object> getRecommendations(Long userId) {
         User user = (userId != null) ? userRepository.findById(userId).orElse(null) : null;
         String level = (user != null && user.getLevel() != null) ? user.getLevel().name() : "B1";
 
-        Map<String, Object> skillScores = new LinkedHashMap<>();
-        skillScores.put("READING", 8.2);
-        skillScores.put("LISTENING", 7.8);
-        skillScores.put("WRITING", 6.2);
-        skillScores.put("SPEAKING", 5.6);
+        // Điểm kỹ năng lấy từ dữ liệu học tập thật (thay vì số liệu hardcode)
+        Map<String, Double> skillAverages = new LinkedHashMap<>();
+        List<String> weakSkillsRaw = new ArrayList<>();
+        int totalExercises = 0;
+        if (userId != null) {
+            try {
+                Map<String, Object> analytics = analyticsService.getMyAnalytics(userId);
+                Object sa = analytics.get("skillAverages");
+                if (sa instanceof Map<?, ?> m) {
+                    m.forEach((k, v) -> {
+                        if (v instanceof Number n) skillAverages.put(String.valueOf(k), n.doubleValue());
+                    });
+                }
+                Object w = analytics.get("weakSkills");
+                if (w instanceof List<?> l) l.forEach(x -> weakSkillsRaw.add(String.valueOf(x)));
+                Object te = analytics.get("totalExercises");
+                if (te instanceof Number n) totalExercises = n.intValue();
+            } catch (Exception ignored) {
+                // Không có dữ liệu analytics - dùng phần mặc định bên dưới
+            }
+        }
 
-        List<String> weakSkills = List.of("SPEAKING (5.6/10)", "WRITING (6.2/10)");
+        // Không có điểm kỹ năng nào thì trả về các kỹ năng cốt lõi với giá trị 0
+        if (skillAverages.isEmpty()) {
+            for (String s : List.of("READING", "LISTENING", "WRITING", "SPEAKING")) {
+                skillAverages.put(s, 0.0);
+            }
+        }
 
-        String aiInsight = String.format(
-            "Dựa trên kết quả luyện tập gần đây của bạn ở trình độ %s, kỹ năng Đọc và Nghe của bạn đang tiến bộ rất vững chắc. " +
-            "Tuy nhiên, bạn nên dành thêm 20-30 phút mỗi ngày để luyện Nói cùng AI Tutor và viết đoạn văn ngắn nhằm cân bằng 4 kỹ năng.",
-            level
-        );
+        Map<String, Object> skillScores = new LinkedHashMap<>(skillAverages);
+
+        List<String> weakSkills = weakSkillsRaw.isEmpty()
+                ? skillAverages.entrySet().stream()
+                    .sorted(Map.Entry.comparingByValue())
+                    .limit(2)
+                    .map(e -> String.format("%s (%.1f/10)", e.getKey(), e.getValue()))
+                    .toList()
+                : weakSkillsRaw.stream()
+                    .map(s -> String.format("%s (%.1f/10)", s, skillAverages.getOrDefault(s, 0.0)))
+                    .toList();
+
+        String aiInsight;
+        if (totalExercises == 0) {
+            aiInsight = String.format(
+                "Bạn chưa có dữ liệu luyện tập nào được ghi nhận. Hãy bắt đầu với một bài học hoặc bài tập " +
+                "ở trình độ %s để hệ thống có thể phân tích điểm mạnh/điểm yếu của bạn.", level);
+        } else {
+            String weakest = weakSkills.isEmpty() ? null : weakSkills.get(0);
+            aiInsight = String.format(
+                "Dựa trên %d bài luyện tập gần đây của bạn ở trình độ %s, %s",
+                totalExercises, level,
+                weakest != null
+                    ? "kỹ năng cần cải thiện nhất hiện tại là " + weakest + ". Hãy dành thêm 20-30 phút mỗi ngày cho kỹ năng này."
+                    : "các kỹ năng của bạn đang tương đối cân bằng. Hãy tiếp tục duy trì nhịp luyện tập đều đặn.");
+        }
 
         List<Map<String, Object>> learningPath = new ArrayList<>();
         learningPath.add(Map.of(
@@ -67,13 +108,19 @@ public class RecommendationService {
 
         List<Map<String, Object>> recommendedCourses = new ArrayList<>();
         List<Course> courses = courseRepository.findAll();
+        // Ưu tiên khóa học cùng trình độ với người dùng
+        courses.sort(Comparator.comparingInt(c ->
+                c.getLevel() != null && c.getLevel().name().equalsIgnoreCase(level) ? 0 : 1));
+        Set<String> seenTitles = new HashSet<>();
         for (Course c : courses) {
             if (recommendedCourses.size() >= 3) break;
+            if (c.getTitle() == null || !seenTitles.add(c.getTitle().toLowerCase())) continue;
             recommendedCourses.add(Map.of(
+                "id", c.getId(),
                 "title", c.getTitle(),
                 "description", c.getDescription() != null ? c.getDescription() : "Khóa học nâng cao kỹ năng toàn diện",
-                "rating", 4.9,
-                "totalLessons", 10,
+                "rating", Math.round(c.getRating() * 10.0) / 10.0,
+                "totalLessons", c.getTotalLessons(),
                 "level", c.getLevel() != null ? c.getLevel().name() : level,
                 "reason", "Tối ưu cho mục tiêu cải thiện phản xạ và điểm số của bạn"
             ));
@@ -83,8 +130,8 @@ public class RecommendationService {
             recommendedCourses.add(Map.of(
                 "title", "Tiếng Anh Giao Tiếp Toàn Diện",
                 "description", "Phát triển phản xạ tự nhiên trong công việc và cuộc sống",
-                "rating", 4.9,
-                "totalLessons", 12,
+                "rating", 0.0,
+                "totalLessons", 0,
                 "level", level,
                 "reason", "Khóa học phù hợp nhất với kỹ năng đang cần bổ trợ"
             ));

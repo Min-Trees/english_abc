@@ -81,7 +81,9 @@ public class ExerciseService {
 
             switch (question.getType()) {
                 case MULTIPLE_CHOICE -> {
-                    isCorrect = userAnswer.equalsIgnoreCase(correctAnswer);
+                    // Đáp án có thể lưu dưới dạng chỉ số / chữ cái / nội dung
+                    isCorrect = com.abcenglish.util.AnswerMatcher.matches(
+                            userAnswer, correctAnswer, question.getOptions());
                     if (isCorrect) correctCount++;
                     earnedPoints = isCorrect ? question.getPoints() : 0;
                     qResult.put("correct", isCorrect);

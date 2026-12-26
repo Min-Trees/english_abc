@@ -1,0 +1,171 @@
+pages=165
+
+p  1:   654 chars,  134 words,  0 images
+p  2:   441 chars,   88 words,  0 images
+p  3:   895 chars,  170 words,  0 images
+p  4:   894 chars,  187 words,  0 images
+p  5:  1963 chars,  327 words,  0 images
+p  6:  1195 chars,  151 words,  0 images
+p  7:  2430 chars,  153 words,  0 images
+p  8:  2174 chars,  239 words,  0 images
+p  9:  2171 chars,  238 words,  0 images
+p 10:  2033 chars,  231 words,  0 images
+p 11:  2126 chars,  240 words,  0 images
+p 12:  1944 chars,  251 words,  0 images
+p 13:  2044 chars,  154 words,  0 images
+p 14:  2191 chars,  141 words,  0 images
+p 15:  2126 chars,  177 words,  0 images
+p 16:   590 chars,   57 words,  0 images
+p 17:  1593 chars,  279 words,  0 images
+p 18:   464 chars,   85 words,  0 images
+p 19:    63 chars,   12 words,  0 images
+p 20:    71 chars,   15 words,  0 images
+p 21:  1757 chars,  325 words,  0 images
+p 22:  2076 chars,  410 words,  0 images
+p 23:  1634 chars,  306 words,  0 images
+p 24:  1792 chars,  331 words,  0 images
+p 25:  1607 chars,  300 words,  0 images
+p 26:  1809 chars,  332 words,  0 images
+p 27:  1597 chars,  300 words,  0 images
+p 28:  1622 chars,  316 words,  0 images
+p 29:  1882 chars,  354 words,  0 images
+p 30:  1661 chars,  311 words,  0 images
+p 31:  2118 chars,  392 words,  0 images
+p 32:  1747 chars,  279 words,  0 images
+p 33:  1902 chars,  314 words,  0 images
+p 34:  1560 chars,  249 words,  0 images
+p 35:  1839 chars,  294 words,  0 images
+p 36:  1560 chars,  267 words,  0 images
+p 37:  1658 chars,  274 words,  0 images
+p 38:  1973 chars,  391 words,  0 images
+p 39:  1734 chars,  285 words,  0 images
+p 40:  1774 chars,  294 words,  0 images
+p 41:  1505 chars,  247 words,  0 images
+p 42:  1725 chars,  315 words,  0 images
+p 43:   389 chars,   79 words,  1 images
+p 44:   413 chars,   85 words,  1 images
+p 45:   969 chars,  191 words,  1 images
+p 46:  1722 chars,  282 words,  0 images
+p 47:  1653 chars,  300 words,  0 images
+p 48:  1752 chars,  318 words,  0 images
+p 49:  1607 chars,  285 words,  0 images
+p 50:  1625 chars,  275 words,  0 images
+p 51:  1641 chars,  299 words,  0 images
+p 52:  1656 chars,  289 words,  0 images
+p 53:  1745 chars,  285 words,  0 images
+p 54:  1739 chars,  301 words,  0 images
+p 55:  1623 chars,  296 words,  0 images
+p 56:  1650 chars,  292 words,  0 images
+p 57:  1722 chars,  316 words,  0 images
+p 58:  1773 chars,  291 words,  0 images
+p 59:  1598 chars,  245 words,  0 images
+p 60:  1292 chars,  204 words,  0 images
+p 61:   945 chars,  162 words,  1 images
+p 62:   869 chars,  141 words,  1 images
+p 63:   974 chars,  156 words,  1 images
+p 64:   657 chars,  105 words,  1 images
+p 65:   557 chars,  107 words,  1 images
+p 66:   477 chars,   90 words,  1 images
+p 67:   789 chars,  137 words,  1 images
+p 68:   301 chars,   59 words,  2 images
+p 69:   919 chars,  164 words,  1 images
+p 70:   921 chars,   89 words,  1 images
+p 71:  1055 chars,  168 words,  1 images
+p 72:  1964 chars,  252 words,  0 images
+p 73:  1420 chars,  233 words,  0 images
+p 74:  1708 chars,  229 words,  0 images
+p 75:  1490 chars,  212 words,  0 images
+p 76:   389 chars,   60 words,  2 images
+p 77:  1800 chars,  316 words,  0 images
+p 78:  1742 chars,  278 words,  0 images
+p 79:  1691 chars,  239 words,  0 images
+p 80:  1848 chars,  280 words,  0 images
+p 81:  1865 chars,  274 words,  0 images
+p 82:  1663 chars,  242 words,  0 images
+p 83:   777 chars,  132 words,  1 images
+p 84:   204 chars,   42 words,  2 images
+p 85:   168 chars,   33 words,  2 images
+p 86:   177 chars,   32 words,  2 images
+p 87:  1186 chars,  218 words,  4 images
+p 88:  1667 chars,  286 words,  0 images
+p 89:  1429 chars,  275 words,  0 images
+p 90:  2007 chars,  365 words,  0 images
+p 91:  2151 chars,  388 words,  0 images
+p 92:  1592 chars,  305 words,  0 images
+p 93:  1700 chars,  282 words,  0 images
+p 94:  1800 chars,  299 words,  0 images
+p 95:  1836 chars,  310 words,  0 images
+p 96:  1644 chars,  276 words,  0 images
+p 97:   513 chars,   96 words,  0 images
+p 98:  1958 chars,  224 words,  0 images
+p 99:   834 chars,   81 words,  0 images
+p100:   866 chars,  148 words,  0 images
+p101:   845 chars,  156 words,  0 images
+p102:   822 chars,  148 words,  0 images
+p103:   637 chars,  124 words,  0 images
+p104:   875 chars,  155 words,  0 images
+p105:   815 chars,  153 words,  0 images
+p106:   831 chars,  150 words,  0 images
+p107:   772 chars,  135 words,  0 images
+p108:   927 chars,  160 words,  0 images
+p109:   909 chars,  152 words,  0 images
+p110:   801 chars,  150 words,  0 images
+p111:   841 chars,  158 words,  0 images
+p112:   687 chars,  124 words,  0 images
+p113:   865 chars,  157 words,  0 images
+p114:   738 chars,  135 words,  0 images
+p115:   827 chars,  148 words,  0 images
+p116:   952 chars,  161 words,  0 images
+p117:   886 chars,  156 words,  0 images
+p118:   885 chars,  163 words,  0 images
+p119:   860 chars,  153 words,  0 images
+p120:   788 chars,  153 words,  0 images
+p121:   761 chars,  140 words,  0 images
+p122:   838 chars,  149 words,  0 images
+p123:   804 chars,  144 words,  0 images
+p124:   845 chars,  149 words,  0 images
+p125:   777 chars,  146 words,  0 images
+p126:   850 chars,  140 words,  0 images
+p127:   769 chars,  139 words,  0 images
+p128:   692 chars,  131 words,  0 images
+p129:   890 chars,  153 words,  0 images
+p130:   867 chars,  152 words,  0 images
+p131:   958 chars,  146 words,  0 images
+p132:  1537 chars,  140 words,  0 images
+p133:  1191 chars,  113 words,  0 images
+p134:  1213 chars,  101 words,  0 images
+p135:  1405 chars,  132 words,  0 images
+p136:  1106 chars,  104 words,  0 images
+p137:  1142 chars,  103 words,  0 images
+p138:  1396 chars,  119 words,  0 images
+p139:  1351 chars,  124 words,  0 images
+p140:  1403 chars,  130 words,  0 images
+p141:  1437 chars,  122 words,  0 images
+p142:  1386 chars,  119 words,  0 images
+p143:  1328 chars,  113 words,  0 images
+p144:   992 chars,  100 words,  0 images
+p145:  1458 chars,  128 words,  0 images
+p146:  1687 chars,  130 words,  0 images
+p147:  1628 chars,  133 words,  0 images
+p148:  1201 chars,  105 words,  0 images
+p149:  1253 chars,  101 words,  0 images
+p150:  1325 chars,  129 words,  0 images
+p151:  1296 chars,  130 words,  0 images
+p152:  1357 chars,  135 words,  0 images
+p153:  1374 chars,  131 words,  0 images
+p154:  1253 chars,  121 words,  0 images
+p155:  1339 chars,  111 words,  0 images
+p156:  1335 chars,  134 words,  0 images
+p157:  1321 chars,  127 words,  0 images
+p158:  1076 chars,   88 words,  0 images
+p159:   778 chars,   95 words,  0 images
+p160:   488 chars,   75 words,  0 images
+p161:   182 chars,   18 words,  0 images
+p162:   737 chars,   83 words,  0 images
+p163:   766 chars,   86 words,  0 images
+p164:   675 chars,   83 words,  0 images
+p165:   727 chars,   55 words,  0 images
+
+BLANK PAGES: []
+THIN PAGES (<60 chars): []
+OVERFLOW WORDS: [] (total 0)

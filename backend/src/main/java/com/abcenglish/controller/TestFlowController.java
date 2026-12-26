@@ -31,10 +31,14 @@ public class TestFlowController {
     }
 
     /**
-     * POST /api/tests/{testId}/start
-     * Start a test session
+     * POST /api/tests/{testId}/start-flow
+     * Bắt đầu một phiên làm bài theo LessonTest (lesson flow).
+     *
+     * Trước đây đường dẫn là /{testId}/start, trùng khớp với TestController.startTest
+     * (/{id}/start) → Spring ném "Ambiguous handler methods" (HTTP 403) cho MỌI
+     * yêu cầu POST /api/tests/{id}/start. Đã đổi sang đường dẫn riêng để tránh trùng.
      */
-    @PostMapping("/{testId}/start")
+    @PostMapping("/{testId}/start-flow")
     public ResponseEntity<ApiResponse<Map<String, Object>>> startTest(
             @PathVariable Long testId,
             @RequestBody(required = false) Map<String, Object> body,

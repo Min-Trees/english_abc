@@ -175,7 +175,7 @@ public class AIService {
 
         int wordCount = text.trim().split("\\s+").length;
         String effectivePrompt = (prompt == null || prompt.isBlank())
-                ? "Chấm điểm bài viết tiếng Anh theo 4 tiêu chí IELTS: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range."
+                ? "Chấm điểm bài viết tiếng Anh theo 4 tiêu chí: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range."
                 : prompt;
 
         try {

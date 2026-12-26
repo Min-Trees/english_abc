@@ -19,6 +19,9 @@ public class TestResult {
     private String testTitle;
     private String level;
     private String percentage;
+    // JSON chi tiết từng câu có thể dài hơn 255 ký tự → cần kiểu TEXT,
+    // nếu không sẽ lỗi "value too long for type character varying(255)" khi lưu kết quả.
+    @Column(columnDefinition = "text")
     private String questionResults;
 
     private int totalQuestions;

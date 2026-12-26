@@ -274,7 +274,7 @@ export default function VideoLearningPage() {
           onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={handleLoadedMetadata}
         />
-        <div style={STYLES.subtitleOverlay} onClick={() => {}}>
+        <div style={STYLES.subtitleOverlay}>
           {currentSubtitle ? renderSubtitleText(currentSubtitle.text) : (
             <span style={{ color: '#94a3b8', fontSize: '1rem', fontStyle: 'italic' }}>
               No subtitle at this time

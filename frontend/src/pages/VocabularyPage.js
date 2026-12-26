@@ -548,84 +548,74 @@ export default function VocabularyPage() {
             );
           })()}
 
-          {/* Card */}
+          {/* Card — chỉ render 1 mặt tại một thời điểm để tránh lỗi lật 3D trên trình duyệt */}
           {(() => {
             const card = flashcards[currentCard];
             if (!card) return null;
             return (
-              <div style={{ perspective: 1000, marginBottom: 24, minHeight: 260 }}>
-                <div style={{
-                  position: 'relative',
-                  minHeight: 220,
-                  transition: 'transform 0.5s',
-                  transformStyle: 'preserve-3d',
-                  transform: flipped ? 'rotateX(180deg)' : 'rotateX(0deg)',
-                }}>
-                  {/* Mặt trước - Từ */}
-                  <div style={{
-                    position: flipped ? 'none' : 'block',
-                    visibility: flipped ? 'hidden' : 'visible',
-                    backfaceVisibility: 'hidden',
-                    minHeight: 220, borderRadius: 20, cursor: 'pointer',
-                    background: '#2563eb',
-                    border: '2px solid #2563eb33',
-                    display: 'flex', flexDirection: 'column',
-                    alignItems: 'center', justifyContent: 'center',
-                    padding: 40, textAlign: 'center',
-                    boxShadow: '0 8px 24px rgba(245,158,11,0.15)',
-                  }}
-                    onClick={() => setFlipped(!flipped)}
+              <div style={{ marginBottom: 24 }}>
+                {!flipped ? (
+                  <div
+                    key="front"
+                    onClick={() => setFlipped(true)}
+                    style={{
+                      minHeight: 220, borderRadius: 20, cursor: 'pointer',
+                      background: 'linear-gradient(135deg, #2563eb, #8b5cf6)',
+                      border: '2px solid rgba(37,99,235,0.25)',
+                      display: 'flex', flexDirection: 'column',
+                      alignItems: 'center', justifyContent: 'center',
+                      padding: 40, textAlign: 'center',
+                      boxShadow: '0 8px 24px rgba(37,99,235,0.18)',
+                      animation: 'cardFlipIn 0.25s ease',
+                    }}
                   >
-                    <div style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 8 }}>
+                    <div style={{ fontWeight: 900, fontSize: '2rem', color: '#ffffff', marginBottom: 8 }}>
                       {card.word}
                     </div>
                     {card.pronunciation && (
-                      <div style={{ fontSize: '0.9rem', color: '#a0aec0', fontStyle: 'italic' }}>
+                      <div style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)', fontStyle: 'italic' }}>
                         {card.pronunciation}
                       </div>
                     )}
-                    <div style={{ marginTop: 20, fontSize: '0.85rem', color: '#a0aec0' }}>
+                    <div style={{ marginTop: 20, fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)' }}>
                       Nhấn để xem đáp án
                     </div>
                   </div>
-
-                  {/* Mặt sau - Nghĩa */}
-                  <div style={{
-                    position: flipped ? 'block' : 'absolute',
-                    top: 0, left: 0, right: 0,
-                    visibility: flipped ? 'visible' : 'hidden',
-                    backfaceVisibility: 'hidden',
-                    transform: 'rotateX(180deg)',
-                    minHeight: 220, borderRadius: 20, cursor: 'pointer',
-                    background: '#2563eb',
-                    border: '2px solid #2563EB33',
-                    display: 'flex', flexDirection: 'column',
-                    alignItems: 'center', justifyContent: 'center',
-                    padding: 40, textAlign: 'center',
-                    boxShadow: '0 8px 24px rgba(37, 99, 235,0.15)',
-                  }}
-                    onClick={() => setFlipped(!flipped)}
+                ) : (
+                  <div
+                    key="back"
+                    onClick={() => setFlipped(false)}
+                    style={{
+                      minHeight: 220, borderRadius: 20, cursor: 'pointer',
+                      background: 'var(--card-bg, #ffffff)',
+                      border: '2px solid var(--border, #e2e8f0)',
+                      display: 'flex', flexDirection: 'column',
+                      alignItems: 'center', justifyContent: 'center',
+                      padding: 40, textAlign: 'center',
+                      boxShadow: '0 8px 24px rgba(37,99,235,0.12)',
+                      animation: 'cardFlipIn 0.25s ease',
+                    }}
                   >
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#2563EB', marginBottom: 8 }}>
-                      {card.translation}
+                    <div style={{ fontWeight: 800, fontSize: '1.4rem', color: '#2563EB', marginBottom: 8 }}>
+                      {card.translation || 'Chưa có nghĩa'}
                     </div>
                     {card.definition && (
-                      <div style={{ fontSize: '0.9rem', color: '#4a5568', marginBottom: 8, lineHeight: 1.6 }}>
+                      <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary, #475569)', marginBottom: 8, lineHeight: 1.6 }}>
                         {card.definition}
                       </div>
                     )}
                     {card.example && (
-                      <div style={{ fontSize: '0.85rem', color: '#718096', fontStyle: 'italic', marginBottom: 8 }}>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary, #475569)', fontStyle: 'italic', marginBottom: 8 }}>
                         "{card.example}"
                       </div>
                     )}
                     {card.exampleTranslation && (
-                      <div style={{ fontSize: '0.8rem', color: '#a0aec0' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
                         {card.exampleTranslation}
                       </div>
                     )}
                   </div>
-                </div>
+                )}
               </div>
             );
           })()}

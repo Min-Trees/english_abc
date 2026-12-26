@@ -377,6 +377,8 @@ public class DailyChallengeService {
         try {
             words = vocabularyWordRepository.findAll().stream()
                     .filter(w -> w.getLevel() == level)
+                    // Loại từ thiếu nghĩa tiếng Việt (placeholder) để tránh đáp án trùng nhau.
+                    .filter(w -> hasUsableTranslation(w))
                     .limit(10)
                     .collect(Collectors.toList());
         } catch (Exception e) {
@@ -413,7 +415,6 @@ public class DailyChallengeService {
     private List<VocabularyWord> getDefaultVocabulary(User.Level level) {
         List<VocabularyWord> words = new ArrayList<>();
         String[][] vocabData = getVocabData(level);
-
         for (String[] data : vocabData) {
             VocabularyWord w = new VocabularyWord();
             w.setWord(data[0]);
@@ -424,6 +425,12 @@ public class DailyChallengeService {
             words.add(w);
         }
         return words;
+    }
+
+    /** Từ có nghĩa tiếng Việt thật (không phải placeholder "(cần bổ sung nghĩa)"). */
+    private boolean hasUsableTranslation(VocabularyWord w) {
+        String t = w.getTranslation();
+        return t != null && !t.isBlank() && !t.startsWith("(cần bổ sung");
     }
 
     private String[][] getVocabData(User.Level level) {
@@ -556,7 +563,7 @@ public class DailyChallengeService {
         // Grade each section
         Map<String, Object> readingResult = gradeSection(answers, "reading", user.getLevel(), "passage");
         Map<String, Object> listeningResult = gradeSection(answers, "listening", user.getLevel(), "audio");
-        Map<String, Object> vocabResult = gradeVocabSection(answers);
+        Map<String, Object> vocabResult = gradeVocabSection(answers, user.getLevel());
         Map<String, Object> writingResult = gradeWritingSection(answers, user.getLevel());
 
         // Calculate total score
@@ -707,7 +714,7 @@ public class DailyChallengeService {
         return "";
     }
 
-    private Map<String, Object> gradeVocabSection(Map<String, Object> answers) {
+    private Map<String, Object> gradeVocabSection(Map<String, Object> answers, User.Level level) {
         int totalPoints = 0;
         int earnedPoints = 0;
         List<Map<String, Object>> details = new ArrayList<>();
@@ -725,7 +732,7 @@ public class DailyChallengeService {
                 if (parts.length < 2) continue;
 
                 int idx = Integer.parseInt(parts[1]);
-                String correctAnswer = getVocabCorrectAnswer(idx);
+                String correctAnswer = getVocabCorrectAnswer(idx, level);
 
                 boolean correct = userAnswer.equalsIgnoreCase(correctAnswer);
                 int points = correct ? 2 : 0;
@@ -758,7 +765,7 @@ public class DailyChallengeService {
         return result;
     }
 
-    private String getVocabCorrectAnswer(int idx) {
+    private String getVocabCorrectAnswer(int idx, User.Level level) {
         String[][] data = new String[][]{
                 {"xin chào", "nước", "sách", "bạn bè", "hạnh phúc"},
                 {"kiến thức", "tin tưởng", "cuộc phiêu lưu", "đẹp", "môi trường"},
@@ -766,16 +773,18 @@ public class DailyChallengeService {
                 {"bền vững", "quan trọng", "đương đại", "hiện tượng", "toàn diện"},
                 {"mô hình", "phổ biến khắp", "giảm thiểu", "cải thiện", "thực dụng"}
         };
-        User.Level level = User.Level.A1;
-        int levelIdx = level.ordinal();
-        if (levelIdx >= data.length) levelIdx = 0;
+        // Dùng đúng trình độ của người dùng thay vì luôn luôn A1.
+        int levelIdx = level != null ? level.ordinal() : 0;
+        if (levelIdx >= data.length) levelIdx = data.length - 1;
         return idx < data[levelIdx].length ? data[levelIdx][idx] : "";
     }
 
     private Map<String, Object> gradeWritingSection(Map<String, Object> answers, User.Level level) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("score", 10.0);
-        result.put("earnedPoints", 10);
+        // Điểm mặc định là 0: chỉ nâng lên khi AI chấm thành công.
+        // Trước đây mặc định 10 điểm khiến người dùng nhận điểm miễn phí khi AI lỗi.
+        result.put("score", 0.0);
+        result.put("earnedPoints", 0);
         result.put("totalPoints", 10);
         result.put("details", new ArrayList<Map<String, Object>>());
 

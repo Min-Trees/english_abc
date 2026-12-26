@@ -13,7 +13,7 @@ public class UserLearningProfile {
     @Column(unique = true, nullable = false)
     private Long userId;
 
-    private String targetGoal = "COMMUNICATION"; // IELTS, TOEIC, COMMUNICATION, BUSINESS
+    private String targetGoal = "COMMUNICATION"; // TOEIC, COMMUNICATION, BUSINESS
     private Double targetScore = 7.0;
     private Integer dailyTimeCommitment = 20; // minutes per day
     private String preferredStudyTime = "EVENING"; // MORNING, AFTERNOON, EVENING

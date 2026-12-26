@@ -205,7 +205,8 @@ public class AIExerciseService {
                     return ex;
                 }
             }
-            return existing.get(0);
+            // KHÔNG trả về existing.get(0) vì đó là bài của topic khác
+            // (trước đây chọn "travel" lại nhận bài "family"). Tạo bài mới đúng topic.
         }
 
         Exercise exercise = new Exercise();
@@ -571,8 +572,17 @@ Return JSON:
             AIGradingService.GradingResult aiResult = null;
 
             switch (question.getType()) {
-                case MULTIPLE_CHOICE, FILL_BLANK -> {
-                    isCorrect = userAnswer.equalsIgnoreCase(correctAnswer);
+                case MULTIPLE_CHOICE -> {
+                    // Đáp án có thể lưu dạng chỉ số / chữ cái / nội dung
+                    isCorrect = com.abcenglish.util.AnswerMatcher.matches(
+                            userAnswer, correctAnswer, question.getOptions());
+                    if (isCorrect) correctCount++;
+                    earnedPoints = isCorrect ? question.getPoints() : 0;
+                    qResult.put("correct", isCorrect);
+                    qResult.put("correctAnswer", correctAnswer);
+                }
+                case FILL_BLANK -> {
+                    isCorrect = userAnswer.trim().equalsIgnoreCase(correctAnswer.trim());
                     if (isCorrect) correctCount++;
                     earnedPoints = isCorrect ? question.getPoints() : 0;
                     qResult.put("correct", isCorrect);
@@ -701,8 +711,10 @@ Return JSON:
                 );
             }
             default -> {
-                boolean correct = userAnswer.equalsIgnoreCase(
-                    question.getCorrectAnswer() != null ? question.getCorrectAnswer().trim() : "");
+                boolean correct = com.abcenglish.util.AnswerMatcher.matches(
+                    userAnswer,
+                    question.getCorrectAnswer() != null ? question.getCorrectAnswer().trim() : "",
+                    question.getOptions());
                 GradingResult gr = new GradingResult();
                 gr.setScore(correct ? 10.0 : 0.0);
                 gr.setCorrectCount(correct ? 1 : 0);

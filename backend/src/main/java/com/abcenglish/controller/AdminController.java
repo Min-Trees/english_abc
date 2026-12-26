@@ -104,25 +104,23 @@ public class AdminController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
-        Page<User> userPage;
+        User.Role roleFilter = null;
         if (role != null && !role.isEmpty()) {
-            try {
-                User.Role userRole = User.Role.valueOf(role.toUpperCase());
-                userPage = userRepository.findByRole(userRole, PageRequest.of(page, size));
-            } catch (IllegalArgumentException e) {
-                userPage = userRepository.findAll(PageRequest.of(page, size));
-            }
-        } else {
-            userPage = userRepository.findAll(PageRequest.of(page, size));
+            try { roleFilter = User.Role.valueOf(role.toUpperCase()); }
+            catch (IllegalArgumentException ignored) { /* role không hợp lệ - bỏ lọc */ }
         }
+        User.Level levelFilter = null;
+        if (level != null && !level.isEmpty()) {
+            try { levelFilter = User.Level.valueOf(level.toUpperCase()); }
+            catch (IllegalArgumentException ignored) { /* level không hợp lệ - bỏ lọc */ }
+        }
+        String searchFilter = (search == null || search.isBlank()) ? null : search.trim();
+
+        // Lọc ở tầng truy vấn để phân trang và tổng số bản ghi chính xác
+        Page<User> userPage = userRepository.searchUsers(
+                roleFilter, levelFilter, searchFilter, PageRequest.of(page, size));
 
         List<Map<String, Object>> userDtos = userPage.getContent().stream()
-                .filter(u -> level == null || level.isEmpty() ||
-                        (u.getLevel() != null && u.getLevel().name().equalsIgnoreCase(level)))
-                .filter(u -> search == null || search.isEmpty() ||
-                        u.getUsername().toLowerCase().contains(search.toLowerCase()) ||
-                        (u.getEmail() != null && u.getEmail().toLowerCase().contains(search.toLowerCase())) ||
-                        (u.getFullName() != null && u.getFullName().toLowerCase().contains(search.toLowerCase())))
                 .map(this::userToDto)
                 .toList();
 

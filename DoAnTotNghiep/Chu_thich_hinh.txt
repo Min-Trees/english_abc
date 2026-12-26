@@ -1,0 +1,136 @@
+(1) DANH SÁCH HÌNH VÀ CĂN CỨ – BÁO CÁO ABC ENGLISH
+Quy ước: số hình và tên hình lấy đúng theo "DANH MỤC HÌNH ẢNH VÀ SƠ ĐỒ" trong
+BaoCaoDoAnTotNghiep.md. Mọi SVG được vẽ lại theo phong cách học thuật: nền trắng,
+tối đa 3 màu nhạt, nhãn tiếng Anh ngắn, Arial/Times New Roman, không nhúng caption.
+PNG tương ứng được render ở 300 dpi từ cùng một SVG.
+
+-------------------------------------------------------------------------------
+Hình 3.1: Sơ đồ Use Case tổng quát hệ thống ABC English
+Mục chứa: 3.2.1. Sơ đồ Use Case tổng quát
+File: svg/Hinh3.1 Use case tong quat.svg | png/Hinh3.1 Use case tong quat.png
+Căn cứ: mục 3.1.1 (4 tác nhân + Groq AI Cloud), mục 3.2.1, Bảng 3.1 (RBAC).
+Ghi chú: 4 actor (Guest/Student/Teacher/Admin) + Groq AI Cloud; elip use case
+và ranh giới hệ thống. Không tự thêminclude/extend.
+
+Hình 3.2: Sơ đồ Use Case phân rã cho tác nhân Học viên – Cá nhân hóa và Trí tuệ nhân tạo
+Mục chứa: 3.2.2. Sơ đồ Use Case phân rã theo tác nhân Học viên – Cá nhân hóa và AI
+File: svg/Hinh3.2 Use case phan ra hoc vien AI.svg
+Căn cứ: mục 3.2.2; UC-03, UC-10, UC-11, UC-12, UC-13, UC-06, UC-07, UC-08, UC-09
+(Bảng 3.5, 3.8-3.12, 3.14-3.15).
+
+Hình 3.3: Sơ đồ Use Case phân rã cho tác nhân Giáo viên, Cố vấn và Quản trị viên
+Mục chứa: 3.2.3. Sơ đồ Use Case phân rã theo tác nhân Giáo viên, Cố vấn và Quản trị viên
+File: svg/Hinh3.3 Use case phan ra giao vien admin.svg
+Căn cứ: mục 3.1.1 (mục 3,4); mục 3.2.3; UC-15, UC-16 (Bảng 3.17-3.18).
+
+Hình 3.4: Sơ đồ kiến trúc tổng thể 3 tầng hệ thống ABC English
+Mục chứa: 3.4.1. Sơ đồ ngữ cảnh và kiến trúc tổng thể 3 tầng
+File: svg/Hinh3.4 Kien truc tong the 3 tang.svg
+Căn cứ: mục 3.4.1 (Presentation – Application/Business – Data & External AI);
+mục 2.1-2.3 (React 18, Spring Boot, PostgreSQL, Groq, JWT).
+
+Hình 3.5: Sơ đồ kiến trúc phân lớp Backend Spring Boot và các phân hệ nghiệp vụ
+Mục chứa: 3.4.2. Kiến trúc phân lớp Backend và cấu trúc Module
+File: svg/Hinh3.5 Kien truc phan lop Backend.svg
+Căn cứ: mục 3.4.2; mục 2.2 (Controller-Service-Repository-Entity), Bảng 4.1.
+
+Hình 3.6: Sơ đồ kiến trúc Frontend React 18 và thành phần thích ứng Mobile-First
+Mục chứa: 3.4.3. Kiến trúc Frontend và thích ứng Mobile-First
+File: svg/Hinh3.6 Kien truc Frontend Mobile-First.svg
+Căn cứ: mục 3.4.3; mục 2.3; mục 4.2.9; frontend/src/navigation.js và
+frontend/src/components/mobile/ (BottomTabBar, MobileDrawer, GlobalSearchModal).
+
+Hình 3.7: Luồng xác thực JWT phi trạng thái và kiểm soát truy cập Spring Security
+Mục chứa: 3.4.4. Luồng xác thực JWT và kiểm soát phân quyền Spring Security
+File: svg/Hinh3.7 Luong xac thuc JWT.svg
+Căn cứ: mục 3.4.4 (5 bước), mục 2.1.4, mục 2.2.2, Bảng 3.1;
+mã nguồn JwtAuthenticationFilter.java, JwtService.java, ApplicationConfig.java.
+
+Hình 3.8: Sơ đồ lớp (Class Diagram) miền thực thể cốt lõi của hệ thống
+Mục chứa: 3.5.1. Sơ đồ lớp miền thực thể cốt lõi
+File: svg/Hinh3.8 So do lop mien thuc the.svg
+Căn cứ: mục 3.5.1 (4 trục thực thể); danh sách 44 @Entity trong
+backend/src/main/java/com/abcenglish/entity/; Phụ lục A.
+
+Hình 3.9: Sơ đồ hoạt động quy trình học cá nhân hóa và xử lý Sổ tay lỗi sai
+Mục chứa: 3.5.2. Sơ đồ hoạt động: Quy trình học cá nhân hóa và Sổ tay lỗi sai
+File: svg/Hinh3.9 Hoat dong ca nhan hoa.svg
+Căn cứ: mục 3.5.2; UC-10, UC-11; BR-02; mục 4.2.2 (PersonalizationService.getDailyPlan).
+
+Hình 3.10: Sơ đồ hoạt động phân hệ luyện tập AI và chấm điểm tự động Writing/Speaking
+Mục chứa: 3.5.3. Sơ đồ hoạt động: Luyện tập AI 4 kỹ năng và Chấm điểm tự động
+File: svg/Hinh3.10 Hoat dong AI cham diem.svg
+Căn cứ: mục 3.5.3; mục 2.1.3; UC-09, UC-12; BR-03; mục 4.2.5-4.2.6;
+model qwen/qwen3.8-27b và whisper-large-v3-turbo theo application.properties.
+
+Hình 3.11: Sơ đồ tuần tự quy trình thi trực tuyến có lưu nháp và chấm bài AI
+Mục chứa: 3.5.4. Sơ đồ tuần tự: Thi trực tuyến & Chấm điểm AI và Ôn tập SM-2
+File: svg/Hinh3.11 Tuan tu thi va cham AI.svg
+Căn cứ: mục 3.5.4; UC-08, UC-09; NFR-04; BR-03; mục 4.2.5;
+TestFlowController/TestManagementService/TestAIGradingService.java.
+
+Hình 3.12: Sơ đồ tuần tự quy trình ôn tập Flashcard theo thuật toán SM-2
+Mục chứa: 3.5.4. Sơ đồ tuần tự: Thi trực tuyến & Chấm điểm AI và Ôn tập SM-2
+File: svg/Hinh3.12 Tuan tu Flashcard SM-2.svg
+Căn cứ: mục 3.5.4; UC-06; BR-01; mục 4.2.3; Phụ lục D.1
+(FlashcardService.reviewCard).
+
+Hình 3.13: Lưu đồ thuật toán lặp lại ngắt quãng SM-2 và sơ đồ trạng thái phiên thi TestSession
+Mục chứa: 3.5.5. Lưu đồ thuật toán SM-2 và Vòng đời trạng thái phiên thi TestSession
+File: svg/Hinh3.13 SM-2 va trang thai TestSession.svg
+Căn cứ: mục 2.1.2 (công thức EF, I1=1, I2=6, I_n=round(I*EF)), BR-01;
+enum TestStatus trong TestSession.java (6 trạng thái).
+Lưu ý: 6 trạng thái đúng theo mã nguồn; SECTION_COMPLETED là trạng thái trung gian.
+
+Hình 3.14: Mô hình thực thể kết hợp (ERD) phân hệ Người dùng, Cá nhân hóa AI và Gamification
+Mục chứa: 3.6.1. Mô hình thực thể kết hợp (ERD) tổng thể và phân rã
+File: svg/Hinh3.14 ERD ngu dung ca nhan hoa.svg
+Căn cứ: mục 3.6.1; mục 3.6.2 (liên kết logic theo ID, UNIQUE, chỉ FK vật lý
+cho cặp cha-con); Bảng 3.19; Phụ lục A.
+Lưu ý: đường đứt nét = liên kết logic qua ID; không vẽ FK vật lý suy đoán.
+
+Hình 3.15: Mô hình thực thể kết hợp (ERD) phân hệ Học liệu, Story Mode, Thi trực tuyến và Cộng đồng
+Mục chứa: 3.6.1. Mô hình thực thể kết hợp (ERD) tổng thể và phân rã
+File: svg/Hinh3.15 ERD hoc lieu thi.svg
+Căn cứ: mục 3.6.1; Bảng 3.19 (nhóm 3, 5, 6, 7); Phụ lục A.
+Lưu ý: story_steps.story_id -> stories.id là FK vật lý duy nhất được xác nhận;
+các liên kết còn lại là logic ID.
+
+Hình 4.1: Kiến trúc triển khai Docker Compose và Reverse Proxy Nginx
+Mục chứa: 4.1.2. Kiến trúc triển khai và cấu hình biến môi trường
+File: svg/Hinh4.1 Trien khai Docker Nginx.svg
+Căn cứ: mục 4.1.2; docker-compose.yml và frontend/nginx.conf.
+LƯU Ý MÂU THUẬẬT: báo cáo ghi 3001/8085/80/5432; mã nguồn docker-compose.yml
+ánh xạ 3000:80 và backend 8080:8080. Hình thể hiện cả hai chế độ (dev local và
+Docker) và ghi chú nguồn thực tế để tránh tự sửa số liệu của báo cáo.
+
+Hình 4.2: Cấu trúc cấu hình biến môi trường và phân tách Profile vận hành – kiểm thử
+Mục chứa: 4.1.2. Kiến trúc triển khai và cấu hình biến môi trường
+File: svg/Hinh4.2 Cau hinh moi truong profile.svg
+Căn cứ: mục 4.1.2; mục 4.4.1; Phụ lục C; backend/.env.example;
+application.properties (runtime) và src/test/resources/application.properties
+(H2 in-memory, create-drop, @Profile("test")).
+
+-------------------------------------------------------------------------------
+(2) HÌNH ẢNH GIAO DIỆN THẬT 4.3-4.10 – KHÔNG VẼ SVG
+Các ảnh này đã có sẵn trong DoAnTotNghiep/screenshots/ (18 tệp PNG) và được
+chèn trực tiếp vào Word. Không tạo SVG cho các hình này.
+
+Hình 4.3: screenshots/01_landing_desktop.png
+Hình 4.4: screenshots/03_dashboard_desktop.png
+Hình 4.5: screenshots/07_recommendations_desktop.png
+Hình 4.6: screenshots/05_vocabulary_desktop.png
+Hình 4.7: screenshots/08_placement_desktop.png
+Hình 4.8: screenshots/11_analytics_desktop.png
+Hình 4.9: screenshots/14_admin_desktop.png
+Hình 4.10: screenshots/15_dashboard_mobile.png, 16_recommendations_mobile.png,
+           17_flashcards_mobile.png, 18_placement_mobile.png (ghép 4 ô trong 1 hình)
+
+-------------------------------------------------------------------------------
+(3) KIỂM TRA CHẤT LƯỢNG SVG ĐÃ THỰC HIỆN
+- Render 17/17 SVG sang PNG 300 dpi bằng svglib + pycairo (rlPyCairo).
+- Kiểm tra bằng code bounding box của mọi <text>: không chữ nào tràn khung,
+  không cặp text nào chồng lấn (0 lỗi – xem build_baocao/qc_svg.txt).
+- Tất cả SVG đều có viewBox; font Arial/Times New Roman; có arrow marker;
+  không nhúng caption; không dùng màu quá 3 tông + trung tính.
+- Đối chiếu khối/mũi tên với .md và mã nguồn (xem mục Căn cứ ở trên).

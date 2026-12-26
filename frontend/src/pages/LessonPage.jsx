@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { lessonManagementAPI } from '../api/api';
+import { lessonManagementAPI, lessonFlowAPI } from '../api/api';
 import { toast } from 'react-toastify';
 import {
   ArrowLeft, CheckCircle, ChevronRight, ChevronLeft, Clock, Eye, EyeOff,
@@ -1339,6 +1339,7 @@ export default function LessonPage() {
   const [subtitles, setSubtitles] = useState([]);
   const [progress, setProgress] = useState(null);
   const [exercises, setExercises] = useState([]);
+  const [exerciseDetail, setExerciseDetail] = useState(null);
 
   const STEPS = [
     { id: 'content', label: "Nội dung", icon: <IconBook2 size={18} /> },
@@ -1370,6 +1371,19 @@ export default function LessonPage() {
       const ex = exerciseRes?.data?.data || [];
       setExercises(Array.isArray(ex) ? ex : []);
 
+      // Tải chi tiết bài tập đầu tiên (kèm câu hỏi) để phần Luyện tập có dữ liệu thật
+      const firstExercise = Array.isArray(ex) ? ex[0] : null;
+      if (firstExercise?.id) {
+        try {
+          const detailRes = await lessonFlowAPI.getExerciseDetail(Number(lessonId), firstExercise.id);
+          setExerciseDetail(detailRes?.data?.data || null);
+        } catch {
+          setExerciseDetail(null);
+        }
+      } else {
+        setExerciseDetail(null);
+      }
+
       // Auto-set step based on progress
       const p = progressRes?.data?.data || progressRes?.data;
       if (p?.testCompleted) setCurrentStep(3);
@@ -1383,12 +1397,20 @@ export default function LessonPage() {
 
   useEffect(() => { loadLesson(); }, [loadLesson]);
 
-  const updateProgress = async (section, score, completed) => {
+  const updateProgress = async (section, score = 0, completed = true, timeSpentSeconds = 0) => {
     try {
-      await lessonManagementAPI.getLesson(lessonId); // Just refresh
+      // Ghi nhận tiến độ thật vào DB qua LessonFlowController
+      await lessonFlowAPI.updateProgress(Number(lessonId), {
+        section,
+        score,
+        timeSpentSeconds,
+        completed,
+      });
       const res = await lessonManagementAPI.getProgress(lessonId);
       setProgress(res.data?.data || res.data);
-    } catch (e) { /* ignore */ }
+    } catch (e) {
+      console.error('Failed to update progress:', e);
+    }
   };
 
   const handleStepComplete = async () => {
@@ -1502,9 +1524,10 @@ export default function LessonPage() {
         {currentStep === 1 && (
           <ExerciseSection
             lessonId={lessonId}
-            exercises={exercises}
+            exercise={exerciseDetail || (Array.isArray(exercises) ? exercises[0] : exercises)}
             onNext={handleNext}
             onBack={handleBack}
+            onComplete={() => updateProgress('exercises', 0, true)}
           />
         )}
         {currentStep === 2 && (

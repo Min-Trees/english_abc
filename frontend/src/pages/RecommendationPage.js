@@ -524,7 +524,6 @@ export default function RecommendationPage() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8 }}>
                 {[
                   { id: 'COMMUNICATION', label: 'Giao tiếp tự nhiên' },
-                  { id: 'IELTS', label: 'Luyện thi IELTS' },
                   { id: 'TOEIC', label: 'Luyện thi TOEIC' },
                   { id: 'BUSINESS', label: 'Tiếng Anh Công sở' },
                 ].map(item => (

@@ -102,7 +102,35 @@ export default function ListeningPage() {
     }
   };
 
-  const togglePlay = () => setPlaying(p => !p);
+  const togglePlay = () => {
+    // Phát transcript bằng Web Speech API (không có file audio thật cho bài AI sinh)
+    if (typeof window === 'undefined' || !window.speechSynthesis) {
+      toast.error('Trình duyệt không hỗ trợ phát âm thanh.');
+      return;
+    }
+    if (playing) {
+      window.speechSynthesis.cancel();
+      setPlaying(false);
+      return;
+    }
+    if (!transcript) {
+      toast.error('Chưa có nội dung để phát.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(transcript);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.95;
+    utterance.onend = () => setPlaying(false);
+    utterance.onerror = () => setPlaying(false);
+    window.speechSynthesis.speak(utterance);
+    setPlaying(true);
+  };
+
+  // Dừng phát khi rời trang
+  useEffect(() => () => {
+    if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+  }, []);
 
   const answeredCount = Object.values(answers).filter(v => v && String(v).trim()).length;
 

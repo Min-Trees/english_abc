@@ -1,0 +1,24 @@
+p42: Hình 3.1 mô tảbức tranh tổng thểcác nhóm chức năng chính của ABC English
+p43: Hình 3.1: Sơ đồUse Case tổng quát hệthống ABC English | Hình 3.2 phân rã chi tiết cụm chức năng dành riêng cho Học viên tập trung vào
+p44: Hình 3.2: Sơ đồUse Case phân rã cho tác nhân Học viên – Cá nhân hóa và Trí | Hình 3.3 trình bày chi tiết phạm vi tác nghiệp của Giáo viên/Cốvấn (biên soạn
+p45: Hình 3.3: Sơ đồUse Case phân rã cho tác nhân Giáo viên, Cốvấn và Quản trị
+p60: 
+p61: Hình 3.4: Sơ đồkiến trúc tổng thể3 tầng hệthống ABC English | Hình 3.5:
+p62: Hình 3.5: Sơ đồkiến trúc phân lớp Backend Spring Boot và các phân hệnghiệp
+p63: Hình 3.6: Sơ đồkiến trúc Frontend React 18 và thành phần thích ứng Mobile-
+p64: Hình 3.7: Luồng xác thực JWT phi trạng thái và kiểm soát truy cập Spring | Hình 3.8 mô tảsơ đồlớp rút gọn các thực thểtrung tâm xoay quanh bốn trục
+p65: Hình 3.8: Sơ đồlớp (Class Diagram) miền thực thểcốt lõi của hệthống
+p66: Hình 3.9: Sơ đồhoạt động quy trình học cá nhân hóa và xửlý Sổtay lỗi sai | Hình 3.10 mô tảluồng rẽnhánh giữa kỹnăng Viết (nhập văn bản) và kỹnăng
+p67: Hình 3.10: Sơ đồhoạt động phân hệluyện tập AI và chấm điểm tựđộng
+p68: Hình 3.11: Sơ đồtuần tựquy trình thi trực tuyến có lưu nháp và chấm bài AI | Hình 3.12: Sơ đồtuần tựquy trình ôn tập Flashcard theo thuật toán SM-2 | Hình 3.13 kết hợp trực quan hai thiết kếlõi ởmức thuật toán và máy trạng thái:
+p69: Hình 3.13: Lưu đồthuật toán lặp lại ngắt quãng SM-2 và sơ đồtrạng thái phiên
+p70: 
+p71: Hình 3.14: Mô hình thực thểkết hợp (ERD) phân hệNgười dùng, Cá nhân hóa | Hình 3.15: Mô hình thực thểkết hợp (ERD) phân hệHọc liệu, Story Mode, Thi
+p75: 
+p76: Hình 4.1: Kiến trúc triển khai Docker Compose và Reverse Proxy Nginx
+p77: Hình 4.2: Cấu trúc cấu hình biến môi trường và phân tách Profile vận hành –
+p83: Hình 4.3: Giao diện Trang chủgiới thiệu (Landing Page) trên máy tính
+p84: Hình 4.4: Giao diện Bảng điều khiển Học viên (Dashboard) hiển thịthống kê 7 | Hình 4.5: Giao diện Trung tâm Cá nhân hóa AI (AI Adaptive Hub) với 3 nhiệm
+p85: Hình 4.6: Giao diện Kho từvựng chuẩn CEFR kèm phiên âm IPA, nghĩa tiếng | Hình 4.7: Giao diện Kiểm tra đánh giá trình độđầu vào (Placement Test)
+p86: Hình 4.8: Giao diện Thống kê Tiến độvà biểu đồphân tích năng lực học viên | Hình 4.9: Giao diện Bảng điều khiển Quản trịviên (Admin Dashboard) hiển thị
+p87: 

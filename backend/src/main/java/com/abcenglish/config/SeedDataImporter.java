@@ -23,7 +23,7 @@ import java.util.*;
  *   - EnglishCue (CC BY 4.0)
  *   - Lexicon (MIT)
  *   - language-learning-dataset-structured (MIT)
- *   - IELTS AI Dataset (CC BY 4.0)
+ *   - TOEIC & Academic Reading/Writing Dataset (CC BY 4.0)
  *   - Elispeak common mistakes (MIT)
  *   - conversation-topics (CC BY 4.0)
  *   - HM.LearningEnglishScript

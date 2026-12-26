@@ -248,7 +248,7 @@ export default function Essay({ question, answer, onAnswer, result, grading, onG
             </div>
             <div>
               <div style={S.feedbackTitle}>Kết quả chấm bài luận</div>
-              <div style={{ color: '#64748b', fontSize: '0.85rem' }}>Thang điểm: 0 - 10 (Chuẩn CEFR/IELTS)</div>
+              <div style={{ color: '#64748b', fontSize: '0.85rem' }}>Thang điểm: 0 - 10 (Chuẩn CEFR)</div>
             </div>
           </div>
 

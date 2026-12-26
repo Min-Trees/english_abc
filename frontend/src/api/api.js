@@ -416,6 +416,7 @@ export const teacherAPI = {
   generateExercises: (data) => api.post('/teacher/generate-exercises', data),
   generateFromContent: (data) => api.post('/teacher/generate-from-content', data),
   getSubmissions: () => api.get('/teacher/submissions'),
+  getExerciseSubmissions: (exerciseId) => api.get(`/teacher/submissions/exercise/${exerciseId}`),
 };
 
 // ─── Exercise Enhanced API ───────────────────────────────────────────────────────

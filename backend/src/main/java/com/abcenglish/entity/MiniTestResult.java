@@ -21,6 +21,7 @@ public class MiniTestResult {
     private String percentage;
     private boolean passed;
 
+    @Column(columnDefinition = "TEXT")
     private String questionResults;
 
     @Column(columnDefinition = "TEXT")

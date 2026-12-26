@@ -1,0 +1,137 @@
+
+### 01_usecase_tong_quat.svg
+viewBox=0 0 1200 740 size=12801
+texts=31 maxlen=45 avg=20
+rect=3 ellipse=12 line=27 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Use Case tổng quát hệ thống ABC English | Hệ thống Học tiếng Anh Trực tuyến ABC English | Khách (Guest) | Học viên (Student) | Giáo viên / Cố vấn | Quản trị viên (Admin) | Groq AI Cloud API | Xem khóa học, từ vựng | và diễn đàn công khai | Đăng ký, Đăng nhập | và Quên mật khẩu OTP | Kiểm tra đầu vào &
+
+### 02_usecase_hoc_vien_ai.svg
+viewBox=0 0 1200 720 size=11529
+texts=31 maxlen=62 avg=20
+rect=6 ellipse=12 line=20 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Use Case phân rã: Học viên — Cá nhân hóa và Luyện tập AI | Phân hệ Học tập Cá nhân hóa & AI | Học viên (Student) | Groq AI API | Làm bài Kiểm tra | đầu vào (15 câu) | Ghi nhận Lỗi sai vào | Sổ tay (Mistake Bank) | Cài đặt Mục tiêu & | Thời gian học/ngày | Nhận Kế hoạch học | vi mô hàng ngày (3 Task)
+
+### 03_usecase_giao_vien_admin.svg
+viewBox=0 0 1200 680 size=10625
+texts=27 maxlen=67 avg=23
+rect=3 ellipse=11 line=24 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Use Case phân rã: Giáo viên, Cố vấn (Mentor) và Quản trị viên | Phân hệ Giảng dạy, Hướng dẫn và Quản trị Hệ thống | Giáo viên (TEACHER) | Cố vấn (Mentor) | Quản trị viên (ADMIN) | Tạo & chỉnh sửa Khóa học, | Bài học & Phụ đề Video | Quản lý Bài tập, Mini-Test | & Điều kiện hoàn thành | Sinh câu hỏi từ nội dung | bài học bằng AI | Xem danh sách bài nộp
+
+### 04_kien_truc_tong_the.svg
+viewBox=0 0 1280 740 size=15429
+texts=54 maxlen=57 avg=33
+rect=20 ellipse=0 line=11 path=8 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Ngữ cảnh và Kiến trúc Tổng thể Hệ thống ABC English | TẦNG TRÌNH DIỄN (CLIENT / PWA) | Trình duyệt Desktop & Mobile | React 18.2.0 SPA + React Router 6 | 35+ trang chức năng, Recharts | Design Tokens (Dark/Light Mode) | Mobile App Shell & PWA | MobileHeader, MobileDrawer, BottomNav | Touch Swipe Flashcards, Ctrl+K Palette | Service Worker (sw.js) + manifest.json | Tầng Giao tiếp API & State | Axios (JWT Bearer Interceptor, Retry)
+
+### 05_kien_truc_backend_layered.svg
+viewBox=0 0 1200 720 size=8478
+texts=19 maxlen=121 avg=91
+rect=7 ellipse=0 line=10 path=10 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Kiến trúc Phân lớp Backend (Spring Boot 3.2.5) | 1. TẦNG BẢO MẬT & CỔNG VÀO (Security & Filter Layer) | ApplicationConfig (SecurityFilterChain, CORS localhost:3000/3001, Stateless Session) | JwtAuthenticationFilter (Trích xuất Bearer JWT, xác thực UserDetails, nạp SecurityContextHolder) | @EnableMethodSecurity(prePostEnabled = true) — Kiểm tra @PreAuthorize theo Role (ADMIN, TEACHER) | 2. TẦNG ĐIỀU PHỐI API (Presentation Layer — 41 REST Controllers / 270 Endpoints) | Xác thực & Hồ sơ: AuthController, UserController, UserProfileController | Khóa học & Bài học: Course/Lesson/Video/Story | Cá nhân hóa & AI: PersonalizationController, PlacementController, AIExerciseController, AgentController, SpeechController | Thi, Thử thách & Cộng đồng: Test/TestFlow/TestManagement, DailyChallenge, Gamification, Forum, Mentor, Chat, Admin | 3. TẦNG XỬ LÝ NGHIỆP VỤ (Business Service Layer — 39 Services) | Xác thực & Phân quyền: AuthService (BCrypt, OTP), JwtService, UserService | Học tập thích ứng: PersonalizationService, LearningPathService, FlashcardService & VocabularyService (SM-2)
+
+### 06_kien_truc_frontend_mobile.svg
+viewBox=0 0 1240 720 size=10942
+texts=32 maxlen=136 avg=67
+rect=7 ellipse=0 line=11 path=10 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Kiến trúc Frontend React 18 và Hệ thống Giao diện Đáp ứng | TẦNG GỐC ỨNG DỤNG (App.js & Context Providers) | ThemeProvider (ThemeContext.js: Light / Dark / System Auto, lưu localStorage)  →  AuthProvider (AuthContext.js: JWT token & user state) | BrowserRouter (react-router-dom v6)  +  CommandPalette Toàn cục (Ctrl+K / Cmd+K)  +  ToastContainer (react-toastify) | BỐ CỤC DESKTOP (> 768px) | • Sidebar.js (Collapsible: 260px Mở rộng / 72px Thu gọn) | • Thanh tìm kiếm nhanh kích hoạt CommandPalette (Ctrl+K) | • Chuyển đổi Dark/Light Mode tích hợp ngay trên Sidebar | • Phân nhóm menu theo Role: STUDENT / TEACHER / ADMIN | • Grid nhiều cột (.grid-2, .grid-3, .grid-auto) tối ưu màn hình rộng | BỐ CỤC MOBILE-FIRST APP SHELL (<= 768px) | • MobileHeader.jsx: Sticky Top Bar (Menu trigger, Streak 🔥, XP ⚡, Theme)
+
+### 07_luong_xac_thuc_jwt.svg
+viewBox=0 0 1240 700 size=10152
+texts=32 maxlen=65 avg=40
+rect=12 ellipse=0 line=3 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Lưu đồ Cơ chế Xác thực JWT và Phân quyền RBAC (ApplicationConfig) | Client gửi HTTP Request (/api/**) | Kèm header Authorization: Bearer <JWT> (nếu có) | JwtAuthenticationFilter (OncePerRequestFilter) | Kiểm tra header Authorization bắt đầu bằng 'Bearer ' | Không có Token / Token sai | Không thiết lập SecurityContextHolder | Chuyển tiếp với vai trò Anonymous | Có Bearer JWT hợp lệ | JwtService.extractUsername(jwt) & isTokenValid() | Load UserDetailsService -> gán ROLE_<role> | Lưu Authentication vào SecurityContextHolder
+
+### 08_class_diagram_core.svg
+viewBox=0 0 1320 780 size=21691
+texts=100 maxlen=59 avg=21
+rect=46 ellipse=0 line=9 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Lớp Miền Thực thể Cốt lõi (Core Domain Class Diagram) | User | - id: Long (PK) | - username: String (UK) | - email: String (UK) | - password: String | - role: Role {STUDENT,TEACHER,ADMIN} | - level: Level {A1..C2} | - ageGroup: AgeGroup {KID,TEEN,ADULT} | + getLevel(): Level | UserLearningProfile | - id: Long (PK)
+POTENTIAL TEXT OVERLAPS (2):
+  ('- userId: Long (UK)', '1 : N', 50, 349, 22, 350)
+  ('- id: Long (PK)', 'userId 1:N', 680, 124, 630, 122)
+
+### 09_activity_ca_nhan_hoa.svg
+viewBox=0 0 1200 700 size=11752
+texts=32 maxlen=79 avg=31
+rect=21 ellipse=0 line=11 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Hoạt động: Quy trình Chẩn đoán Trình độ, Kế hoạch ngày và Rửa hận Lỗi sai | Học viên (Frontend React) | Hệ thống Backend (Spring Boot) | Cơ sở dữ liệu PostgreSQL | Làm bài Placement Test (15 câu) | Chọn mục tiêu & thời gian cam kết | Chấm điểm & Tính năng lực 4 kỹ năng | PlacementController.submitTest() | Suy luận cấp CEFR (A1–C1) | Cập nhật hồ sơ & Ghi lỗi sai | Lưu users.level, user_learning_profiles | Lưu câu sai vào user_mistakes (resolved=false)
+
+### 10_activity_ai_cham_diem.svg
+viewBox=0 0 1220 720 size=10563
+texts=30 maxlen=67 avg=30
+rect=15 ellipse=0 line=8 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Hoạt động: Luyện tập 4 Kỹ năng AI (STT Whisper & LLM Grading) | Chọn Kỹ năng (Reading/Listening/Writing/Speaking) | Cấp độ A1–C1 & Chủ đề tại SkillSelectionPage | AIExerciseService.generateExercise() | Tìm bài có sẵn hoặc gọi Groq (qwen/qwen3.8-27b) sinh câu hỏi | Loại kỹ năng? | Reading / Listening | Đọc đoạn văn hoặc nghe TTS/Audio | Trả lời trắc nghiệm / điền từ | Writing (Tự luận) | Soạn bài viết trong WritingEditor | Đếm từ tự động & gửi JSON
+
+### 11_sequence_thi_va_cham_ai.svg
+viewBox=0 0 1240 720 size=8736
+texts=18 maxlen=71 avg=41
+rect=19 ellipse=0 line=18 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Tuần tự: Quản lý Phiên Thi trực tuyến và Chấm điểm AI Bất đồng bộ | Học viên (Browser) | TestManagementCtrl | TestManagementService | TestAIGradingService | PostgreSQL & Groq | 1. POST /api/test-management/tests/{id}/start (JWT) | 2. startTest(testId, userId) | 3. Tạo / Khôi phục TestSession (IN_PROGRESS) | 4. Trả về sessionId, remainingSeconds, câu hỏi (ẩn đáp án) | 5. POST /sessions/{sid}/autosave (answersJson) | 6. Lưu tạm answers_json, answered_count
+
+### 12_sequence_sm2_flashcard.svg
+viewBox=0 0 1200 660 size=7172
+texts=14 maxlen=66 avg=44
+rect=15 ellipse=0 line=14 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Tuần tự: Ôn tập Thẻ từ vựng Spaced Repetition (SM-2) | Học viên (Mobile/Web) | FlashcardController | FlashcardService | SavedWordRepository (DB) | 1. GET /api/flashcards/today (JWT / userId) | 2. getTodayCards(userId) | 3. findByUserIdOrderBySavedAtDesc() -> lọc nextReviewDate <= today | 4. Trả danh sách thẻ cần ôn (word, IPA, translation, level) | 5. Vuốt phải/trái -> POST /api/flashcards/review {vocabId, rating} | 6. reviewCard(userId, vocabularyId, rating) | 7. Tính interval mới (SM-2: again/hard/good/easy) & check learned
+
+### 13_flowchart_sm2_state_session.svg
+viewBox=0 0 1280 720 size=15290
+texts=46 maxlen=66 avg=19
+rect=24 ellipse=0 line=12 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Lưu đồ Thuật toán SM-2 và Sơ đồ Trạng thái Phiên thi (TestSession) | A. Lưu đồ Thuật toán Ôn tập Ngắt quãng (FlashcardService) | Nhận Đánh giá (rating) | currentInterval = max(1, intervalDays) | Mức độ nhớ? | AGAIN | interval = 1 | correctCount = 0 | HARD | max(1, round( | interval * 1.2)) | GOOD
+
+### 14_erd_tong_the.svg
+viewBox=0 0 1340 780 size=15652
+texts=53 maxlen=148 avg=44
+rect=15 ellipse=0 line=11 path=11 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Thực thể Kết hợp (ERD) Tổng thể 6 Nhóm — 44 Bảng PostgreSQL | Chú thích: Đường liền = Khóa ngoại vật lý (FK) trong DDL | Đường đứt nét = Liên kết khóa logic (user_id, course_id, lesson_id...) ở tầng Service/JPA | NHÓM 1: NGƯỜI DÙNG & CÁ NHÂN HÓA (5 bảng) | • users (PK id, UK username, UK email, role, level) | • password_reset_tokens (PK id, user_id, otp) | • user_learning_profiles (PK id, UK user_id, target_goal) | • user_mistakes (PK id, user_id, error_tag, resolved) | • ai_chat_history (PK id, user_id, user_message) | NHÓM 2: KHÓA HỌC & CHỨNG CHỈ (9 bảng) | • courses (PK id, title, level, active) | • lessons (PK id, course_id, order_index) | • lesson_contents (PK id, lesson_id, vocabulary)
+
+### 15_erd_hoc_lieu_va_thi.svg
+viewBox=0 0 1340 780 size=35028
+texts=186 maxlen=83 avg=11
+rect=47 ellipse=0 line=10 path=5 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ ERD Chi tiết: Phân hệ Người dùng, Cá nhân hóa, Từ vựng SM-2 và Thi trực tuyến | users | [PK] id | bigint NOT NULL | [UK] username | varchar(255) | [UK] email | varchar(255) | password | varchar(255) | full_name | varchar(255)
+POTENTIAL TEXT OVERLAPS (14):
+  ('boolean', '1 : N', 322, 257, 370, 250)
+  ('integer', '1 : N', 322, 418, 370, 425)
+  ('learned', '1 : N', 418, 425, 370, 425)
+  ('bigint NOT NULL', '[PK] id', 1012, 129, 1078, 129)
+  ('varchar(255)', 'title', 1012, 145, 1078, 145)
+  ('varchar(255)', 'level', 1012, 161, 1078, 161)
+  ('varchar(255)', 'estimated_minutes', 1012, 177, 1078, 177)
+  ('integer', 'active', 1012, 193, 1078, 193)
+  ('bigint NOT NULL', 'step_order', 1012, 329, 1078, 331)
+  ('bigint NOT NULL', 'content', 1012, 345, 1078, 347)
+  ('bigint NOT NULL', 'correct_option', 1012, 361, 1078, 363)
+  ('bigint NOT NULL', 'ai_feedback', 1012, 544, 1078, 548)
+  ('bigint', 'ai_graded', 1012, 560, 1078, 564)
+  ('ai_score', '1 : N', 1078, 532, 1045, 535)
+
+### 16_deployment_architecture.svg
+viewBox=0 0 1240 680 size=10930
+texts=34 maxlen=67 avg=40
+rect=14 ellipse=0 line=8 path=7 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Kiến trúc Triển khai Hệ thống (Local Dev & Docker Compose) | MÔI TRƯỜNG PHÁT TRIỂN CỤC BỘ (run.ps1) | Frontend CRA Dev Server (Node.js 18+) | http://localhost:3001 (setupProxy.js) | Chuyển tiếp /api/* -> http://localhost:8085 | Hot Module Replacement + Service Worker (PWA) | Backend Spring Boot Maven (Java 17) | http://localhost:8085/api (mvn spring-boot:run) | Tự động nạp .env qua dotenv / PowerShell | Health check: GET /api/health & /actuator/health | PostgreSQL (:5432) | Database: abcenglish
+
+### 17_cau_hinh_moi_truong.svg
+viewBox=0 0 1200 640 size=9138
+texts=29 maxlen=141 avg=49
+rect=6 ellipse=0 line=8 path=9 markers=5
+fonts=['Segoe UI, Arial, Helvetica, sans-serif']
+sample texts: Sơ đồ Cấu hình Biến Môi trường và Kết nối Dịch vụ (Đã ẩn thông tin nhạy cảm) | Frontend (.env / .env.example) | REACT_APP_API_URL = http://localhost:8085/api | REACT_APP_WS_URL  = http://localhost:8085 | PORT = 3001 (Dev) / 80 (Nginx Docker) | REACT_APP_BACKEND_URL = http://localhost:8085 | (Dùng trong setupProxy.js để tránh CORS) | Backend (application.properties & backend/.env) | server.port = ${PORT:8085} | spring.datasource.url = jdbc:postgresql://<HOST>:5432/abcenglish | spring.datasource.username = <DB_USERNAME> | spring.datasource.password = <REDACTED>

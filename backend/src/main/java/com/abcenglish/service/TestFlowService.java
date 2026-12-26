@@ -134,14 +134,23 @@ public class TestFlowService {
             AIGradingService.GradingResult aiResult = null;
 
             switch (question.getType()) {
-                case MULTIPLE_CHOICE, FILL_BLANK, LISTENING_CONTENT, READING_PASSAGE -> {
-                    isCorrect = userAnswer.equalsIgnoreCase(correctAnswer);
+                case MULTIPLE_CHOICE, LISTENING_CONTENT, READING_PASSAGE -> {
+                    // Đáp án có thể lưu dưới dạng chỉ số / chữ cái / nội dung,
+                    // trong khi UI gửi nội dung lựa chọn → dùng AnswerMatcher.
+                    isCorrect = com.abcenglish.util.AnswerMatcher.matches(
+                            userAnswer, correctAnswer, question.getOptions());
                     if (isCorrect) correctCount++;
                     earnedPoints = isCorrect ? question.getPoints() : 0;
                     qResult.put("correct", isCorrect);
                     if (question.getOptions() != null) {
                         qResult.put("options", parseOptions(question.getOptions()));
                     }
+                }
+                case FILL_BLANK -> {
+                    isCorrect = userAnswer.trim().equalsIgnoreCase(correctAnswer.trim());
+                    if (isCorrect) correctCount++;
+                    earnedPoints = isCorrect ? question.getPoints() : 0;
+                    qResult.put("correct", isCorrect);
                 }
                 case MATCHING, DRAG_DROP -> {
                     DragDropResult ddResult = gradeDragDrop(userAnswer, correctAnswer);

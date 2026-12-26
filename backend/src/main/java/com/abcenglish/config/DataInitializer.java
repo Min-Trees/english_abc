@@ -858,7 +858,8 @@ public class DataInitializer {
             mkTest("A1 Vocabulary Final Test",
                     "Comprehensive vocabulary test for level A1 learners",
                     Test.TestType.VOCAB_QUIZ, User.Level.A1, "general",
-                    15, 10, 10, true,
+                    // passingScore phải <= maxScore (thang điểm 10)
+                    15, 6, 10, true,
                     List.of(
                         tq("What is 'beautiful' in Vietnamese?", List.of("Buồn", "Đẹp", "Xấu", "Lớn"), 1),
                         tq("Choose the correct greeting:", List.of("Good night", "Good morning", "Run", "Eat"), 1),
@@ -874,7 +875,7 @@ public class DataInitializer {
             mkTest("A2 Grammar Test",
                     "Test your understanding of A2 level grammar structures",
                     Test.TestType.GRAMMAR, User.Level.A2, "grammar",
-                    20, 12, 10, true,
+                    20, 7, 10, true,
                     List.of(
                         tq("Complete: 'She ___ to the market yesterday.'", List.of("go", "goes", "went", "going"), 2),
                         tq("'If it rains, I ___ stay home.' Choose:", List.of("will", "would", "can", "must"), 0),
@@ -890,7 +891,7 @@ public class DataInitializer {
             mkTest("B1 Grammar & Vocabulary Test",
                     "Comprehensive test covering B1 grammar and vocabulary",
                     Test.TestType.MIXED, User.Level.B1, "mixed",
-                    25, 15, 10, true,
+                    25, 8, 10, true,
                     List.of(
                         tq("'If I ___ more time, I would learn another language.'", List.of("have", "had", "have had", "has"), 1),
                         tq("Choose the correct passive: 'Someone cleaned the house.'", List.of("The house was cleaned.", "The house is cleaning.", "The house cleaned.", "Cleaning the house."), 0),
@@ -1294,11 +1295,11 @@ public class DataInitializer {
         postRepo.save(p4);
 
         ForumPost p5 = mkPost(students.size() > 2 ? students.get(2) : students.get(0),
-                "IELTS vs TOEFL - which one should I take?",
+                "TOEIC vs TOEFL - which one should I take?",
                 "I'm planning to study abroad and need to take an English test. " +
-                "What are the main differences between IELTS and TOEFL? " +
+                "What are the main differences between TOEIC and TOEFL? " +
                 "Which is easier for Vietnamese students?",
-                "ielts,toefl,exam-preparation,study-abroad", 145, 9, false);
+                "toeic,toefl,exam-preparation,study-abroad", 145, 9, false);
         p5.setViewCount(1203);
         postRepo.save(p5);
 
@@ -1361,14 +1362,14 @@ public class DataInitializer {
         p4.setAcceptedCommentId(c6.getId());
         postRepo.save(p4);
 
-        // Comments for Post 5 (IELTS vs TOEFL)
+        // Comments for Post 5 (TOEIC vs TOEFL)
         ForumComment c7 = mkComment(p5, teacher, "Both tests are widely accepted. Key differences:\n" +
-                "• IELTS: paper-based or computer, British/American accent, face-to-face speaking\n" +
-                "• TOEFL: fully computer-based, mainly American accent, robot speaking test\n\n" +
-                "For Vietnamese students, IELTS is often preferred because:\n" +
-                "1. Speaking is with a real person (less intimidating)\n" +
-                "2. The British accent is often more familiar from school\n" +
-                "3. More universities in Europe accept IELTS", 38, true);
+                "• TOEIC: business/work English, listening + reading (and speaking/writing separately)\n" +
+                "• TOEFL: fully computer-based, mainly American accent, academic English\n\n" +
+                "For Vietnamese students, TOEIC is often preferred because:\n" +
+                "1. It focuses on practical workplace English\n" +
+                "2. Many employers in Vietnam ask for TOEIC scores\n" +
+                "3. It is commonly used for graduation requirements", 38, true);
         commentRepo.save(c7);
         p5.setAcceptedCommentId(c7.getId());
         postRepo.save(p5);
@@ -1468,35 +1469,90 @@ public class DataInitializer {
     private void seedStories(StoryRepository storyRepo,
                             UserStoryProgressRepository progressRepo,
                             UserRepository userRepo) {
-        // Stories were already seeded by the existing DataInitializer.
-        // We just add story progress for existing students.
-        List<Story> stories = storyRepo.findAll();
+        // Seed nội dung story thật (trước đây hàm này chỉ ghi comment "đã seed" nhưng
+        // bảng stories rỗng → Story mode không có dữ liệu).
+        List<Story> stories = new ArrayList<>();
+        stories.add(buildStory(storyRepo,
+                "The Lost Cat", "A little story about finding a lost pet", "adventure", User.Level.A1, 5,
+                new Step[]{
+                        s("Tom has a small black cat. Its name is Mimi. One day, Mimi is not in the house.",
+                                "Where is Mimi?", "She is lost.", "She is sleeping.", "She is eating.", "A",
+                                "Tom looks everywhere but cannot find her."),
+                        s("Tom looks under the bed and behind the door. He calls, 'Mimi! Mimi!' But no cat comes.",
+                                "What does Tom do?", "He eats dinner.", "He looks for Mimi.", "He sleeps.", "B",
+                                "He searches the whole house."),
+                        s("Tom goes to the garden. He hears a small sound. 'Meow!' It comes from a big tree.",
+                                "Where is the sound from?", "A big tree", "A car", "A shop", "A",
+                                "The meow comes from the tree."),
+                        s("Mimi is high in the tree. She is afraid. Tom brings a ladder and climbs up.",
+                                "How does Tom reach Mimi?", "He uses a ladder.", "He runs.", "He jumps.", "A",
+                                "The ladder helps him climb."),
+                        s("Tom catches Mimi and hugs her. 'You are safe now!' They go home together happily.",
+                                "How does the story end?", "Mimi runs away.", "They go home together.", "Tom is sad.", "B",
+                                "Both are happy at home.")
+                }));
+        stories.add(buildStory(storyRepo,
+                "A Day at School", "Follow Lan through a school day", "daily life", User.Level.A1, 5,
+                new Step[]{
+                        s("Lan wakes up at six. She eats breakfast and goes to school with her mother.",
+                                "When does Lan wake up?", "At six", "At nine", "At noon", "A",
+                                "Her day starts early."),
+                        s("At school, Lan has English class first. Her teacher is very kind and funny.",
+                                "What is the first class?", "Math", "English", "Music", "B",
+                                "English comes first."),
+                        s("At lunch, Lan eats rice and fish with her friends. They laugh and talk a lot.",
+                                "What does Lan eat for lunch?", "Rice and fish", "Bread", "Pizza", "A",
+                                "She has a big lunch."),
+                        s("In the afternoon, Lan draws a picture of her family. The teacher likes it very much.",
+                                "What does Lan draw?", "A family picture", "A cat", "A car", "A",
+                                "She is good at drawing."),
+                        s("Lan goes home at five. She is tired but happy. 'What a good day!' she says.",
+                                "How does Lan feel at the end?", "Tired but happy", "Angry", "Scared", "A",
+                                "It was a good day.")
+                }));
+        stories.add(buildStory(storyRepo,
+                "The Magic Garden", "A story about a special garden", "fantasy", User.Level.A2, 5,
+                new Step[]{
+                        s("Emma finds an old key in her grandmother's house. The key is gold and very heavy.",
+                                "What does Emma find?", "An old key", "A cat", "A map", "A",
+                                "The key is a mystery."),
+                        s("The key opens a small door in the garden. Behind it, flowers glow like stars.",
+                                "What is behind the door?", "A dark room", "Glowing flowers", "A river", "B",
+                                "It is magic."),
+                        s("A tiny fairy appears. 'You have a kind heart,' she says. 'The garden is yours now.'",
+                                "Who appears?", "A fairy", "A dragon", "A king", "A",
+                                "The fairy speaks to Emma."),
+                        s("Emma takes care of the garden every day. The plants grow taller and the neighborhood becomes joyful.",
+                                "What does Emma do every day?", "She sleeps.", "She cares for the garden.", "She runs.", "B",
+                                "Her care helps everyone."),
+                        s("Years later, Emma shares the garden with all the children. It is a place full of laughter.",
+                                "What is the garden like at the end?", "Full of laughter", "Empty", "Broken", "A",
+                                "Sharing makes it special.")
+                }));
+
         List<User> students = userRepo.findByRole(User.Role.STUDENT);
-        if (stories.isEmpty() || students.isEmpty()) return;
 
-        // Student 1 completed "The Lost Cat" with 5/5 correct
-        User s1 = students.get(0);
-        UserStoryProgress sp1 = new UserStoryProgress();
-        sp1.setUserId(s1.getId());
-        sp1.setStoryId(stories.get(0).getId());
-        sp1.setCurrentStep(5);
-        sp1.setCorrectCount(5);
-        sp1.setTotalSteps(5);
-        sp1.setCompleted(true);
-        sp1.setScore(100);
-        sp1.setCompletedAt(LocalDateTime.now().minusDays(2));
-        progressRepo.save(sp1);
+        if (!students.isEmpty()) {
+            // Student 1 đã hoàn thành "The Lost Cat" 5/5
+            User s1 = students.get(0);
+            UserStoryProgress sp1 = new UserStoryProgress();
+            sp1.setUserId(s1.getId());
+            sp1.setStoryId(stories.get(0).getId());
+            sp1.setCurrentStep(5);
+            sp1.setCorrectCount(5);
+            sp1.setTotalSteps(5);
+            sp1.setCompleted(true);
+            sp1.setScore(100);
+            sp1.setCompletedAt(LocalDateTime.now().minusDays(2));
+            progressRepo.save(sp1);
+        }
 
-        // Student 2 started "A Day at School" - completed 3/5 steps
         if (students.size() > 1) {
+            // Student 2 đang học dở "A Day at School" 3/5
             User s2 = students.get(1);
             UserStoryProgress sp2 = new UserStoryProgress();
             sp2.setUserId(s2.getId());
-            sp2.setStoryId(stories.stream()
-                    .filter(s -> s.getTitle().contains("School"))
-                    .findFirst()
-                    .map(Story::getId)
-                    .orElse(stories.get(0).getId()));
+            sp2.setStoryId(stories.get(1).getId());
             sp2.setCurrentStep(3);
             sp2.setCorrectCount(2);
             sp2.setTotalSteps(5);
@@ -1506,7 +1562,41 @@ public class DataInitializer {
             progressRepo.save(sp2);
         }
 
-        log.info("  → Seeded {} story progress records", progressRepo.count());
+        log.info("  → Seeded {} stories and {} story progress records", stories.size(), progressRepo.count());
+    }
+
+    // Helper để tạo story + steps gọn gàng.
+    private record Step(String content, String question, String a, String b, String c,
+                        String correct, String explanation) {}
+
+    private static Step s(String content, String question, String a, String b, String c,
+                          String correct, String explanation) {
+        return new Step(content, question, a, b, c, correct, explanation);
+    }
+
+    private Story buildStory(StoryRepository repo, String title, String description,
+                             String category, User.Level level, int minutes, Step[] stepData) {
+        Story story = new Story();
+        story.setTitle(title);
+        story.setDescription(description);
+        story.setCategory(category);
+        story.setLevel(level);
+        story.setEstimatedMinutes(minutes);
+        story.setActive(true);
+        int order = 1;
+        for (Step st : stepData) {
+            StoryStep step = new StoryStep();
+            step.setStepOrder(order++);
+            step.setContent(st.content());
+            step.setQuestion(st.question());
+            step.setOptionA(st.a());
+            step.setOptionB(st.b());
+            step.setOptionC(st.c());
+            step.setCorrectOption(st.correct());
+            step.setExplanation(st.explanation());
+            story.addStep(step);
+        }
+        return repo.save(story);
     }
 
     // ══════════════════════════════════════════════════════════════════════════════

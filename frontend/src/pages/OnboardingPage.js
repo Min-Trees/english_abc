@@ -71,7 +71,6 @@ const FALLBACK_OPTIONS = {
   goals: [
     { code: 'COMMUNICATION', label: 'Giao tiếp tự nhiên', icon: 'message-circle' },
     { code: 'TOEIC', label: 'Luyện thi TOEIC', icon: 'briefcase' },
-    { code: 'IELTS', label: 'Luyện thi IELTS', icon: 'target' },
     { code: 'BUSINESS', label: 'Tiếng Anh công sở', icon: 'building' },
   ],
   interests: [

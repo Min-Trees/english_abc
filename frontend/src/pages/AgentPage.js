@@ -3,7 +3,7 @@ import { agentAPI, aiChatAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { Send, BookOpen, MessageCircle, Target, Volume2, Mic, MicOff, RefreshCw, CheckCircle, Sparkles, Award } from '../components/icons';
-import { IconBooks, IconBriefcase, IconBulb, IconCheck, IconCircleCheck, IconHeartHandshake, IconHourglass, IconNotes, IconRobot, IconRuler2, IconSchool, IconTrophy } from '@tabler/icons-react';
+import { IconBooks, IconBriefcase, IconBulb, IconCheck, IconCircleCheck, IconHeartHandshake, IconHourglass, IconNotes, IconRobot, IconRuler2, IconTrophy } from '@tabler/icons-react';
 
 const TABS = [
   { id: 'chat', label: "AI Tutor & Luyện nói", icon: <MessageCircle size={16} /> },
@@ -18,13 +18,6 @@ const PERSONAS = [
     icon: <IconHeartHandshake size={18} />,
     desc: 'Bạn đồng hành thân thiện luyện giao tiếp hằng ngày',
     prompt: 'You are a friendly, encouraging English conversation partner. Chat naturally, gently correct mistakes, and ask engaging follow-up questions.',
-  },
-  {
-    id: 'IELTS',
-    name: 'IELTS Examiner',
-    icon: <IconSchool size={18} />,
-    desc: 'Giám khảo IELTS chấm & phỏng vấn phong cách IELTS',
-    prompt: 'You are an experienced IELTS examiner. Ask Part 1, 2, or 3 questions, evaluate answers according to Fluency, Lexical Resource, Grammatical Range, and Pronunciation, and give estimated band scores with constructive feedback.',
   },
   {
     id: 'GRAMMAR',
@@ -111,7 +104,7 @@ function ChatTab() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: "Xin chào! Tôi là AI Tutor của ABC English. Bạn có thể luyện giao tiếp, hỏi về ngữ pháp, luyện phỏng vấn IELTS hoặc yêu cầu tôi sửa lỗi viết. Hãy bắt đầu câu chuyện nhé!",
+      content: "Xin chào! Tôi là AI Tutor của ABC English. Bạn có thể luyện giao tiếp, hỏi về ngữ pháp, luyện phỏng vấn TOEIC hoặc yêu cầu tôi sửa lỗi viết. Hãy bắt đầu câu chuyện nhé!",
       type: 'chatbot',
     },
   ]);
@@ -227,7 +220,7 @@ function ChatTab() {
       try {
         const { data } = await agentAPI.chat({
           message: promptWithPersona,
-          sessionType: activePersona.id === 'IELTS' ? 'IELTS_COACH' : 'CHATBOT',
+          sessionType: 'CHATBOT',
         });
 
         const c = data?.content || data;

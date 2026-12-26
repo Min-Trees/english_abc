@@ -1,0 +1,6 @@
+Appendix A table headings: 44 (expected 44)
+Appendix B controller headings: 0 (expected 41)
+Heading 1 chapters: ['CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI', 'CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG', 'CHƯƠNG 3. KHẢO SÁT, PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG', 'CHƯƠNG 4. XÂY DỰNG, TRIỂN KHAI VÀ KIỂM THỬ HỆ THỐNG', 'CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN', 'TÀI LIỆU THAM KHẢO', 'PHỤ LỤC']
+TOC fields: 3
+Inline shapes: 28
+Tables: 113

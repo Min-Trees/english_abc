@@ -10,7 +10,10 @@ import java.util.Optional;
 @Repository
 public interface ExerciseSubmissionRepository extends JpaRepository<ExerciseSubmission, Long> {
     List<ExerciseSubmission> findByUserIdAndExerciseIdOrderBySubmittedAtAsc(Long userId, Long exerciseId);
+
     List<ExerciseSubmission> findByUserIdOrderBySubmittedAtDesc(Long userId);
+
+    List<ExerciseSubmission> findByExerciseIdOrderBySubmittedAtDesc(Long exerciseId);
     Optional<ExerciseSubmission> findTopByUserIdAndQuestionIdOrderBySubmittedAtDesc(Long userId, Long questionId);
     boolean existsByUserIdAndExerciseId(Long userId, Long exerciseId);
 }

@@ -1,8 +1,10 @@
 package com.abcenglish.service;
 
 import com.abcenglish.entity.Lesson;
+import com.abcenglish.entity.SavedWord;
 import com.abcenglish.entity.VocabularyWord;
 import com.abcenglish.repository.LessonRepository;
+import com.abcenglish.repository.SavedWordRepository;
 import com.abcenglish.repository.VocabularyRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,6 +24,7 @@ public class VideoService {
 
     private final LessonRepository lessonRepository;
     private final VocabularyRepository vocabularyRepository;
+    private final SavedWordRepository savedWordRepository;
     private final ObjectMapper objectMapper;
 
     private static final Map<String, VocabularyWord> vocabCache = new ConcurrentHashMap<>();
@@ -81,9 +84,11 @@ public class VideoService {
             Map.entry("life", "Cuộc sống | The existence of an individual human being or animal.")
     );
 
-    public VideoService(LessonRepository lessonRepository, VocabularyRepository vocabularyRepository) {
+    public VideoService(LessonRepository lessonRepository, VocabularyRepository vocabularyRepository,
+                        SavedWordRepository savedWordRepository) {
         this.lessonRepository = lessonRepository;
         this.vocabularyRepository = vocabularyRepository;
+        this.savedWordRepository = savedWordRepository;
         this.objectMapper = new ObjectMapper();
     }
 
@@ -161,7 +166,28 @@ public class VideoService {
         );
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public boolean saveWord(Long userId, Long vocabularyId) {
+        if (userId == null || vocabularyId == null) {
+            return false;
+        }
+        if (savedWordRepository.existsByUserIdAndVocabularyId(userId, vocabularyId)) {
+            return true;
+        }
+        VocabularyWord vocab = vocabularyRepository.findById(vocabularyId).orElse(null);
+        if (vocab == null) {
+            return false;
+        }
+        SavedWord savedWord = new SavedWord();
+        savedWord.setUserId(userId);
+        savedWord.setVocabularyId(vocabularyId);
+        savedWord.setWord(vocab.getWord());
+        savedWord.setTranslation(vocab.getTranslation());
+        savedWord.setPronunciation(vocab.getPronunciation());
+        savedWord.setLevel(vocab.getLevel() != null ? vocab.getLevel().name() : null);
+        savedWord.setSavedAt(java.time.LocalDateTime.now());
+        savedWord.setLastReviewedAt(java.time.LocalDateTime.now());
+        savedWordRepository.save(savedWord);
         return true;
     }
 

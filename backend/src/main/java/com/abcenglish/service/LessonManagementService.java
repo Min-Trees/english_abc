@@ -447,12 +447,13 @@ public class LessonManagementService {
 
     private boolean checkAnswer(MiniTestQuestion q, String userAnswer) {
         if (q.getCorrectAnswer() == null || userAnswer == null) return false;
+        if (q.getType() == MiniTestQuestion.QuestionType.MULTIPLE_CHOICE) {
+            // UI gửi nội dung lựa chọn; đáp án có thể lưu dạng chỉ số / chữ cái / nội dung
+            return com.abcenglish.util.AnswerMatcher.matches(
+                    userAnswer, q.getCorrectAnswer(), q.getOptions());
+        }
         String correct = q.getCorrectAnswer().trim().toLowerCase();
         String given = userAnswer.trim().toLowerCase();
-        if (q.getType() == MiniTestQuestion.QuestionType.DRAG_DROP ||
-                q.getType() == MiniTestQuestion.QuestionType.MULTIPLE_CHOICE) {
-            return correct.equals(given);
-        }
         return correct.equals(given);
     }
 

@@ -159,7 +159,8 @@ public class FlashcardService {
 
     private boolean isDue(SavedWord word) {
         if (word.getNextReviewDate() == null) {
-            return word.getReviewCount() == 0 || true;
+            // Thẻ mới (chưa ôn lần nào) coi như đến hạn; thẻ đã ôn nhưng thiếu ngày thì không đoán bừa.
+            return word.getReviewCount() == 0;
         }
         return !word.getNextReviewDate().isAfter(LocalDate.now());
     }

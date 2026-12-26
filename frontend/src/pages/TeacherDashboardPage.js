@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { courseManagementAPI, lessonManagementAPI, mentorAPI } from '../api/api';
+import { courseManagementAPI, lessonManagementAPI, mentorAPI, teacherAPI } from '../api/api';
 import { toast } from 'react-toastify';
 import {
   BookOpen, Plus, Wand2, CheckCircle, XCircle, FileText, Eye, Save,
@@ -54,6 +54,11 @@ export default function TeacherDashboardPage() {
   const [generatedQuestions, setGeneratedQuestions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
+
+  // Submissions của học viên (theo bài tập được chọn)
+  const [submissionsExerciseId, setSubmissionsExerciseId] = useState(null);
+  const [submissions, setSubmissions] = useState([]);
+  const [loadingSubmissions, setLoadingSubmissions] = useState(false);
 
   // Stats
   const [stats, setStats] = useState({ totalCourses: 0, totalLessons: 0, totalExercises: 0, totalStudents: 0 });
@@ -109,8 +114,21 @@ export default function TeacherDashboardPage() {
     } catch {}
   };
 
-  const fetchMentorData = async () => {
+  const fetchSubmissions = async (exerciseId) => {
+    setSubmissionsExerciseId(exerciseId);
+    setLoadingSubmissions(true);
     try {
+      const res = await teacherAPI.getExerciseSubmissions(exerciseId);
+      setSubmissions(Array.isArray(res.data) ? res.data : []);
+    } catch (e) {
+      setSubmissions([]);
+      toast.error('Không tải được bài nộp của học viên');
+    } finally {
+      setLoadingSubmissions(false);
+    }
+  };
+
+  const fetchMentorData = async () => {    try {
       const res = await mentorAPI.getStudents();
       setMentorStudents(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
@@ -841,7 +859,7 @@ export default function TeacherDashboardPage() {
                   className="clay-input"
                   value={assignForm.learningGoal}
                   onChange={e => setAssignForm(p => ({ ...p, learningGoal: e.target.value }))}
-                  placeholder="VD: Luyện giao tiếp thuyết trình, chuẩn bị phỏng vấn IELTS..."
+                  placeholder="VD: Luyện giao tiếp thuyết trình, chuẩn bị phỏng vấn TOEIC..."
                 />
               </div>
 
@@ -946,6 +964,65 @@ export default function TeacherDashboardPage() {
                   }}>
                     {ex.active ? <><IconCheck size={16} /> Đã duyệt</> : <><IconHourglass size={16} /> Chờ duyệt</>}
                   </span>
+                  <button
+                    onClick={() => fetchSubmissions(ex.id)}
+                    style={{
+                      padding: '6px 12px', borderRadius: 8, border: '1.5px solid #2563eb',
+                      background: 'white', color: '#2563eb', fontWeight: 700, fontSize: '0.78rem',
+                      cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0,
+                    }}>
+                    <IconClipboardText size={14} /> Bài nộp
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {submissionsExerciseId && (
+        <div className="clay-card" style={{ padding: 24, marginTop: 20 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+            <h3 style={{ fontWeight: 800, color: '#1a202c', margin: 0 }}>
+              Bài nộp của học viên ({submissions.length})
+            </h3>
+            <button
+              onClick={() => { setSubmissionsExerciseId(null); setSubmissions([]); }}
+              style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', fontWeight: 700 }}>
+              Đóng
+            </button>
+          </div>
+          {loadingSubmissions ? (
+            <p style={{ color: '#94a3b8', fontWeight: 600 }}>Đang tải...</p>
+          ) : submissions.length === 0 ? (
+            <p style={{ color: '#94a3b8', fontWeight: 600 }}>Chưa có học viên nào nộp bài cho bài tập này.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {submissions.map(s => (
+                <div key={s.id} style={{
+                  padding: '12px 16px', borderRadius: 12, background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+                    <span style={{ fontWeight: 700, color: '#1a202c' }}>{s.studentName}</span>
+                    <span style={{
+                      padding: '2px 10px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700,
+                      background: s.correct ? '#2563EB22' : '#fee2e2',
+                      color: s.correct ? '#15803d' : '#b91c1c',
+                    }}>
+                      {s.aiScore != null ? `${s.aiScore}/10` : (s.correct ? 'Đúng' : 'Sai')}
+                    </span>
+                  </div>
+                  {s.userAnswer && (
+                    <div style={{ fontSize: '0.82rem', color: '#4a5568' }}>
+                      <strong>Trả lời:</strong> {s.userAnswer}
+                    </div>
+                  )}
+                  {s.aiFeedback && (
+                    <div style={{ fontSize: '0.82rem', color: '#718096', marginTop: 4 }}>
+                      <strong>Nhận xét AI:</strong> {s.aiFeedback}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

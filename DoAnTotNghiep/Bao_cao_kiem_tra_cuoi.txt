@@ -1,0 +1,96 @@
+DANH SÁCH BÁO CÁO – KIỂM TRA LẦN CUỐI (ABC English)
+=====================================================
+
+1. FILE ĐẦU VÀO – TÌNH TRẠNG
+-----------------------------------------------------
+- BaoCaoDoAnTotNghiep.md: có (2.640 dòng), dùng làm nguồn sự thật chính.
+- Mẫu báo cáo của trường / quy định trình bày: KHÔNG có file PDF mẫu trong repo.
+  Thông tin bố cục được lấy từ DoAnTotNghiep/analysis/01_PhanTichBaoCaoMau.md
+  (phân tích mẫu đã có sẵn) + quy định trong prompt. Không tự điền thông tin trường.
+- Mã nguồn backend/frontend: có, đã đối chiếu số liệu/trạng thái.
+- Ảnh chụp giao diện Hình 4.3–4.10: CÓ SẴN 18 file PNG trong
+  DoAnTotNghiep/screenshots/ (không thiếu; đã chèn hết vào Word).
+
+2. ĐIỂM MÂU THUẬN / KHÁC BIỆT GIỮA .md VÀ MÃ NGUỒN (KHÔNG TỰ SỬA)
+-----------------------------------------------------
+(a) Số Controller / Service:
+    .md ghi 41 Controller / 39 Service (270 endpoint).
+    Mã nguồn hiện có 42 Controller / 40 Service (kể cả OnboardingController,
+    GoogleAuthService được thêm sau). Giữ nguyên số liệu của .md trong báo cáo
+    và trong hình; chỉ ghi chú trong file này để bạn kiểm tra lại.
+
+(b) Cổng triển khai Docker:
+    .md mục 4.1.2 ghi Frontend proxy dev :3001, Backend :8085, Nginx :80.
+    docker-compose.yml hiện ánh xạ "3000:80" và backend "8080:8080";
+    frontend/nginx.conf proxy_pass http://backend:8080/api/.
+    Hình 4.1 thể hiện CẢ HAI chế độ (dev local / Docker) và có ghi chú nguồn
+    thực tế ngay trong hình; KHÔNG tự đổi số liệu trong báo cáo.
+
+(c) Mô hình AI: qwen/qwen3.8-27b và whisper-large-v3-turbo khớp
+    application.properties. OK.
+
+(d) blocked/permitAll, fallback userId=1, VARCHAR(255): giữ nguyên theo .md,
+    không sửa (đây là nội dung có chủ đích của báo cáo).
+
+(e) UC-01…UC-16: .md có đúng 16 bảng đặc tả (Bảng 3.3–3.18). OK.
+    Hình 3.1–3.3 dùng nhóm chức năng, không vẽ 16 elip riêng lẻ để tránh quá tải
+    nhưng vẫn bao phủ đủ UC.
+
+(f) 44 bảng CSDL: .md có 44 mục A.1–A.44; mã nguồn có 44 Entity. OK.
+    515 cột: tổng hợp theo Phụ lục A, không tự cập nhật.
+
+(g) Số liệu 11.085 từ / 113 bài học / 27 bài tập / 1.079 câu hỏi:
+    nhất quán giữa Chương 1, Chương 4, Chương 5 và Phụ lục A. OK.
+
+(h) 6 trạng thái TestSession khớp enum TestStatus trong mã nguồn. OK.
+
+3. HÌNH BỔ SUNG ĐỀ XUẤT – QUYẾT ĐỊNH
+-----------------------------------------------------
+Theo yêu cầu "chỉ vẽ khi có căn cứ trong .md hoặc mã nguồn", tôi KIỂM TRA thấy:
+- OTP (BR-04), Placement Test (UC-03/Bảng 3.5): có căn cứ rõ ràng.
+- Phân rã chức năng 4 tác nhân: đã có Hình 3.1–3.3 bao phủ; không cần hình mới.
+Tuy nhiên đề bài yêu cầu "giữ nguyên số hình như trong .md", nên tôi KHÔNG thêm
+hình mới làm thay đổi đánh số. Nếu bạn muốn bổ sung, đề xuất đánh số tiếp:
+    Hình 3.16 (sequence OTP), Hình 3.17 (activity Placement Test),
+    Hình 3.18 (functional decomposition). Cần sự đồng ý của bạn trước khi thêm.
+
+4. CÁC GIẢ ĐỊNH KHI VẼ SƠ ĐỒ
+-----------------------------------------------------
+- Không tự suy đoán include/extend trong Use Case; chỉ vẽ association actor–usecase.
+- ERD: đường đứt nét = liên kết logic theo ID; đường liền = FK vật lý.
+  Chỉ story_steps.story_id -> stories.id được xác nhận là FK vật lý.
+- Sequence diagram: activation box dùng để biểu thị phương thức đang thực thi,
+  không có nghĩa là luồng đồng bộ (các bước gọi Groq là WebClient bất đồng bộ).
+- Hình 3.13 gộp 2 nội dung như tên hình trong .md; không tách thành 2 hình mới.
+- Nhãn trong SVG dùng từ khóa tiếng Anh, căn cứ từ .md + tên lớp/API trong mã nguồn.
+
+5. KIỂM TRA CHẤT LƯỢNG ĐÃ THỰC HIỆN
+-----------------------------------------------------
+SVG/PNG:
+- 17/17 SVG vẽ lại từ đầu (không dùng file cũ do đã có caption nhúng, font Segoe UI,
+  nhãn tiếng Việt dài và bị chồng lấn/đè chữ ở Hình 3.8 & 3.15).
+- 17/17 PNG render 300 dpi.
+- QC code: 0 lỗi tràn khung, 0 lỗi chồng lấn text, 0 caption bị nhúng trong ảnh.
+- File: DoAnTotNghiep/svg/, DoAnTotNghiep/png/, Chu_thich_hinh.txt.
+
+Word/PDF:
+- 165 trang PDF; 0 trang trống, 0 trang chỉ có số trang, 0 từ tràn lề.
+- A4, lề trái 3 / phải 2 / trên 2,5 / dưới 2,5 cm; Times New Roman 13,
+  Consolas 11 cho mã/endpoint, Cambria Math cho công thức.
+- 25 caption Hình (3.1–3.15, 4.1–4.10) + 26 caption Bảng (1.1, 2.1–2.2,
+  3.1–3.19, 4.1–4.3, 5.1) – khớp Danh mục trong .md.
+- 3 trường TOC tự động (Mục lục, Danh mục bảng, Danh mục hình) + PAGE field
+  ở section đầu (La Mã) và thân chính (Ả Rập).
+- 44 bảng Phụ lục A, 41 Controller Phụ lục B có đủ.
+- 16 placeholder [BỔ SUNG SAU] được tô vàng, giữ nguyên.
+
+6. VIỆC BẠN CẦN KIỂM TRA / CUNG CẤP THÊM
+-----------------------------------------------------
+- Cập nhật trường trong Word khi mở file: Ctrl+A -> F9 (hoặc chuột phải từng
+  danh mục -> Update Field) để Mục lục/Danh mục bảng/hình lấy số trang mới nhất.
+- Điền các placeholder [BỔ SUNG SAU] (tên trường/khoa, SV, GVHD, địa danh, ngày).
+- Quyết định có thêm 3 hình bổ sung (OTP / Placement / phân rã chức năng) hay không.
+- Đối chiếu lại 41/39 với 42/40 Controller/Service và cổng Docker 8080/3000
+  nếu muốn báo cáo phản ánh đúng mã nguồn hiện hành.
+- Nếu có quy định trình bày chính thức của trường, cung cấp để áp dụng thay thế
+  các định dạng mặc định đã dùng.

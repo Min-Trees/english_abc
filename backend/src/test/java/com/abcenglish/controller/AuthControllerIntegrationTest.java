@@ -189,7 +189,7 @@ class AuthControllerIntegrationTest {
                 .content(objectMapper.writeValueAsString(loginReq)))
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.success").value(false))
-            .andExpect(jsonPath("$.message").value("Invalid username or password"));
+            .andExpect(jsonPath("$.message").value("Tên đăng nhập/email hoặc mật khẩu không đúng"));
     }
 
     @Test
@@ -203,7 +203,7 @@ class AuthControllerIntegrationTest {
                 .content(objectMapper.writeValueAsString(loginReq)))
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.success").value(false))
-            .andExpect(jsonPath("$.message").value("Invalid username or password"));
+            .andExpect(jsonPath("$.message").value("Tên đăng nhập/email hoặc mật khẩu không đúng"));
     }
 
     // ─── Token Validation Tests ───────────────────────────────────────────────

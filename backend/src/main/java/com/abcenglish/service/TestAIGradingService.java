@@ -431,7 +431,8 @@ public class TestAIGradingService {
 
     private AIGradingResponse createFallbackResponse(String userAnswer, String question, Double maxScore) {
         AIGradingResponse response = new AIGradingResponse();
-        double score = maxScore != null ? maxScore * 0.6 : 6.0;
+        // AI không khả dụng: không tự cho điểm, đánh dấu chờ chấm tay
+        double score = 0.0;
         response.setScore(score);
         response.setMaxScore(maxScore != null ? maxScore : 10.0);
         response.setPercentage(Math.round(score / (maxScore != null ? maxScore : 10.0) * 100));

@@ -17,6 +17,8 @@ public class TeacherContentService {
     private final ExerciseRepository exerciseRepository;
     private final ExerciseQuestionRepository questionRepository;
     private final CourseRepository courseRepository;
+    private final ExerciseSubmissionRepository submissionRepository;
+    private final UserRepository userRepository;
     private final AIService aiService;
     private final ObjectMapper objectMapper;
 
@@ -24,11 +26,15 @@ public class TeacherContentService {
                                 ExerciseRepository exerciseRepository,
                                 ExerciseQuestionRepository questionRepository,
                                 CourseRepository courseRepository,
+                                ExerciseSubmissionRepository submissionRepository,
+                                UserRepository userRepository,
                                 AIService aiService) {
         this.lessonRepository = lessonRepository;
         this.exerciseRepository = exerciseRepository;
         this.questionRepository = questionRepository;
         this.courseRepository = courseRepository;
+        this.submissionRepository = submissionRepository;
+        this.userRepository = userRepository;
         this.aiService = aiService;
         this.objectMapper = new ObjectMapper();
     }
@@ -190,9 +196,33 @@ public class TeacherContentService {
     // ─── Student Submissions ──────────────────────────────────────────────────
 
     public List<Map<String, Object>> getStudentSubmissions(Long exerciseId) {
-        List<ExerciseQuestion> questions = questionRepository.findByExerciseIdOrderByOrderIndexAsc(exerciseId);
-        // This would need a submission-tracking query; using quiz results as proxy
-        return List.of();
+        List<ExerciseSubmission> submissions = submissionRepository
+                .findByExerciseIdOrderBySubmittedAtDesc(exerciseId);
+
+        Map<Long, String> userNames = new HashMap<>();
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (ExerciseSubmission s : submissions) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("id", s.getId());
+            item.put("userId", s.getUserId());
+            item.put("studentName", userNames.computeIfAbsent(s.getUserId(), uid ->
+                    userRepository.findById(uid)
+                            .map(u -> u.getFullName() != null ? u.getFullName() : u.getUsername())
+                            .orElse("Học viên #" + uid)));
+            item.put("exerciseId", s.getExerciseId());
+            item.put("questionId", s.getQuestionId());
+            item.put("questionType", s.getQuestionType());
+            item.put("userAnswer", s.getUserAnswer() != null ? s.getUserAnswer() : s.getUserEssayAnswer());
+            item.put("correctAnswer", s.getCorrectAnswer());
+            item.put("correct", s.isCorrect());
+            item.put("aiScore", s.getAiScore());
+            item.put("aiFeedback", s.getAiFeedback());
+            item.put("pointsEarned", s.getPointsEarned());
+            item.put("maxPoints", s.getMaxPoints());
+            item.put("submittedAt", s.getSubmittedAt());
+            result.add(item);
+        }
+        return result;
     }
 
     public List<Map<String, Object>> getPendingApprovals(Long teacherId) {

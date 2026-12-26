@@ -474,7 +474,6 @@ export default function ProfilePage() {
                   onChange={e => setGoals(g => ({ ...g, targetGoal: e.target.value }))}
                 >
                   <option value="COMMUNICATION">Giao tiếp hằng ngày</option>
-                  <option value="IELTS">IELTS</option>
                   <option value="TOEIC">TOEIC</option>
                   <option value="BUSINESS">Tiếng Anh doanh nghiệp</option>
                   <option value="ACADEMIC">Tiếng Anh học thuật</option>

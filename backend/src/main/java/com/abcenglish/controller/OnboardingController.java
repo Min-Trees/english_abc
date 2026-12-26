@@ -60,7 +60,7 @@ public class OnboardingController {
 
         result.put("purposes", List.of(
                 Map.of("code", "WORK", "label", "Công việc", "description", "Email, họp, thuyết trình với đối tác", "icon", "briefcase"),
-                Map.of("code", "EXAM", "label", "Thi cử", "description", "TOEIC, IELTS, chứng chỉ tốt nghiệp", "icon", "target"),
+                Map.of("code", "EXAM", "label", "Thi cử", "description", "TOEIC, chứng chỉ tốt nghiệp", "icon", "target"),
                 Map.of("code", "STUDY", "label", "Học tập", "description", "Đại học, du học, nghiên cứu tài liệu", "icon", "school"),
                 Map.of("code", "TRAVEL", "label", "Du lịch", "description", "Giao tiếp khi đi du lịch, hỏi đường, đặt phòng", "icon", "plane"),
                 Map.of("code", "DAILY", "label", "Giao tiếp hằng ngày", "description", "Xem phim, đọc tin, trò chuyện tự tin hơn", "icon", "message")
@@ -69,7 +69,6 @@ public class OnboardingController {
         result.put("goals", List.of(
                 Map.of("code", "COMMUNICATION", "label", "Giao tiếp tự nhiên", "icon", "message-circle"),
                 Map.of("code", "TOEIC", "label", "Luyện thi TOEIC", "icon", "briefcase"),
-                Map.of("code", "IELTS", "label", "Luyện thi IELTS", "icon", "target"),
                 Map.of("code", "BUSINESS", "label", "Tiếng Anh công sở", "icon", "building")
         ));
 

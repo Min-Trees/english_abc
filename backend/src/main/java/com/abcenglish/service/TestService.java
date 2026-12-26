@@ -164,7 +164,14 @@ public class TestService {
             String key = "q_" + i;
             String userAnswer = answers.containsKey(key) ? String.valueOf(answers.get(key)) : "";
             String correctAnswer = q.get("correctAnswer") != null ? String.valueOf(q.get("correctAnswer")) : "";
-            boolean isCorrect = userAnswer.trim().equalsIgnoreCase(correctAnswer);
+            Object optionsObj = q.get("options");
+            List<String> options = new ArrayList<>();
+            if (optionsObj instanceof List<?> rawList) {
+                for (Object o : rawList) options.add(String.valueOf(o));
+            }
+            // Đáp án có thể được lưu dạng chỉ số ("0"/"1"), chữ cái ("A"/"B") hoặc nội dung option,
+            // trong khi frontend có thể gửi bất kỳ dạng nào trong số đó.
+            boolean isCorrect = com.abcenglish.util.AnswerMatcher.matches(userAnswer, correctAnswer, options);
 
             if (isCorrect) correctAnswers++;
 
@@ -226,7 +233,7 @@ public class TestService {
         response.put("passed", result.getScore() >= test.getPassingScore());
         response.put("passingScore", test.getPassingScore());
         response.put("maxScore", test.getMaxScore());
-        response.put("xpEarned", (int) result.getScore() * 10);
+        response.put("xpEarned", (int) (result.getScore() * 10));
         response.put("completedAt", result.getCompletedAt() != null ? result.getCompletedAt().toString() : null);
 
         String feedback;

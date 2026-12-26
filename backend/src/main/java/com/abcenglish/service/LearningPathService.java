@@ -1,11 +1,13 @@
 package com.abcenglish.service;
 
 import com.abcenglish.entity.Exercise;
+import com.abcenglish.entity.QuizResult;
 import com.abcenglish.entity.User;
 import com.abcenglish.entity.UserLearningProfile;
 import com.abcenglish.entity.UserProgress;
 import com.abcenglish.repository.CourseRepository;
 import com.abcenglish.repository.ExerciseRepository;
+import com.abcenglish.repository.QuizResultRepository;
 import com.abcenglish.repository.UserLearningProfileRepository;
 import com.abcenglish.repository.UserProgressRepository;
 import com.abcenglish.repository.UserRepository;
@@ -39,6 +41,7 @@ public class LearningPathService {
     private final UserLearningProfileRepository profileRepository;
     private final ExerciseRepository exerciseRepository;
     private final CourseRepository courseRepository;
+    private final QuizResultRepository quizResultRepository;
     private final AnalyticsService analyticsService;
     private final GamificationService gamificationService;
 
@@ -47,6 +50,7 @@ public class LearningPathService {
                                UserLearningProfileRepository profileRepository,
                                ExerciseRepository exerciseRepository,
                                CourseRepository courseRepository,
+                               QuizResultRepository quizResultRepository,
                                AnalyticsService analyticsService,
                                GamificationService gamificationService) {
         this.userRepository = userRepository;
@@ -54,6 +58,7 @@ public class LearningPathService {
         this.profileRepository = profileRepository;
         this.exerciseRepository = exerciseRepository;
         this.courseRepository = courseRepository;
+        this.quizResultRepository = quizResultRepository;
         this.analyticsService = analyticsService;
         this.gamificationService = gamificationService;
     }
@@ -121,25 +126,118 @@ public class LearningPathService {
     @Transactional
     public Map<String, Object> startItem(Long userId, String itemId) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("success", true);
         result.put("itemId", itemId);
-        result.put("status", "IN_PROGRESS");
+
+        if (userId == null) {
+            result.put("success", false);
+            result.put("message", "Cần đăng nhập để bắt đầu mục lộ trình");
+            return result;
+        }
+
+        Long lessonId = parseItemId(itemId);
+        if (lessonId == null) {
+            result.put("success", false);
+            result.put("message", "Mục lộ trình không hợp lệ");
+            return result;
+        }
+
+        // Ghi nhận (hoặc cập nhật) thời điểm truy cập gần nhất cho bài học này
+        UserProgress progress = userProgressRepository.findByUserIdAndLessonId(userId, lessonId)
+                .orElseGet(() -> {
+                    UserProgress p = new UserProgress();
+                    p.setUserId(userId);
+                    p.setLessonId(lessonId);
+                    return p;
+                });
+        progress.setLastAccessedAt(java.time.LocalDateTime.now());
+        userProgressRepository.save(progress);
+
+        result.put("success", true);
+        result.put("status", progress.isCompleted() ? "COMPLETED" : "IN_PROGRESS");
+        result.put("lessonId", lessonId);
         result.put("message", "Đã bắt đầu mục lộ trình");
         return result;
     }
 
     /**
-     * Đánh dấu hoàn thành một mục trong lộ trình.
+     * Đánh dấu hoàn thành một mục trong lộ trình (ghi nhận tiến độ).
      */
     @Transactional
     public Map<String, Object> completeItem(Long userId, String itemId) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("success", true);
         result.put("itemId", itemId);
+
+        if (userId == null) {
+            result.put("success", false);
+            result.put("message", "Cần đăng nhập để hoàn thành mục lộ trình");
+            return result;
+        }
+
+        Long lessonId = parseItemId(itemId);
+        if (lessonId == null) {
+            result.put("success", false);
+            result.put("message", "Mục lộ trình không hợp lệ");
+            return result;
+        }
+
+        UserProgress progress = userProgressRepository.findByUserIdAndLessonId(userId, lessonId)
+                .orElseGet(() -> {
+                    UserProgress p = new UserProgress();
+                    p.setUserId(userId);
+                    p.setLessonId(lessonId);
+                    return p;
+                });
+
+        boolean alreadyCompleted = progress.isCompleted();
+        progress.setCompleted(true);
+        if (!alreadyCompleted) {
+            progress.setCompletedAt(java.time.LocalDateTime.now());
+        }
+        progress.setLastAccessedAt(java.time.LocalDateTime.now());
+        userProgressRepository.save(progress);
+
+        // Ghi nhận lượt hoàn thành vào kết quả học tập để tính XP/streak/analytics
+        if (!alreadyCompleted) {
+            QuizResult quizResult = new QuizResult();
+            quizResult.setUserId(userId);
+            quizResult.setLessonId(lessonId);
+            quizResult.setTotalQuestions(1);
+            quizResult.setCorrectAnswers(1);
+            quizResult.setScore(10.0);
+            quizResult.setQuizType("LEARNING_PATH");
+            quizResultRepository.save(quizResult);
+
+            try {
+                gamificationService.checkAndAwardBadges(userId);
+            } catch (Exception e) {
+                log.warn("Could not award badges for user {}: {}", userId, e.getMessage());
+            }
+        }
+
+        result.put("success", true);
         result.put("status", "COMPLETED");
-        result.put("completedAt", java.time.LocalDateTime.now().toString());
-        result.put("message", "Đã hoàn thành mục lộ trình");
+        result.put("lessonId", lessonId);
+        result.put("completedAt", progress.getCompletedAt() != null
+                ? progress.getCompletedAt().toString() : java.time.LocalDateTime.now().toString());
+        result.put("message", alreadyCompleted
+                ? "Mục lộ trình đã hoàn thành trước đó"
+                : "Đã hoàn thành mục lộ trình");
         return result;
+    }
+
+    /**
+     * itemId có dạng "<lessonId>" hoặc "weak-<n>" / "path-<lessonId>"; chỉ các mục
+     * gắn với bài học thật mới có thể ghi nhận tiến độ.
+     */
+    private Long parseItemId(String itemId) {
+        if (itemId == null || itemId.isBlank()) return null;
+        String digits = itemId.replaceAll("\\D+", "");
+        if (digits.isEmpty()) return null;
+        try {
+            return Long.parseLong(digits);
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     // ── helpers ────────────────────────────────────────────────────────

@@ -1,0 +1,36 @@
+
+### Hinh3.1 Use case tong quat.svg OK  texts=23 viewBox=1160x690
+
+### Hinh3.10 Hoat dong AI cham diem.svg OK  texts=16 viewBox=1240x820
+
+### Hinh3.11 Tuan tu thi va cham AI.svg OK  texts=18 viewBox=1280x740
+
+### Hinh3.12 Tuan tu Flashcard SM-2.svg OK  texts=15 viewBox=1220x700
+
+### Hinh3.13 SM-2 va trang thai TestSession.svg OK  texts=28 viewBox=1320x760
+
+### Hinh3.14 ERD ngu dung ca nhan hoa.svg OK  texts=84 viewBox=1360x860
+
+### Hinh3.15 ERD hoc lieu thi.svg OK  texts=122 viewBox=1360x880
+
+### Hinh3.2 Use case phan ra hoc vien AI.svg OK  texts=23 viewBox=1160x700
+
+### Hinh3.3 Use case phan ra giao vien admin.svg OK  texts=18 viewBox=1180x690
+
+### Hinh3.4 Kien truc tong the 3 tang.svg OK  texts=12 viewBox=1160x700
+
+### Hinh3.5 Kien truc phan lop Backend.svg OK  texts=17 viewBox=1220x730
+
+### Hinh3.6 Kien truc Frontend Mobile-First.svg OK  texts=20 viewBox=1220x720
+
+### Hinh3.7 Luong xac thuc JWT.svg OK  texts=14 viewBox=1180x720
+
+### Hinh3.8 So do lop mien thuc the.svg OK  texts=38 viewBox=1340x800
+
+### Hinh3.9 Hoat dong ca nhan hoa.svg OK  texts=17 viewBox=1240x760
+
+### Hinh4.1 Trien khai Docker Nginx.svg OK  texts=12 viewBox=1240x740
+
+### Hinh4.2 Cau hinh moi truong profile.svg OK  texts=13 viewBox=1240x700
+
+TOTAL ISSUES: 0

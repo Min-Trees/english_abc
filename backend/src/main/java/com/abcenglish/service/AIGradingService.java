@@ -64,13 +64,14 @@ public class AIGradingService {
             String response = callAI(prompt);
 
             if (response == null || response.startsWith("AI_ERROR:")) {
-                return GradingResult.create(7.0, "AI grading unavailable. Response recorded.");
+                // AI không khả dụng: không tự cho điểm, đánh dấu chờ chấm tay
+                return GradingResult.create(0.0, "AI grading unavailable. Response recorded for manual review.");
             }
 
             return parseGradingResponse(response, max);
         } catch (Exception e) {
             log.error("Error grading essay: {}", e.getMessage());
-            return GradingResult.create(7.0, "Error grading essay. Response recorded.");
+            return GradingResult.create(0.0, "Error grading essay. Response recorded for manual review.");
         }
     }
 
@@ -80,13 +81,13 @@ public class AIGradingService {
             String response = callAI(prompt);
 
             if (response == null || response.startsWith("AI_ERROR:")) {
-                return GradingResult.create(6.0, "AI grading unavailable. Manual review pending.");
+                return GradingResult.create(0.0, "AI grading unavailable. Manual review pending.");
             }
 
             return parseGradingResponse(response, 10.0);
         } catch (Exception e) {
             log.error("Error grading translation: {}", e.getMessage());
-            return GradingResult.create(6.0, "Translation recorded. Manual review pending.");
+            return GradingResult.create(0.0, "Translation recorded. Manual review pending.");
         }
     }
 
@@ -98,13 +99,13 @@ public class AIGradingService {
             String response = callAI(aiPrompt);
 
             if (response == null || response.startsWith("AI_ERROR:")) {
-                return GradingResult.create(max * 0.7, "AI grading unavailable. Your response has been recorded.");
+                return GradingResult.create(0.0, "AI grading unavailable. Your response has been recorded for manual review.");
             }
 
             return parseGradingResponse(response, max);
         } catch (Exception e) {
             log.error("Error grading speaking: {}", e.getMessage());
-            return GradingResult.create(7.0, "Speaking response recorded. Manual review pending.");
+            return GradingResult.create(0.0, "Speaking response recorded. Manual review pending.");
         }
     }
 
@@ -278,7 +279,7 @@ public class AIGradingService {
 
         } catch (Exception e) {
             log.error("Failed to parse grading response: {}", e.getMessage());
-            return GradingResult.create(maxScore * 0.7, "Parse error. Response recorded.");
+            return GradingResult.create(0.0, "Parse error. Response recorded for manual review.");
         }
     }
 

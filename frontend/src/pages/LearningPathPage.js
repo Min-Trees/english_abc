@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { Map, CheckCircle, Circle, ChevronRight, Target, Zap } from '../components/icons';
 import { PageHeader, LoadingState, EmptyState } from '../components/ui';
-import { IconMap, IconStopwatch } from '@tabler/icons-react';
+import { IconMap, IconStopwatch, IconCheck } from '@tabler/icons-react';
 
 const PRIORITY_COLOR = { HIGH: '#dc2626', MEDIUM: '#2563eb', LOW: '#2563EB' };
 
@@ -12,6 +12,8 @@ export default function LearningPathPage() {
   const { user } = useAuth();
   const [path, setPath] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [itemStatus, setItemStatus] = useState({});
+  const [processingItem, setProcessingItem] = useState(null);
 
   useEffect(() => {
     learningPathAPI.getPath()
@@ -22,6 +24,22 @@ export default function LearningPathPage() {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const handleItemAction = async (itemId, action) => {
+    if (!user) return;
+    setProcessingItem(itemId);
+    try {
+      const res = action === 'complete'
+        ? await learningPathAPI.completeItem(itemId)
+        : await learningPathAPI.startItem(itemId);
+      const status = res.data?.status || (action === 'complete' ? 'COMPLETED' : 'IN_PROGRESS');
+      setItemStatus(prev => ({ ...prev, [itemId]: status }));
+    } catch (err) {
+      console.error('Error updating learning path item:', err);
+    } finally {
+      setProcessingItem(null);
+    }
+  };
 
   if (loading) {
     return (
@@ -117,26 +135,46 @@ export default function LearningPathPage() {
             <Zap size={20} color="#2563eb" /> Bài tập gợi ý
           </h3>
           <div className="grid-auto">
-            {path.suggestedExercises.map((ex, i) => (
-              <Link key={i} to="/exercises" style={{ textDecoration: 'none' }}>
-                <div className="clay-card" style={{ padding: 20, cursor: 'pointer' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                    <span style={{
-                      padding: '3px 10px', borderRadius: 8,
-                      background: PRIORITY_COLOR[ex.priority] + '22',
-                      color: PRIORITY_COLOR[ex.priority],
-                      fontWeight: 800, fontSize: '0.72rem',
-                    }}>{ex.priority}</span>
-                    <span style={{ fontWeight: 700, fontSize: '0.75rem', color: '#718096' }}>{ex.level}</span>
-                  </div>
-                  <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 6 }}>{ex.skill}</div>
-                  <p style={{ color: '#718096', fontWeight: 600, fontSize: '0.82rem', margin: 0, lineHeight: 1.5 }}>{ex.description}</p>
-                  <div style={{ marginTop: 12, color: '#2563EB', fontWeight: 800, fontSize: '0.85rem' }}>
-                    Luyện ngay <ChevronRight size={14} />
-                  </div>
+            {path.suggestedExercises.map((ex, i) => {
+              const itemId = String(ex.id);
+              const status = itemStatus[itemId];
+              const busy = processingItem === itemId;
+              return (
+              <div key={i} className="clay-card" style={{ padding: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+                  <span style={{
+                    padding: '3px 10px', borderRadius: 8,
+                    background: PRIORITY_COLOR[ex.priority] + '22',
+                    color: PRIORITY_COLOR[ex.priority],
+                    fontWeight: 800, fontSize: '0.72rem',
+                  }}>{ex.priority}</span>
+                  <span style={{ fontWeight: 700, fontSize: '0.75rem', color: '#718096' }}>{ex.level}</span>
                 </div>
-              </Link>
-            ))}
+                <div style={{ fontWeight: 800, color: '#1a202c', marginBottom: 6 }}>{ex.skill}</div>
+                <p style={{ color: '#718096', fontWeight: 600, fontSize: '0.82rem', margin: 0, lineHeight: 1.5 }}>{ex.description}</p>
+                <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <Link to="/exercises" style={{ textDecoration: 'none', color: '#2563EB', fontWeight: 800, fontSize: '0.85rem' }}>
+                    Luyện ngay <ChevronRight size={14} />
+                  </Link>
+                  <button
+                    disabled={busy || status === 'COMPLETED'}
+                    onClick={() => handleItemAction(itemId, status ? 'complete' : 'start')}
+                    className="clay-btn"
+                    style={{
+                      marginLeft: 'auto', padding: '6px 12px', fontSize: '0.78rem', fontWeight: 700,
+                      background: status === 'COMPLETED' ? '#2563EB22' : 'white',
+                      color: status === 'COMPLETED' ? '#15803d' : '#2563eb',
+                      border: '1.5px solid #2563eb', borderRadius: 8,
+                      cursor: busy || status === 'COMPLETED' ? 'default' : 'pointer',
+                    }}>
+                    {status === 'COMPLETED' ? (<><IconCheck size={14} /> Hoàn thành</>)
+                      : status === 'IN_PROGRESS' ? (busy ? 'Đang lưu...' : 'Đánh dấu hoàn thành')
+                      : (busy ? 'Đang lưu...' : 'Bắt đầu học')}
+                  </button>
+                </div>
+              </div>
+              );
+            })}
           </div>
         </div>
       )}

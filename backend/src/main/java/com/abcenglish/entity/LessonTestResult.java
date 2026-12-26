@@ -22,6 +22,7 @@ public class LessonTestResult {
     private int xpEarned;
     private int timeSpentSeconds;
     private boolean passed;
+    @Column(columnDefinition = "TEXT")
     private String answersJson;
 
     private LocalDateTime startedAt;

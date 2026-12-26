@@ -355,77 +355,79 @@ export default function FlashcardPage() {
               position: 'relative',
               width: '100%',
               minHeight: 280,
-              transition: isSwiping ? 'none' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-              transformStyle: 'preserve-3d',
-              transform: `${flipped ? 'rotateY(180deg)' : 'rotateY(0deg)'} translateX(${touchDeltaX}px) rotate(${touchDeltaX * 0.05}deg)`,
+              transition: isSwiping ? 'none' : 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+              transform: `translateX(${touchDeltaX}px) rotate(${touchDeltaX * 0.05}deg)`,
             }}
           >
-            {/* Front */}
-            <div
-              style={{
-                position: 'absolute', inset: 0,
-                backfaceVisibility: 'hidden',
-                background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
-                borderRadius: 24,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 32,
-                boxShadow: 'var(--shadow-glow)',
-              }}
-            >
-              <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
-                THẺ TỪ VỰNG (FRONT)
-              </div>
-              <div style={{ color: 'white', fontSize: '2.5rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
-                {currentCard.word}
-              </div>
-              {currentCard.pronunciation && (
-                <div style={{ color: 'rgba(255,255,255,0.85)', fontStyle: 'italic', fontSize: '1.1rem', marginBottom: 8 }}>
-                  {currentCard.pronunciation}
+            {/* Chỉ render mặt đang hiển thị: tránh lỗi 3D backface trên một số trình duyệt
+                (Safari/Firefox cũ) khiến mặt sau không hiện nội dung khi lật. */}
+            {!flipped ? (
+              <div
+                key="front"
+                style={{
+                  minHeight: 280,
+                  background: 'linear-gradient(135deg, var(--brand-blue), var(--brand-purple))',
+                  borderRadius: 24,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 32,
+                  boxShadow: 'var(--shadow-glow)',
+                  animation: 'cardFlipIn 0.28s ease',
+                }}
+              >
+                <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
+                  THẺ TỪ VỰNG (FRONT)
                 </div>
-              )}
-              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', marginTop: 16 }}>
-                Chạm để lật xem nghĩa (hoặc nhấn phím Space) <IconHandFinger size={16} />
-              </div>
-              {currentCard.level && (
-                <div style={{ position: 'absolute', top: 16, right: 16, padding: '4px 10px', borderRadius: 99, background: 'rgba(255,255,255,0.25)', color: 'white', fontSize: '0.75rem', fontWeight: 800 }}>
-                  {currentCard.level}
+                <div style={{ color: 'white', fontSize: '2.5rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
+                  {currentCard.word}
                 </div>
-              )}
-            </div>
-
-            {/* Back */}
-            <div
-              style={{
-                position: 'absolute', inset: 0,
-                backfaceVisibility: 'hidden',
-                transform: 'rotateY(180deg)',
-                background: 'var(--card-bg)',
-                borderRadius: 24,
-                padding: 32,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: 'var(--shadow-lg)',
-                border: '2px solid var(--border)',
-              }}
-            >
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
-                NGHĨA & NGỮ CẢNH (BACK)
+                {currentCard.pronunciation && (
+                  <div style={{ color: 'rgba(255,255,255,0.85)', fontStyle: 'italic', fontSize: '1.1rem', marginBottom: 8 }}>
+                    {currentCard.pronunciation}
+                  </div>
+                )}
+                <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', marginTop: 16 }}>
+                  Chạm để lật xem nghĩa (hoặc nhấn phím Space) <IconHandFinger size={16} />
+                </div>
+                {currentCard.level && (
+                  <div style={{ position: 'absolute', top: 16, right: 16, padding: '4px 10px', borderRadius: 99, background: 'rgba(255,255,255,0.25)', color: 'white', fontSize: '0.75rem', fontWeight: 800 }}>
+                    {currentCard.level}
+                  </div>
+                )}
               </div>
-              <div style={{ color: 'var(--brand-blue)', fontSize: '2.2rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
-                {currentCard.translation}
+            ) : (
+              <div
+                key="back"
+                style={{
+                  minHeight: 280,
+                  background: 'var(--card-bg)',
+                  borderRadius: 24,
+                  padding: 32,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 'var(--shadow-lg)',
+                  border: '2px solid var(--border)',
+                  animation: 'cardFlipIn 0.28s ease',
+                }}
+              >
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: 12, fontWeight: 700, letterSpacing: '1px' }}>
+                  NGHĨA & NGỮ CẢNH (BACK)
+                </div>
+                <div style={{ color: 'var(--brand-blue)', fontSize: '2.2rem', fontWeight: 900, textAlign: 'center', marginBottom: 8 }}>
+                  {currentCard.translation || 'Chưa có nghĩa cho thẻ này'}
+                </div>
+                <div style={{ fontSize: '1rem', color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'center', lineHeight: 1.5 }}>
+                  {currentCard.word}
+                </div>
+                <div style={{ marginTop: 16, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                  Đã ôn tập: {currentCard.reviewCount} lần · Nhớ đúng: {currentCard.correctCount} lần
+                </div>
               </div>
-              <div style={{ fontSize: '1rem', color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'center', lineHeight: 1.5 }}>
-                {currentCard.word}
-              </div>
-              <div style={{ marginTop: 16, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                Đã ôn tập: {currentCard.reviewCount} lần · Nhớ đúng: {currentCard.correctCount} lần
-              </div>
-            </div>
+            )}
           </div>
         </div>
       )}

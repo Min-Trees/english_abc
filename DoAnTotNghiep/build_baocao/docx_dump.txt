@@ -1,0 +1,629 @@
+paragraphs=778 tables=114 sections=2
+
+    0 [Normal] [TÊN BỘ / CƠ QUAN CHỦ QUẢN — BỔ SUNG SAU]
+    1 [Normal] [TÊN TRƯỜNG ĐẠI HỌC — BỔ SUNG SAU]
+    2 [Normal] [TÊN KHOA / VIỆN ĐÀO TẠO — BỔ SUNG SAU]
+    3 [Normal] BÁO CÁO ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC
+    4 [Normal] NGÀNH: CÔNG NGHỆ THÔNG TIN
+    5 [Normal] CHUYÊN NGÀNH: [CÔNG NGHỆ PHẦN MỀM / HỆ THỐNG THÔNG TIN — BỔ SUNG SAU]
+    6 [Normal] ĐỀ TÀI:
+    7 [Normal] XÂY DỰNG NỀN TẢNG HỌC TIẾNG ANH TRỰC TUYẾN TÍCH HỢP TRÍ TUỆ NHÂN TẠO VÀ LỘ TRÌNH CÁ NHÂN HÓA (ABC ENGLISH)
+    9 [Normal] [ĐỊA DANH], [THÁNG / NĂM BẢO VỆ — BỔ SUNG SAU]
+   11 [Normal] [TÊN TRƯỜNG ĐẠI HỌC — BỔ SUNG SAU]
+   12 [Normal] [TÊN KHOA CÔNG NGHỆ THÔNG TIN — BỔ SUNG SAU]
+   13 [Normal] ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC
+   14 [Normal] ĐỀ TÀI:
+   15 [Normal] XÂY DỰNG NỀN TẢNG HỌC TIẾNG ANH TRỰC TUYẾN TÍCH HỢP TRÍ TUỆ NHÂN TẠO VÀ LỘ TRÌNH CÁ NHÂN HÓA (ABC ENGLISH)
+   16 [Normal] Sinh viên thực hiện: [HỌ VÀ TÊN SINH VIÊN — BỔ SUNG SAU] — MSSV: [BỔ SUNG SAU]
+   17 [Normal] Giảng viên hướng dẫn: [HỌC HÀM, HỌC VỊ, HỌ TÊN GVHD — BỔ SUNG SAU]
+   18 [Normal] Cán bộ phản biện: [HỌ TÊN CÁN BỘ PHẢN BIỆN — BỔ SUNG SAU]
+   19 [Normal] [ĐỊA DANH], [NĂM — BỔ SUNG SAU]
+   21 [Heading 2] LỜI CAM ĐOAN
+   22 [Normal] Tôi xin cam đoan rằng toàn bộ nội dung trong báo cáo đồ án tốt nghiệp với đề tài "Xây dựng Nền tảng Học Tiếng Anh Trực tuyến Tích hợp Trí tuệ Nhân tạo và Lộ trì
+   23 [Normal] Mọi số liệu thực nghiệm, cấu trúc cơ sở dữ liệu (44 bảng PostgreSQL), danh mục API (41 Controller, 270 endpoint), hình ảnh giao diện chụp từ hệ thống vận hành t
+   24 [Normal] [Địa danh], ngày ... tháng ... năm ...
+   25 [Normal] Sinh viên thực hiện
+   26 [Normal] (Ký và ghi rõ họ tên: `[BỔ SUNG SAU]`)
+   28 [Heading 2] LỜI CẢM ƠN
+   29 [Normal] Để hoàn thành đồ án tốt nghiệp này, em xin bày tỏ lòng biết ơn sâu sắc tới Quý Thầy, Cô trong [TÊN KHOA / BỘ MÔN — BỔ SUNG SAU], [TÊN TRƯỜNG ĐẠI HỌC — BỔ SUNG S
+   30 [Normal] Em xin gửi lời cảm ơn chân thành tới [HỌC HÀM, HỌC VỊ, HỌ TÊN GVHD — BỔ SUNG SAU] — Giảng viên hướng dẫn đồ án tốt nghiệp, người đã định hướng tư duy kiến trúc,
+   31 [Normal] Cuối cùng, em xin cảm ơn gia đình, bạn bè và đồng nghiệp đã luôn động viên, hỗ trợ và đóng góp nhiều góc nhìn thực tế về trải nghiệm người dùng trong quá trình 
+   33 [Heading 2] TÓM TẮT ĐỒ ÁN
+   34 [Normal] Đồ án giải quyết bài toán thiếu tính cá nhân hóa, độ trễ phản hồi ở hai kỹ năng sản xuất ngôn ngữ (Viết và Nói) và hiện tượng suy giảm trí nhớ từ vựng trên các 
+   35 [Normal] Về mặt kỹ thuật và nghiệp vụ, hệ thống hoàn thiện 44 bảng cơ sở dữ liệu (515 cột), 41 lớp Controller (270 API endpoint) và 39 lớp Service, bao phủ đầy đủ chu tr
+   36 [Normal] Từ khóa: Học tiếng Anh trực tuyến, Cá nhân hóa học tập, Trí tuệ nhân tạo (LLM), Whisper Speech-to-Text, Thuật toán lặp lại ngắt quãng SM-2, Spring Boot, React, 
+   37 [Heading 2] ABSTRACT
+   38 [Normal] This graduation thesis addresses key limitations of traditional online English learning platforms, specifically the lack of personalized learning paths, delayed
+   39 [Normal] At the implementation level, the system comprises 44 database tables (515 columns), 41 REST Controllers (270 endpoints), and 39 Service classes, supporting an e
+   40 [Normal] Keywords: Online English Learning, Personalized Learning, Large Language Models (LLM), Whisper Speech-to-Text, Spaced Repetition SM-2, Spring Boot, React, Postg
+   42 [Heading 2] MỤC LỤC
+   43 [Normal] (Nhấn chuột phải -> Update Field để cập nhật Mục lục)
+   45 [Heading 2] DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT
+   48 [Heading 2] DANH MỤC BẢNG BIỂU
+   49 [Normal] (Nhấn chuột phải -> Update Field)
+   51 [Heading 2] DANH MỤC HÌNH ẢNH VÀ SƠ ĐỒ
+   52 [Normal] (Nhấn chuột phải -> Update Field)
+   54 [Heading 1] CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI
+   55 [Normal] Chương mở đầu trình bày bức tranh tổng quan về đề tài nghiên cứu, xuất phát điểm từ nhu cầu thực tiễn trong công tác dạy và học tiếng Anh trực tuyến, đồng thời 
+   56 [Heading 2] 1.1. TÊN ĐỀ TÀI
+   57 [Normal] Tên đề tài tiếng Việt:
+   58 [Normal] Xây dựng Nền tảng Học Tiếng Anh Trực tuyến Tích hợp Trí tuệ Nhân tạo và Lộ trình Cá nhân hóa (ABC English).
+   59 [Normal] Tên đề tài tiếng Anh:
+   60 [Normal] Development of an AI-Integrated and Personalized Online English Learning Platform (ABC English).
+   61 [Heading 2] 1.2. LÝ DO CHỌN ĐỀ TÀI VÀ BỐI CẢNH THỰC TẾ
+   62 [Normal] Trong bối cảnh hội nhập kinh tế và chuyển đổi số toàn cầu, tiếng Anh giữ vai trò là ngôn ngữ cầu nối thiết yếu trong học thuật, kỹ thuật và thị trường lao động 
+   63 [Normal] Tuy nhiên, khảo sát thực tế cho thấy phần lớn các nền tảng học tiếng Anh trực tuyến truyền thống vẫn tồn tại ba hạn chế mang tính hệ thống:
+   64 [Normal] Thiếu tính cá nhân hóa lộ trình: Người học ở nhiều trình độ và mục tiêu khác nhau thường được xếp vào cùng một chuỗi bài giảng tuyến tính cố định. Việc không ch
+   65 [Normal] Phản hồi chậm đối với kỹ năng sản xuất ngôn ngữ (Writing và Speaking): Các hệ thống trắc nghiệm thuần túy chỉ đánh giá tự động câu hỏi lựa chọn nhiều đáp án hoặ
+   66 [Normal] Thiếu cơ chế ôn tập trí nhớ dài hạn và tái luyện tập từ lỗi sai: Người học thường quên từ vựng sau vài ngày tiếp thu và lặp lại cùng một lỗi ngữ pháp qua nhiều 
+   67 [Normal] Sự bùng nổ của các Mô hình Ngôn ngữ Lớn (Large Language Models — LLM) và các mô hình nhận diện giọng nói đầu-cuối như Whisper thông qua hạ tầng suy luận tốc độ 
+   68 [Heading 2] 1.3. PHÁT BIỂU BÀI TOÁN VÀ TÍNH CẤP THIẾT
+   69 [Normal] Bài toán đặt ra cho đề tài là xây dựng một nền tảng web học tiếng Anh trực tuyến hoàn chỉnh theo mô hình Client–Server, đáp ứng đồng thời ba nhóm người dùng chí
+   70 [Normal] • Chuẩn hóa kho học liệu và khảo thí theo CEFR (A1–C2): Quản lý có cấu trúc khóa học, bài học đa phương tiện, từ vựng chuẩn CEFR (11.085 từ vựng thực tế được lư
+   71 [Normal] • Tích hợp AI cho sinh nội dung và đánh giá 4 kỹ năng: Ứng dụng LLM (qwen/qwen3.8-27b qua Groq Chat Completions API) để chấm điểm và nhận xét chi tiết bài Viết 
+   72 [Normal] • Cá nhân hóa tiến trình học và tối ưu trí nhớ dài hạn: Thu thập kết quả kiểm tra đầu vào, hồ sơ mục tiêu học tập, dữ liệu lỗi sai khi làm bài để tổng hợp thành
+   73 [Normal] • Đảm bảo tính gắn kết và trải nghiệm đa thiết bị: Cung cấp hệ thống Gamification (điểm kinh nghiệm XP, chuỗi ngày học Streak, huy hiệu Badge, thử thách hàng ng
+   74 [Normal] Tính cấp thiết của đề tài thể hiện ở việc thu hẹp khoảng cách giữa phương pháp học tập thụ động truyền thống và xu hướng giáo dục thông minh lấy người học làm t
+   75 [Heading 2] 1.4. MỤC TIÊU NGHIÊN CỨU
+   76 [Heading 3] 1.4.1. Mục tiêu cốt lõi
+   77 [Normal] • Phân tích yêu cầu nghiệp vụ, thiết kế kiến trúc phần mềm phân lớp và cơ sở dữ liệu quan hệ chặt chẽ cho hệ thống quản lý học tiếng Anh trực tuyến đa vai trò.
+   78 [Normal] • Xây dựng hệ thống Backend RESTful API sử dụng Java 17 và Spring Boot 3.2.5 kết hợp Spring Security và JWT phi trạng thái, quản trị dữ liệu trên PostgreSQL với
+   79 [Normal] • Xây dựng giao diện người dùng (Frontend) bằng React 18 theo hướng đáp ứng đa màn hình (Desktop và Mobile-First), hỗ trợ chế độ Sáng/Tối (Light/Dark Mode) và c
+   80 [Normal] • Tích hợp quy trình học tập cốt lõi: quản lý khóa học, bài học, từ vựng A1–C2, bài kiểm tra phân cấp, thi trực tuyến có quản lý phiên TestSession và chứng chỉ 
+   81 [Heading 3] 1.4.2. Mục tiêu hỗ trợ và cá nhân hóa bằng AI
+   82 [Normal] • Triển khai thuật toán lặp lại ngắt quãng SM-2 cho phép tính toán hệ số dễ (Easiness Factor), số lần lặp và khoảng thời gian ôn tập kế tiếp dựa trên mức chất l
+   83 [Normal] • Xây dựng phân hệ Cá nhân hóa AI (AI Adaptive Hub) bao gồm hồ sơ năng lực mục tiêu (UserLearningProfile), Sổ tay lỗi sai tự động (UserMistake) và danh sách nhi
+   84 [Normal] • Kết nối Groq Cloud API thông qua WebClient bất đồng bộ để cung cấp dịch vụ chấm bài viết, đánh giá phát âm/nói (kết hợp Web Speech API và Whisper), sinh bộ câ
+   85 [Heading 3] 1.4.3. Mục tiêu quản trị, cộng đồng và mở rộng
+   86 [Normal] • Hoàn thiện các phân hệ tăng động lực học tập gồm Thử thách hàng ngày (Daily Challenge 4 kỹ năng), Điểm XP, Chuỗi học tập, Huy hiệu và Bảng xếp hạng.
+   87 [Normal] • Xây dựng diễn đàn trao đổi kiến thức (hỗ trợ tìm kiếm, bình luận, thích và đánh dấu đã giải quyết), phân hệ Quản trị viên (AdminController) và Quản lý nội dun
+   88 [Normal] • Kiểm chứng chất lượng phần mềm thông qua chạy thử nghiệm bộ kiểm thử đơn vị/tích hợp tự động (JUnit 5/MockMvc ở Backend và Jest/Testing Library ở Frontend) và
+   89 [Heading 2] 1.5. PHƯƠNG PHÁP NGHIÊN CỨU
+   90 [Normal] Trong quá trình thực hiện đồ án, các phương pháp nghiên cứu khoa học và kỹ thuật phần mềm sau được phối hợp áp dụng:
+   91 [Normal] Phương pháp nghiên cứu tài liệu và khảo sát lý thuyết: Tìm hiểu chuẩn khung năng lực CEFR, cơ chế thuật toán SuperMemo SM-2, tài liệu đặc tả chính thức của Spri
+   92 [Normal] Phương pháp phân tích và thiết kế hướng đối tượng (OOAD): Sử dụng ngôn ngữ mô hình hóa thống nhất (UML) gồm sơ đồ Use Case, sơ đồ lớp, sơ đồ hoạt động, sơ đồ tu
+   93 [Normal] Phương pháp phát triển phần mềm lặp và gia tăng (Iterative & Incremental): Triển khai hệ thống theo từng nhóm module độc lập (Xác thực và Người dùng $\rightarro
+   94 [Normal] Phương pháp thực nghiệm và kiểm thử phần mềm: Thiết lập profile kiểm thử tách biệt dùng cơ sở dữ liệu H2 trong bộ nhớ để thực thi kiểm thử đơn vị và kiểm thử tí
+   95 [Heading 2] 1.6. ĐỐI TƯỢNG VÀ PHẠM VI NGHIÊN CỨU
+   96 [Heading 3] 1.6.1. Đối tượng nghiên cứu
+   97 [Normal] • Đối tượng nghiệp vụ: Quy trình học tập tiếng Anh cá nhân hóa, quy trình kiểm tra đánh giá 4 kỹ năng, cơ chế lưu vết lỗi sai và ôn tập từ vựng dài hạn cho ngườ
+   98 [Normal] • Đối tượng kỹ thuật: Kiến trúc ứng dụng web tách biệt Backend/Frontend (Spring Boot 3.2.5 + React 18), cơ chế xác thực JWT, cơ sở dữ liệu quan hệ PostgreSQL và
+   99 [Heading 3] 1.6.2. Phạm vi nghiên cứu và triển khai thực tế
+  100 [Normal] Để đảm bảo tính trung thực khoa học, đề tài phân định rõ ranh giới giữa những thành phần đã triển khai hoàn chỉnh, mức mô phỏng/demo có fallback và chưa triển k
+  102 [Normal] Bảng 1.1: Đối chiếu mục tiêu nghiên cứu và phạm vi thực hiện thực tế của hệ thống ABC English
+  103 [Heading 2] 1.7. Ý NGHĨA, ĐÓNG GÓP CỦA ĐỀ TÀI VÀ BỐ CỤC BÁO CÁO
+  104 [Heading 3] 1.7.1. Ý nghĩa khoa học và thực tiễn
+  105 [Normal] • Về mặt khoa học: Đề tài minh họa cụ thể cách kết hợp các thuật toán giáo dục kinh điển (như SM-2 của P. A. Wozniak) với mô hình ngôn ngữ lớn hiện đại trong mộ
+  106 [Normal] • Về mặt thực tiễn: Sản phẩm hoàn thiện có khả năng chạy trực tiếp trên hạ tầng cá nhân hoặc máy chủ nội bộ, phục vụ người học tiếng Anh tự rèn luyện cả 4 kỹ nă
+  107 [Heading 3] 1.7.2. Đóng góp chính của đề tài
+  108 [Normal] Thiết kế và chuẩn hóa mô hình cơ sở dữ liệu quan hệ gồm 44 bảng và 515 cột trên PostgreSQL, bao phủ toàn bộ vòng đời học liệu, khảo thí, cá nhân hóa, cộng đồng 
+  109 [Normal] Xây dựng hệ thống Backend 41 Controller với 270 API endpoint và 39 lớp Service, tích hợp linh hoạt Groq Cloud AI (qwen/qwen3.8-27b, whisper-large-v3-turbo) cùng
+  110 [Normal] Phát triển ứng dụng Frontend React 18 gồm hệ thống thiết kế Design Tokens (Dark/Light Mode), bố cục Mobile-First (thanh điều hướng dưới cùng, ngăn kéo điều hướn
+  111 [Normal] Xây dựng bộ tài liệu phân tích truy vết 100% với mã nguồn thực tế, kèm 172 ca kiểm thử Backend và 34 ca kiểm thử Frontend chạy thành công không lỗi.
+  112 [Heading 3] 1.7.3. Bố cục báo cáo
+  113 [Normal] Ngoài phần mở đầu (Lời cam đoan, Lời cảm ơn, Tóm tắt, Mục lục, Danh mục thuật ngữ — bảng — hình), Tài liệu tham khảo và Phụ lục, nội dung chính của báo cáo được
+  114 [Normal] • Chương 1. Tổng quan đề tài: Trình bày lý do chọn đề tài, bối cảnh thực tế, phát biểu bài toán, mục tiêu, phương pháp, phạm vi nghiên cứu và cấu trúc báo cáo.
+  115 [Normal] • Chương 2. Cơ sở lý thuyết và công nghệ sử dụng: Giới thiệu cơ sở lý thuyết sư phạm — thuật toán (CEFR, SM-2, LLM, JWT/RBAC) và phân tích lựa chọn công nghệ th
+  116 [Normal] • Chương 3. Khảo sát, phân tích và thiết kế hệ thống: Phân tích yêu cầu chức năng/phi chức năng, ma trận RBAC, xây dựng sơ đồ Use Case và đặc tả chi tiết 16 Use
+  117 [Normal] • Chương 4. Xây dựng, triển khai và kiểm thử hệ thống: Mô tả môi trường cài đặt, cấu trúc mã nguồn, triển khai kỹ thuật từng phân hệ trọng tâm, minh họa giao di
+  118 [Normal] • Chương 5. Kết luận và hướng phát triển: Tổng kết kết quả đạt được so với mục tiêu, đánh giá trung thực các hạn chế và rủi ro kỹ thuật còn tồn tại, đề xuất hướ
+  119 [Heading 1] CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+  120 [Normal] Chương này hệ thống hóa các cơ sở lý thuyết về giáo dục thích ứng, thuật toán tối ưu trí nhớ và xử lý ngôn ngữ tự nhiên làm nền tảng thiết kế cho ABC English, đ
+  121 [Heading 2] 2.1. CƠ SỞ LÝ THUYẾT LIÊN QUAN
+  122 [Heading 3] 2.1.1. Mô hình học trực tuyến thích ứng (Adaptive E-Learning) và khung năng lực CEFR
+  123 [Normal] Khung tham chiếu trình độ ngoại ngữ chung châu Âu (CEFR) được Hội đồng châu Âu ban hành nhằm chuẩn hóa việc mô tả năng lực ngôn ngữ theo 6 cấp độ tăng dần: A1 (
+  124 [Normal] Khác với E-Learning tĩnh áp dụng cùng một giáo trình cho mọi đối tượng, mô hình học tập thích ứng (Adaptive E-Learning) điều chỉnh nội dung, độ khó và trình tự 
+  125 [Normal] Hồ sơ năng lực đầu vào và mục tiêu (`UserLearningProfile`): Ghi nhận trình độ hiện tại, trình độ mục tiêu (mặc định hướng tới cấp cao hơn như C2 hoặc tùy chỉnh)
+  126 [Normal] Lịch sử tương tác và lỗ hổng kiến thức (`UserMistake`): Mọi câu trả lời sai trong quá trình làm bài tập hoặc kiểm tra được lưu lại thành các bản ghi lỗi sai the
+  127 [Normal] Nhiệm vụ vi mô (Micro-learning): Chia nhỏ mục tiêu dài hạn thành các phiên học ngắn 5–20 phút mỗi ngày (ôn tập từ vựng mục tiêu, xử lý lỗi sai đọng lại, chinh p
+  128 [Heading 3] 2.1.2. Thuật toán lặp lại ngắt quãng (Spaced Repetition — SM-2) và Ngân hàng lỗi sai
+  129 [Normal] Đường cong lãng quên (Forgetting Curve) do Hermann Ebbinghaus đề xuất cho thấy trí nhớ ngắn hạn suy giảm theo hàm mũ nếu kiến thức không được gợi nhắc đúng thời
+  130 [Normal] Trong một thẻ từ vựng đã lưu (SavedWord), trạng thái ghi nhớ được biểu diễn bởi ba tham số: số lần lặp thành công liên tiếp $n$ (repetitions), khoảng cách ngày 
+  131 [Normal] $$ EF' = \max\Big(1.3,\; EF + \big(0.1 - (5 - q)(0.08 + (5 - q)\cdot 0.02)\big)\Big)$$ $$
+  132 [Normal] Với trường hợp nhớ đạt yêu cầu ($q \ge 3$):
+  133 [Normal] • Nếu $n = 0$: $I_1 = 1$ ngày;
+  134 [Normal] • Nếu $n = 1$: $I_2 = 6$ ngày;
+  135 [Normal] • Nếu $n \ge 2$: $I_n = \operatorname{round}(I_{n-1} \cdot EF')$;
+  136 [Normal] • Tăng $n \leftarrow n + 1$.
+  137 [Normal] Ngược lại, nếu người học quên hoặc trả lời kém ($q < 3$): hệ thống đặt lại $n = 0$, $I = 1$ ngày để thẻ xuất hiện lại sớm ngay trong chu kỳ kế tiếp mà vẫn giữ l
+  138 [Heading 3] 2.1.3. Mô hình ngôn ngữ lớn (LLM) và nhận diện giọng nói trong khảo thí ngoại ngữ
+  139 [Normal] Các Mô hình Ngôn ngữ Lớn (LLM) xây dựng trên kiến trúc Transformer có khả năng hiểu ngữ cảnh sâu, phân tích lỗi ngữ pháp, đánh giá mạch lạc lập luận (Coherence 
+  140 [Normal] • Tính cấu trúc của đầu ra (Structured Output): Khác với chatbot tự do, tính năng chấm bài Writing (AIGradingService, TestAIGradingService) và sinh bài tập (AIE
+  141 [Normal] • Đánh giá kỹ năng Nói đa tầng: Đối với bài tập Speaking, giọng nói người dùng ghi từ trình duyệt được chuyển qua mô hình nhận diện giọng nói tự động Whisper (w
+  142 [Heading 3] 2.1.4. Xác thực phi trạng thái JWT và kiểm soát truy cập dựa trên vai trò (RBAC)
+  143 [Normal] JSON Web Token (JWT — RFC 7519) là chuẩn mở cho phép truyền tải an toàn thông tin xác nhận danh tính giữa các bên dưới dạng đối tượng JSON được ký số [6]. Một c
+  144 [Normal] Ưu điểm của kiến trúc JWT phi trạng thái (Stateless) trong các hệ thống RESTful API là máy chủ không cần lưu trữ phiên đăng nhập trong bộ nhớ RAM (HTTP Session)
+  145 [Normal] Tầng cấu hình đường dẫn HTTP (`SecurityFilterChain`): Ràng buộc xác thực cho các nhóm endpoint nhạy cảm hoặc mở công khai tài nguyên đọc học liệu.
+  146 [Normal] Tầng phương thức (`@PreAuthorize`): Kiểm tra quyền chi tiết theo vai trò trước khi thực thi logic nghiệp vụ tại Controller (ví dụ @PreAuthorize("hasRole('ADMIN'
+  147 [Heading 2] 2.2. CÔNG NGHỆ BACKEND VÀ CƠ SỞ DỮ LIỆU
+  148 [Heading 3] 2.2.1. Ngôn ngữ lập trình Java 17 và Framework Spring Boot 3.2.5
+  149 [Normal] Backend của hệ thống được xây dựng trên nền tảng Java 17 (LTS) và Spring Boot 3.2.5 (khai báo trong backend/pom.xml) [8]. Java 17 cung cấp kiểu bản ghi dữ liệu 
+  150 [Heading 3] 2.2.2. Spring Security, JJWT 0.12.5 và mã hóa mật khẩu BCrypt
+  151 [Normal] Tầng bảo mật kết hợp Spring Security 6 (spring-boot-starter-security) với thư viện JJWT 0.12.5 (jjwt-api, jjwt-impl, jjwt-jackson) [9]:
+  152 [Normal] • Mật khẩu người dùng trước khi lưu xuống cơ sở dữ liệu được băm một chiều bằng thuật toán BCrypt (BCryptPasswordEncoder), tự động sinh chuỗi muối ngẫu nhiên (S
+  153 [Normal] • Bộ lọc tùy biến JwtAuthenticationFilter kế thừa OncePerRequestFilter phân tích tiêu đề Authorization: Bearer <token>, xác thực chữ ký thông qua JwtService, nạ
+  154 [Heading 3] 2.2.3. Spring Data JPA, Hibernate ORM và Hệ quản trị CSDL PostgreSQL
+  155 [Normal] Tầng truy cập dữ liệu sử dụng Spring Data JPA trên nền Hibernate ORM [10]. Việc sử dụng JPA cho phép ánh xạ trực tiếp 44 lớp thực thể Java (@Entity) sang các bả
+  156 [Normal] Hệ quản trị cơ sở dữ liệu chính của dự án là PostgreSQL (abcenglish trên cổng 5432), đồng thời sử dụng H2 Database (in-memory, chế độ create-drop theo @Profile(
+  158 [Normal] Bảng 2.1: So sánh các hệ quản trị CSDL và lựa chọn PostgreSQL cho hệ thống
+  159 [Heading 3] 2.2.4. Spring WebFlux (WebClient) và tích hợp Groq AI Cloud API
+  160 [Normal] Thay vì dùng RestTemplate thế hệ cũ đang ở trạng thái bảo trì, Backend khai báo spring-boot-starter-webflux để sử dụng `WebClient` (WebClient.Builder khởi tạo t
+  161 [Normal] • Tương tác LLM (`AIService`, `AIGradingService`, `AIExerciseService`, `TestAIGradingService`): Gửi yêu cầu tới /chat/completions với mô hình mặc định qwen/qwen
+  162 [Normal] • Nhận diện giọng nói (`SpeechService`): Gửi yêu cầu multipart/form-data chứa tệp âm thanh (giới hạn tải lên tối đa 10 MB theo cấu hình spring.servlet.multipart
+  163 [Heading 2] 2.3. CÔNG NGHỆ FRONTEND VÀ TRẢI NGHIỆM NGƯỜI DÙNG
+  164 [Heading 3] 2.3.1. Thư viện React 18, React Router DOM 6 và TanStack React Query
+  165 [Normal] Giao diện người dùng được phát triển theo kiến trúc ứng dụng trang đơn (SPA) bằng React 18.2.0 [12]:
+  166 [Normal] • React Router DOM 6.22.0: Tổ chức định tuyến khai báo cho hơn 25 đường dẫn nghiệp vụ từ Landing Page, Auth, Dashboard, AI Adaptive Hub, Học liệu, Thi trực tuyế
+  167 [Normal] • TanStack React Query 5.100.8: Cấu hình tại lớp gốc App.js với QueryClient nhằm hỗ trợ quản lý trạng thái bất đồng bộ, bộ nhớ đệm truy vấn (cache) và tự động đ
+  168 [Normal] • Context API (`AuthContext`, `ThemeContext`): Quản lý trạng thái đăng nhập toàn cục (user, token lưu trong localStorage) và chế độ hiển thị Sáng/Tối đồng bộ vớ
+  169 [Heading 3] 2.3.2. Giao tiếp HTTP qua Axios, Recharts và Hệ thống Design Tokens
+  170 [Normal] • Axios 1.6.7: Đóng gói tập trung trong frontend/src/api/api.js (534 dòng) và aiExerciseApi.js, sử dụng Request Interceptor để tự động đính kèm header Authoriza
+  171 [Normal] • Recharts 3.8.1 & Lucide React 1.14.0: Recharts cung cấp biểu đồ đường, biểu đồ cột và biểu đồ radar trực quan hóa xu hướng điểm số, phân bố 4 kỹ năng trên tra
+  172 [Normal] • Hệ thống Design Tokens CSS tùy biến: Dự án sử dụng CSS thuần với biến thiết kế (index.css, App.css, mobile-polish.css) thay vì thư viện UI nặng nề như Materia
+  173 [Heading 3] 2.3.3. Kiến trúc Mobile-First và Progressive Web App (PWA)
+  174 [Normal] Nhằm giải quyết trải nghiệm chật chội trên màn hình điện thoại nhỏ (như 390x844 px), hệ thống được nâng cấp theo triết lý Mobile-First:
+  175 [Normal] • Tách nhóm thành phần chuyên biệt trong src/components/mobile/ gồm thanh điều hướng đáy cố định (`BottomTabBar`) 5 nút truy cập nhanh, ngăn kéo điều hướng trượ
+  176 [Normal] • Tích hợp cấu hình PWA qua public/manifest.json và public/sw.js (Service Worker đăng ký trong index.js) cho phép lưu cache tài nguyên tĩnh cơ bản và cài đặt ứn
+  177 [Heading 2] 2.4. CÔNG CỤ PHÁT TRIỂN, ĐÓNG GÓI VÀ KIỂM THỬ
+  178 [Normal] • Quản lý phụ thuộc & Build: Apache Maven (Wrapper mvnw / pom.xml) cho Backend Java và npm (react-scripts 5.0.1) cho Frontend React. Biến môi trường cục bộ nạp 
+  179 [Normal] • Đóng gói và triển khai: Hệ thống cung cấp docker-compose.yml điều phối 3 container (postgres:15-alpine, Backend xây dựng multi-stage từ eclipse-temurin:17-jdk
+  180 [Normal] • Kiểm thử tự động: Backend sử dụng JUnit 5, Mockito, Spring Security Test và MockMvc (thông qua spring-boot-starter-test); Frontend sử dụng Jest 27.5.1 và Reac
+  181 [Normal] • Quản lý mã nguồn: Git và GitHub theo luồng làm việc phân nhánh và đồng bộ lịch sử commit.
+  182 [Heading 2] 2.5. TỔNG HỢP ĐÁNH GIÁ MỨC ĐỘ PHÙ HỢP VÀ TRẠNG THÁI CÔNG NGHỆ
+  183 [Normal] Một nguyên tắc quan trọng trong kiến trúc hệ thống là rà soát chính xác giữa thư viện được khai báo trong tập tin cấu hình (pom.xml, package.json, application.p
+  185 [Normal] Bảng 2.2: Tổng hợp công nghệ, thư viện và trạng thái sử dụng thực tế trong hệ thống
+  186 [Normal] Nhận định tổng quan cho thấy tập công nghệ lõi gồm Java 17 + Spring Boot 3.2.5 + PostgreSQL + React 18 + Groq Cloud API hoàn toàn đáp ứng vững chắc yêu cầu về đ
+  187 [Heading 1] CHƯƠNG 3. KHẢO SÁT, PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+  188 [Normal] Chương này trình bày đầy đủ kết quả khảo sát bài toán, đặc tả yêu cầu chức năng và phi chức năng, thiết kế mô hình Use Case kèm đặc tả chi tiết, thiết kế kiến t
+  189 [Heading 2] 3.1. KHẢO SÁT HIỆN TRẠNG VÀ PHÂN TÍCH YÊU CẦU
+  190 [Heading 3] 3.1.1. Tác nhân tham gia và yêu cầu chức năng
+  191 [Normal] Từ khảo sát nhu cầu học tiếng Anh trực tuyến theo khung năng lực CEFR (A1–C2) và thực trạng vận hành lớp học số, hệ thống ABC English xác định 4 tác nhân người 
+  192 [Normal] Khách vãng lai (Guest): Chưa có hoặc chưa đăng nhập tài khoản; có quyền xem trang giới thiệu Landing Page, tra cứu danh mục khóa học công khai, xem danh mục từ 
+  193 [Normal] Học viên (`STUDENT`): Tác nhân trung tâm sử dụng toàn bộ hệ sinh thái học tập: kiểm tra năng lực đầu vào, theo học khóa học – bài học đa phương tiện, tra cứu & 
+  194 [Normal] Giáo viên / Cố vấn (`TEACHER`): Ngoài các quyền xem học liệu cơ bản, chịu trách nhiệm biên soạn và quản trị học liệu giảng dạy (Khóa học, Bài học, Nội dung bài 
+  195 [Normal] Quản trị viên (`ADMIN`): Toàn quyền quản lý hệ thống qua AdminController và ResetController, bao gồm thống kê tổng quan, quản lý tài khoản người dùng (cập nhật 
+  196 [Normal] Hệ thống ngoài — Groq AI Cloud API: Cung cấp năng lực suy luận LLM (qwen/qwen3.8-27b) cho chấm điểm Writing/Speaking, sinh bài tập động, hỏi đáp ngữ pháp và mô 
+  197 [Normal] Từ cấu hình ApplicationConfig.java và các annotation @PreAuthorize trên 41 Controller, ma trận kiểm soát truy cập theo vai trò (RBAC) được chuẩn hóa tại Bảng 3.
+  199 [Normal] Bảng 3.1: Ma trận phân quyền kiểm soát truy cập theo vai trò (RBAC)
+  200 [Heading 3] 3.1.2. Yêu cầu phi chức năng và quy tắc nghiệp vụ cốt lõi
+  201 [Normal] Yêu cầu phi chức năng: Các tiêu chí kỹ thuật về hiệu năng, bảo mật, độ tin cậy và khả năng đáp ứng giao diện được tổng hợp tại Bảng 3.2.
+  203 [Normal] Bảng 3.2: Yêu cầu phi chức năng của hệ thống ABC English
+  204 [Normal] Các quy tắc nghiệp vụ cốt lõi:
+  205 [Normal] • BR-01 (Lặp lại ngắt quãng theo nguyên lý SM-2): Khi người học ôn tập một thẻ SavedWord thông qua FlashcardService, 4 mức đánh giá ánh xạ sang cập nhật interva
+  206 [Normal] • BR-02 (Sổ tay lỗi sai `UserMistake`): Khi học viên làm sai câu hỏi hoặc gửi ghi nhận lỗi sai, hệ thống lưu câu sai kèm thẻ phân loại (errorTag) và lời giải th
+  207 [Normal] • BR-03 (Chấm điểm đa phần trong bài thi): Với bài thi kết hợp (MIXED), câu hỏi trắc nghiệm (MULTIPLE_CHOICE, FILL_BLANK) được đối chiếu đáp án tự động trên ser
+  208 [Normal] • BR-04 (Xác thực OTP khôi phục mật khẩu): Một địa chỉ email chỉ được yêu cầu tối đa 5 mã OTP trong 1 giờ, mỗi mã gồm 6 chữ số có thời hạn hiệu lực 15 phút và đ
+  209 [Normal] • BR-05 (Cấp chứng chỉ hoàn thành khóa học): Học viên chỉ đủ điều kiện tạo chứng chỉ (CertificateController) khi tỷ lệ hoàn thành bài học và điểm đạt ngưỡng quy
+  210 [Heading 2] 3.2. THIẾT KẾ USE CASE
+  211 [Heading 3] 3.2.1. Sơ đồ Use Case tổng quát
+  212 [Normal] Hình 3.1 mô tả bức tranh tổng thể các nhóm chức năng chính của ABC English cùng mối liên hệ tương tác giữa các tác nhân Khách, Học viên, Giáo viên, Quản trị viê
+  214 [Normal] Hình 3.1: Sơ đồ Use Case tổng quát hệ thống ABC English
+  215 [Heading 3] 3.2.2. Sơ đồ Use Case phân rã theo tác nhân Học viên – Cá nhân hóa và AI
+  216 [Normal] Hình 3.2 phân rã chi tiết cụm chức năng dành riêng cho Học viên tập trung vào chuỗi nghiệp vụ thích ứng gồm Kiểm tra đầu vào, Trung tâm Cá nhân hóa AI (Personal
+  218 [Normal] Hình 3.2: Sơ đồ Use Case phân rã cho tác nhân Học viên – Cá nhân hóa và Trí tuệ nhân tạo
+  219 [Heading 3] 3.2.3. Sơ đồ Use Case phân rã theo tác nhân Giáo viên, Cố vấn và Quản trị viên
+  220 [Normal] Hình 3.3 trình bày chi tiết phạm vi tác nghiệp của Giáo viên/Cố vấn (biên soạn khóa học, bài học, phụ đề, bài kiểm tra, quản lý học viên được gán và nhắn tin) v
+  222 [Normal] Hình 3.3: Sơ đồ Use Case phân rã cho tác nhân Giáo viên, Cố vấn và Quản trị viên
+  223 [Heading 2] 3.3. ĐẶC TẢ CHI TIẾT CÁC USE CASE TIÊU BIỂU
+  224 [Normal] Tuân thủ cấu trúc chuẩn của báo cáo đồ án mẫu, 16 Use Case trọng tâm đại diện cho toàn bộ nghiệp vụ của ABC English được đặc tả đầy đủ trong các bảng từ Bảng 3.
+  226 [Normal] Bảng 3.3: Đặc tả Use Case UC-01 — Đăng ký, đăng nhập và quản lý phiên JWT
+  228 [Normal] Bảng 3.4: Đặc tả Use Case UC-02 — Khôi phục mật khẩu bằng mã OTP
+  230 [Normal] Bảng 3.5: Đặc tả Use Case UC-03 — Kiểm tra đánh giá trình độ đầu vào
+  232 [Normal] Bảng 3.6: Đặc tả Use Case UC-04 — Học tập theo Khóa học, Bài học và Theo dõi tiến độ
+  234 [Normal] Bảng 3.7: Đặc tả Use Case UC-05 — Tra cứu từ vựng CEFR và Lưu từ cá nhân
+  236 [Normal] Bảng 3.8: Đặc tả Use Case UC-06 — Ôn tập Flashcard theo thuật toán SM-2
+  238 [Normal] Bảng 3.9: Đặc tả Use Case UC-07 — Luyện tập Story Mode tương tác đa bước
+  240 [Normal] Bảng 3.10: Đặc tả Use Case UC-08 — Thi trực tuyến 4 kỹ năng với Phiên thi TestSession
+  242 [Normal] Bảng 3.11: Đặc tả Use Case UC-09 — Chấm điểm tự động bài Viết và Nói bằng AI
+  244 [Normal] Bảng 3.12: Đặc tả Use Case UC-10 — Trung tâm Cá nhân hóa AI & Nhiệm vụ hàng ngày
+  246 [Normal] Bảng 3.13: Đặc tả Use Case UC-11 — Quản lý Sổ tay lỗi sai và Tái luyện tập
+  248 [Normal] Bảng 3.14: Đặc tả Use Case UC-12 — Sinh bài tập luyện tập động theo chủ đề với AI
+  250 [Normal] Bảng 3.15: Đặc tả Use Case UC-13 — Tương tác Trợ lý Cố vấn học tập AI Agent
+  252 [Normal] Bảng 3.16: Đặc tả Use Case UC-14 — Tham gia Thử thách hàng ngày, Gamification và Diễn đàn
+  254 [Normal] Bảng 3.17: Đặc tả Use Case UC-15 — Biên soạn Khóa học, Bài học và Theo dõi học viên
+  256 [Normal] Bảng 3.18: Đặc tả Use Case UC-16 — Quản trị hệ thống, người dùng, thống kê và bảo trì
+  257 [Heading 2] 3.4. THIẾT KẾ KIẾN TRÚC PHẦN MỀM
+  258 [Heading 3] 3.4.1. Sơ đồ ngữ cảnh và kiến trúc tổng thể 3 tầng
+  259 [Normal] Hệ thống ABC English tuân theo kiến trúc ứng dụng Web hiện đại gồm 3 tầng tách biệt (Presentation Layer – Application/Business Layer – Data & External AI Layer)
+  261 [Normal] Hình 3.4: Sơ đồ kiến trúc tổng thể 3 tầng hệ thống ABC English
+  262 [Heading 3] 3.4.2. Kiến trúc phân lớp Backend và cấu trúc Module
+  263 [Normal] Ở phía máy chủ (backend/src/main/java/com/abcenglish/), 144+ tệp mã nguồn Java (gồm 41 Controller, 39 Service, 44 Entity cùng các Repository, DTO, Security và C
+  264 [Normal] • Security Filter Layer: Thực thi lọc chuỗi JWT trước khi chuyển tiếp vào DispatcherServlet.
+  265 [Normal] • Controller Layer: Tiếp nhận HTTP Request, trích xuất userId/vai trò, kiểm tra đầu vào cơ bản và chuẩn hóa gói phản hồi (ApiResponse<T> hoặc cấu trúc Map thống
+  266 [Normal] • Service Layer: Đóng gói toàn bộ logic nghiệp vụ (thuật toán SM-2, tổng hợp kế hoạch cá nhân hóa, quản lý phiên thi, quy trình chấm bài AI, Gamification), quản
+  267 [Normal] • Repository Layer & Entity Layer: Giao tiếp trực tiếp với PostgreSQL qua Spring Data JPA / Hibernate ORM.
+  269 [Normal] Hình 3.5: Sơ đồ kiến trúc phân lớp Backend Spring Boot và các phân hệ nghiệp vụ
+  270 [Heading 3] 3.4.3. Kiến trúc Frontend và thích ứng Mobile-First
+  271 [Normal] Ứng dụng giao diện React 18 tại frontend/src/ áp dụng cấu trúc phân lớp theo chức năng (Hình 3.6):
+  272 [Normal] • Tầng Khởi tạo & Bảo vệ (`App.js`, `AuthContext`, `ThemeContext`, `QueryClientProvider`): Bao bọc định tuyến và trạng thái đăng nhập/giao diện toàn cục.
+  273 [Normal] • Tầng Điều hướng & Khung bố cục (`Layout.jsx`, `BottomTabBar.jsx`, `MobileDrawer.jsx`, `GlobalSearchModal.jsx`): Tự động chuyển đổi linh hoạt giữa Sidebar truy
+  274 [Normal] • Tầng API & Service Worker (`api.js`, `aiExerciseApi.js`, `sw.js`, `manifest.json`): Tập trung toàn bộ 20+ nhóm hàm gọi API kèm Interceptor tự động gắn Bearer 
+  276 [Normal] Hình 3.6: Sơ đồ kiến trúc Frontend React 18 và thành phần thích ứng Mobile-First
+  277 [Heading 3] 3.4.4. Luồng xác thực JWT và kiểm soát phân quyền Spring Security
+  278 [Normal] Cơ chế xác thực phi trạng thái và kiểm soát phân quyền hai tầng được thiết kế theo trình tự xử lý thể hiện tại Hình 3.7:
+  279 [Normal] Người dùng gửi yêu cầu kèm tiêu đề Authorization: Bearer <token>.
+  280 [Normal] JwtAuthenticationFilter bỏ qua kiểm tra token nếu header trống hoặc không đúng tiền tố Bearer , chuyển tiếp cho bộ lọc tiếp theo đánh giá luật permitAll()/authe
+  281 [Normal] Khi có token, JwtService giải mã bằng khóa bí mật HMAC-SHA256 (HS256), kiểm tra hạn sử dụng exp, trích xuất username và đối chiếu CustomUserDetailsService.
+  282 [Normal] Nếu hợp lệ, đối tượng UsernamePasswordAuthenticationToken mang quyền ROLE_<STUDENT|TEACHER|ADMIN> được nạp vào SecurityContextHolder chỉ trong phạm vi một reque
+  283 [Normal] Ở tầng phương thức, Spring Security kiểm tra @PreAuthorize trước khi chạy thân hàm Controller; nếu vi phạm vai trò sẽ trả mã lỗi chuẩn HTTP 403 Forbidden.
+  285 [Normal] Hình 3.7: Luồng xác thực JWT phi trạng thái và kiểm soát truy cập Spring Security
+  286 [Heading 2] 3.5. THIẾT KẾ HÀNH VI, TƯƠNG TÁC VÀ THUẬT TOÁN
+  287 [Heading 3] 3.5.1. Sơ đồ lớp miền thực thể cốt lõi
+  288 [Normal] Hình 3.8 mô tả sơ đồ lớp rút gọn các thực thể trung tâm xoay quanh bốn trục nghiệp vụ chính: Người dùng & Hồ sơ cá nhân hóa (User, UserLearningProfile, UserMist
+  290 [Normal] Hình 3.8: Sơ đồ lớp (Class Diagram) miền thực thể cốt lõi của hệ thống
+  291 [Heading 3] 3.5.2. Sơ đồ hoạt động: Quy trình học cá nhân hóa và Sổ tay lỗi sai
+  292 [Normal] Sơ đồ hoạt động ở Hình 3.9 thể hiện vòng lặp khép kín giúp người học thích ứng tiến độ mỗi ngày: bắt đầu từ khâu đánh giá trình độ hoặc hồ sơ mục tiêu, hệ thống
+  294 [Normal] Hình 3.9: Sơ đồ hoạt động quy trình học cá nhân hóa và xử lý Sổ tay lỗi sai
+  295 [Heading 3] 3.5.3. Sơ đồ hoạt động: Luyện tập AI 4 kỹ năng và Chấm điểm tự động
+  296 [Normal] Hình 3.10 mô tả luồng rẽ nhánh giữa kỹ năng Viết (nhập văn bản) và kỹ năng Nói (thu âm giọng nói gửi qua Groq Whisper Speech-to-Text để tạo transcript), trước k
+  298 [Normal] Hình 3.10: Sơ đồ hoạt động phân hệ luyện tập AI và chấm điểm tự động Writing/Speaking
+  299 [Heading 3] 3.5.4. Sơ đồ tuần tự: Thi trực tuyến & Chấm điểm AI và Ôn tập SM-2
+  300 [Normal] Hai quy trình tương tác phức tạp nhất của hệ thống được đặc tả theo trình tự thời gian thông qua Sơ đồ tuần tự (Sequence Diagram):
+  301 [Normal] • Hình 3.11: Mô tả đầy đủ quá trình Học viên khởi tạo phiên thi TestSession, lưu nháp đáp án theo thời gian thực khi chuyển câu, nộp bài kết thúc phiên, kích ho
+  302 [Normal] • Hình 3.12: Mô tả tương tác giữa Giao diện Flashcard React, FlashcardController/SavedWordController, SavedWordService và PostgreSQL khi tải bộ thẻ đến hạn tron
+  304 [Normal] Hình 3.11: Sơ đồ tuần tự quy trình thi trực tuyến có lưu nháp và chấm bài AI
+  306 [Normal] Hình 3.12: Sơ đồ tuần tự quy trình ôn tập Flashcard theo thuật toán SM-2
+  307 [Heading 3] 3.5.5. Lưu đồ thuật toán SM-2 và Vòng đời trạng thái phiên thi TestSession
+  308 [Normal] Hình 3.13 kết hợp trực quan hai thiết kế lõi ở mức thuật toán và máy trạng thái:
+  309 [Normal] • Lưu đồ thuật toán SM-2 & Biến thể cài đặt (bên trái): Mô tả quy tắc cập nhật chu kỳ lặp chuẩn SM-2 với ngưỡng chất lượng $q \ge 3$ cùng phép biến đổi sang 4 m
+  310 [Normal] • Biểu đồ trạng thái `TestSession` (bên phải): Mô tả 6 trạng thái hợp lệ của phiên thi trực tuyến trong enum TestStatus (NOT_STARTED, IN_PROGRESS, SECTION_COMPL
+  312 [Normal] Hình 3.13: Lưu đồ thuật toán lặp lại ngắt quãng SM-2 và sơ đồ trạng thái phiên thi TestSession
+  313 [Heading 2] 3.6. THIẾT KẾ CƠ SỞ DỮ LIỆU
+  314 [Heading 3] 3.6.1. Mô hình thực thể kết hợp (ERD) tổng thể và phân rã
+  315 [Normal] Cơ sở dữ liệu thực tế của ABC English trên PostgreSQL (abcenglish) gồm 44 bảng và 515 cột. Nhằm bảo đảm độ rõ nét học thuật, lược đồ ERD được chia thành hai góc
+  316 [Normal] • Hình 3.14: Mô hình ERD tập trung vào cụm Người dùng, Cá nhân hóa AI, Từ vựng SM-2, Giao tiếp và Gamification (users, password_reset_tokens, user_learning_prof
+  317 [Normal] • Hình 3.15: Mô hình ERD phân hệ Học liệu khóa học, Bài tập, Story Mode, Thi trực tuyến và Diễn đàn (courses, lessons, lesson_contents, video_subtitles, lesson_
+  319 [Normal] Hình 3.14: Mô hình thực thể kết hợp (ERD) phân hệ Người dùng, Cá nhân hóa AI và Gamification
+  321 [Normal] Hình 3.15: Mô hình thực thể kết hợp (ERD) phân hệ Học liệu, Story Mode, Thi trực tuyến và Cộng đồng
+  322 [Heading 3] 3.6.2. Mô hình dữ liệu logic, vật lý và bảng quan hệ các thực thể chính
+  323 [Normal] Một đặc điểm kiến trúc quan trọng được phát hiện khi kiểm tra trực tiếp lược đồ PostgreSQL (pg_schema.json) là thiết kế liên kết logic theo ID (`user_id`, `cour
+  324 [Normal] Bảng 3.19 tổng hợp phân nhóm toàn bộ 44 bảng CSDL thực tế trong PostgreSQL kèm vai trò và mối liên kết nghiệp vụ (đặc tả chi tiết từng cột và kiểu dữ liệu của c
+  326 [Normal] Bảng 3.19: Danh mục phân nhóm 44 bảng cơ sở dữ liệu PostgreSQL và liên kết cốt lõi
+  327 [Normal] Từ quá trình phân tích thiết kế CSDL, một lưu ý kỹ thuật quan trọng được ghi nhận để phục vụ kiểm thử và nâng cấp ở Chương 5: một số cột lưu chuỗi JSON kết quả 
+  328 [Heading 1] CHƯƠNG 4. XÂY DỰNG, TRIỂN KHAI VÀ KIỂM THỬ HỆ THỐNG
+  329 [Normal] Chương 4 trình bày quá trình hiện thực hóa thiết kế thành mã nguồn hoàn chỉnh, bao gồm cấu trúc tổ chức dự án, kiến trúc triển khai và cấu hình môi trường, chi 
+  330 [Heading 2] 4.1. MÔI TRƯỜNG PHÁT TRIỂN, CẤU TRÚC MÃ NGUỒN VÀ KIẾN TRÚC TRIỂN KHAI
+  331 [Heading 3] 4.1.1. Môi trường phát triển và cấu trúc mã nguồn
+  332 [Normal] Toàn bộ dự án ABC English được tổ chức theo mô hình kho mã nguồn đơn (Monorepo) tách biệt rõ ràng giữa máy chủ API (backend/), ứng dụng giao diện (frontend/), t
+  334 [Normal] Bảng 4.1: Danh mục cấu trúc thư mục mã nguồn chính của hệ thống ABC English
+  335 [Heading 3] 4.1.2. Kiến trúc triển khai và cấu hình biến môi trường
+  336 [Normal] Hệ thống hỗ trợ hai phương thức vận hành linh hoạt: chạy trực tiếp trên máy chủ cục bộ (Backend cổng 8085, Frontend proxy phát triển cổng 3001, PostgreSQL cổng 
+  338 [Normal] Hình 4.1: Kiến trúc triển khai Docker Compose và Reverse Proxy Nginx
+  339 [Normal] Cấu hình hệ thống tách biệt nghiêm ngặt tham số nhạy cảm khỏi mã nguồn thông qua cơ chế nạp biến môi trường (dotenv-java và biến môi trường hệ điều hành) cùng p
+  341 [Normal] Hình 4.2: Cấu trúc cấu hình biến môi trường và phân tách Profile vận hành – kiểm thử
+  342 [Normal] Trên cơ sở dữ liệu PostgreSQL vận hành thực tế khi chụp giao diện và kiểm chứng hệ thống (verify_db.py), dữ liệu đã được nạp đầy đủ gồm: 11.085 từ vựng (phân bố
+  343 [Heading 2] 4.2. TRIỂN KHAI CÁC PHÂN HỆ CHỨC NĂNG CHÍNH
+  344 [Heading 3] 4.2.1. Phân hệ Xác thực, Phân quyền JWT và Khôi phục mật khẩu OTP
+  345 [Normal] • Mục đích: Bảo vệ định danh người dùng trên kiến trúc API phi trạng thái, tách quyền rạch ròi giữa STUDENT, TEACHER và ADMIN, và cung cấp luồng khôi phục mật k
+  346 [Normal] • Thành phần triển khai: Backend gồm AuthController (9 endpoint tại /api/auth/**), AuthService, JwtService, JwtAuthenticationFilter và ApplicationConfig; Fronte
+  347 [Normal] • Luồng xử lý & Kiểm tra hợp lệ: Khi nhận yêu cầu đăng nhập, AuthService xác thực bằng AuthenticationManager đối chiếu mật khẩu băm BCrypt, sinh chuỗi JWT bằng 
+  348 [Normal] • Xử lý ngoại lệ & Lưu ý hiện trạng: Mọi token hết hạn hoặc sai chữ ký bị JwtAuthenticationFilter bỏ qua nạp xác thực, dẫn đến HTTP 401 tại các endpoint bảo vệ.
+  349 [Heading 3] 4.2.2. Phân hệ Trung tâm Cá nhân hóa AI, Lộ trình học tập và Kiểm tra đầu vào
+  350 [Normal] • Mục đích: Chuyển dịch từ mô hình học đồng loạt sang lộ trình thích ứng cá nhân dựa trên mục tiêu CEFR, thời lượng cam kết, thẻ từ vựng đến hạn và Sổ tay lỗi s
+  351 [Normal] • Thành phần triển khai: Backend gồm PersonalizationController (/api/personalization/**), PersonalizationService, PlacementController (/api/placement/**), Learn
+  352 [Normal] • Luồng xử lý: PersonalizationService.getDailyPlan(userId) đọc hồ sơ UserLearningProfile (tự tạo bản ghi mặc định hướng mục tiêu C2, 20 phút/ngày nếu chưa có), 
+  353 [Normal] • Kiểm tra hợp lệ & Ngoại lệ: Nếu PersonalizationController được gọi khi chưa đăng nhập (do permitAll() trong ApplicationConfig), tầng Service tự fallback sang 
+  354 [Heading 3] 4.2.3. Phân hệ Từ vựng CEFR 11.085 từ và Flashcard lặp lại ngắt quãng SM-2
+  355 [Normal] • Mục đích: Cung cấp kho từ vựng đồ sộ phân cấp A1–C2 kèm cơ chế lưu sổ từ cá nhân và lập lịch ôn tập khoa học giúp tối ưu hóa trí nhớ dài hạn.
+  356 [Normal] • Thành phần triển khai: Backend gồm VocabularyController, VocabularyService, SavedWordController (/api/saved-words/**), FlashcardController (/api/flashcards/**
+  357 [Normal] • Cài đặt thuật toán lặp lại ngắt quãng trong mã nguồn: Trong FlashcardService.reviewCard(userId, vocabularyId, rating), khi người học đánh giá thẻ theo một tro
+  358 [Normal] • Kiểm tra hợp lệ & Ngoại lệ: Kiểm tra trùng (userId, vocabularyId) trước khi chèn vào saved_words; nếu chưa có thẻ đến hạn trong ngày, API trả danh sách rỗng đ
+  359 [Heading 3] 4.2.4. Phân hệ Quản lý Khóa học, Bài học đa phương tiện và Story Mode
+  360 [Normal] • Mục đích: Tổ chức nội dung giảng dạy có cấu trúc theo cấp độ từ A1 đến C2, kết hợp đọc hiểu, video kèm phụ đề song ngữ, từ vựng chuyên bài và học qua câu chuy
+  361 [Normal] • Thành phần triển khai: Backend gồm CourseController, LessonController, LessonFlowController, StoryController, CertificateController; Frontend gồm CoursesPage,
+  362 [Normal] • Luồng xử lý: Mỗi khóa học (courses) chứa nhiều bài học (lessons) sắp xếp theo thứ tự; mỗi bài học liên kết tới nội dung lý thuyết (lesson_contents), phụ đề th
+  363 [Normal] • Xử lý ngoại lệ: Khi học viên yêu cầu cấp chứng chỉ (POST /api/certificate/{courseId}/generate), CertificateService kiểm tra điều kiện hoàn thành các bài học v
+  364 [Heading 3] 4.2.5. Phân hệ Thi trực tuyến TestSession và Chấm điểm AI (TestAIGradingService, SpeechService)
+  365 [Normal] • Mục đích: Cung cấp môi trường thi mô phỏng thực tế 4 kỹ năng với bộ đếm thời gian, lưu nháp chống mất bài và chấm điểm tự luận/nói hoàn toàn tự động bằng Groq
+  366 [Normal] • Thành phần triển khai: Backend gồm TestFlowController, TestSessionController, TestAIGradingService, AIGradingService, SpeechService; Frontend gồm TestsPage, T
+  367 [Normal] • Luồng xử lý: Khi bắt đầu bài thi, TestFlowService tạo bản ghi TestSession (status = IN_PROGRESS, startedAt, expiredAt), theo dõi remainingSeconds và lưu bản n
+  368 [Normal] • Xử lý ngoại lệ & Giới hạn: Tệp âm thanh vượt quá 10 MB bị chặn ngay tại tầng Spring Multipart; nếu kết nối Groq gặp lỗi HTTP 4xx/5xx, timeout hoặc chưa cấu hì
+  369 [Heading 3] 4.2.6. Phân hệ Sinh bài tập động AI và Trợ lý AI Agent
+  370 [Normal] • Mục đích: Tạo nguồn bài luyện tập phong phú không giới hạn theo kỹ năng/chủ đề/trình độ và cung cấp trợ lý hỏi đáp ngữ pháp 24/7.
+  371 [Normal] • Thành phần triển khai: Backend gồm AIExerciseController (/api/ai-exercises/**), AIExerciseService, AIExerciseConfig, AgentController (/api/agent/**), AIContro
+  372 [Normal] • Luồng xử lý: Tại phân hệ AI Exercise, người học chọn 3 tham số đầu vào (skill, topic, level), AIExerciseService sinh prompt có cấu trúc JSON, gửi qua WebClien
+  373 [Heading 3] 4.2.7. Phân hệ Thử thách hàng ngày, Gamification và Diễn đàn cộng đồng
+  374 [Normal] • Mục đích: Kích thích tính kiên trì học tập thông qua cơ chế phần thưởng XP, chuỗi học liên tiếp, huy hiệu, bảng xếp hạng và tương tác cộng đồng hỏi đáp.
+  375 [Normal] • Thành phần triển khai: Backend gồm DailyChallengeController (/api/daily/**), DailyChallengeService, GamificationController, RankingController, LeaderboardServ
+  376 [Normal] • Luồng xử lý: Mỗi ngày khi học viên mở /daily-challenge, DailyChallengeService lấy hoặc tự động sinh thử thách tổng hợp 4 phần (Reading, Listening, Vocabulary,
+  377 [Heading 3] 4.2.8. Phân hệ Giáo viên, Cố vấn và Quản trị viên
+  378 [Normal] • Mục đích: Trao quyền biên soạn học liệu, theo dõi học viên cho giảng viên và cung cấp công cụ giám sát, quản trị tài khoản toàn hệ thống cho quản trị viên.
+  379 [Normal] • Thành phần triển khai: Backend gồm TeacherContentController, CourseManagementController, LessonManagementController, MentorController, ChatController, AdminCo
+  380 [Normal] • Kiểm tra quyền & Xử lý dữ liệu: AdminController chặn toàn bộ các vai trò khác bằng @PreAuthorize("hasRole('ADMIN')") và cung cấp thống kê phân bố người dùng t
+  381 [Heading 3] 4.2.9. Tối ưu hóa giao diện Mobile-First và Chế độ Sáng/Tối
+  382 [Normal] • Mục đích: Đảm bảo người học sử dụng thuận tiện bằng một tay trên màn hình điện thoại (360–430 px chiều ngang) mà không gặp hiện tượng chữ nhỏ, tràn lề ngang h
+  383 [Normal] • Thành phần triển khai: CSS Design Tokens trong index.css, quy tắc responsive chuyên biệt trong mobile-polish.css, các component BottomTabBar.jsx, MobileDrawer
+  384 [Normal] • Cơ chế thích ứng: Ở độ rộng màn hình <= 768 px, thanh Sidebar cố định bên trái tự động ẩn đi; thay vào đó hệ thống hiển thị thanh tiêu đề di động gọn nhẹ (men
+  385 [Heading 2] 4.3. GIAO DIỆN THỰC TẾ CỦA HỆ THỐNG TRÊN DESKTOP VÀ MOBILE
+  386 [Normal] Toàn bộ các hình ảnh dưới đây được chụp trực tiếp từ hệ thống đang chạy thực tế (http://localhost:3001 kết nối Backend :8085 và PostgreSQL :5432) bằng trình duy
+  388 [Normal] Hình 4.3: Giao diện Trang chủ giới thiệu (Landing Page) trên máy tính (1440×900)
+  390 [Normal] Hình 4.4: Giao diện Bảng điều khiển Học viên (Dashboard) hiển thị thống kê 7 ngày và lộ trình thích ứng
+  392 [Normal] Hình 4.5: Giao diện Trung tâm Cá nhân hóa AI (AI Adaptive Hub) với 3 nhiệm vụ vi mô và Sổ tay lỗi sai
+  394 [Normal] Hình 4.6: Giao diện Kho từ vựng chuẩn CEFR kèm phiên âm IPA, nghĩa tiếng Việt và lưu thẻ cá nhân
+  396 [Normal] Hình 4.7: Giao diện Kiểm tra đánh giá trình độ đầu vào (Placement Test)
+  398 [Normal] Hình 4.8: Giao diện Thống kê Tiến độ và biểu đồ phân tích năng lực học viên
+  400 [Normal] Hình 4.9: Giao diện Bảng điều khiển Quản trị viên (Admin Dashboard) hiển thị số liệu thực từ PostgreSQL
+  401 [Normal] Đối với thiết bị di động (390x844 px), Hình 4.10 minh họa giao diện sau khi tối ưu hóa Mobile-First tại trang Dashboard, Trung tâm Cá nhân hóa AI, Flashcards SM
+  403 [Normal] (Ghi chú: Các màn hình bổ trợ khác đã chụp và lưu trữ đầy đủ trong thư mục `DoAnTotNghiep/screenshots/` gồm Đăng nhập `02`, Khóa học `04`, Flashcards Desktop `0
+  404 [Heading 2] 4.4. KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG
+  405 [Heading 3] 4.4.1. Mục tiêu, phạm vi, phương pháp và môi trường kiểm thử
+  406 [Normal] Hoạt động kiểm thử nhằm xác minh tính đúng đắn của logic nghiệp vụ (đặc biệt là xác thực JWT, phân quyền RBAC, thuật toán SM-2, CRUD khóa học/bài tập/diễn đàn),
+  407 [Normal] • Kiểm thử đơn vị và tích hợp Backend (White-box & API Integration Testing): Sử dụng JUnit 5, Mockito và Spring MockMvc trên profile @Profile("test") với cơ sở 
+  408 [Normal] • Kiểm thử thành phần Frontend (Component & Interaction Testing): Sử dụng Jest và React Testing Library (npm test -- --watchAll=false, chế độ CI=true) nhằm kiểm
+  409 [Normal] • Kiểm thử chấp nhận đầu cuối trên môi trường thật (Live End-to-End Verification): Khởi chạy đầy đủ PostgreSQL + Spring Boot :8085 + React :3001, kiểm chứng đồn
+  410 [Heading 3] 4.4.2. Kết quả chạy bộ kiểm thử tự động Backend và Frontend
+  411 [Normal] Kết quả thực thi trực tiếp bộ kiểm thử tự động trên mã nguồn hiện tại được ghi nhận chi tiết tại Bảng 4.2. Toàn bộ 172 test case ở Backend và 34 test case ở Fro
+  413 [Normal] Bảng 4.2: Tổng hợp kết quả thực thi bộ kiểm thử tự động Backend (mvn test) và Frontend (npm test)
+  414 [Heading 3] 4.4.3. Bảng tổng hợp Test Case kiểm thử chức năng, API, phân quyền và ngoại lệ
+  415 [Normal] Bảng 4.3 tổng hợp 24 kịch bản kiểm thử trọng tâm đại diện cho cả luồng thành công, luồng kiểm tra ràng buộc và luồng xử lý ngoại lệ thực tế trên hệ thống.
+  417 [Normal] Bảng 4.3: Danh mục Test Case kiểm thử chức năng, API, phân quyền và xử lý ngoại lệ
+  418 [Heading 3] 4.4.4. Đánh giá tổng quan kết quả kiểm thử
+  419 [Normal] Qua thực nghiệm, hệ thống chứng minh được độ ổn định cao ở các luồng lõi gồm Xác thực JWT, Kiểm soát phân quyền Admin/Teacher, Học liệu & Tiến độ khóa học, Thuậ
+  420 [Heading 1] CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+  421 [Heading 2] 5.1. KẾT LUẬN CHUNG VÀ ĐÁNH GIÁ MỨC ĐỘ HOÀN THÀNH
+  422 [Normal] Đồ án tốt nghiệp với đề tài "Xây dựng Nền tảng Học Tiếng Anh Trực tuyến Tích hợp Trí tuệ Nhân tạo và Lộ trình Cá nhân hóa (ABC English)" đã giải quyết trọn vẹn 
+  423 [Normal] Từ quá trình đối chiếu trực tiếp toàn bộ mã nguồn (backend/ và frontend/), lược đồ cơ sở dữ liệu PostgreSQL (44 bảng, 515 cột), kết quả kiểm thử tự động (206 ca
+  425 [Normal] Bảng 5.1: Đánh giá mức độ hoàn thành các mục tiêu và chức năng của đề tài
+  426 [Heading 2] 5.2. NHỮNG HẠN CHẾ CÒN TỒN TẠI VÀ RỦI RO KỸ THUẬT
+  427 [Normal] Bên cạnh những kết quả đạt được, việc kiểm toán trung thực toàn bộ mã nguồn và cơ sở dữ liệu cho thấy hệ thống vẫn còn một số hạn chế và rủi ro kỹ thuật cần giả
+  428 [Normal] Lỗ hổng phân quyền ở một số endpoint mở rộng: Trong ApplicationConfig.java, các đường dẫn /api/personalization/** và /api/flashcards/** hiện được cấu hình permi
+  429 [Normal] Thành phần hạ tầng thời gian thực và gửi thư chưa được kích hoạt thật: Dù đã khai báo thư viện spring-boot-starter-websocket, spring-boot-starter-data-redis và 
+  430 [Normal] Giới hạn độ dài kiểu cột lưu chuỗi JSON trong một số bảng kết quả: Kiểm tra trực tiếp lược đồ PostgreSQL cho thấy một số cột lưu cấu trúc JSON như lesson_test_r
+  431 [Normal] Dữ liệu học liệu và thuật toán đánh giá đầu vào còn điểm chưa đồng nhất: Khoảng 21% từ vựng nâng cao trong 11.085 từ hiện sử dụng nhãn nghĩa tiếng Việt dự phòng
+  432 [Normal] Phụ thuộc dịch vụ AI bên thứ ba và chi phí suy luận: Việc chấm điểm Writing/Speaking và sinh bài tập động phụ thuộc trực tiếp vào độ sẵn sàng và giới hạn lưu lư
+  433 [Heading 2] 5.3. KIẾN NGHỊ VÀ HƯỚNG PHÁT TRIỂN TRONG TƯƠNG LAI
+  434 [Normal] Để khắc phục triệt để các hạn chế nêu trên và nâng tầm hệ thống thành sản phẩm giáo dục trực tuyến hoàn chỉnh, hướng phát triển được đề xuất theo ba giai đoạn r
+  435 [Heading 3] 5.3.1. Giai đoạn ngắn hạn (Hoàn thiện bảo mật và tính ổn định vận hành)
+  436 [Normal] • Siết chặt ApplicationConfig: xóa permitAll() khỏi /api/personalization/** và /api/flashcards/**, loại bỏ cơ chế fallback userId = 1L, đồng thời bổ sung @PreAu
+  437 [Normal] • Cấu hình dịch vụ SMTP thực tế (hoặc dịch vụ gửi mail qua API) cho AuthService.forgotPassword để gửi OTP tới hộp thư người dùng và tuyệt đối không trả OTP tron
+  438 [Normal] • Bổ sung script di trú dữ liệu (Flyway/Liquibase) chuyển đổi toàn bộ các cột JSON (answers_json, question_results) sang kiểu TEXT hoặc JSONB của PostgreSQL, kế
+  439 [Normal] • Bổ sung kiểm thử tích hợp cho PlacementController, PersonalizationController và kịch bản giả lập phản hồi mạng Groq API bằng MockWebServer.
+  440 [Heading 3] 5.3.2. Giai đoạn trung hạn (Nâng cấp trải nghiệm thời gian thực và hiệu năng)
+  441 [Normal] • Kích hoạt Redis làm tầng bộ nhớ đệm phân tán (Distributed Cache) cho danh mục khóa học, kho 11.085 từ vựng và bảng xếp hạng (Leaderboard), giúp giảm tải truy 
+  442 [Normal] • Hiện thực hóa kênh giao tiếp WebSocket/STOMP cho ChatController và NotificationController nhằm cung cấp thông báo tức thì và phòng trao đổi trực tiếp giữa Cố 
+  443 [Normal] • Bổ sung trang biên dịch hoàn chỉnh 100% nghĩa tiếng Việt, từ loại và file âm thanh chuẩn bản ngữ cho 21% từ vựng còn lại trong vocabulary_words.
+  444 [Heading 3] 5.3.3. Giai đoạn dài hạn (Cá nhân hóa chuyên sâu dựa trên dữ liệu học tập)
+  445 [Normal] • Thay thế ngân hàng 15 câu cố định ở PlacementController bằng mô hình Kiểm tra thích ứng trên máy tính (Computerized Adaptive Testing — CAT / IRT) giúp định vị
+  446 [Normal] • Áp dụng mô hình Theo dõi tri thức (Knowledge Tracing — BKT/DKT) trên tập dữ liệu user_mistakes và test_question_results để dự đoán xác suất quên từng cấu trúc
+  447 [Normal] • Phát triển ứng dụng di động đa nền tảng hoặc nâng cấp hoàn chỉnh PWA Offline Sync (sử dụng IndexedDB trên trình duyệt kết hợp Service Worker) cho phép người h
+  449 [Heading 1] TÀI LIỆU THAM KHẢO
+  450 [Normal] [1] Council of Europe, Common European Framework of Reference for Languages: Learning, teaching, assessment — Companion volume, Strasbourg: Council of Europe Pu
+  451 [Normal] [2] A. Vaswani et al., "Attention Is All You Need," in Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017. [Online]. Available: https://
+  452 [Normal] [3] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust Speech Recognition via Large-Scale Weak Supervision," OpenAI, 2022. [Onlin
+  453 [Normal] [4] P. A. Wozniak, "Optimization of repetition spacing in the practice of learning," Acta Neurobiologiae Experimentalis, 1990 / SuperMemo Algorithm SM-2 Specifi
+  454 [Normal] [5] P. Brusilovsky and E. Millán, "User Models for Adaptive Hypermedia and Adaptive Educational Systems," in The Adaptive Web, Lecture Notes in Computer Science
+  455 [Normal] [6] M. Jones, J. Bradley, and N. Sakimura, "JSON Web Token (JWT)," Internet Engineering Task Force (IETF), RFC 7519, May 2015. [Online]. Available: https://data
+  456 [Normal] [7] D. F. Ferraiolo, R. Sandhu, S. Gavrila, D. R. Kuhn, and R. Chandramouli, "Proposed NIST Standard for Role-Based Access Control," ACM Transactions on Informa
+  457 [Normal] [8] Broadcom Inc., Spring Boot Reference Documentation (v3.2.x), Spring.io. [Online]. Available: https://docs.spring.io/spring-boot/docs/3.2.5/reference/html/
+  458 [Normal] [9] Broadcom Inc., Spring Security Reference Documentation, Spring.io. [Online]. Available: https://docs.spring.io/spring-security/reference/
+  459 [Normal] [10] Broadcom Inc., Spring Data JPA — Reference Documentation, Spring.io. [Online]. Available: https://docs.spring.io/spring-data/jpa/reference/
+  460 [Normal] [11] Groq Inc., GroqCloud API Documentation — Chat Completions & Audio Transcriptions (Whisper), Groq Console. [Online]. Available: https://console.groq.com/doc
+  461 [Normal] [12] Meta Open Source, React 18 Official Documentation, react.dev. [Online]. Available: https://react.dev/
+  462 [Normal] [13] TanStack, TanStack Query (React Query) v5 Documentation, tanstack.com. [Online]. Available: https://tanstack.com/query/latest
+  463 [Normal] [14] The PostgreSQL Global Development Group, PostgreSQL 15 Documentation, postgresql.org. [Online]. Available: https://www.postgresql.org/docs/15/
+  464 [Normal] [15] Docker Inc., Docker and Docker Compose Documentation, docs.docker.com. [Online]. Available: https://docs.docker.com/compose/
+  466 [Heading 1] PHỤ LỤC
+  467 [Heading 2] PHỤ LỤC A: TỪ ĐIỂN DỮ LIỆU ĐẦY ĐỦ 44 BẢNG POSTGRESQL (ABCENGLISH)
+  468 [Normal] Tổng số bảng thực tế trong cơ sở dữ liệu PostgreSQL: 44 bảng với 515 cột được ghi nhận trực tiếp từ schema hệ thống.
+  469 [Heading 3] A.1. Bảng ai_chat_history (6 cột, 3 bản ghi quan sát)
+  471 [Heading 3] A.2. Bảng certificates (9 cột, 0 bản ghi quan sát)
+  473 [Heading 3] A.3. Bảng chat_messages (6 cột, 1 bản ghi quan sát)
+  475 [Heading 3] A.4. Bảng courses (16 cột, 11 bản ghi quan sát)
+  477 [Heading 3] A.5. Bảng daily_challenges (10 cột, 10 bản ghi quan sát)
+  479 [Heading 3] A.6. Bảng exercise_questions (10 cột, 1079 bản ghi quan sát)
+  481 [Heading 3] A.7. Bảng exercise_submissions (14 cột, 0 bản ghi quan sát)
+  483 [Heading 3] A.8. Bảng exercises (17 cột, 27 bản ghi quan sát)
+  485 [Heading 3] A.9. Bảng forum_comments (7 cột, 7 bản ghi quan sát)
+  487 [Heading 3] A.10. Bảng forum_posts (12 cột, 6 bản ghi quan sát)
+  489 [Heading 3] A.11. Bảng forum_upvotes (7 cột, 0 bản ghi quan sát)
+  491 [Heading 3] A.12. Bảng lesson_completion_settings (12 cột, 0 bản ghi quan sát)
+  493 [Heading 3] A.13. Bảng lesson_contents (10 cột, 113 bản ghi quan sát)
+  495 [Heading 3] A.14. Bảng lesson_progress (21 cột, 0 bản ghi quan sát)
+  497 [Heading 3] A.15. Bảng lesson_test_results (15 cột, 0 bản ghi quan sát)
+  499 [Heading 3] A.16. Bảng lesson_tests (10 cột, 0 bản ghi quan sát)
+  501 [Heading 3] A.17. Bảng lesson_vocabulary (10 cột, 290 bản ghi quan sát)
+  503 [Heading 3] A.18. Bảng lessons (11 cột, 113 bản ghi quan sát)
+  505 [Heading 3] A.19. Bảng mentor_assignments (6 cột, 0 bản ghi quan sát)
+  507 [Heading 3] A.20. Bảng mini_test_questions (10 cột, 0 bản ghi quan sát)
+  509 [Heading 3] A.21. Bảng mini_test_results (14 cột, 0 bản ghi quan sát)
+  511 [Heading 3] A.22. Bảng mini_tests (10 cột, 0 bản ghi quan sát)
+  513 [Heading 3] A.23. Bảng notifications (8 cột, 1 bản ghi quan sát)
+  515 [Heading 3] A.24. Bảng password_reset_tokens (7 cột, 0 bản ghi quan sát)
+  517 [Heading 3] A.25. Bảng quiz_results (9 cột, 5 bản ghi quan sát)
+  519 [Heading 3] A.26. Bảng saved_words (14 cột, 20 bản ghi quan sát)
+  521 [Heading 3] A.27. Bảng stories (11 cột, 0 bản ghi quan sát)
+  523 [Heading 3] A.28. Bảng story_steps (11 cột, 0 bản ghi quan sát)
+  525 [Heading 3] A.29. Bảng test_answers (15 cột, 0 bản ghi quan sát)
+  527 [Heading 3] A.30. Bảng test_question_results (19 cột, 0 bản ghi quan sát)
+  529 [Heading 3] A.31. Bảng test_questions (11 cột, 0 bản ghi quan sát)
+  531 [Heading 3] A.32. Bảng test_results (17 cột, 16 bản ghi quan sát)
+  533 [Heading 3] A.33. Bảng test_sections (12 cột, 0 bản ghi quan sát)
+  535 [Heading 3] A.34. Bảng test_sessions (21 cột, 16 bản ghi quan sát)
+  537 [Heading 3] A.35. Bảng tests (16 cột, 4 bản ghi quan sát)
+  539 [Heading 3] A.36. Bảng user_badges (8 cột, 12 bản ghi quan sát)
+  541 [Heading 3] A.37. Bảng user_challenges (8 cột, 8 bản ghi quan sát)
+  543 [Heading 3] A.38. Bảng user_learning_profiles (13 cột, 4 bản ghi quan sát)
+  545 [Heading 3] A.39. Bảng user_mistakes (12 cột, 6 bản ghi quan sát)
+  547 [Heading 3] A.40. Bảng user_progress (9 cột, 11 bản ghi quan sát)
+  549 [Heading 3] A.41. Bảng user_story_progress (11 cột, 0 bản ghi quan sát)
+  551 [Heading 3] A.42. Bảng users (16 cột, 11 bản ghi quan sát)
+  553 [Heading 3] A.43. Bảng video_subtitles (9 cột, 0 bản ghi quan sát)
+  555 [Heading 3] A.44. Bảng vocabulary_words (15 cột, 11085 bản ghi quan sát)
+  557 [Heading 2] PHỤ LỤC B: DANH MỤC ĐẦY ĐỦ API ENDPOINTS THEO 41 CONTROLLER
+  558 [Normal] Hệ thống Backend cung cấp tổng cộng 270 endpoint RESTful phân bổ trên 41 lớp Controller dưới đây:
+  559 [Heading 3] B.1. AIController — Base path: /api/ai (3 endpoints)
+  561 [Heading 3] B.2. AIExerciseController — Base path: /api/ai-exercises (9 endpoints)
+  563 [Heading 3] B.3. AdminController — Base path: /api/admin (9 endpoints)
+  565 [Heading 3] B.4. AgentController — Base path: /api/agent (5 endpoints)
+  567 [Heading 3] B.5. AnalyticsController — Base path: /api/analytics (8 endpoints)
+  569 [Heading 3] B.6. AuthController — Base path: /api/auth (9 endpoints)
+  571 [Heading 3] B.7. CertificateController — Base path: /api/certificate (5 endpoints)
+  573 [Heading 3] B.8. ChatController — Base path: /api/chat (6 endpoints)
+  575 [Heading 3] B.9. CourseController — Base path: /api/courses (11 endpoints)
+  577 [Heading 3] B.10. CourseManagementController — Base path: /api/course-management (11 endpoints)
+  579 [Heading 3] B.11. DailyChallengeController — Base path: /api/daily (5 endpoints)
+  581 [Heading 3] B.12. DashboardController — Base path: /api/dashboard (1 endpoints)
+  583 [Heading 3] B.13. EnhancedExerciseController — Base path: /api/exercises (8 endpoints)
+  585 [Heading 3] B.14. ExerciseController — Base path: /api/exercises/v2 (6 endpoints)
+  587 [Heading 3] B.15. FlashcardController — Base path: /api/flashcards (6 endpoints)
+  589 [Heading 3] B.16. ForumController — Base path: /api/forum (17 endpoints)
+  591 [Heading 3] B.17. GamificationController — Base path: /api/gamification (7 endpoints)
+  593 [Heading 3] B.18. HealthController — Base path: /api (1 endpoints)
+  595 [Heading 3] B.19. LearningPathController — Base path: /api/learning-path (4 endpoints)
+  597 [Heading 3] B.20. LessonController — Base path: /api/lessons (5 endpoints)
+  599 [Heading 3] B.21. LessonFlowController — Base path: /api/lesson-flow (6 endpoints)
+  601 [Heading 3] B.22. LessonManagementController — Base path: /api/lesson-management (22 endpoints)
+  603 [Heading 3] B.23. MentorController — Base path: /api/mentor (6 endpoints)
+  605 [Heading 3] B.24. NotificationController — Base path: /api/notifications (7 endpoints)
+  607 [Heading 3] B.25. PersonalizationController — Base path: /api/personalization (7 endpoints)
+  609 [Heading 3] B.26. PlacementController — Base path: /api/placement (4 endpoints)
+  611 [Heading 3] B.27. ProgressController — Base path: /api/progress (3 endpoints)
+  613 [Heading 3] B.28. RankingController — Base path: /api/ranking (6 endpoints)
+  615 [Heading 3] B.29. RecommendationController — Base path: /api/recommendations (2 endpoints)
+  617 [Heading 3] B.30. ResetController — Base path: /api/admin/reset (1 endpoints)
+  619 [Heading 3] B.31. SavedWordController — Base path: /api/saved-words (6 endpoints)
+  621 [Heading 3] B.32. SpeechController — Base path: /api/speech (2 endpoints)
+  623 [Heading 3] B.33. StoryController — Base path: /api/stories (4 endpoints)
+  625 [Heading 3] B.34. TeacherController — Base path: /api/teacher (7 endpoints)
+  627 [Heading 3] B.35. TestController — Base path: /api/tests (9 endpoints)
+  629 [Heading 3] B.36. TestFlowController — Base path: /api/tests (4 endpoints)
+  631 [Heading 3] B.37. TestManagementController — Base path: /api/test-management (12 endpoints)
+  633 [Heading 3] B.38. UserController — Base path: /api/users (5 endpoints)
+  635 [Heading 3] B.39. UserProfileController — Base path: /api/user (4 endpoints)
+  637 [Heading 3] B.40. VideoController — Base path: /api/video (3 endpoints)
+  639 [Heading 3] B.41. VocabularyController — Base path: /api/vocabulary (14 endpoints)
+  642 [Heading 2] PHỤ LỤC C: HƯỚNG DẪN CÀI ĐẶT, CẤU HÌNH BIẾN MÔI TRƯỜNG AN TOÀN VÀ TRIỂN KHAI DOCKER
+  643 [Heading 3] C.1. Danh sách biến môi trường mẫu (.env.example)
+  644 [Normal] Không lưu khóa thật trong kho mã nguồn. Khi triển khai cục bộ hoặc Docker, tạo tệp .env theo mẫu sau:
+  645 [Normal] ```dotenv
+  646 [Heading 2] CỔNG MÁY CHỦ BACKEND
+  647 [Normal] PORT=8085
+  648 [Heading 2] KẾT NỐI POSTGRESQL
+  649 [Normal] DB_HOST=localhost
+  650 [Normal] DB_PORT=5432
+  651 [Normal] DB_NAME=abcenglish
+  652 [Normal] DB_USER=postgres
+  653 [Normal] DB_PASSWORD=<nhap_mat_khau_postgresql>
+  654 [Heading 2] BẢO MẬT JWT (CHUỖI BÍ MẬT >= 32 KÝ TỰ CHO HS256)
+  655 [Normal] JWT_SECRET=<nhap_chuoi_bi_mat_jwt_ngau_nhien>
+  656 [Heading 2] TÍCH HỢP GROQ AI CLOUD
+  657 [Normal] GROQ_API_KEY=<nhap_groq_api_key_cua_ban>
+  658 [Normal] GROQ_API_MODEL=qwen/qwen3.8-27b
+  659 [Normal] GROQ_WHISPER_MODEL=whisper-large-v3-turbo
+  660 [Heading 2] CẤU HÌNH SMTP GỬI MAIL OTP (NẾU KÍCH HOẠT MÔI TRƯỜNG SẢN XUẤT)
+  661 [Normal] MAIL_USERNAME=<optional_smtp_email>
+  662 [Normal] MAIL_PASSWORD=<optional_smtp_app_password>
+  663 [Normal] `
+  664 [Heading 3] C.2. Lệnh khởi chạy môi trường phát triển cục bộ
+  665 [Normal] Khởi chạy PostgreSQL tạo CSDL abcenglish trên cổng 5432.
+  666 [Normal] Khởi chạy Backend:
+  667 [Normal] ```powershell
+  668 [Normal] cd backend
+  669 [Normal] mvn spring-boot:run
+  670 [Normal] `
+  671 [Normal] Khởi chạy Frontend:
+  672 [Normal] ```powershell
+  673 [Normal] cd frontend
+  674 [Normal] npm install
+  675 [Normal] npm start
+  676 [Normal] `
+  677 [Normal] Chạy bộ kiểm thử tự động:
+  678 [Normal] ```powershell
+  679 [Normal] cd backend; mvn test
+  680 [Normal] cd frontend; $env:CI="true"; npm test -- --watchAll=false
+  681 [Normal] `
+  682 [Heading 3] C.3. Triển khai bằng Docker Compose
+  683 [Normal] Từ thư mục gốc dự án chứa docker-compose.yml:
+  684 [Normal] ```powershell
+  685 [Normal] docker compose up -d --build
+  686 [Normal] `
+  687 [Normal] Lệnh trên tự động dựng 3 container abc-english-db (postgres:15-alpine), abc-english-backend (eclipse-temurin:17-jre-alpine) và abc-english-frontend (nginx:alpin
+  689 [Heading 2] PHỤ LỤC D: TRÍCH DẪN CÁC ĐOẠN MÃ THUẬT TOÁN CỐT LÕI
+  690 [Heading 3] D.1. Cập nhật chu kỳ lặp lại ngắt quãng trong FlashcardService.java (dòng 64–98)
+  691 [Normal] ```java
+  692 [Normal] int currentInterval = word.getIntervalDays() > 0 ? word.getIntervalDays() : 1;
+  693 [Normal] int newInterval;
+  694 [Normal] switch (rating.toLowerCase()) {
+  695 [Normal] case "again":
+  696 [Normal] newInterval = 1;
+  697 [Normal] break;
+  698 [Normal] case "hard":
+  699 [Normal] newInterval = Math.max(1, (int) Math.round(currentInterval * 1.2));
+  700 [Normal] break;
+  701 [Normal] case "good":
+  702 [Normal] newInterval = Math.max(1, currentInterval * 2);
+  703 [Normal] break;
+  704 [Normal] case "easy":
+  705 [Normal] newInterval = Math.max(1, (int) Math.round(currentInterval * 2.5));
+  706 [Normal] break;
+  707 [Normal] default:
+  708 [Normal] newInterval = currentInterval;
+  709 [Normal] }
+  710 [Normal] word.setIntervalDays(newInterval);
+  711 [Normal] word.setNextReviewDate(LocalDate.now().plusDays(newInterval));
+  712 [Normal] word.setLastReviewedAt(LocalDateTime.now());
+  713 [Normal] word.setReviewCount(word.getReviewCount() + 1);
+  714 [Normal] if (rating.equalsIgnoreCase("again")) {
+  715 [Normal] word.setCorrectCount(0);
+  716 [Normal] } else {
+  717 [Normal] word.setCorrectCount(word.getCorrectCount() + 1);
+  718 [Normal] if (word.getCorrectCount() >= 5 && newInterval >= 21) {
+  719 [Normal] word.setLearned(true);
+  720 [Normal] }
+  721 [Normal] }
+  722 [Normal] savedWordRepository.save(word);
+  723 [Normal] `
+  724 [Heading 3] D.2. Tổng hợp kế hoạch học tập thích ứng hàng ngày trong PersonalizationService.java (dòng 82–126)
+  725 [Normal] ```java
+  726 [Normal] long unresolvedMistakesCount = mistakeRepository.countByUserIdAndResolvedFalse(userId);
+  727 [Normal] List<Map<String, Object>> tasks = new ArrayList<>();
+  728 [Normal] tasks.add(Map.of(
+  729 [Normal] "id", "task-srs",
+  730 [Normal] "title", dueFlashcardsCount > 0
+  731 [Normal] ? "Ôn tập " + dueFlashcardsCount + " từ vựng đến hạn (SRS)"
+  732 [Normal] : "Ôn tập 10 từ vựng mục tiêu",
+  733 [Normal] "duration", "5-7 phút",
+  734 [Normal] "route", "/flashcards",
+  735 [Normal] "type", "VOCABULARY"
+  736 [Normal] ));
+  737 [Normal] tasks.add(Map.of(
+  738 [Normal] "id", "task-mistake",
+  739 [Normal] "title", unresolvedMistakesCount > 0
+  740 [Normal] ? "Sổ tay lỗi sai: Rửa hận " + unresolvedMistakesCount + " câu sai"
+  741 [Normal] : "Luyện tập bổ trợ phản xạ phát âm",
+  742 [Normal] "duration", "10 phút",
+  743 [Normal] "route", "/recommendations",
+  744 [Normal] "type", "REMEDIATION"
+  745 [Normal] ));
+  746 [Normal] tasks.add(Map.of(
+  747 [Normal] "id", "task-core",
+  748 [Normal] "title", "Chinh phục 1 bài học chủ đề " + profile.getTargetGoal(),
+  749 [Normal] "duration", profile.getDailyTimeCommitment() + " phút",
+  750 [Normal] "route", "/learning-path",
+  751 [Normal] "type", "LESSON"
+  752 [Normal] ));
+  753 [Normal] `
+  754 [Heading 3] D.3. Xác thực JWT phi trạng thái trong JwtAuthenticationFilter.java (dòng 41–63)
+  755 [Normal] ```java
+  756 [Normal] if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+  757 [Normal] filterChain.doFilter(request, response);
+  758 [Normal] return;
+  759 [Normal] }
+  760 [Normal] jwt = authHeader.substring(7);
+  761 [Normal] try {
+  762 [Normal] username = jwtService.extractUsername(jwt);
+  763 [Normal] if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+  764 [Normal] UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);
+  765 [Normal] if (jwtService.isTokenValid(jwt, userDetails.getUsername())) {
+  766 [Normal] UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+  767 [Normal] userDetails, null, userDetails.getAuthorities()
+  768 [Normal] );
+  769 [Normal] authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+  770 [Normal] SecurityContextHolder.getContext().setAuthentication(authToken);
+  771 [Normal] }
+  772 [Normal] }
+  773 [Normal] } catch (Exception e) {
+  774 [Normal] // Invalid token, continue without authentication
+  775 [Normal] }
+  776 [Normal] filterChain.doFilter(request, response);
+  777 [Normal] `

@@ -167,6 +167,12 @@ public class TeacherController {
         return ResponseEntity.ok(ApiResponse.ok(teacherService.getPendingApprovals(userId)));
     }
 
+    @GetMapping("/submissions/exercise/{exerciseId}")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getExerciseSubmissions(
+            @PathVariable Long exerciseId) {
+        return ResponseEntity.ok(ApiResponse.ok(teacherService.getStudentSubmissions(exerciseId)));
+    }
+
     private Long parseLong(Object obj) {
         if (obj == null) return null;
         if (obj instanceof Number) return ((Number) obj).longValue();
