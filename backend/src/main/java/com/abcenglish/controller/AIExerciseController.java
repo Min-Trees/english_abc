@@ -235,6 +235,7 @@ public class AIExerciseController {
     private Map<String, Object> convertExerciseDataToMap(
             com.abcenglish.dto.AIExerciseResponse.AIExerciseData data) {
         Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", data.getExerciseId());
         m.put("exerciseId", data.getExerciseId());
         m.put("title", data.getTitle());
         m.put("skill", data.getSkill());

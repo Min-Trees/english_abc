@@ -261,10 +261,11 @@ export default function ListeningPage() {
                   {Array.isArray(q.options) && q.options.length > 0 ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {q.options.map((opt, oi) => {
-                        const selected = answers[q.id || qi] === opt;
-                        const isCorrect = result?.questionResults?.find(r => String(r.questionId) === String(q.id || qi))?.correct;
+                        const answerKey = q.id != null ? `q_${q.id}` : `q_${qi}`;
+                        const selected = answers[answerKey] === opt;
+                        const isCorrect = result?.questionResults?.find(r => String(r.questionId) === String(q.id ?? qi))?.correct;
                         return (
-                          <button key={oi} onClick={() => setAnswers(a => ({ ...a, [q.id || qi]: opt }))}
+                          <button key={oi} onClick={() => setAnswers(a => ({ ...a, [answerKey]: opt }))}
                             style={{
                               textAlign: 'left', padding: '10px 14px', borderRadius: 10, cursor: 'pointer',
                               border: `2px solid ${selected ? '#2563EB' : 'rgba(0,0,0,0.08)'}`,
@@ -273,15 +274,16 @@ export default function ListeningPage() {
                               display: 'flex', alignItems: 'center', gap: 8,
                             }}>
                             {result && isCorrect !== undefined && (isCorrect ? <CheckCircle size={16} color="#16a34a" /> : <XCircle size={16} color="#dc2626" />)}
-                            {opt}
+                            <span style={{ flex: 1 }}>{opt}</span>
+                            {result && isCorrect === true && <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 700 }}>Đáp án đúng</span>}
                           </button>
                         );
                       })}
                     </div>
                   ) : (
                     <textarea className="clay-textarea" placeholder="Nhập câu trả lời của bạn..."
-                      value={answers[q.id || qi] || ''}
-                      onChange={e => setAnswers(a => ({ ...a, [q.id || qi]: e.target.value }))}
+                      value={answers[q.id != null ? `q_${q.id}` : `q_${qi}`] || ''}
+                      onChange={e => setAnswers(a => ({ ...a, [q.id != null ? `q_${q.id}` : `q_${qi}`]: e.target.value }))}
                       style={{ minHeight: 80 }} />
                   )}
                 </div>

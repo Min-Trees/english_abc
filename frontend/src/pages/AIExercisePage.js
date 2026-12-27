@@ -813,10 +813,12 @@ export default function AIExercisePage() {
     setAnswers((prev) => ({ ...prev, [`q_${questionId}`]: value }));
   };
 
+  const currentExerciseId = exercise?.exerciseId ?? exercise?.id;
+
   const handleAIGrade = async (questionId, answerText) => {
     try {
       const res = await aiExerciseAPI.gradeSingle({
-        exerciseId: exercise.id,
+        exerciseId: currentExerciseId,
         questionId,
         answer: answerText,
       });
@@ -836,7 +838,7 @@ export default function AIExercisePage() {
     setSubmitting(true);
     try {
       const res = await aiExerciseAPI.submitExercise({
-        exerciseId: exercise.id,
+        exerciseId: currentExerciseId,
         answers,
       });
       if (res.data?.success && res.data?.data) {
