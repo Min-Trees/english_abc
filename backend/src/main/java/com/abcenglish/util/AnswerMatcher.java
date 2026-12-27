@@ -62,6 +62,11 @@ public final class AnswerMatcher {
     private static boolean matchesWithOptions(String user, String correct, List<String> options) {
         if (options.isEmpty()) return false;
 
+        // 0) Chuẩn hoá cả hai phía: bỏ tiền tố "A. ", "B) " nếu có
+        user = stripLetterPrefix(user);
+        correct = stripLetterPrefix(correct);
+        if (user.equalsIgnoreCase(correct)) return true;
+
         // 2) Quy đổi cả hai phía về chỉ số lựa chọn (nếu xác định được)
         Integer userIndex = toIndex(user, options);
         Integer correctIndex = toIndex(correct, options);
@@ -79,6 +84,12 @@ public final class AnswerMatcher {
         }
 
         return false;
+    }
+
+    /** Bỏ tiền tố dạng "A. ", "B) " ở đầu câu trả lời nếu có. */
+    private static String stripLetterPrefix(String value) {
+        if (value == null) return "";
+        return value.replaceFirst("^\\s*[A-Za-z][\\.\\)]\\s*", "").trim();
     }
 
     /**
