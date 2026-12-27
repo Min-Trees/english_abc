@@ -74,7 +74,7 @@ PORT=$FrontendPort
         $dbUrl = if ($rootMap.ContainsKey("DB_URL") -and $rootMap["DB_URL"]) {
             $rootMap["DB_URL"]
         } else {
-            "jdbc:postgresql://localhost:5432/abcenglish?characterEncoding=UTF-8"
+            "jdbc:postgresql://nozomi.proxy.rlwy.net:27045/railway?sslmode=require"
         }
         $dbUser = if ($rootMap.ContainsKey("DB_USERNAME") -and $rootMap["DB_USERNAME"]) {
             $rootMap["DB_USERNAME"]
@@ -84,7 +84,7 @@ PORT=$FrontendPort
         $dbPass = if ($rootMap.ContainsKey("DB_PASSWORD") -and $rootMap["DB_PASSWORD"]) {
             $rootMap["DB_PASSWORD"]
         } else {
-            "postgres"
+            "dvKuJgcYddEcHoulSzQwagkyUBVOMEWH"
         }
         $jwtSecret = if ($rootMap.ContainsKey("JWT_SECRET") -and $rootMap["JWT_SECRET"]) {
             $rootMap["JWT_SECRET"]
@@ -207,14 +207,25 @@ function Parse-DbConfig {
     $dbUrl  = if ($envMap.ContainsKey("DB_URL"))      { $envMap["DB_URL"] }      else { "jdbc:postgresql://localhost:5432/abcenglish" }
     $dbUser = if ($envMap.ContainsKey("DB_USERNAME")) { $envMap["DB_USERNAME"] } else { "postgres" }
     $dbPass = if ($envMap.ContainsKey("DB_PASSWORD")) { $envMap["DB_PASSWORD"] } else { "postgres" }
+    # Railway sometimes exposes DATABASE_URL (postgresql://user:pass@host:port/db)
+    if (-not $envMap.ContainsKey("DB_URL") -and $envMap.ContainsKey("DATABASE_URL")) {
+        $dbUrl = $envMap["DATABASE_URL"]
+    }
 
     $pgHost = "localhost"
     $pgPort = "5432"
     $dbName = "abcenglish"
-    if ($dbUrl -match "jdbc:postgresql://([^:/]+):(\d+)/([^?]+)") {
-        $pgHost = $matches[1]
-        $pgPort = $matches[2]
-        $dbName = $matches[3]
+    # Strip JDBC prefix and query params, then parse [user:pass@]host:port/db
+    $clean = $dbUrl -replace '^jdbc:postgresql://', '' -replace '^postgresql://', ''
+    $clean = ($clean -split '\?')[0]
+    if ($clean -match '^(?:([^:@/]+):([^@/]+)@)?([^:/]+):(\d+)/([^/?]+)') {
+        if ($matches[1]) { $dbUser = $matches[1] }
+        if ($matches[2]) { $dbPass = $matches[2] }
+        $pgHost = $matches[3]
+        $pgPort = $matches[4]
+        $dbName = $matches[5]
+    } else {
+        Write-Warn "Could not parse DB_URL '$dbUrl'; falling back to ${pgHost}:${pgPort}/${dbName}."
     }
     return @{
         Host     = $pgHost
@@ -222,6 +233,7 @@ function Parse-DbConfig {
         Database = $dbName
         User     = $dbUser
         Password = $dbPass
+        Url      = $dbUrl
     }
 }
 
@@ -240,25 +252,31 @@ function Ensure-Database {
     $cfg = Parse-DbConfig
     $env:PGPASSWORD = $cfg.Password
 
-    # Verify PostgreSQL connectivity
-    $null = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -tAc "SELECT 1;" 2>$null
+    Write-Step "Target DB from backend\.env: $($cfg.Host):$($cfg.Port)/$($cfg.Database) (user '$($cfg.User)')"
+
+    # Verify PostgreSQL connectivity (connect directly to target DB; Railway proxy exposes only that DB)
+    $null = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d $cfg.Database -tAc "SELECT 1;" 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Write-Fail "Cannot connect to PostgreSQL at $($cfg.Host):$($cfg.Port) as user '$($cfg.User)'. Check DB_PASSWORD in backend\.env."
+        Write-Fail "Cannot connect to PostgreSQL at $($cfg.Host):$($cfg.Port)/$($cfg.Database) as user '$($cfg.User)'. Check DB_URL / DB_USERNAME / DB_PASSWORD in backend\.env."
+        Write-Warn "If using Railway, DB_URL must be: jdbc:postgresql://<proxy-domain>:<proxy-port>/railway?sslmode=require (or postgres.railway.internal:5432 when backend runs inside Railway)."
         return $false
     }
 
-    # Ensure target database exists
-    $dbExists = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$($cfg.Database)';" 2>$null
+    # Ensure target database exists (local PostgreSQL only; Railway already provides 'railway' DB)
+    $isLocalDb = ($cfg.Host -eq "localhost" -or $cfg.Host -eq "127.0.0.1")
     $createdNew = $false
-    if ($dbExists.Trim() -ne "1") {
-        Write-Step "Creating database '$($cfg.Database)'..."
-        & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -c "CREATE DATABASE $($cfg.Database) WITH ENCODING 'UTF8';"
-        if ($LASTEXITCODE -ne 0) {
-            Write-Fail "Failed to create database '$($cfg.Database)'."
-            return $false
+    if ($isLocalDb) {
+        $dbExists = & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$($cfg.Database)';" 2>$null
+        if ($dbExists.Trim() -ne "1") {
+            Write-Step "Creating database '$($cfg.Database)'..."
+            & $psql -U $cfg.User -h $cfg.Host -p $cfg.Port -d postgres -c "CREATE DATABASE $($cfg.Database) WITH ENCODING 'UTF8';"
+            if ($LASTEXITCODE -ne 0) {
+                Write-Fail "Failed to create database '$($cfg.Database)'."
+                return $false
+            }
+            $createdNew = $true
+            Write-Success "Created database '$($cfg.Database)'."
         }
-        $createdNew = $true
-        Write-Success "Created database '$($cfg.Database)'."
     }
 
     # Check if database already has vocabulary data
@@ -386,8 +404,17 @@ function Show-Status {
 # ============================================================
 # START BACKEND & FRONTEND
 # ============================================================
+function Clear-MavenStatus {
+    $statusDir = Join-Path $BACKEND_DIR "target\maven-status"
+    if (Test-Path $statusDir) {
+        Remove-Item -Recurse -Force $statusDir -ErrorAction SilentlyContinue
+        Write-Success "Cleared stale Maven mojo status ($statusDir)."
+    }
+}
+
 function Start-Backend {
     Write-Step "Starting Backend (Spring Boot on port 8085)..."
+    Clear-MavenStatus
     $envMap = Load-BackendEnvToProcess
     if ($envMap.ContainsKey("GROQ_API_KEY") -and $envMap["GROQ_API_KEY"] -ne "your_groq_api_key_here") {
         Write-Success "GROQ_API_KEY loaded from backend\.env"
@@ -443,6 +470,7 @@ function Start-All {
     Write-Host ""
 
     if (-not (Check-Prerequisites)) { return }
+    Clear-MavenStatus
     Sync-Environment
 
     if (-not (Ensure-Database -ForceImport:$ForceImportDb)) {
@@ -487,6 +515,7 @@ switch ($Action) {
     "status"    { Show-Status }
     "setup"     {
         if (-not (Check-Prerequisites)) { return }
+        Clear-MavenStatus
         Sync-Environment
         Ensure-Database -ForceImport:$ForceImportDb | Out-Null
         if (-not (Test-Path (Join-Path $FRONTEND_DIR "node_modules"))) { Install-Dependencies }
