@@ -263,19 +263,35 @@ export default function ListeningPage() {
                       {q.options.map((opt, oi) => {
                         const answerKey = q.id != null ? `q_${q.id}` : `q_${qi}`;
                         const selected = answers[answerKey] === opt;
-                        const isCorrect = result?.questionResults?.find(r => String(r.questionId) === String(q.id ?? qi))?.correct;
+                        const qr = result?.questionResults?.find(r => String(r.questionId) === String(q.id ?? qi));
+                        // isCorrect is per-question, NOT per-option: only compare against the resolved correct option
+                        const correctOpt = qr?.correctOption || qr?.correctAnswer || '';
+                        const optLetter = (opt || '').trim().match(/^([A-Za-z])[\.\)]\s*/);
+                        const isThisCorrect = !result ? false
+                          : optLetter
+                            ? optLetter[1].toUpperCase() === String(correctOpt).trim().toUpperCase()
+                              || (qr?.correct === true && selected)
+                            : opt.trim().toLowerCase() === String(correctOpt).trim().toLowerCase()
+                              || (qr?.correct === true && selected);
+                        const isThisWrong = !!result && selected && !isThisCorrect;
+                        const borderColor = isThisCorrect ? '#16a34a' : isThisWrong ? '#dc2626'
+                          : selected ? '#2563EB' : 'rgba(0,0,0,0.08)';
+                        const bg = isThisCorrect ? 'rgba(22,163,74,0.08)' : isThisWrong ? 'rgba(220,38,38,0.08)'
+                          : selected ? 'rgba(37,99,235,0.06)' : '#fff';
                         return (
                           <button key={oi} onClick={() => setAnswers(a => ({ ...a, [answerKey]: opt }))}
                             style={{
                               textAlign: 'left', padding: '10px 14px', borderRadius: 10, cursor: 'pointer',
-                              border: `2px solid ${selected ? '#2563EB' : 'rgba(0,0,0,0.08)'}`,
-                              background: selected ? 'rgba(37,99,235,0.06)' : '#fff',
-                              fontWeight: selected ? 700 : 500, color: '#2d3748',
+                              border: `2px solid ${borderColor}`,
+                              background: bg,
+                              fontWeight: (selected || isThisCorrect) ? 700 : 500, color: '#2d3748',
                               display: 'flex', alignItems: 'center', gap: 8,
                             }}>
-                            {result && isCorrect !== undefined && (isCorrect ? <CheckCircle size={16} color="#16a34a" /> : <XCircle size={16} color="#dc2626" />)}
+                            {isThisCorrect && <CheckCircle size={16} color="#16a34a" />}
+                            {isThisWrong && <XCircle size={16} color="#dc2626" />}
                             <span style={{ flex: 1 }}>{opt}</span>
-                            {result && isCorrect === true && <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 700 }}>Đáp án đúng</span>}
+                            {isThisCorrect && <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 700 }}>Đáp án đúng</span>}
+                            {isThisWrong && <span style={{ fontSize: '0.75rem', color: '#dc2626', fontWeight: 700 }}>Bạn chọn</span>}
                           </button>
                         );
                       })}

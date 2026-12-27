@@ -580,6 +580,13 @@ Return JSON:
                     earnedPoints = isCorrect ? question.getPoints() : 0;
                     qResult.put("correct", isCorrect);
                     qResult.put("correctAnswer", correctAnswer);
+                    // Resolve the exact correct option text so the UI can highlight only that one
+                    Integer correctIdx = com.abcenglish.util.AnswerMatcher.toIndex(
+                            correctAnswer, com.abcenglish.util.AnswerMatcher.parseOptions(question.getOptions()));
+                    if (correctIdx != null) {
+                        qResult.put("correctOption", com.abcenglish.util.AnswerMatcher
+                                .parseOptions(question.getOptions()).get(correctIdx));
+                    }
                 }
                 case FILL_BLANK -> {
                     isCorrect = userAnswer.trim().equalsIgnoreCase(correctAnswer.trim());
