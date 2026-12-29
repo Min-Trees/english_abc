@@ -120,10 +120,6 @@ export default function LoginPage() {
               <Link to="/register" style={styles.linkStrong}>Đăng ký miễn phí</Link>
             </p>
 
-            <div style={styles.demoBox}>
-              <IconSparkles size={14} color="var(--brand-amber)" />
-              <span>Tài khoản demo: <b>demo</b> / <b>demo123</b></span>
-            </div>
           </div>
         </div>
 
@@ -205,13 +201,6 @@ const styles = {
   },
   bottomText: { fontSize: '0.85rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: 22 },
   linkStrong: { color: 'var(--brand-blue)', fontWeight: 800, textDecoration: 'none' },
-  demoBox: {
-    marginTop: 18, padding: '10px 14px', borderRadius: 10, display: 'flex',
-    alignItems: 'center', gap: 8, justifyContent: 'center',
-    background: 'var(--bg-soft)', border: '1px dashed var(--border)',
-    fontSize: '0.76rem', color: 'var(--text-secondary)', fontWeight: 600,
-  },
-
   visualSide: {
     display: 'none', position: 'relative', overflow: 'hidden',
     background: 'linear-gradient(150deg, #1e40af 0%, #2563eb 45%, #7c3aed 100%)',
