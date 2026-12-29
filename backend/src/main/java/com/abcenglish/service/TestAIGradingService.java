@@ -217,6 +217,9 @@ public class TestAIGradingService {
         return String.format("""
             You are an expert English speaking evaluator. Grade the following speaking transcript.
 
+            IMPORTANT: "Prompt" is the question/task GIVEN to the learner. "Student's Response" is what the learner ACTUALLY SAID (transcript of their own voice) and must be judged as their answer to that Prompt.
+            TASK TYPE: ANSWER THE QUESTION orally in English with their own words. Judge vocabulary, grammar, fluency and relevance. Only if the response merely repeats the Prompt word-for-word with no answer of their own should the score be low.
+
             Prompt: %s
 
             Student's Response (transcribed):

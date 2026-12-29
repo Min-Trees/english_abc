@@ -621,7 +621,7 @@ function ExerciseTakingView({ exerciseId, navigateBack }) {
                 onChange={(val) => handleAnswerChange(q.id, val)} showResult={false}
                 onAIGrade={handleAIGrade} />
             )}
-            {(q.type === 'SPEAKING' || q.type === 'PRONUNCIATION') && (
+            {(q.type === 'SPEAKING' || q.type === 'PRONUNCIATION' || q.type === 'SPEAKING_PROMPT') && (
               <SpeakingComponent question={q} value={answers['q_' + q.id]}
                 onChange={(val) => handleAnswerChange(q.id, val)} showResult={false}
                 onAIGrade={handleAIGrade} />

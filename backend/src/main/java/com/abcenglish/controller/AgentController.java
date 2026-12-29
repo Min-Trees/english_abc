@@ -62,11 +62,14 @@ public class AgentController {
             if (answer == null) answer = "";
 
             String question = (String) request.getOrDefault("question", "General English practice");
+            if (request.get("prompt") instanceof String p && !p.isBlank()) question = p;
             String skillType = (String) request.getOrDefault("skillType", "WRITING");
+            String mode = request.get("mode") instanceof String m ? m : "free";
+            String targetText = request.get("targetText") instanceof String t ? t : null;
 
             AIGradingService.GradingResult grading;
             if ("SPEAKING".equalsIgnoreCase(skillType)) {
-                grading = aiGradingService.gradeSpeaking(answer, question, 10.0);
+                grading = aiGradingService.gradeSpeaking(answer, question, 10.0, mode, targetText);
             } else {
                 grading = aiGradingService.gradeEssay(answer, question, 10.0);
             }

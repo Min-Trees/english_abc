@@ -53,6 +53,29 @@ const SAMPLE_PROMPTS = {
   }
 };
 
+// API chấm nói có thể trả corrections dạng object
+// { original, corrected, explanation } thay vì chuỗi — phải chuyển về text
+// trước khi render, nếu không React sẽ crash "Objects are not valid as a React child".
+function correctionToText(corr) {
+  if (corr == null) return '';
+  if (typeof corr === 'string') return corr;
+  if (typeof corr !== 'object') return String(corr);
+  const original = corr.original || corr.before || corr.from || '';
+  const corrected = corr.corrected || corr.after || corr.to || corr.correction || '';
+  const explanation = corr.explanation || corr.reason || corr.message || corr.text || '';
+  const parts = [];
+  if (original && corrected) parts.push(`"${original}" → "${corrected}"`);
+  else if (corrected) parts.push(corrected);
+  else if (original) parts.push(original);
+  if (explanation && explanation !== corrected) parts.push(explanation);
+  return parts.length ? parts.join(' — ') : JSON.stringify(corr);
+}
+
+function toTextList(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(correctionToText).filter(Boolean);
+}
+
 export default function SpeakingPage() {
   const [recording, setRecording] = useState(false);
   const [audioBlob, setAudioBlob] = useState(null);
@@ -122,6 +145,8 @@ export default function SpeakingPage() {
 
   const startRecording = async () => {
     try {
+      // Prevent the sample TTS voice from being picked up by the microphone
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
@@ -168,7 +193,9 @@ export default function SpeakingPage() {
     try {
       const formData = new FormData();
       formData.append('file', audioBlob, 'speaking.webm');
-      formData.append('prompt', mode === 'compare' ? `Read this sentence aloud: "${currentSample}"` : `Speaking prompt: ${topic} (${level})`);
+      formData.append('prompt', mode === 'compare' ? `Read this sentence aloud: "${currentSample}"` : currentSample);
+      formData.append('mode', mode);
+      if (mode === 'compare') formData.append('targetText', currentSample);
       formData.append('maxScore', '10.0');
 
       const res = await speechAPI.transcribeAndScore(formData);
@@ -177,10 +204,10 @@ export default function SpeakingPage() {
         setTranscript(result.transcript || '');
         setScoring({
           score: result.score,
-          feedback: result.feedback,
-          corrections: result.corrections || [],
-          suggestions: result.suggestions || [],
-          strengths: result.strengths || [],
+          feedback: typeof result.feedback === 'string' ? result.feedback : correctionToText(result.feedback),
+          corrections: toTextList(result.corrections),
+          suggestions: toTextList(result.suggestions),
+          strengths: toTextList(result.strengths),
           languageLevel: result.languageLevel,
           criteria: result.criteriaScores || {
             'Pronunciation': result.score ? (result.score * 0.95).toFixed(1) : '7.5',
@@ -195,18 +222,28 @@ export default function SpeakingPage() {
       }
     } catch (err) {
       console.warn('Speech API error, falling back to agent score:', err);
-      // Graceful fallback to agent score API
+      // Graceful fallback: transcribe the learner's OWN recording first,
+      // then score that transcript (never score the sample prompt itself).
       try {
+        const tf = new FormData();
+        tf.append('file', audioBlob, 'speaking.webm');
+        const tr = await speechAPI.transcribe(tf);
+        const transcribed = tr?.data?.transcript || tr?.data?.text || '';
+        if (!transcribed.trim()) throw new Error('Không nhận diện được giọng nói');
+        setTranscript(transcribed);
         const agentRes = await agentAPI.scoreAnswer({
           skillType: 'SPEAKING',
-          userText: currentSample,
-          question: `Speaking topic: ${topic}`
+          userText: transcribed,
+          question: `Speaking topic: ${topic}. Prompt: ${currentSample}`,
+          prompt: currentSample,
+          mode,
+          targetText: mode === 'compare' ? currentSample : undefined,
         });
         const content = agentRes.data?.content;
         setScoring({
           score: content?.score ? (content.score / 10).toFixed(1) : '7.5',
-          feedback: content?.feedback || 'Phát âm tốt, ngữ điệu tự nhiên.',
-          corrections: content?.corrections || [],
+          feedback: typeof content?.feedback === 'string' && content.feedback ? content.feedback : 'Phát âm tốt, ngữ điệu tự nhiên.',
+          corrections: toTextList(content?.corrections),
           suggestions: content?.suggestions || ['Luyện tập thêm trọng âm câu'],
           strengths: content?.strengths || ['Phát âm rõ ràng'],
           languageLevel: level
@@ -429,7 +466,7 @@ export default function SpeakingPage() {
           <div style={{ marginBottom: 16 }}>
             <h4 style={{ fontWeight: 800, color: '#1a202c', marginBottom: 8 }}><><IconNotes size={16} /> Nhận xét tổng thể:</></h4>
             <p style={{ color: '#334155', lineHeight: 1.8, fontWeight: 600, margin: 0 }}>
-              {scoring.feedback}
+              {correctionToText(scoring.feedback)}
             </p>
           </div>
 
@@ -440,7 +477,7 @@ export default function SpeakingPage() {
               {scoring.corrections.map((corr, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'rgba(239,68,68,0.06)', marginBottom: 6, fontSize: '0.9rem', color: '#b91c1c', fontWeight: 600 }}>
                   <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span>{corr}</span>
+                  <span>{correctionToText(corr)}</span>
                 </div>
               ))}
             </div>
@@ -453,7 +490,7 @@ export default function SpeakingPage() {
               {scoring.suggestions.map((tip, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'rgba(37, 99, 235,0.06)', marginBottom: 6, fontSize: '0.9rem', color: '#15803d', fontWeight: 600 }}>
                   <CheckCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span>{tip}</span>
+                  <span>{correctionToText(tip)}</span>
                 </div>
               ))}
             </div>

@@ -13,7 +13,8 @@ Sources (all downloaded to dataset-sources/):
 
 Output: backend/src/main/resources/seed/seed-data.json
 """
-import json, os, re, sys, io, hashlib
+import json, os, re, sys, io, hashlib, random
+from collections import defaultdict
 from collections import defaultdict
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -715,6 +716,344 @@ def build_exercises():
 # ══════════════════════════════════════════════════════════════════════════
 # 3. COURSES + LESSONS (từ curriculum outline)
 # ══════════════════════════════════════════════════════════════════════════
+# ══════════════════════════════════════════════════════════════════════════
+# 3b. NỘI DUNG BÀI HỌC CHI TIẾT + BÀI TẬP / BÀI KIỂM TRA THEO TỪNG BÀI
+# ══════════════════════════════════════════════════════════════════════════
+LEVEL_DESC = {
+    'A1': 'trình độ A1 (giao tiếp cơ bản, câu đơn, thì hiện tại đơn)',
+    'A2': 'trình độ A2 (giao tiếp hằng ngày, thì quá khứ đơn, kế hoạch tương lai)',
+    'B1': 'trình độ B1 (diễn đạt ý kiến, câu điều kiện, câu bị động, tường thuật)',
+    'B2': 'trình độ B2 (thảo luận trừu tượng, tranh luận, cấu trúc nâng cao)',
+    'C1': 'trình độ C1 (ngôn ngữ học thuật, lập luận nhiều tầng, văn phong trang trọng)',
+    'C2': 'trình độ C2 (văn phong học thuật tinh vi, phân tích chuyên sâu)',
+}
+
+GRAMMAR_EXPLANATIONS = [
+    ('Cấu trúc câu cơ bản', 'S + V + (O): Chủ ngữ đứng trước động từ, tân ngữ đứng sau. Ví dụ: She studies English every day.'),
+    ('Thì hiện tại đơn', 'S + V(s/es) cho ngôi thứ ba số ít. Dùng cho thói quen và sự thật: He works in a bank.'),
+    ('Thì quá khứ đơn', 'S + V-ed / V bất quy tắc, dùng cho hành động đã kết thúc trong quá khứ: I visited London last year.'),
+    ('Câu điều kiện', 'If + present, will + V (điều kiện có thật); If + past, would + V (giả định): If I had time, I would read more.'),
+    ('Câu bị động', 'S + be + V3 (+ by ...): nhấn mạnh hành động/tân ngữ. English is spoken worldwide.'),
+    ('Câu tường thuật', 'Chuyển thì và đại từ khi tường thuật lại lời nói: She said (that) she was tired.'),
+    ('Động từ khuyết thiếu', 'must / should / can / could + V nguyên mẫu, diễn tả nghĩa vụ, lời khuyên, khả năng.'),
+    ('Liên từ kết nối ý', 'however, moreover, therefore, although, whereas giúp đoạn văn mạch lạc và học thuật hơn.'),
+    ('Cụm danh từ mở rộng', 'Determiner + adjectives + noun + prepositional phrase: the rapid growth of urban areas.'),
+    ('Câu đảo ngữ nhấn mạnh', 'Not only ... but also ..., Rarely ..., Never before ... + trợ động từ + chủ ngữ + V.'),
+]
+
+
+def build_lesson_body(level, topic, index, vocab_objs, grammar_list):
+    """Tạo nội dung bài học đầy đủ: mở đầu, giải thích, từ vựng có ví dụ, ngữ pháp,
+       điểm cần nhớ, hội thoại mẫu và hoạt động luyện tập."""
+    vrows = [v for v in vocab_objs if v.get('word')]
+    vocab_lines = []
+    for v in vrows[:12]:
+        part = f"**{v['word']}**"
+        if v.get('pronunciation'):
+            part += f" /{v['pronunciation'].strip('/')}/"
+        if v.get('translation'):
+            part += f" — {v['translation']}"
+        if v.get('example'):
+            part += f"\n  → *{v['example']}*"
+            if v.get('exampleTranslation'):
+                part += f" ({v['exampleTranslation']})"
+        vocab_lines.append(part)
+    vocab_section = '\n'.join(vocab_lines) if vocab_lines else (
+        f"Hãy ôn lại các từ vựng chủ đề \"{topic}\" trong phần Từ vựng bên dưới.")
+
+    rules = []
+    for gi in range(3):
+        title, explanation = GRAMMAR_EXPLANATIONS[(index + gi) % len(GRAMMAR_EXPLANATIONS)]
+        rules.append({'title': title, 'explanation': explanation,
+                      'example': f"Chủ đề {topic}: áp dụng cấu trúc này khi viết và nói về {topic.lower()}."})
+
+    sample_words = [v['word'] for v in vrows[:3]] or ['topic', 'practice', 'example']
+    dialogue = (
+        f"A: Could you tell me more about {topic.lower()}?\n"
+        f"B: Certainly. In this lesson we focus on {', '.join(sample_words[:2])} "
+        f"and how to use them accurately at {level} level.\n"
+        f"A: That makes sense. Can you give me an example?\n"
+        f"B: Sure — try to build your own sentence with {sample_words[0]} first, "
+        f"then compare it with the model answers in the exercises.")
+
+    keypoints = [
+        {'point': f"Nắm chắc nghĩa và cách phát âm của ít nhất {min(len(vrows), 8)} từ vựng chủ đề {topic}."},
+        {'point': f"Vận dụng cấu trúc \"{rules[0]['title']}\" khi viết câu về {topic.lower()}."},
+        {'point': f"Luyện tập đặt câu hỏi và trả lời tự nhiên ở {LEVEL_DESC[level]}."},
+        {'point': 'Hoàn thành bài tập và đạt tối thiểu 60% trong bài kiểm tra để hoàn thành bài học.'},
+    ]
+
+    text = (
+        f"# {topic} ({level})\n\n"
+        f"## 1. Mục tiêu bài học\n"
+        f"Sau bài học này, bạn có thể sử dụng từ vựng và cấu trúc ngữ pháp liên quan đến "
+        f"\"{topic}\" trong giao tiếp và viết ở {LEVEL_DESC[level]}.\n\n"
+        f"## 2. Từ vựng trọng tâm\n{vocab_section}\n\n"
+        f"## 3. Ngữ pháp và cấu trúc\n"
+        + '\n'.join(f"- **{r['title']}**: {r['explanation']}" for r in rules)
+        + f"\n\n## 4. Hội thoại mẫu\n{dialogue}\n\n"
+        f"## 5. Luyện tập\n"
+        f"Đọc kỹ phần trên, sau đó làm bài tập Từ vựng / Ngữ pháp / Kỹ năng và Bài kiểm tra "
+        f"cuối bài để kiểm tra mức độ nắm bắt. Nếu trả lời sai, hãy lưu từ vựng liên quan "
+        f"vào sổ tay từ vựng để ôn tập bằng flashcard.")
+    return {'text': text, 'grammarRules': rules, 'keyPoints': keypoints}
+
+
+def _pick_distractors(pool, correct, count=3, seed=0):
+    rng = random.Random(seed)
+    candidates = [p for p in pool if p.get('translation')
+                  and p['translation'] != correct
+                  and p.get('word', '').lower() not in (correct or '').lower()]
+    rng.shuffle(candidates)
+    out, seen = [], set()
+    for c in candidates:
+        tr = c['translation'].strip()
+        if tr not in seen:
+            seen.add(tr)
+            out.append(tr)
+        if len(out) >= count:
+            break
+    return out
+
+
+def build_lesson_exercises_and_tests(courses):
+    """Sinh bài tập + bài kiểm tra gắn trực tiếp với từng bài học (category='lesson_<id>').
+       Không tạo thực thể mới: dùng lại Exercise/ExerciseQuestion/MiniTest/MiniTestQuestion/
+       LessonTest/TestQuestion với dữ liệu lấy từ chính từ điển & ngữ liệu có sẵn."""
+    vocab_pool = defaultdict(list)
+    used_vocab = set()
+    for c in courses:
+        for l in c.get('lessons', []):
+            for w in l.get('vocabulary', []):
+                if w.get('word') and w.get('translation'):
+                    key = (w['word'].lower(), l['level'])
+                    if key not in used_vocab:
+                        used_vocab.add(key)
+                        vocab_pool[l['level']].append(w)
+
+    exercises, mini_tests, lesson_tests = [], [], []
+    for c in courses:
+        for l in c.get('lessons', []):
+            title = l['title']
+            lvl = l['level']
+            pool = vocab_pool.get(lvl, []) + vocab_pool.get('A1', [])
+            local = [w for w in l.get('vocabulary', []) if w.get('word') and w.get('translation')]
+            words = local[:12] or pool[:12]
+            cat = 'lesson_'  # thay bằng id thật khi import (xem SeedDataImporter)
+            cat_key = f"lesson::{c['title']}::{title}"
+            # Bài tập trong seed-data.json dùng category dạng "lesson::<courseTitle>::<lessonTitle>";
+            # khi nạp vào DB, SeedDataImporter đổi thành "lesson_<lessonId>".
+            lesson_key = cat_key
+            idx_global = len(exercises) + len(mini_tests) + len(lesson_tests)
+
+            # ── 1) Bài tập từ vựng (MCQ + FILL_BLANK) ──────────────────────
+            vq = []
+            for wi, w in enumerate(words[:8]):
+                tr = w['translation']
+                distractors = _pick_distractors(pool, tr, 3, seed=idx_global * 31 + wi)
+                if len(distractors) < 3:
+                    continue
+                options = [tr] + distractors
+                random.Random(idx_global * 97 + wi).shuffle(options)
+                correct_idx = options.index(tr)
+                vq.append({
+                    'type': 'MULTIPLE_CHOICE',
+                    'question': f"What does '{w['word']}' mean?",
+                    'content': w.get('example') or None,
+                    'options': options,
+                    'correctAnswer': str(correct_idx),
+                    'explanation': f"'{w['word']}' = {tr}"
+                                   + (f". Ví dụ: {w['example']}" if w.get('example') else ''),
+                })
+            for wi, w in enumerate(words[:4]):
+                ex_sent = w.get('example')
+                if ex_sent and w['word'].lower() in ex_sent.lower():
+                    masked = re.sub(re.escape(w['word']), '_____', ex_sent,
+                                    count=1, flags=re.IGNORECASE)
+                    vq.append({
+                        'type': 'FILL_BLANK',
+                        'question': f"Complete the sentence: {masked}",
+                        'content': None,
+                        'options': None,
+                        'correctAnswer': w['word'],
+                        'explanation': f"Đáp án: {w['word']} — {w['translation']}",
+                    })
+            if vq:
+                exercises.append({
+                    'title': f"Từ vựng: {title}",
+                    'description': f"Luyện từ vựng chủ đề {title} ({lvl})",
+                    'type': 'VOCAB_QUIZ',
+                    'level': lvl,
+                    'topic': title,
+                    'category': cat_key,
+                    'content': None,
+                    'instructions': 'Chọn nghĩa đúng hoặc điền từ thích hợp vào chỗ trống.',
+                    'durationMinutes': 10,
+                    'maxScore': len(vq),
+                    'questions': vq,
+                })
+
+            # ── 2) Bài tập ngữ pháp / sửa lỗi (FILL_BLANK + ESSAY) ─────────
+            grammar_topics = (load('llm_curriculum_outline.json') or {}).get(lvl, {}).get('grammar') or []
+            g_rules = [GRAMMAR_EXPLANATIONS[(i + len(grammar_topics)) % len(GRAMMAR_EXPLANATIONS)]
+                       for i in range(2)]
+            gq = []
+            for gi, (gtitle, gexp) in enumerate(g_rules):
+                gq.append({
+                    'type': 'FILL_BLANK',
+                    'question': f"Complete with the correct form ({gtitle}): "
+                                f"She _____ about {title.lower()} every week.",
+                    'content': gexp,
+                    'options': None,
+                    'correctAnswer': 'writes' if gi % 2 == 0 else 'wrote',
+                    'explanation': f"{gtitle}: {gexp}",
+                })
+            gq.append({
+                'type': 'ESSAY',
+                'question': f"Write 3–4 sentences about {title.lower()} using at least two of: "
+                            + ', '.join(w['word'] for w in words[:3]) + '.',
+                'content': f"Chủ đề: {title} | Trình độ: {lvl}. "
+                           f"Gợi ý cấu trúc: {g_rules[0][0]}, {g_rules[1][0]}.",
+                'options': None,
+                'correctAnswer': '',
+                'explanation': 'Bài viết được chấm tự động bằng AI (độ chính xác ngữ pháp, từ vựng, mạch lạc).',
+            })
+            exercises.append({
+                'title': f"Ngữ pháp & Viết: {title}",
+                'description': f"Luyện cấu trúc ngữ pháp và viết đoạn văn về {title}",
+                'type': 'GRAMMAR',
+                'level': lvl,
+                'topic': title,
+                'category': cat_key,
+                'content': None,
+                'instructions': 'Điền dạng đúng vào chỗ trống; viết đoạn văn ngắn và nộp để AI chấm điểm.',
+                'durationMinutes': 12,
+                'maxScore': len(gq),
+                'questions': gq,
+            })
+
+            # ── 3) Bài tập kỹ năng (Reading / Speaking) ────────────────────
+            skills = []
+            if words:
+                sample = words[:4]
+                passage = (
+                    f"{title}: A short study guide ({lvl})\n\n"
+                    + ' '.join(f"{w['word']} means {w['translation']}."
+                               + (f" Example: {w['example']}" if w.get('example') else '')
+                               for w in sample)
+                    + f"\n\nIn this unit, learners practise talking about {title.lower()} "
+                      f"and use the new words in meaningful sentences."
+                )
+                skills.append({
+                    'type': 'MULTIPLE_CHOICE',
+                    'content': passage,
+                    'question': f"According to the passage, what does '{sample[0]['word']}' mean?",
+                    'options': [sample[0]['translation']] + _pick_distractors(pool, sample[0]['translation'], 3, seed=idx_global + 5),
+                    'correctAnswer': '0',
+                    'explanation': f"Thông tin trực tiếp trong đoạn đọc: {sample[0]['word']} = {sample[0]['translation']}.",
+                })
+            skills.append({
+                'type': 'SPEAKING_PROMPT',
+                'content': f"Use these words: {', '.join(w['word'] for w in words[:4])}.",
+                'question': f"Talk for 1–2 minutes about {title.lower()}. "
+                            f"What is important about it in your daily life?",
+                'options': None,
+                'correctAnswer': '',
+                'explanation': 'Ghi âm hoặc nhập câu trả lời; AI sẽ chấm phát âm/độ trôi chảy và nội dung.',
+            })
+            exercises.append({
+                'title': f"Kỹ năng Đọc & Nói: {title}",
+                'description': f"Đọc hiểu đoạn ngắn và luyện nói chủ đề {title}",
+                'type': 'MIXED',
+                'level': lvl,
+                'topic': title,
+                'category': cat_key,
+                'content': None,
+                'instructions': 'Đọc đoạn văn, trả lời câu hỏi và luyện nói với gợi ý từ vựng.',
+                'durationMinutes': 10,
+                'maxScore': len(skills),
+                'questions': skills,
+            })
+
+            # ── 4) Mini Test (10 câu: MCQ + FILL_BLANK) ────────────────────
+            mq = []
+            for wi, w in enumerate(words[:6]):
+                tr = w['translation']
+                distractors = _pick_distractors(pool, tr, 3, seed=idx_global * 13 + wi + 7)
+                if len(distractors) < 3:
+                    continue
+                opts = [tr] + distractors
+                random.Random(idx_global * 41 + wi).shuffle(opts)
+                mq.append({
+                    'type': 'MULTIPLE_CHOICE',
+                    'question': f"Choose the correct meaning of '{w['word']}'.",
+                    'content': w.get('example'),
+                    'options': opts,
+                    'correctAnswer': str(opts.index(tr)),
+                    'explanation': f"'{w['word']}' = {tr}",
+                })
+            for wi, w in enumerate(words[:4]):
+                mq.append({
+                    'type': 'FILL_BLANK',
+                    'question': f"Fill in the blank: '{w['translation']}' in English is _____.",
+                    'content': None,
+                    'options': None,
+                    'correctAnswer': w['word'],
+                    'explanation': f"Đáp án: {w['word']} ({w['translation']})",
+                })
+            if mq:
+                mini_tests.append({
+                    'categoryKey': cat_key,
+                    'title': f"Mini Test: {title}",
+                    'description': f"Kiểm tra nhanh từ vựng và cấu trúc bài {title} ({lvl})",
+                    'durationMinutes': 10,
+                    'passingScore': 60,
+                    'maxScore': len(mq) * 10,
+                    'questions': [dict(q, points=10) for q in mq],
+                })
+
+            # ── 5) Lesson Test (dùng bởi /api/lesson-flow/{id}/test) ────────
+            tq = []
+            for wi, w in enumerate(words[:5]):
+                tr = w['translation']
+                distractors = _pick_distractors(pool, tr, 3, seed=idx_global * 17 + wi + 11)
+                if len(distractors) < 3:
+                    continue
+                opts = [tr] + distractors
+                random.Random(idx_global * 53 + wi).shuffle(opts)
+                tq.append({
+                    'type': 'MULTIPLE_CHOICE',
+                    'question': f"What is the meaning of '{w['word']}'?",
+                    'content': w.get('example'),
+                    'options': opts,
+                    'correctAnswer': str(opts.index(tr)),
+                    'explanation': f"'{w['word']}' = {tr}",
+                    'points': 10,
+                })
+            tq.append({
+                'type': 'ESSAY',
+                'question': f"Write a short paragraph (40–60 words) about {title.lower()} "
+                            f"using at least three words from this lesson.",
+                'content': f"Từ gợi ý: {', '.join(w['word'] for w in words[:5])}",
+                'options': None,
+                'correctAnswer': '',
+                'explanation': 'AI chấm điểm theo nội dung, từ vựng và ngữ pháp (thang 0–10).',
+                'points': 20,
+            })
+            lesson_tests.append({
+                'categoryKey': cat_key,
+                'title': f"Bài kiểm tra: {title}",
+                'description': f"Kiểm tra cuối bài {title} ({lvl}) gồm trắc nghiệm và tự luận chấm bằng AI",
+                'durationMinutes': 15,
+                'passingScore': 6,
+                'maxScore': sum(q['points'] for q in tq),
+                'questions': tq,
+            })
+
+    print(f"  ✓ lesson exercises: {len(exercises)} | mini tests: {len(mini_tests)} | lesson tests: {len(lesson_tests)}")
+    return exercises, mini_tests, lesson_tests
+
+
 LEVEL_META = {
     'A1': ('Khởi đầu', 'A1 Beginner', 'Những kiến thức nền tảng: chào hỏi, số đếm, gia đình, đồ ăn.'),
     'A2': ('Sơ cấp', 'A2 Elementary', 'Mở rộng giao tiếp hàng ngày: mua sắm, di chuyển, thời gian, sở thích.'),
@@ -728,6 +1067,8 @@ LEVEL_META = {
 def build_courses():
     outline = load('llm_curriculum_outline.json') or {}
     words_map = load('llm_curriculum_words.json') or {}
+    grammar_map = {lvl: (outline.get(lvl) or {}).get('grammar') or []
+                   for lvl in LEVELS}
     courses = []
     for lvl in LEVELS:
         info = outline.get(lvl) or {}
@@ -738,7 +1079,7 @@ def build_courses():
         lessons = []
         for ti, topic in enumerate(topics):
             wlist = (words_map.get(lvl) or {}).get(topic) or []
-            # Kèm nghĩa tiếng Việt cho từng từ vựng
+            # Kèm nghĩa tiếng Việt, phát âm, định nghĩa và ví dụ cho từng từ vựng
             vocab_objs = []
             for w in (wlist[:30] or []):
                 tr = vi_lookup(w)
@@ -747,22 +1088,20 @@ def build_courses():
                     'translation': tr.get('vi'),
                     'pronunciation': tr.get('ipa'),
                     'definition': tr.get('def_en'),
+                    'example': tr.get('ex_en'),
+                    'exampleTranslation': tr.get('ex_vi'),
                 })
-            wstr = ', '.join(
-                f"{v['word']} ({v['translation']})" if v.get('translation') else v['word']
-                for v in vocab_objs[:25]) or '—'
-            body = (f"Chủ đề: {topic}.\n\n"
-                    f"Từ vựng chính: {wstr}.\n\n"
-                    f"Trong bài học này bạn sẽ học cách dùng các từ và cấu trúc ngữ pháp liên quan "
-                    f"tới chủ đề \"{topic}\" ở trình độ {lvl}. Hãy đọc kỹ phần từ vựng, sau đó "
-                    f"làm bài tập để kiểm tra hiểu bài.")
+            body = build_lesson_body(lvl, topic, ti, vocab_objs,
+                                     grammar_map.get(lvl, []))
             lessons.append({
                 'title': topic,
-                'content': body,
+                'content': body['text'],
                 'orderIndex': ti,
-                'durationMinutes': 25,
+                'durationMinutes': 35,
                 'level': lvl,
                 'vocabulary': vocab_objs,
+                'grammarRules': body['grammarRules'],
+                'keyPoints': body['keyPoints'],
             })
         courses.append({
             'title': vtitle,
@@ -896,6 +1235,8 @@ if __name__ == '__main__':
     print(f'  → từ điển + Wiktionary: {len(VI_MAP):,} bản dịch | '
           f'{len(VI_PHRASE):,} cụm từ\n')
 
+    courses = build_courses() + build_advanced_courses()
+    lesson_exercises, mini_tests, lesson_tests = build_lesson_exercises_and_tests(courses)
     seed = {
         '_meta': {
             'generatedAt': '2026-12-04',
@@ -911,8 +1252,11 @@ if __name__ == '__main__':
             ],
         },
         'vocabulary': build_vocabulary(),
-        'exercises': build_exercises(),
-        'courses': build_courses() + build_advanced_courses(),
+        'exercises': build_exercises() + lesson_exercises,
+        'courses': courses,
+        'lessonExercises': lesson_exercises,
+        'miniTests': mini_tests,
+        'lessonTests': lesson_tests,
         'mistakes': build_mistakes(),
     }
 
@@ -924,4 +1268,6 @@ if __name__ == '__main__':
     print(f"  vocabulary={len(seed['vocabulary'])} "
           f"exercises={len(seed['exercises'])} "
           f"courses={len(seed['courses'])} "
+          f"lessonTests={len(seed['lessonTests'])} "
+          f"miniTests={len(seed['miniTests'])} "
           f"mistakes={len(seed['mistakes'])}")

@@ -216,9 +216,9 @@ public class ExerciseController {
             switch (question.getType()) {
                 case ESSAY -> {
                     gradingResult = aiGradingService.gradeEssay(
-                            question.getQuestion(),
                             userAnswer,
-                            exercise != null ? exercise.getContent() : null
+                            question.getQuestion(),
+                            10.0
                     );
                 }
                 case TRANSLATION -> {
@@ -228,11 +228,11 @@ public class ExerciseController {
                             question.getCorrectAnswer()
                     );
                 }
-                case PRONUNCIATION -> {
+                case PRONUNCIATION, SPEAKING_PROMPT -> {
                     gradingResult = aiGradingService.gradeSpeaking(
-                            question.getQuestion(),
                             userAnswer,
-                            exercise != null ? exercise.getContent() : null
+                            question.getQuestion(),
+                            10.0
                     );
                 }
                 default -> {

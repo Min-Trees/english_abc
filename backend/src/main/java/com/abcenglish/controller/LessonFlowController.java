@@ -17,6 +17,7 @@ import java.util.*;
 public class LessonFlowController {
 
     private final LessonRepository lessonRepository;
+    private final CourseRepository courseRepository;
     private final LessonService lessonService;
     private final LessonContentService contentService;
     private final LessonProgressService progressService;
@@ -28,6 +29,7 @@ public class LessonFlowController {
 
     public LessonFlowController(
             LessonRepository lessonRepository,
+            CourseRepository courseRepository,
             LessonService lessonService,
             LessonContentService contentService,
             LessonProgressService progressService,
@@ -36,6 +38,7 @@ public class LessonFlowController {
             TestFlowService testFlowService,
             JwtService jwtService) {
         this.lessonRepository = lessonRepository;
+        this.courseRepository = courseRepository;
         this.lessonService = lessonService;
         this.contentService = contentService;
         this.progressService = progressService;
@@ -95,14 +98,7 @@ public class LessonFlowController {
         Lesson lesson = lessonRepository.findById(id).orElse(null);
         if (lesson == null) return ResponseEntity.status(404).body(ApiResponse.error("Lesson not found"));
 
-        List<Exercise> exercises = exerciseRepository.findByActiveTrue().stream()
-                .filter(e -> {
-                    String cat = e.getCategory();
-                    if (cat == null) return false;
-                    return cat.equals(String.valueOf(lesson.getCourseId())) ||
-                           cat.contains("lesson_" + id);
-                })
-                .toList();
+        List<Exercise> exercises = exercisesForLesson(lesson);
 
         List<Map<String, Object>> result = exercises.stream().map(e -> {
             Map<String, Object> ex = new LinkedHashMap<>();
@@ -230,14 +226,7 @@ public class LessonFlowController {
         Map<String, Object> contentData = contentService.getContentDetail(lessonId);
         result.put("contentDetails", contentData);
 
-        List<Exercise> exercises = exerciseRepository.findByActiveTrue().stream()
-                .filter(e -> {
-                    String cat = e.getCategory();
-                    if (cat == null) return false;
-                    return cat.equals(String.valueOf(lesson.getCourseId())) ||
-                           cat.contains("lesson_" + lessonId);
-                })
-                .toList();
+        List<Exercise> exercises = exercisesForLesson(lesson);
 
         List<Map<String, Object>> exerciseList = exercises.stream().map(e -> {
             Map<String, Object> ex = new LinkedHashMap<>();
@@ -280,6 +269,22 @@ public class LessonFlowController {
         }
 
         return result;
+    }
+
+    private List<Exercise> exercisesForLesson(Lesson lesson) {
+        String courseTitle = lesson.getCourseId() != null
+                ? courseRepository.findById(lesson.getCourseId()).map(Course::getTitle).orElse("")
+                : "";
+        String legacyKey = "lesson::" + courseTitle + "::" + lesson.getTitle();
+        return exerciseRepository.findByActiveTrue().stream()
+                .filter(e -> {
+                    String cat = e.getCategory();
+                    if (cat == null) return false;
+                    return cat.equals(String.valueOf(lesson.getCourseId()))
+                            || cat.equals("lesson_" + lesson.getId())
+                            || cat.equals(legacyKey);
+                })
+                .toList();
     }
 
     private Object parseOptions(String options) {

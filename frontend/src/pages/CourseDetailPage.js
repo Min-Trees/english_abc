@@ -144,7 +144,7 @@ export default function CourseDetailPage() {
 
           <div style={{ flex: 1, minWidth: 280 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontWeight: 900, fontSize: '1.6rem', color: '#1a202c' }}>
+              <h1 style={{ margin: 0, fontWeight: 900, fontSize: '1.6rem', color: 'var(--text)' }}>
                 {course.title}
               </h1>
               {course.category && (
@@ -255,7 +255,7 @@ export default function CourseDetailPage() {
               }}>
                 <div style={{ color: stat.color }}>{stat.icon}</div>
                 <div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1a202c' }}>{stat.value}</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text)' }}>{stat.value}</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{stat.label}</div>
                 </div>
               </div>
@@ -266,7 +266,7 @@ export default function CourseDetailPage() {
 
       {/* Lesson List */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
-        <h2 style={{ margin: 0, fontWeight: 800, fontSize: '1.2rem', color: '#1a202c' }}>
+        <h2 style={{ margin: 0, fontWeight: 800, fontSize: '1.2rem', color: 'var(--text)' }}>
           <><IconBooks size={16} /> Danh sách bài học (</>{lessons.length})
         </h2>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -304,7 +304,7 @@ export default function CourseDetailPage() {
                 style={{
                   padding: '16px 20px',
                   cursor: isLocked ? 'not-allowed' : 'pointer',
-                  opacity: isLocked ? 0.65 : 1,
+                  opacity: 1,
                   border: isInProgress ? '2px solid #2563eb40' : '2px solid transparent',
                   transition: 'all 0.2s',
                   position: 'relative',
@@ -333,7 +333,7 @@ export default function CourseDetailPage() {
                   {/* Info */}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{
-                      fontWeight: 700, fontSize: '0.975rem', color: '#1a202c',
+                      fontWeight: 700, fontSize: '0.975rem', color: 'var(--text)',
                       marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8
                     }}>
                       {lesson.title}

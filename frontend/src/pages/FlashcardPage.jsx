@@ -7,7 +7,7 @@ import {
 } from '@tabler/icons-react';
 
 const RATINGS = [
-  { key: 'again', label: 'Quên', sub: '< 1 ngày', color: 'var(--brand-rose)', bg: 'var(--brand-rose-light)', icon: <IconArrowBackUp size={20} />, keyNum: '1' },
+  { key: 'again', label: 'Quên', sub: 'Ôn lại ngay', color: 'var(--brand-rose)', bg: 'var(--brand-rose-light)', icon: <IconArrowBackUp size={20} />, keyNum: '1' },
   { key: 'hard', label: 'Khó', sub: '~2 ngày', color: 'var(--brand-amber)', bg: 'var(--brand-amber-light)', icon: <IconMoodSad size={20} />, keyNum: '2' },
   { key: 'good', label: 'Nhớ tốt', sub: '~4 ngày', color: 'var(--brand-blue)', bg: 'var(--brand-blue-light)', icon: <IconThumbUp size={20} />, keyNum: '3' },
   { key: 'easy', label: 'Rất dễ', sub: '~7 ngày', color: 'var(--brand-emerald)', bg: 'var(--brand-emerald-light)', icon: <IconMoodWink size={20} />, keyNum: '4' },
@@ -61,8 +61,20 @@ export default function FlashcardPage() {
     if (!currentCard || saving) return;
     setSaving(true);
     try {
-      await flashcardAPI.review(currentCard.vocabularyId, rating);
-      if (currentIndex < cards.length - 1) {
+      const res = await flashcardAPI.review(currentCard.vocabularyId, rating);
+      const d = res.data?.data;
+      if (rating === 'again' || d?.requeue) {
+        // Thẻ quên: đưa xuống cuối hàng đợi để ôn lại ngay trong phiên này,
+        // và cập nhật số liệu trên thẻ (reset chuỗi đúng) cho lần gặp tiếp theo.
+        setCards((prev) => {
+          const idx = prev.findIndex((c) => c.vocabularyId === currentCard.vocabularyId);
+          if (idx === -1) return prev;
+          const updated = { ...prev[idx], correctCount: 0, intervalDays: 0, reviewCount: (prev[idx].reviewCount || 0) + 1 };
+          const next = [...prev.slice(0, idx), ...prev.slice(idx + 1), updated];
+          return next;
+        });
+        setFlipped(false);
+      } else if (currentIndex < cards.length - 1) {
         setCurrentIndex((i) => i + 1);
         setFlipped(false);
       } else {
@@ -97,9 +109,10 @@ export default function FlashcardPage() {
   const handleTouchEnd = () => {
     if (!isSwiping || saving) return;
     setIsSwiping(false);
-    if (touchDeltaX > 85) {
+    // Chỉ chấm khi đã lật xem đáp án — vuốt trước đó không tính là "quên/nhớ".
+    if (flipped && touchDeltaX > 85) {
       handleRating('good');
-    } else if (touchDeltaX < -85) {
+    } else if (flipped && touchDeltaX < -85) {
       handleRating('again');
     }
     setTouchDeltaX(0);
@@ -345,7 +358,7 @@ export default function FlashcardPage() {
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <IconPointer size={18} /> CHƯA NHỚ (&lt; 1 ngày)
+                <IconPointer size={18} /> CHƯA NHỚ (ôn lại ngay)
               </span>
             </div>
           )}

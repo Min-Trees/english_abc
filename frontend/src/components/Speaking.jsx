@@ -157,7 +157,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
 
   const speakPrompt = () => {
     const textToSpeak = question?.question || question?.content || '';
-    if (!textToSpeak || !window.speechSynthesis) return;
+    if (!textToSpeak || !window.speechSynthesis || isRecording) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(textToSpeak);
     utter.lang = 'en-US';
@@ -167,6 +167,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
 
   const startRecording = async () => {
     try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       setPermissionDenied(false);
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -251,7 +252,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
         const formData = new FormData();
         formData.append('file', audioBlob, 'speaking_record.webm');
         formData.append('prompt', question?.question || 'English speaking practice');
-        formData.append('targetText', question?.question || '');
+        formData.append('mode', 'free');
 
         const res = await speechAPI.transcribeAndScore(formData);
         if (res.data) {
@@ -314,7 +315,7 @@ export default function Speaking({ question, answer, onAnswer, result, grading, 
       </div>
 
       <div style={S.prompt}>
-        <p style={S.promptText}>{question?.question || 'Đọc to câu hỏi hoặc trả lời bằng tiếng Anh:'}</p>
+        <p style={S.promptText}>{question?.question || 'Trả lời câu hỏi bằng tiếng Anh:'}</p>
         {question?.content && (
           <p style={S.promptSub}>{question.content}</p>
         )}

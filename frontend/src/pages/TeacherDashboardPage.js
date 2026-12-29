@@ -52,6 +52,10 @@ export default function TeacherDashboardPage() {
   const [topic, setTopic] = useState('');
   const [duration, setDuration] = useState(15);
   const [generatedQuestions, setGeneratedQuestions] = useState([]);
+  const [aiLessonId, setAiLessonId] = useState('');
+  const [aiTitle, setAiTitle] = useState('');
+  const [aiDescription, setAiDescription] = useState('');
+  const [savedExerciseId, setSavedExerciseId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
 
@@ -104,14 +108,15 @@ export default function TeacherDashboardPage() {
 
   const fetchMyExercises = async () => {
     try {
-      const res = await fetch('/api/exercises', {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setMyExercises(data.data || []);
-      }
-    } catch {}
+      const res = await teacherAPI.getMyExercises();
+      setMyExercises(Array.isArray(res.data) ? res.data : (res.data?.data || []));
+    } catch {
+      // Fallback cũ: danh sách bài đang hoạt động (chỉ hiện khi API mine lỗi mạng)
+      try {
+        const r = await fetch('/api/exercises', { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+        if (r.ok) setMyExercises((await r.json()).data || []);
+      } catch {}
+    }
   };
 
   const fetchSubmissions = async (exerciseId) => {
@@ -258,57 +263,95 @@ export default function TeacherDashboardPage() {
   };
 
   const createExercise = async () => {
-    if (!title.trim()) return;
+    if (!title.trim()) { toast.warn('Vui lòng nhập tiêu đề bài tập'); return; }
     setLoading(true);
     try {
-      const res = await fetch('/api/teacher/exercises', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
-        body: JSON.stringify({ title, description, type: exerciseType, level, durationMinutes: duration, active: false }),
+      const res = await teacherAPI.createExercise({
+        title: title.trim(), description, type: exerciseType, level,
+        topic: topic || null, durationMinutes: duration,
+        courseId: selectedCourse?.id || null,
+        lessonId: selectedLesson?.id || (aiLessonId ? Number(aiLessonId) : null),
       });
-      if (res.ok) {
-        const data = await res.json();
-        const exerciseId = data.data?.id;
-        if (exerciseId && generatedQuestions.length > 0) {
-          for (const q of generatedQuestions) {
-            await fetch(`/api/teacher/exercises/${exerciseId}/questions`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
-              body: JSON.stringify({
-                question: q.question, type: 'MULTIPLE_CHOICE',
-                options: q.options, correctAnswer: q.correctAnswer,
-                explanation: q.explanation || '', points: 1, orderIndex: 0,
-              }),
-            });
-          }
-        }
-        setTitle(''); setDescription(''); setTopic(''); setGeneratedQuestions([]);
-        fetchMyExercises();
-        toast.success('Exercise created!');
+      const exerciseId = res.data?.data?.id || res.data?.id;
+      if (!exerciseId) throw new Error('Không nhận được mã bài tập từ máy chủ');
+      // Lưu câu hỏi (nếu có từ AI) với đúng thứ tự và loại câu; dừng ngay nếu một câu lỗi.
+      for (let idx = 0; idx < generatedQuestions.length; idx++) {
+        const q = generatedQuestions[idx];
+        await teacherAPI.addQuestion(exerciseId, {
+          question: q.question,
+          type: q.type || 'MULTIPLE_CHOICE',
+          options: q.options || [],
+          correctAnswer: q.correctAnswer ?? '0',
+          explanation: q.explanation || '',
+          points: (q.type === 'ESSAY' || q.type === 'SPEAKING_PROMPT') ? 10 : 1,
+          orderIndex: idx,
+        });
       }
-    } catch { toast.error('Error creating exercise'); }
-    setLoading(false);
+      setTitle(''); setDescription(''); setTopic(''); setGeneratedQuestions([]); setSavedExerciseId(null);
+      fetchMyExercises();
+      toast.success('Đã tạo bài tập! Bài đang ở trạng thái chờ duyệt — bấm Duyệt ở tab Created để học viên thấy bài.');
+    } catch (e) {
+      toast.error(e.response?.data?.message || e.message || 'Lỗi khi tạo bài tập');
+    } finally { setLoading(false); }
   };
 
   const generateWithAI = async () => {
     if (!topic.trim() || !level) return;
     setGenerating(true);
+    setSavedExerciseId(null);
     try {
-      const res = await fetch('/api/teacher/generate-exercises', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
-        body: JSON.stringify({ type: exerciseType, level, topic, title: topic + ' - ' + exerciseType, save: false }),
+      const res = await teacherAPI.generateExercises({
+        type: exerciseType, level, topic: topic.trim(),
+        title: (aiTitle || title || `${topic.trim()} - ${exerciseType}`).trim(),
+        description: aiDescription || description || undefined,
+        courseId: selectedCourse?.id || undefined,
+        lessonId: aiLessonId ? Number(aiLessonId) : (selectedLesson?.id || undefined),
+        save: false,
       });
-      if (res.ok) {
-        const data = await res.json();
-        const questions = data.data?.questions || [];
-        setGeneratedQuestions(questions);
-        if (questions.length > 0) setTitle(questions[0].question || topic + ' Quiz');
-        if (questions.length > 0) toast.success(`Generated ${questions.length} questions!`);
-        else toast.warning('No questions generated');
-      }
-    } catch { toast.error('Error generating with AI'); }
-    setGenerating(false);
+      const questions = res.data?.data?.questions || res.data?.questions || [];
+      setGeneratedQuestions(questions);
+      if (!aiTitle.trim()) setAiTitle(`${topic.trim()} - ${exerciseType}`);
+      if (questions.length > 0) toast.success(`AI đã tạo ${questions.length} câu hỏi! Xem trước rồi bấm Lưu bài tập.`);
+      else toast.warning('AI chưa tạo được câu hỏi nào, vui lòng thử lại');
+    } catch (e) {
+      setGeneratedQuestions([]);
+      toast.error(e.response?.data?.message || 'Lỗi khi tạo câu hỏi bằng AI. Vui lòng thử lại.');
+    } finally { setGenerating(false); }
+  };
+
+  const saveGeneratedExercise = async () => {
+    if (!generatedQuestions.length) return;
+    const finalTitle = (aiTitle || title).trim();
+    if (!finalTitle) { toast.warn('Vui lòng nhập tiêu đề bài tập trước khi lưu'); return; }
+    setLoading(true);
+    try {
+      const res = await teacherAPI.saveGeneratedExercise({
+        title: finalTitle,
+        description: aiDescription || description || undefined,
+        type: exerciseType, level, topic: topic.trim() || null,
+        courseId: selectedCourse?.id || null,
+        lessonId: aiLessonId ? Number(aiLessonId) : (selectedLesson?.id || null),
+        questions: generatedQuestions,
+      });
+      const id = res.data?.data?.exerciseId || res.data?.data?.id || res.data?.exerciseId || res.data?.id;
+      setSavedExerciseId(id || null);
+      setGeneratedQuestions([]);
+      fetchMyExercises();
+      toast.success('Đã lưu bài tập AI (đang chờ duyệt). Bấm Duyệt ở tab Created để học viên thấy bài.');
+      setActiveTab('pending');
+    } catch (e) {
+      toast.error(e.response?.data?.message || 'Lỗi khi lưu bài tập AI');
+    } finally { setLoading(false); }
+  };
+
+  const approveExercise = async (exerciseId) => {
+    try {
+      await teacherAPI.approveExercise(exerciseId);
+      toast.success('Đã duyệt bài tập! Học viên có thể làm bài này trong bài học đã liên kết.');
+      fetchMyExercises();
+    } catch (e) {
+      toast.error(e.response?.data?.message || 'Không duyệt được bài tập');
+    }
   };
 
   // ─── Render ───────────────────────────────────────────────────────────────
@@ -731,8 +774,35 @@ export default function TeacherDashboardPage() {
               <Wand2 size={20} color="#3b82f6" /> Tạo bài tập bằng AI
             </h3>
             <p style={{ color: '#718096', fontSize: '0.88rem', marginBottom: 20 }}>
-              Nhập chủ đề và để AI tạo câu hỏi tự động
+              Nhập chủ đề, chọn bài học đích (để học viên thấy bài trong bài học đó), rồi để AI tạo câu hỏi. Xem trước, sửa tiêu đề nếu cần rồi Lưu — bài sẽ ở trạng thái chờ duyệt, bấm Duyệt ở tab Created.
             </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, marginBottom: 12 }}>
+              <div className="form-group">
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>Tiêu đề bài tập</label>
+                <input className="clay-input" value={aiTitle} onChange={e => setAiTitle(e.target.value)}
+                  placeholder="VD: Bài tập Present Simple - Cơ bản" />
+              </div>
+              <div className="form-group">
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>Khóa học</label>
+                <select className="clay-input" value={selectedCourse?.id || ''} onChange={e => {
+                  const c = courses.find(x => String(x.id) === e.target.value) || null;
+                  setSelectedCourse(c); setAiLessonId(''); setSelectedLesson(null);
+                }}>
+                  <option value="">-- Chọn khóa học --</option>
+                  {courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>Bài học áp dụng</label>
+                <select className="clay-input" value={aiLessonId} onChange={e => {
+                  setAiLessonId(e.target.value);
+                  setSelectedLesson(lessons.find(l => String(l.id) === e.target.value) || null);
+                }}>
+                  <option value="">-- Không gắn bài học --</option>
+                  {lessons.map(l => <option key={l.id} value={l.id}>{l.title}</option>)}
+                </select>
+              </div>
+            </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, marginBottom: 16 }}>
               <div className="form-group">
                 <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a5568', display: 'block', marginBottom: 4 }}>Chủ đề</label>
@@ -782,9 +852,14 @@ export default function TeacherDashboardPage() {
                       {String.fromCharCode(65 + j)}. {opt}
                     </div>
                   ))}
-                  {q.correctAnswer !== undefined && (
+                  {(q.type === 'ESSAY' || q.type === 'SPEAKING_PROMPT') ? (
                     <div style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 700, marginTop: 6 }}>
-                      <><IconCheck size={16} /> Đáp án:</> {q.options?.[parseInt(q.correctAnswer)] || q.correctAnswer}
+                      <><IconCheck size={16} /> Loại:</> {q.type === 'ESSAY' ? 'Viết luận — AI chấm' : 'Nói — ghi âm & AI chấm'}
+                      {q.explanation && <div style={{ color: '#475569', fontWeight: 600, marginTop: 4 }}>{q.explanation}</div>}
+                    </div>
+                  ) : q.correctAnswer !== undefined && q.correctAnswer !== '' && (
+                    <div style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 700, marginTop: 6 }}>
+                      <><IconCheck size={16} /> Đáp án:</> {q.options?.[parseInt(q.correctAnswer, 10)] || q.correctAnswer}
                     </div>
                   )}
                 </div>
@@ -793,8 +868,8 @@ export default function TeacherDashboardPage() {
                 <button className="btn btn-outline" onClick={() => setGeneratedQuestions([])}>
                   <Trash2 size={14} /> Xóa
                 </button>
-                <button className="btn btn-primary" onClick={createExercise} disabled={loading}>
-                  <Save size={14} /> Lưu bài tập
+                <button className="btn btn-primary" onClick={saveGeneratedExercise} disabled={loading || !(aiTitle || title).trim()}>
+                  <Save size={14} /> {loading ? 'Đang lưu...' : 'Lưu bài tập'}
                 </button>
               </div>
             </div>
@@ -964,6 +1039,17 @@ export default function TeacherDashboardPage() {
                   }}>
                     {ex.active ? <><IconCheck size={16} /> Đã duyệt</> : <><IconHourglass size={16} /> Chờ duyệt</>}
                   </span>
+                  {!ex.active && (
+                    <button
+                      onClick={() => approveExercise(ex.id)}
+                      style={{
+                        padding: '6px 12px', borderRadius: 8, border: 'none',
+                        background: '#16a34a', color: 'white', fontWeight: 700, fontSize: '0.78rem',
+                        cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0,
+                      }}>
+                      <IconCheck size={14} /> Duyệt bài
+                    </button>
+                  )}
                   <button
                     onClick={() => fetchSubmissions(ex.id)}
                     style={{

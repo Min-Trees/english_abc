@@ -70,7 +70,7 @@ export default function CoursesPage() {
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px' }}>
       <div style={{ marginBottom: 36 }}>
-        <h1 style={{ fontWeight: 900, fontSize: '2rem', color: '#1a202c', marginBottom: 8 }}>
+        <h1 style={{ fontWeight: 900, fontSize: '2rem', color: 'var(--text)', marginBottom: 8 }}>
           <><IconBooks size={16} /> Khóa học tiếng Anh</>
         </h1>
         <p style={{ color: '#718096', fontWeight: 600 }}>Chọn cấp độ phù hợp và bắt đầu học ngay hôm nay</p>
@@ -100,10 +100,9 @@ export default function CoursesPage() {
             onClick={() => filterByLevel(level)}
             className="clay-btn"
             style={{
-              background: selectedLevel === level
-                ? (level === 'ALL' ? '#2563eb' : `#2563eb`)
-                : 'white',
-              color: selectedLevel === level ? (level === 'ALL' ? 'white' : '#1a202c') : '#4a5568',
+              background: selectedLevel === level ? '#2563eb' : 'white',
+              color: selectedLevel === level ? 'white' : '#334155',
+              fontWeight: selectedLevel === level ? 800 : 700,
               padding: '8px 20px', fontSize: '0.9rem',
             }}
           >
@@ -116,7 +115,7 @@ export default function CoursesPage() {
       {!search.trim() && selectedLevel === 'ALL' && featured.length > 0 && (
         <div style={{ marginBottom: 36 }}>
           <h2 style={{
-            fontWeight: 900, fontSize: '1.25rem', color: '#1a202c',
+            fontWeight: 900, fontSize: '1.25rem', color: 'var(--text)',
             marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8,
           }}>
             <Flame size={20} color="#dc2626" /> Khóa học nổi bật
@@ -211,7 +210,7 @@ export default function CoursesPage() {
                   </span>
                 </div>
 
-                <h3 style={{ fontWeight: 800, fontSize: '1.05rem', color: '#1a202c', marginBottom: 8 }}>
+                <h3 style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text)', marginBottom: 8 }}>
                   {course.title}
                 </h3>
 

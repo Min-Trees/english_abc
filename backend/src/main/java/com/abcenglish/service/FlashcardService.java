@@ -63,10 +63,13 @@ public class FlashcardService {
 
         int currentInterval = word.getIntervalDays() > 0 ? word.getIntervalDays() : 1;
         int newInterval;
+        boolean requeue = false;
 
         switch (rating.toLowerCase()) {
             case "again":
-                newInterval = 1;
+                // Quên: reset chuỗi đúng, không hẹn ngày mai — ôn lại ngay trong phiên này.
+                newInterval = 0;
+                requeue = true;
                 break;
             case "hard":
                 newInterval = Math.max(1, (int) Math.round(currentInterval * 1.2));
@@ -82,7 +85,7 @@ public class FlashcardService {
         }
 
         word.setIntervalDays(newInterval);
-        word.setNextReviewDate(LocalDate.now().plusDays(newInterval));
+        word.setNextReviewDate(requeue ? LocalDate.now() : LocalDate.now().plusDays(newInterval));
         word.setLastReviewedAt(LocalDateTime.now());
         word.setReviewCount(word.getReviewCount() + 1);
 
@@ -104,6 +107,7 @@ public class FlashcardService {
         result.put("learned", word.isLearned());
         result.put("reviewCount", word.getReviewCount());
         result.put("correctCount", word.getCorrectCount());
+        result.put("requeue", requeue);
 
         return result;
     }

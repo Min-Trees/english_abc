@@ -364,7 +364,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
   const grading = gradingResults?.[currentQ?.id];
 
   const speakQuestion = (text) => {
-    if (!text || !window.speechSynthesis) return;
+    if (!text || !window.speechSynthesis || recording) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-US';
@@ -374,6 +374,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
 
   const startRecording = async () => {
     try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       chunksRef.current = [];
@@ -521,7 +522,7 @@ function SpeakingExercise({ exercise, answers, onAnswer, onAIGrade, gradingResul
         </button>
 
         <div style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 600, marginBottom: 16 }}>
-          {recording ? 'Đang ghi âm... Nhấn để dừng' : 'Nhấn để bắt đầu ghi âm'}
+          {recording ? 'Đang ghi âm... Nhấn để dừng' : 'Nhấn để bắt đầu ghi âm — hãy TRẢ LỜI câu hỏi bằng tiếng Anh bằng lời của bạn, không đọc lại câu hỏi'}
         </div>
 
         {/* Playback */}

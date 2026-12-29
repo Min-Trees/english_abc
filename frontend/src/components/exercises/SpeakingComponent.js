@@ -16,6 +16,7 @@ export default function SpeakingComponent({ question, value, onChange, showResul
 
   const startRecording = async () => {
     try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
       if (SpeechRecognition) {
@@ -213,7 +214,7 @@ export default function SpeakingComponent({ question, value, onChange, showResul
         fontSize: '0.82rem', color: '#1e40af', fontWeight: 500,
         marginBottom: 0,
       }}>
-        <><IconMicrophone size={16} /> Nhấn</> <strong>Bắt đầu ghi</strong>, đọc câu hỏi bằng tiếng Anh, sau đó nhấn <strong>Dừng ghi</strong>.
+        <><IconMicrophone size={16} /> Nhấn</> <strong>Bắt đầu ghi</strong>, TRẢ LỜI câu hỏi bằng tiếng Anh bằng lời của bạn (không đọc lại câu hỏi), sau đó nhấn <strong>Dừng ghi</strong>.
       </div>
 
       {/* Recording area */}

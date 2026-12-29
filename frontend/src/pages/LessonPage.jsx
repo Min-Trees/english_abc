@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { lessonManagementAPI, lessonFlowAPI } from '../api/api';
+import { lessonManagementAPI, lessonFlowAPI, exerciseFlowAPI, speechAPI } from '../api/api';
 import { toast } from 'react-toastify';
 import {
   ArrowLeft, CheckCircle, ChevronRight, ChevronLeft, Clock, Eye, EyeOff,
@@ -48,13 +48,14 @@ function StepBar({ steps, currentStep, completedSteps, onStep }) {
             <button
               onClick={() => canClick && onStep(i)}
               style={{
-                padding: '8px 18px', borderRadius: 30, border: 'none',
-                background: isActive ? '#2563eb' : isDone ? '#2563EB' : '#f1f5f9',
-                color: isActive || isDone ? 'white' : '#94a3b8',
-                fontWeight: 700, fontSize: '0.85rem', cursor: canClick ? 'pointer' : 'not-allowed',
+                padding: '8px 18px', borderRadius: 30,
+                border: isActive || isDone ? '2px solid transparent' : '2px solid #cbd5e1',
+                background: isActive ? '#2563eb' : isDone ? '#2563EB' : '#e2e8f0',
+                color: isActive || isDone ? 'white' : '#1e293b',
+                fontWeight: 800, fontSize: '0.85rem', cursor: canClick ? 'pointer' : 'not-allowed',
                 display: 'flex', alignItems: 'center', gap: 6,
-                boxShadow: isActive ? '0 4px 15px rgba(102,126,234,0.4)' : 'none',
-                opacity: canClick ? 1 : 0.5,
+                boxShadow: isActive ? '0 4px 15px rgba(102,126,234,0.4)' : '0 1px 3px rgba(15,23,42,0.12)',
+                opacity: 1,
                 transition: 'all 0.3s',
               }}
             >
@@ -259,10 +260,10 @@ function ContentSection({ lesson, content, subtitles, onComplete }) {
         background: '#2563eb',
         border: '1px solid #667eea30', display: 'flex', alignItems: 'center', gap: 10
       }}>
-        <span style={{ fontSize: '1.5rem' }}><IconBook2 size={16} /></span>
+        <span style={{ fontSize: '1.5rem', color: 'white', display: 'inline-flex' }}><IconBook2 size={16} /></span>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800 }}>{lesson?.title}</h2>
-          <div style={{ display: 'flex', gap: 16, fontSize: '0.85rem', color: '#64748b', marginTop: 4, flexWrap: 'wrap' }}>
+          <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 900, color: 'white' }}>{lesson?.title}</h2>
+          <div style={{ display: 'flex', gap: 16, fontSize: '0.85rem', color: 'rgba(255,255,255,0.95)', fontWeight: 700, marginTop: 4, flexWrap: 'wrap' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <Clock size={14} /> {lesson?.durationMinutes || 15} phút
             </span>
@@ -411,7 +412,7 @@ function MultipleChoiceQuestion({ question, selectedAnswer, onSelect, showResult
           <div style={{ color: '#475569', lineHeight: 1.7 }}>{question.content}</div>
         </div>
       )}
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
@@ -452,7 +453,7 @@ function MultipleChoiceQuestion({ question, selectedAnswer, onSelect, showResult
 function FillBlankQuestion({ question, value, onChange, showResult }) {
   return (
     <div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <input
@@ -488,7 +489,7 @@ function FillBlankQuestion({ question, value, onChange, showResult }) {
 function WritingQuestion({ question, value, onChange, showResult, onGrade, grading }) {
   return (
     <div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <textarea
@@ -546,7 +547,7 @@ function DragDropQuestion({ question, items, onUpdate }) {
 
   return (
     <div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 12 }}>Kéo và thả để sắp xếp:</p>
@@ -600,7 +601,7 @@ function ListeningQuestion({ question, value, onChange, showResult }) {
           {playing ? <Pause size={18} /> : <Play size={18} />} {playing ? 'Dừng' : 'Phát âm thanh'}
         </button>
       </div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <input
@@ -631,7 +632,7 @@ function ReadingQuestion({ question, value, onChange, showResult }) {
           {question.content || 'No reading content provided.'}
         </div>
       </div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
       <input
@@ -653,15 +654,47 @@ function ReadingQuestion({ question, value, onChange, showResult }) {
 // ─── Speaking ─────────────────────────────────────────────────────────────────
 function SpeakingQuestion({ question, value, onChange, showResult }) {
   const [recording, setRecording] = useState(false);
-  const [transcript, setTranscript] = useState('');
+  const [transcribing, setTranscribing] = useState(false);
+  const [transcript, setTranscript] = useState(value || '');
+  const recorderRef = useRef(null);
+  const chunksRef = useRef([]);
 
-  const startRecording = () => {
-    setRecording(true);
-    // Simulate recording
-    setTimeout(() => {
-      setRecording(false);
-      setTranscript(value || 'Simulated transcription...');
-    }, 3000);
+  useEffect(() => { setTranscript(value || ''); }, [question?.id]);
+
+  const startRecording = async () => {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunksRef.current = [];
+      const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
+        setTranscribing(true);
+        try {
+          const fd = new FormData();
+          fd.append('file', blob, 'speaking.webm');
+          fd.append('prompt', question?.question || 'Speaking exercise');
+          const res = await speechAPI.transcribe(fd);
+          const text = res?.data?.transcript || res?.data?.text || '';
+          if (text) { setTranscript(text); if (onChange) onChange(text); }
+          else setTranscript('Không nhận diện được giọng nói. Vui lòng thử lại.');
+        } catch {
+          setTranscript('Lỗi khi nhận diện giọng nói. Vui lòng thử lại.');
+        } finally { setTranscribing(false); }
+      };
+      recorder.start();
+      setRecording(true);
+    } catch {
+      setTranscript('Vui lòng cấp quyền truy cập micro trên trình duyệt.');
+    }
+  };
+
+  const stopRecording = () => {
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') recorderRef.current.stop();
+    setRecording(false);
   };
 
   return (
@@ -669,27 +702,29 @@ function SpeakingQuestion({ question, value, onChange, showResult }) {
       <div style={{ background: '#fdf2f8', border: '1px solid #f9a8d4', borderRadius: 12, padding: '16px 20px', marginBottom: 16, textAlign: 'center' }}>
         <div style={{ fontSize: '2.5rem', marginBottom: 8 }}><IconMicrophone2 size={16} /></div>
         <div style={{ fontWeight: 700, color: '#be185d', marginBottom: 8 }}>Bài nói</div>
-        <div style={{ color: '#9d174d', fontSize: '0.9rem', marginBottom: 12 }}>{question.content || 'Hãy đọc to câu sau'}</div>
-        <button onClick={startRecording} style={{
+        <div style={{ color: '#9d174d', fontSize: '0.9rem', marginBottom: 12 }}>{question.content || 'Hãy TRẢ LỜI câu hỏi dưới đây bằng tiếng Anh bằng lời của bạn (không đọc lại câu hỏi)'}</div>
+        <button onClick={recording ? stopRecording : startRecording} disabled={transcribing} style={{
           padding: '10px 24px', borderRadius: 30, border: 'none',
           background: recording ? '#dc2626' : '#ec4899',
-          color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
+          color: 'white', fontWeight: 700, cursor: transcribing ? 'wait' : 'pointer', fontSize: '0.95rem',
           display: 'inline-flex', alignItems: 'center', gap: 8,
         }}>
           {recording ? <Pause size={18} /> : <Mic size={18} />}
-          {recording ? 'Đang ghi âm...' : 'Bắt đầu ghi âm'}
+          {recording ? 'Nhấn để dừng ghi' : transcribing ? 'Đang nhận diện giọng nói...' : 'Bắt đầu ghi âm'}
         </button>
         {recording && <div style={{ marginTop: 8, color: '#dc2626', fontSize: '0.85rem' }}><><IconStopwatch size={16} /> Đang ghi...</></div>}
       </div>
-      <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
         {question.question}
       </div>
+      {question.correctAnswer && (
       <div style={{
         background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: 12, padding: '10px 14px',
         color: '#6d28d9', fontSize: '0.9rem', fontStyle: 'italic', marginBottom: 12
       }}>
-        "{question.correctAnswer || 'Hãy phát âm câu này'}"
+        Câu trả lời mẫu: "{question.correctAnswer}"
       </div>
+      )}
       {transcript && (
         <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: '10px 14px', color: '#15803d', fontSize: '0.9rem' }}>
           Văn bản: {transcript}
@@ -700,14 +735,18 @@ function SpeakingQuestion({ question, value, onChange, showResult }) {
 }
 
 // ─── Exercise Section ────────────────────────────────────────────────────────
-function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
+function ExerciseSection({ lessonId, exercises, onNext, onBack, onComplete }) {
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [questionIdx, setQuestionIdx] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
   const [grading, setGrading] = useState({});
   const [aiFeedback, setAiFeedback] = useState({});
   const [loadingExercises, setLoadingExercises] = useState(true);
   const [exerciseList, setExerciseList] = useState([]);
+  const [exerciseDetail, setExerciseDetail] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [gradeSummary, setGradeSummary] = useState(null);
 
   useEffect(() => {
     if (exercises && exercises.length > 0) {
@@ -722,28 +761,67 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
 
   const exercise = exerciseList[currentIdx];
 
+  useEffect(() => {
+    setQuestionIdx(0);
+    setShowResult(false);
+    setGradeSummary(null);
+    if (!exercise?.id) { setExerciseDetail(null); return; }
+    let active = true;
+    (lessonFlowAPI.getExerciseDetail(Number(lessonId), exercise.id)
+      .catch(() => lessonManagementAPI.getExercise(exercise.id)))
+      .then(r => { if (active) setExerciseDetail(r?.data?.data || r?.data || null); })
+      .catch(() => { if (active) setExerciseDetail(null); });
+    return () => { active = false; };
+  }, [exercise?.id, lessonId]);
+
+  const questions = exerciseDetail?.questions || exercise?.questions || [];
+  const currentQ = questions[questionIdx];
+  const answerKey = (id) => (id != null ? `q_${id}` : `q_${questionIdx}`);
+  const currentQKey = answerKey(currentQ?.id);
+  const answerValue = answers[currentQKey] ?? '';
+
   const handleAnswer = (val) => {
-    const qId = exercise?.questions?.[0]?.id || 0;
-    setAnswers(prev => ({ ...prev, [qId]: val }));
+    setAnswers(prev => ({ ...prev, [currentQKey]: val }));
   };
 
-  const handleGrade = async (questionId) => {
-    setGrading(prev => ({ ...prev, [questionId]: true }));
+  const handleGrade = async (question) => {
+    const key = answerKey(question?.id);
+    setGrading(prev => ({ ...prev, [key]: true }));
     try {
-      const res = await lessonManagementAPI.submitMiniTest(lessonId, {
-        answers: { [questionId]: answers[questionId] || '' }, timeSpentSeconds: 0
+      const res = await exerciseFlowAPI.gradeSingle(exercise.id, {
+        questionId: question.id,
+        answer: answers[key] || ''
       });
-      if (res.data?.data?.aiFeedback) {
-        setAiFeedback(prev => ({ ...prev, [questionId]: res.data.data.aiFeedback }));
+      const d = res.data?.data;
+      if (d?.feedback) {
+        setAiFeedback(prev => ({ ...prev, [key]: `${d.score != null ? `Điểm: ${d.score}/10 • ` : ''}${d.feedback}` }));
+      } else if (d?.score != null) {
+        setAiFeedback(prev => ({ ...prev, [key]: `Điểm AI: ${d.score}/10` }));
       }
     } catch (e) {
-      toast.error('AI grading failed');
+      toast.error('Không thể chấm bài bằng AI lúc này');
     }
-    setGrading(prev => ({ ...prev, [questionId]: false }));
+    setGrading(prev => ({ ...prev, [key]: false }));
   };
 
-  const currentQ = exercise?.questions?.[0];
-  const answerValue = currentQ ? (answers[currentQ.id] || '') : '';
+  const handleSubmit = async () => {
+    if (!exercise?.id || submitting) { setShowResult(true); return; }
+    setSubmitting(true);
+    try {
+      const mapped = {};
+      questions.forEach((q) => {
+        const key = answerKey(q.id);
+        if (answers[key] !== undefined && answers[key] !== '') mapped[key] = answers[key];
+      });
+      const res = await exerciseFlowAPI.submit(exercise.id, mapped, 0);
+      setGradeSummary(res.data?.data || null);
+    } catch (e) {
+      console.error('Submit exercise failed:', e);
+    }
+    setShowResult(true);
+    setSubmitting(false);
+    if (currentIdx === exerciseList.length - 1 && onComplete) onComplete();
+  };
 
   if (loadingExercises) {
     return <div className="loading">Đang tải bài tập...</div>;
@@ -768,13 +846,14 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
       {exerciseList.length > 1 && (
         <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
           {exerciseList.map((ex, i) => (
-            <button key={ex.id} onClick={() => { setCurrentIdx(i); setShowResult(false); }}
+            <button key={ex.id} onClick={() => { setCurrentIdx(i); setQuestionIdx(0); setShowResult(false); setGradeSummary(null); }}
               style={{
                 padding: '8px 16px', borderRadius: 10,
-                border: `2px solid ${currentIdx === i ? '#667eea' : '#e2e8f0'}`,
-                background: currentIdx === i ? '#eff6ff' : 'white',
-                color: currentIdx === i ? '#667eea' : '#64748b',
-                fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
+                border: `2px solid ${currentIdx === i ? '#2563eb' : '#cbd5e1'}`,
+                background: currentIdx === i ? '#dbeafe' : 'white',
+                color: currentIdx === i ? '#1d4ed8' : '#1e293b',
+                fontWeight: 800, fontSize: '0.85rem', cursor: 'pointer',
+                boxShadow: currentIdx === i ? '0 2px 8px rgba(37,99,235,0.25)' : '0 1px 3px rgba(15,23,42,0.08)',
               }}>
               {ex.type === 'VOCAB_QUIZ' ? <IconBooks size={16} /> : ex.type === 'GRAMMAR' ? <IconRuler2 size={16} /> :
                 ex.type === 'LISTENING' ? <IconHeadphones size={16} /> : ex.type === 'READING' ? <IconBook2 size={16} /> :
@@ -793,39 +872,42 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#1a202c' }}>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#0f172a' }}>
                 {exercise.title || 'Bài tập'}
               </h3>
               {exercise.instructions && (
-                <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: '#64748b' }}>
+                <p style={{ margin: '6px 0 0', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>
                   {exercise.instructions}
                 </p>
               )}
             </div>
             <span style={{
               padding: '4px 14px', borderRadius: 20,
-              background: '#f1f5f9', color: '#64748b', fontSize: '0.8rem', fontWeight: 700
+              background: '#e2e8f0', color: '#0f172a', fontSize: '0.8rem', fontWeight: 800,
+              border: '1px solid #cbd5e1'
             }}>
-              Câu 1 / {exercise.questions?.length || 0}
+              Câu {questionIdx + 1} / {questions.length}
             </span>
           </div>
 
           {/* Question nav dots */}
-          {exercise.questions?.length > 1 && (
+          {questions.length > 1 && (
             <div style={{ display: 'flex', gap: 6, marginBottom: 20, flexWrap: 'wrap' }}>
-              {exercise.questions.map((q, i) => (
-                <button key={q.id || i}
-                  onClick={() => { setCurrentIdx(i === 0 ? currentIdx : currentIdx); }}
-                  style={{
-                    width: 36, height: 36, borderRadius: 8, border: '2px solid',
-                    borderColor: i === 0 ? '#667eea' : answers[q.id] ? '#2563EB' : '#e2e8f0',
-                    background: i === 0 ? '#eff6ff' : answers[q.id] ? '#dcfce7' : 'white',
-                    color: i === 0 ? '#667eea' : answers[q.id] ? '#15803d' : '#64748b',
-                    fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem',
-                  }}>
-                  {i + 1}
-                </button>
-              ))}
+              {questions.map((q, i) => {
+                const key = answerKey(q.id);
+                return (
+                  <button key={key} onClick={() => setQuestionIdx(i)}
+                    style={{
+                      width: 36, height: 36, borderRadius: 8, border: '2px solid',
+                      borderColor: i === questionIdx ? '#667eea' : answers[key] ? '#2563EB' : '#e2e8f0',
+                      background: i === questionIdx ? '#eff6ff' : answers[key] ? '#dcfce7' : 'white',
+                      color: i === questionIdx ? '#667eea' : answers[key] ? '#15803d' : '#64748b',
+                      fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem',
+                    }}>
+                    {i + 1}
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -854,8 +936,8 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
                   value={answerValue}
                   onChange={handleAnswer}
                   showResult={showResult}
-                  onGrade={() => handleGrade(currentQ.id)}
-                  grading={grading[currentQ.id]}
+                  onGrade={() => handleGrade(currentQ)}
+                  grading={grading[currentQKey]}
                 />
               )}
               {currentQ.type === 'DRAG_DROP' && (
@@ -893,7 +975,7 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
           )}
 
           {/* AI Feedback */}
-          {aiFeedback[currentQ?.id] && (
+          {aiFeedback[currentQKey] && (
             <div style={{
               background: '#f0fdf4', border: '1px solid #86efac', borderRadius: 16, padding: 16, marginTop: 16
             }}>
@@ -901,8 +983,20 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
                 <BrainCircuit size={16} /> AI Feedback
               </div>
               <div style={{ color: '#166534', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                {aiFeedback[currentQ.id]}
+                {aiFeedback[currentQKey]}
               </div>
+            </div>
+          )}
+
+          {/* Grade summary */}
+          {gradeSummary && (
+            <div style={{
+              background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 16,
+              padding: 16, marginTop: 16, color: '#1e40af', fontSize: '0.95rem', fontWeight: 700
+            }}>
+              Điểm bài tập: {gradeSummary.score ?? gradeSummary.percentage ?? '—'}
+              {gradeSummary.correctAnswers != null && ` • Đúng ${gradeSummary.correctAnswers}/${gradeSummary.totalQuestions ?? questions.length}`}
+              {gradeSummary.aiFeedback && <div style={{ fontWeight: 400, marginTop: 6 }}>{gradeSummary.aiFeedback}</div>}
             </div>
           )}
         </div>
@@ -914,24 +1008,52 @@ function ExerciseSection({ lessonId, exercises, onNext, onBack }) {
           padding: '10px 24px', borderRadius: 10, border: '2px solid #e2e8f0',
           background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
         }}><><IconArrowLeft size={16} /> Nội dung</></button>
+        {questions.length > 1 && questionIdx > 0 && (
+          <button onClick={() => setQuestionIdx(prev => prev - 1)} style={{
+            padding: '10px 20px', borderRadius: 10, border: '2px solid #e2e8f0',
+            background: 'white', color: '#64748b', fontWeight: 700, cursor: 'pointer',
+          }}><><IconArrowLeft size={16} /> Câu trước</></button>
+        )}
         {!showResult ? (
-          <button onClick={() => setShowResult(true)} disabled={!answerValue}
-            style={{
-              padding: '10px 24px', borderRadius: 10, border: 'none',
-              background: answerValue ? '#667eea' : '#94a3b8',
-              color: 'white', fontWeight: 700, cursor: answerValue ? 'pointer' : 'not-allowed',
-              fontSize: '0.95rem',
-            }}>
-            Kiểm tra đáp án
-          </button>
+          questionIdx < questions.length - 1 ? (
+            <button onClick={() => setQuestionIdx(prev => prev + 1)} disabled={!answerValue}
+              style={{
+                padding: '10px 24px', borderRadius: 10, border: 'none',
+                background: answerValue ? '#667eea' : '#94a3b8',
+                color: 'white', fontWeight: 700, cursor: answerValue ? 'pointer' : 'not-allowed',
+                fontSize: '0.95rem',
+              }}>
+              <>Câu tiếp <IconArrowRight size={16} /></>
+            </button>
+          ) : (
+            <button onClick={handleSubmit} disabled={submitting || !answerValue}
+              style={{
+                padding: '10px 24px', borderRadius: 10, border: 'none',
+                background: (submitting || !answerValue) ? '#94a3b8' : '#667eea',
+                color: 'white', fontWeight: 700, cursor: (submitting || !answerValue) ? 'not-allowed' : 'pointer',
+                fontSize: '0.95rem',
+              }}>
+              {submitting ? 'Đang nộp...' : <><IconCheck size={16} /> Nộp bài tập</>}
+            </button>
+          )
         ) : (
-          <button onClick={onNext} style={{
-            padding: '10px 24px', borderRadius: 10, border: 'none',
-            background: '#2563eb',
-            color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
-          }}>
-            <>Tiếp tục Test <IconArrowRight size={16} /></>
-          </button>
+          questionIdx < questions.length - 1 ? (
+            <button onClick={() => { setShowResult(false); setQuestionIdx(prev => prev + 1); }}
+              style={{
+                padding: '10px 24px', borderRadius: 10, border: 'none',
+                background: '#667eea', color: 'white', fontWeight: 700, cursor: 'pointer',
+              }}>
+              <>Câu tiếp <IconArrowRight size={16} /></>
+            </button>
+          ) : (
+            <button onClick={onNext} style={{
+              padding: '10px 24px', borderRadius: 10, border: 'none',
+              background: '#2563eb',
+              color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem',
+            }}>
+              <>Tiếp tục Test <IconArrowRight size={16} /></>
+            </button>
+          )
         )}
       </div>
     </div>
@@ -1130,7 +1252,7 @@ function MiniTestSection({ lessonId, onNext, onBack }) {
 
       {/* Question */}
       <div style={{ background: 'white', borderRadius: 20, padding: 28, marginBottom: 16, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-        <div style={{ fontWeight: 700, color: '#1a202c', fontSize: '1.05rem', marginBottom: 16 }}>
+        <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem', marginBottom: 16 }}>
           Câu {currentQ + 1}: {q?.question || ''}
         </div>
 
@@ -1339,7 +1461,6 @@ export default function LessonPage() {
   const [subtitles, setSubtitles] = useState([]);
   const [progress, setProgress] = useState(null);
   const [exercises, setExercises] = useState([]);
-  const [exerciseDetail, setExerciseDetail] = useState(null);
 
   const STEPS = [
     { id: 'content', label: "Nội dung", icon: <IconBook2 size={18} /> },
@@ -1370,19 +1491,6 @@ export default function LessonPage() {
 
       const ex = exerciseRes?.data?.data || [];
       setExercises(Array.isArray(ex) ? ex : []);
-
-      // Tải chi tiết bài tập đầu tiên (kèm câu hỏi) để phần Luyện tập có dữ liệu thật
-      const firstExercise = Array.isArray(ex) ? ex[0] : null;
-      if (firstExercise?.id) {
-        try {
-          const detailRes = await lessonFlowAPI.getExerciseDetail(Number(lessonId), firstExercise.id);
-          setExerciseDetail(detailRes?.data?.data || null);
-        } catch {
-          setExerciseDetail(null);
-        }
-      } else {
-        setExerciseDetail(null);
-      }
 
       // Auto-set step based on progress
       const p = progressRes?.data?.data || progressRes?.data;
@@ -1524,7 +1632,7 @@ export default function LessonPage() {
         {currentStep === 1 && (
           <ExerciseSection
             lessonId={lessonId}
-            exercise={exerciseDetail || (Array.isArray(exercises) ? exercises[0] : exercises)}
+            exercises={exercises}
             onNext={handleNext}
             onBack={handleBack}
             onComplete={() => updateProgress('exercises', 0, true)}

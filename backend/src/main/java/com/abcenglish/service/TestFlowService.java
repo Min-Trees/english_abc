@@ -169,7 +169,7 @@ public class TestFlowService {
                         try {
                             if (question.getType() == TestQuestion.QuestionType.ESSAY) {
                                 aiResult = aiGradingService.gradeEssay(
-                                        question.getQuestion(), userAnswer, question.getContent());
+                                        userAnswer, question.getQuestion(), 10.0);
                             } else {
                                 aiResult = aiGradingService.gradeTranslation(
                                         question.getQuestion(), userAnswer, correctAnswer);
@@ -198,7 +198,7 @@ public class TestFlowService {
                     if (!userAnswer.trim().isEmpty() && userAnswer.trim().length() >= 5) {
                         try {
                             aiResult = aiGradingService.gradeSpeaking(
-                                    question.getQuestion(), userAnswer, question.getContent());
+                                    userAnswer, question.getQuestion(), 10.0);
                             if (aiResult.score() != null) {
                                 earnedPoints = (aiResult.score() / 10.0) * question.getPoints();
                                 qResult.put("aiScore", aiResult.score());

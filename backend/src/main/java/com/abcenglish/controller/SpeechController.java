@@ -39,10 +39,12 @@ public class SpeechController {
     public ResponseEntity<Map<String, Object>> transcribeAndScore(
             @RequestParam("file") MultipartFile file,
             @RequestParam(value = "prompt", required = false) String prompt,
-            @RequestParam(value = "maxScore", required = false, defaultValue = "10.0") Double maxScore
+            @RequestParam(value = "maxScore", required = false, defaultValue = "10.0") Double maxScore,
+            @RequestParam(value = "mode", required = false, defaultValue = "free") String mode,
+            @RequestParam(value = "targetText", required = false) String targetText
     ) {
         try {
-            Map<String, Object> result = speechService.transcribeAndScore(file, prompt, maxScore);
+            Map<String, Object> result = speechService.transcribeAndScore(file, prompt, maxScore, mode, targetText);
             return ResponseEntity.ok(Map.of(
                 "success", true,
                 "data", result

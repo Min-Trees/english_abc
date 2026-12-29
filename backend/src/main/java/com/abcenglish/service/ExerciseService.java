@@ -113,9 +113,9 @@ public class ExerciseService {
                     if (!userAnswer.trim().isEmpty() && userAnswer.trim().length() >= 10) {
                         try {
                             aiResult = aiGradingService.gradeEssay(
-                                    question.getQuestion(),
                                     userAnswer,
-                                    exercise.getContent()
+                                    question.getQuestion(),
+                                    10.0
                             );
                             if (aiResult.score() != null) {
                                 earnedPoints = (aiResult.score() / 10.0) * question.getPoints();
@@ -167,15 +167,15 @@ public class ExerciseService {
                         qResult.put("aiFeedback", "Vui lòng nhập câu trả lời.");
                     }
                 }
-                case PRONUNCIATION -> {
+                case PRONUNCIATION, SPEAKING_PROMPT -> {
                     earnedPoints = 0;
                     qResult.put("correct", null);
                     if (!userAnswer.trim().isEmpty() && userAnswer.trim().length() >= 5) {
                         try {
                             aiResult = aiGradingService.gradeSpeaking(
-                                    question.getQuestion(),
                                     userAnswer,
-                                    exercise.getContent()
+                                    question.getQuestion(),
+                                    10.0
                             );
                             if (aiResult.score() != null) {
                                 earnedPoints = (aiResult.score() / 10.0) * question.getPoints();

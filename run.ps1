@@ -74,7 +74,7 @@ PORT=$FrontendPort
         $dbUrl = if ($rootMap.ContainsKey("DB_URL") -and $rootMap["DB_URL"]) {
             $rootMap["DB_URL"]
         } else {
-            "jdbc:postgresql://nozomi.proxy.rlwy.net:27045/railway?sslmode=require"
+            "jdbc:postgresql://localhost:5432/abcenglish"
         }
         $dbUser = if ($rootMap.ContainsKey("DB_USERNAME") -and $rootMap["DB_USERNAME"]) {
             $rootMap["DB_USERNAME"]
@@ -84,7 +84,7 @@ PORT=$FrontendPort
         $dbPass = if ($rootMap.ContainsKey("DB_PASSWORD") -and $rootMap["DB_PASSWORD"]) {
             $rootMap["DB_PASSWORD"]
         } else {
-            "dvKuJgcYddEcHoulSzQwagkyUBVOMEWH"
+            "postgres"
         }
         $jwtSecret = if ($rootMap.ContainsKey("JWT_SECRET") -and $rootMap["JWT_SECRET"]) {
             $rootMap["JWT_SECRET"]

@@ -89,10 +89,17 @@ public class SpeechService {
     }
 
     public Map<String, Object> transcribeAndScore(MultipartFile audioFile, String prompt, Double maxScore) {
+        return transcribeAndScore(audioFile, prompt, maxScore, "free", null);
+    }
+
+    public Map<String, Object> transcribeAndScore(MultipartFile audioFile, String prompt, Double maxScore, String mode, String targetText) {
         String transcript = transcribe(audioFile);
         double max = (maxScore != null && maxScore > 0) ? maxScore : 10.0;
         String speakingPrompt = (prompt != null && !prompt.isBlank()) ? prompt : "General English speaking response";
-        AIGradingService.GradingResult grading = aiGradingService.gradeSpeaking(transcript, speakingPrompt, max);
+        boolean compare = "compare".equalsIgnoreCase(mode);
+        String effectiveMode = compare ? "compare" : "free";
+        String effectiveTarget = compare ? targetText : null;
+        AIGradingService.GradingResult grading = aiGradingService.gradeSpeaking(transcript, speakingPrompt, max, effectiveMode, effectiveTarget);
 
         Map<String, Object> result = new HashMap<>();
         result.put("transcript", transcript);

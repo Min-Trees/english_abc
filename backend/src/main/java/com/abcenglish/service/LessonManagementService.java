@@ -595,13 +595,18 @@ public class LessonManagementService {
         Lesson lesson = lessonRepository.findById(lessonId).orElse(null);
         if (lesson == null) return Collections.emptyList();
 
+        String courseTitle = lesson.getCourseId() != null
+                ? courseRepository.findById(lesson.getCourseId()).map(Course::getTitle).orElse("")
+                : "";
+        String legacyKey = "lesson::" + courseTitle + "::" + lesson.getTitle();
         List<Exercise> exercises = exerciseRepository.findByActiveTrue();
         return exercises.stream()
                 .filter(e -> {
                     String cat = e.getCategory();
                     if (cat == null) return false;
                     return cat.equals(String.valueOf(lesson.getCourseId())) ||
-                            cat.contains("lesson_" + lessonId);
+                            cat.equals("lesson_" + lessonId) ||
+                            cat.equals(legacyKey);
                 })
                 .map(e -> {
                     Map<String, Object> ex = new LinkedHashMap<>();

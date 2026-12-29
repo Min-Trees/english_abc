@@ -91,11 +91,16 @@ public class AIGradingService {
         }
     }
 
-    public GradingResult gradeSpeaking(String transcript, String prompt, Object maxScore) {
+    /**
+     * @param mode "compare" = read the target sentence aloud (shadowing/pronunciation);
+     *             "free" (default) = answer the question/topic orally.
+     * @param targetText sentence the learner should read aloud (only for "compare").
+     */
+    public GradingResult gradeSpeaking(String transcript, String prompt, Object maxScore, String mode, String targetText) {
         try {
             double max = maxScore instanceof Number ? ((Number) maxScore).doubleValue() : 10.0;
 
-            String aiPrompt = buildSpeakingGradingPrompt(transcript, prompt, max);
+            String aiPrompt = buildSpeakingGradingPrompt(transcript, prompt, max, mode, targetText);
             String response = callAI(aiPrompt);
 
             if (response == null || response.startsWith("AI_ERROR:")) {
@@ -107,6 +112,11 @@ public class AIGradingService {
             log.error("Error grading speaking: {}", e.getMessage());
             return GradingResult.create(0.0, "Speaking response recorded. Manual review pending.");
         }
+    }
+
+    /** Backward-compatible overload: free-answer speaking grading. */
+    public GradingResult gradeSpeaking(String transcript, String prompt, Object maxScore) {
+        return gradeSpeaking(transcript, prompt, maxScore, "free", null);
     }
 
     public GradingResult gradeWriting(String text, String question, Object maxScore) {
@@ -200,9 +210,21 @@ public class AIGradingService {
             """, original, translation, expected != null ? expected : "natural English");
     }
 
-    private String buildSpeakingGradingPrompt(String transcript, String prompt, double maxScore) {
+    private String buildSpeakingGradingPrompt(String transcript, String prompt, double maxScore, String mode, String targetText) {
+        boolean compare = "compare".equalsIgnoreCase(mode);
+        String taskType = compare
+                ? "READ-ALOUD / SHADOWING: the learner was asked to read the target sentence aloud. Reading it accurately IS the correct response and must score highly. Score accuracy of the reading, fluency and pronunciation; do NOT penalise the learner for repeating the target sentence."
+                : "ANSWER THE QUESTION: the learner was asked a question/topic and must answer it orally in English with their own words. Judge vocabulary, grammar, fluency and relevance. Only if the Response merely repeats the Prompt word-for-word with no actual answer of their own should the score be low, and the feedback should tell them to answer with their own information.";
+        String target = (targetText != null && !targetText.isBlank()) ? targetText : "(none provided)";
         return String.format("""
-            Evaluate this spoken English response:
+            Evaluate this spoken English response.
+
+            IMPORTANT: "Prompt" below is the task/question GIVEN to the learner.
+            "Response" below is what the learner ACTUALLY SAID (the speech-to-text transcript of the learner's own voice).
+            These are two different texts: judge the Response against the task type below.
+
+            TASK TYPE: %s
+            Target sentence to read aloud (read-aloud tasks only): %s
 
             Prompt: %s
             Response: %s
@@ -221,7 +243,7 @@ public class AIGradingService {
               "suggestions": [],
               "languageLevel": "A1-C2"
             }
-            """, prompt, transcript, maxScore, maxScore);
+            """, taskType, target, prompt, transcript, maxScore, maxScore);
     }
 
     @SuppressWarnings("unchecked")

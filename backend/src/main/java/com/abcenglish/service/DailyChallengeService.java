@@ -812,9 +812,9 @@ public class DailyChallengeService {
 
             AIGradingService.GradingResult aiResult;
             if ("speaking".equals(subtype)) {
-                aiResult = aiGradingService.gradeSpeaking(promptText, textToGrade, null);
+                aiResult = aiGradingService.gradeSpeaking(textToGrade, promptText, null);
             } else {
-                aiResult = aiGradingService.gradeWriting(promptText, textToGrade, null);
+                aiResult = aiGradingService.gradeWriting(textToGrade, promptText, null);
             }
 
             if (aiResult.score() != null) {

@@ -62,12 +62,17 @@ public class LessonService {
         result.put("courseId", lesson.getCourseId());
 
         // Exercises for this lesson
+        String courseTitle = lesson.getCourseId() != null
+                ? courseRepository.findById(lesson.getCourseId()).map(Course::getTitle).orElse("")
+                : "";
+        String legacyKey = "lesson::" + courseTitle + "::" + lesson.getTitle();
         List<Exercise> exercises = exerciseRepository.findAll().stream()
                 .filter(e -> {
                     String cat = e.getCategory();
                     if (cat == null) return false;
                     return cat.equals(String.valueOf(lesson.getCourseId())) ||
-                           cat.contains("lesson_" + lessonId);
+                           cat.equals("lesson_" + lessonId) ||
+                           cat.equals(legacyKey);
                 })
                 .toList();
         result.put("exercises", exercises.stream().map(e -> {

@@ -599,8 +599,7 @@ Return JSON:
                     if (userAnswer.length() >= 10) {
                         try {
                             aiResult = aiGradingService.gradeEssay(
-                                question.getQuestion(), userAnswer,
-                                exercise.getContent()
+                                userAnswer, question.getQuestion(), 10.0
                             );
                             if (aiResult.score() != null) {
                                 earnedPoints = (aiResult.score() / 10.0) * question.getPoints();
@@ -620,12 +619,11 @@ Return JSON:
                     }
                     qResult.put("correct", null);
                 }
-                case PRONUNCIATION -> {
+                case PRONUNCIATION, SPEAKING_PROMPT -> {
                     if (userAnswer.length() >= 5) {
                         try {
                             aiResult = aiGradingService.gradeSpeaking(
-                                question.getQuestion(), userAnswer,
-                                exercise.getContent()
+                                userAnswer, question.getQuestion(), 10.0
                             );
                             if (aiResult.score() != null) {
                                 earnedPoints = (aiResult.score() / 10.0) * question.getPoints();
@@ -707,14 +705,12 @@ Return JSON:
         switch (question.getType()) {
             case ESSAY -> {
                 aiResult = aiGradingService.gradeEssay(
-                    question.getQuestion(), userAnswer,
-                    exercise != null ? exercise.getContent() : null
+                    userAnswer, question.getQuestion(), 10.0
                 );
             }
-            case PRONUNCIATION -> {
+            case PRONUNCIATION, SPEAKING_PROMPT -> {
                 aiResult = aiGradingService.gradeSpeaking(
-                    question.getQuestion(), userAnswer,
-                    exercise != null ? exercise.getContent() : null
+                    userAnswer, question.getQuestion(), 10.0
                 );
             }
             default -> {

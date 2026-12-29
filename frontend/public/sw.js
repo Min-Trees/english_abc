@@ -1,5 +1,5 @@
 // ABC English - Lightweight PWA Service Worker for Offline & Cache
-const CACHE_NAME = 'abc-english-v1';
+const CACHE_NAME = 'abc-english-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -27,29 +27,49 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests and skip backend API calls
-  if (event.request.method !== 'GET' || event.request.url.includes('/api/')) {
+  const request = event.request;
+
+  // Only handle GET requests over http(s), and skip backend API calls.
+  // Cache Storage only supports http/https — schemes like chrome-extension://
+  // (injected by browser extensions) must be left alone, otherwise
+  // cache.put() throws "Request scheme 'chrome-extension' is unsupported".
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (_) {
+    return;
+  }
+  if (
+    request.method !== 'GET' ||
+    (url.protocol !== 'http:' && url.protocol !== 'https:') ||
+    url.pathname.includes('/api/') ||
+    url.hostname !== self.location.hostname
+  ) {
     return;
   }
 
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+            // Never let a cache failure break the page load.
+            cache.put(request, responseToCache).catch(() => {});
+          }).catch(() => {});
         }
         return networkResponse;
       })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          if (event.request.headers.get('accept').includes('text/html')) {
-            return caches.match('/index.html');
-          }
-        });
+      .catch(async () => {
+        const cachedResponse = await caches.match(request);
+        if (cachedResponse) return cachedResponse;
+        const accept = request.headers.get('accept') || '';
+        if (accept.includes('text/html')) {
+          const index = await caches.match('/index.html');
+          if (index) return index;
+        }
+        // respondWith() must always resolve to a Response.
+        return new Response('Offline', { status: 504, statusText: 'Offline' });
       })
   );
 });

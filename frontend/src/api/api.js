@@ -413,8 +413,11 @@ export const teacherAPI = {
   createLesson: (data) => api.post('/teacher/lessons', data),
   createExercise: (data) => api.post('/teacher/exercises', data),
   addQuestion: (exerciseId, data) => api.post(`/teacher/exercises/${exerciseId}/questions`, data),
-  generateExercises: (data) => api.post('/teacher/generate-exercises', data),
-  generateFromContent: (data) => api.post('/teacher/generate-from-content', data),
+  getMyExercises: () => api.get('/teacher/exercises/mine'),
+  approveExercise: (id) => api.post(`/teacher/exercises/${id}/approve`),
+  saveGeneratedExercise: (data) => api.post('/teacher/exercises/save-generated', data),
+  generateExercises: (data) => api.post('/teacher/generate-exercises', data, { timeout: 90000 }),
+  generateFromContent: (data) => api.post('/teacher/generate-from-content', data, { timeout: 90000 }),
   getSubmissions: () => api.get('/teacher/submissions'),
   getExerciseSubmissions: (exerciseId) => api.get(`/teacher/submissions/exercise/${exerciseId}`),
 };
